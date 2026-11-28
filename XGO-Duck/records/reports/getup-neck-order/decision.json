@@ -1,0 +1,21 @@
+{
+  "setting": {
+    "command": 103,
+    "joint": "neck_pitch",
+    "offset_rad": 0.1,
+    "actual_pose": "supine"
+  },
+  "reason": "First common upward neck command after lower release command; both pairs differ by more than 0.19 rad before left outward moment reduction. Test approximately half the smaller target gap once, without repeating the previously tested lower release target.",
+  "source_gaps": [
+    0.2786194682121277,
+    0.19653624296188354,
+    0.27862071990966797,
+    0.19653362035751343
+  ],
+  "evidence": {
+    "archive-events.json": "2434385acfe1bccd12b54e1bebf75edec0859a009c95429d7e0ccf8861462f4f",
+    "probe-events.json": "bf0d5c53b73995a3043c6b5c2d840a62b537c0119c6897be7dd20f22656cd5ad",
+    "archive-series.json": "d7460546552900fee554133a961d349636d821dd1cf67712aae070394c63b370",
+    "probe-series.json": "95d868ecceaa9c920701d920357f098788c428dab43ec16aebde100069308466"
+  }
+}

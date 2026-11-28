@@ -1,0 +1,98 @@
+{
+ "original-first": {
+  "297": {
+   "0.5": {
+    "command_lower": 0,
+    "command_higher": 60,
+    "neck_slower_signed": 12,
+    "neck_faster_signed": 66,
+    "left_outward_smaller": 84
+   },
+   "1.0": {
+    "command_lower": 0,
+    "command_higher": 60,
+    "neck_slower_signed": 14,
+    "neck_faster_signed": 68,
+    "left_outward_smaller": 84
+   },
+   "2.0": {
+    "command_lower": 0,
+    "command_higher": 60,
+    "neck_slower_signed": 20,
+    "neck_faster_signed": 70,
+    "left_outward_smaller": 84
+   }
+  },
+  "677": {
+   "0.5": {
+    "command_lower": 0,
+    "command_higher": 20,
+    "neck_slower_signed": 10,
+    "neck_faster_signed": 34,
+    "left_outward_smaller": 100
+   },
+   "1.0": {
+    "command_lower": 0,
+    "command_higher": 20,
+    "neck_slower_signed": 12,
+    "neck_faster_signed": 34,
+    "left_outward_smaller": 100
+   },
+   "2.0": {
+    "command_lower": 0,
+    "command_higher": 20,
+    "neck_slower_signed": 18,
+    "neck_faster_signed": 42,
+    "left_outward_smaller": 100
+   }
+  }
+ },
+ "original-repeat": {
+  "297": {
+   "0.5": {
+    "command_lower": 0,
+    "command_higher": 60,
+    "neck_slower_signed": 12,
+    "neck_faster_signed": 66,
+    "left_outward_smaller": 84
+   },
+   "1.0": {
+    "command_lower": 0,
+    "command_higher": 60,
+    "neck_slower_signed": 14,
+    "neck_faster_signed": 68,
+    "left_outward_smaller": 84
+   },
+   "2.0": {
+    "command_lower": 0,
+    "command_higher": 60,
+    "neck_slower_signed": 20,
+    "neck_faster_signed": 70,
+    "left_outward_smaller": 84
+   }
+  },
+  "677": {
+   "0.5": {
+    "command_lower": 0,
+    "command_higher": 20,
+    "neck_slower_signed": 10,
+    "neck_faster_signed": 34,
+    "left_outward_smaller": 100
+   },
+   "1.0": {
+    "command_lower": 0,
+    "command_higher": 20,
+    "neck_slower_signed": 12,
+    "neck_faster_signed": 34,
+    "left_outward_smaller": 100
+   },
+   "2.0": {
+    "command_lower": 0,
+    "command_higher": 20,
+    "neck_slower_signed": 18,
+    "neck_faster_signed": 42,
+    "left_outward_smaller": 100
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+  "original-first": {
+    "297": {
+      "neck_end_run": {
+        "start_ms": 96,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 23
+      },
+      "left_end_run": {
+        "start_ms": 134,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 4
+      },
+      "left_first_both_outward_ms": 104,
+      "neck_higher_after60_ms": 68,
+      "first_left_reduction20ms": null,
+      "end_neck_speed_gap": 0.39948177337646484,
+      "end_left_outward_reduction": 0.05258623209762314,
+      "cumulative_left_reduction_Nms": 0.0029648130830178974
+    },
+    "677": {
+      "neck_end_run": {
+        "start_ms": 114,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 48
+      },
+      "left_end_run": {
+        "start_ms": 208,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 1
+      },
+      "left_first_both_outward_ms": 100,
+      "neck_higher_after60_ms": 70,
+      "first_left_reduction20ms": 112,
+      "end_neck_speed_gap": -0.944767951965332,
+      "end_left_outward_reduction": -0.03659714655620788,
+      "cumulative_left_reduction_Nms": 0.003767658425412017
+    }
+  },
+  "original-repeat": {
+    "297": {
+      "neck_end_run": {
+        "start_ms": 96,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 23
+      },
+      "left_end_run": {
+        "start_ms": 132,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 5
+      },
+      "left_first_both_outward_ms": 104,
+      "neck_higher_after60_ms": 68,
+      "first_left_reduction20ms": null,
+      "end_neck_speed_gap": 0.43424034118652344,
+      "end_left_outward_reduction": 0.10296198016842556,
+      "cumulative_left_reduction_Nms": 0.003167658118023801
+    },
+    "677": {
+      "neck_end_run": {
+        "start_ms": 114,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 48
+      },
+      "left_end_run": {
+        "start_ms": 208,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 1
+      },
+      "left_first_both_outward_ms": 100,
+      "neck_higher_after60_ms": 70,
+      "first_left_reduction20ms": 112,
+      "end_neck_speed_gap": -0.9455361366271973,
+      "end_left_outward_reduction": -0.03684240595484306,
+      "cumulative_left_reduction_Nms": 0.003776906600413765
+    }
+  }
+}

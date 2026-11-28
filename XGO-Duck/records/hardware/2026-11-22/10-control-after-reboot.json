@@ -1,0 +1,296 @@
+{
+  "time_local": "2026-11-22T14:07:30.763104+08:00",
+  "board_ip": "192.168.1.6",
+  "phase": "after-reboot",
+  "pages": {
+    "cockpit": {
+      "http": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 24520,
+      "html_present": true
+    },
+    "motion_control": {
+      "http": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 11309,
+      "html_present": true
+    }
+  },
+  "version": {
+    "http": 200,
+    "data": {
+      "version": "0.3.6"
+    }
+  },
+  "voice": {
+    "http": 200,
+    "data": {
+      "state": "awaiting_binding",
+      "message": "Waiting for Wi-Fi and phone account binding; USB audio is optional.",
+      "bound": false,
+      "audio_ready": false
+    }
+  },
+  "samples": [
+    {
+      "time_local": "2026-11-22T14:07:31.091150+08:00",
+      "control": {
+        "mode": "shadow",
+        "enabled": false,
+        "servo_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          21,
+          22,
+          23,
+          24,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "missing_joint_ids": [],
+        "imu_ok": false,
+        "full_robot_ready": false,
+        "control_ready": false,
+        "feedback_age_ms": 0.5391140000057248,
+        "feedback_hz": 99.86080590379615,
+        "mcu_seq": 2800,
+        "received": 1768,
+        "mcu_runtime": {
+          "bridge_state": 3,
+          "bridge_attempts": 1,
+          "bridge_failures": 0,
+          "notify_drops": 0,
+          "imu_seq": 0,
+          "imu_us": 0,
+          "imu_period_us": 0,
+          "imu_work_us": 1,
+          "imu_overruns": 0,
+          "imu_errors": 27,
+          "imu_init_attempts": 27,
+          "servo_writes": 0,
+          "servo_reads": 2791,
+          "servo_wait_us": 2969,
+          "reconnects": 0,
+          "bridge_ready_us": 438299,
+          "servo_bus_voltage_mv": 7700
+        },
+        "mcu_watchdog": false,
+        "mcu_calibrating": false,
+        "last_error": "",
+        "uptime_s": 18.033349524000002
+      },
+      "tof": {
+        "http": 200,
+        "data": {
+          "state": "ranging",
+          "fresh": true,
+          "seq": 131,
+          "valid_zones": 0,
+          "age_ms": 256
+        }
+      }
+    },
+    {
+      "time_local": "2026-11-22T14:07:32.180028+08:00",
+      "control": {
+        "mode": "shadow",
+        "enabled": false,
+        "servo_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          21,
+          22,
+          23,
+          24,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "missing_joint_ids": [],
+        "imu_ok": false,
+        "full_robot_ready": false,
+        "control_ready": false,
+        "feedback_age_ms": 5.222552000006431,
+        "feedback_hz": 99.74841424913383,
+        "mcu_seq": 2960,
+        "received": 1928,
+        "mcu_runtime": {
+          "bridge_state": 3,
+          "bridge_attempts": 1,
+          "bridge_failures": 0,
+          "notify_drops": 0,
+          "imu_seq": 0,
+          "imu_us": 0,
+          "imu_period_us": 0,
+          "imu_work_us": 3,
+          "imu_overruns": 0,
+          "imu_errors": 29,
+          "imu_init_attempts": 29,
+          "servo_writes": 0,
+          "servo_reads": 2951,
+          "servo_wait_us": 2814,
+          "reconnects": 0,
+          "bridge_ready_us": 438299,
+          "servo_bus_voltage_mv": 7800
+        },
+        "mcu_watchdog": false,
+        "mcu_calibrating": false,
+        "last_error": "",
+        "uptime_s": 19.644728794000002
+      },
+      "tof": {
+        "http": 200,
+        "data": {
+          "state": "ranging",
+          "fresh": true,
+          "seq": 140,
+          "valid_zones": 0,
+          "age_ms": 107
+        }
+      }
+    },
+    {
+      "time_local": "2026-11-22T14:07:33.777245+08:00",
+      "control": {
+        "mode": "shadow",
+        "enabled": false,
+        "servo_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          21,
+          22,
+          23,
+          24,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "missing_joint_ids": [],
+        "imu_ok": false,
+        "full_robot_ready": false,
+        "control_ready": false,
+        "feedback_age_ms": 14.073228999997411,
+        "feedback_hz": 99.88787479747612,
+        "mcu_seq": 3080,
+        "received": 2048,
+        "mcu_runtime": {
+          "bridge_state": 3,
+          "bridge_attempts": 1,
+          "bridge_failures": 0,
+          "notify_drops": 0,
+          "imu_seq": 0,
+          "imu_us": 0,
+          "imu_period_us": 0,
+          "imu_work_us": 1,
+          "imu_overruns": 0,
+          "imu_errors": 30,
+          "imu_init_attempts": 30,
+          "servo_writes": 0,
+          "servo_reads": 3071,
+          "servo_wait_us": 3173,
+          "reconnects": 0,
+          "bridge_ready_us": 438299,
+          "servo_bus_voltage_mv": 7800
+        },
+        "mcu_watchdog": false,
+        "mcu_calibrating": false,
+        "last_error": "",
+        "uptime_s": 20.848376138
+      },
+      "tof": {
+        "http": 200,
+        "data": {
+          "state": "ranging",
+          "fresh": true,
+          "seq": 146,
+          "valid_zones": 0,
+          "age_ms": 155
+        }
+      }
+    },
+    {
+      "time_local": "2026-11-22T14:07:34.989482+08:00",
+      "control": {
+        "mode": "shadow",
+        "enabled": false,
+        "servo_ids": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          20,
+          21,
+          22,
+          23,
+          24,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "missing_joint_ids": [],
+        "imu_ok": false,
+        "full_robot_ready": false,
+        "control_ready": false,
+        "feedback_age_ms": 17.71479199999959,
+        "feedback_hz": 99.92670330069139,
+        "mcu_seq": 3483,
+        "received": 2451,
+        "mcu_runtime": {
+          "bridge_state": 3,
+          "bridge_attempts": 1,
+          "bridge_failures": 0,
+          "notify_drops": 0,
+          "imu_seq": 0,
+          "imu_us": 0,
+          "imu_period_us": 0,
+          "imu_work_us": 1,
+          "imu_overruns": 0,
+          "imu_errors": 34,
+          "imu_init_attempts": 34,
+          "servo_writes": 0,
+          "servo_reads": 3481,
+          "servo_wait_us": 2811,
+          "reconnects": 0,
+          "bridge_ready_us": 438299,
+          "servo_bus_voltage_mv": 7800
+        },
+        "mcu_watchdog": false,
+        "mcu_calibrating": false,
+        "last_error": "",
+        "uptime_s": 24.886259834
+      },
+      "tof": {
+        "http": 200,
+        "data": {
+          "state": "ranging",
+          "fresh": true,
+          "seq": 167,
+          "valid_zones": 0,
+          "age_ms": 131
+        }
+      }
+    }
+  ]
+}

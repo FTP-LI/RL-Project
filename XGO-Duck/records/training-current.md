@@ -1,0 +1,18 @@
+# 当前训练与评估记录
+
+
+首次学习从[仿真训练到实机验证学习手册](../docs/training/sim2real_learning_guide.md)进入。要复查当前结果，先播放[颈部与左脚的50倍慢放](reports/getup-neck-order/neck-order.mp4)，按[逐帧练习](../docs/training/getup_learning_path.md)读取2、14和84ms的同次仿真数据。
+
+| 阶段 | 确认的结果 |
+| --- | --- |
+| [头部最近点切换](reports/getup-head-edge/README.md) | 第137步快照中，改变头俯仰后297仍在90ms切换最近点、94ms失去右脚支撑。 |
+| [释放后的转正](reports/getup-release-turn/README.md) | 成功例先在头部支撑期间短暂转得更快，随后头部与左脚共同承重。降低倾倒速度的时间窗早于持续转正。 |
+| [接触力矩](reports/getup-support-moment/README.md) | 两对成功例截至观察终点的左脚外倾角冲量都较小，颈部相对运动也影响躯干转速。 |
+| [颈部指令与左脚力矩](reports/getup-neck-order/README.md) | 第100步同一快照，两原一候选，各896例。候选仅在第103步增加0.10rad颈部俯仰，持续20ms。固定8例触发7例，共同恢复0例，仰卧通过数下降，PPO更新0次。 |
+
+**下一处复查。** 297的候选在82ms就产生左脚外倾力矩。对齐80–84ms的左脚间隙、落地速度和力臂，再决定是否修改控制。续训要求固定8例共同恢复至少2例，且请求姿态与实际落地姿态的四姿态通过率均保持。[逐例评分](reports/getup-neck-order/verification.json)
+
+**实机接续。** 已登记原厂App自启和15台舵机在线。上次现场记录显示IMU初始化失败，机械中位待标定。恢复传感器反馈后，按顺序完成标定、原厂走停、手柄验收和单槽换模。[硬件现场记录](hardware/2026-11-22/README.md) · [换模与回退](../docs/runbooks/xgo_duck_self_trained_policy_replacement.md)
+
+本次发布保留当前教材、最近四阶段的诊断与评分、代表性媒体、实验配置和关键分析代码。教材中的入门复查可直接使用已发布的数据。全量仿真快照、原始求解器轨迹、训练缓存及长日志按原运行编号保存在本机。原厂与自训练模型沿用既有交付；本次对照没有产生新权重。[此前关键交付](handoff/2026-11-22/README.md)
+

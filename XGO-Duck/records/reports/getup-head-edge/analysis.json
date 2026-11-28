@@ -1,0 +1,614 @@
+{
+  "fork": {
+    "control": 137,
+    "head_at_ms": 764,
+    "lead_ms": 24,
+    "boundaries": [
+      132,
+      134,
+      135,
+      136,
+      137
+    ],
+    "sha256": "6731fd61bd44ea55ceb8665925482e7978e9c5bb0528ee666f6ea608cd289ac3",
+    "controller": "49c52b7ce4bca26283dde7937b6b5f40a6ae80a869901fb84038a85a9a85534a",
+    "physical": "4d0fe7e4c6f84b84458c8187d052aefce2761581b14fa9ed877216c702df86b8"
+  },
+  "roles": {
+    "original-first": {
+      "requested": {
+        "prone": {
+          "episodes": 112,
+          "timely_holds": 112,
+          "required_successes": 107,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9668386529330562,
+            1.0
+          ],
+          "passed": true
+        },
+        "supine": {
+          "episodes": 224,
+          "timely_holds": 215,
+          "required_successes": 213,
+          "coverage_passed": true,
+          "rate": 0.9598214285714286,
+          "wilson95": [
+            0.9254171615003551,
+            0.9787203078884675
+          ],
+          "passed": true
+        },
+        "left-side": {
+          "episodes": 224,
+          "timely_holds": 224,
+          "required_successes": 213,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9831397725393022,
+            1.0
+          ],
+          "passed": true
+        },
+        "right-side": {
+          "episodes": 336,
+          "timely_holds": 332,
+          "required_successes": 320,
+          "coverage_passed": true,
+          "rate": 0.9880952380952381,
+          "wilson95": [
+            0.9697949342408834,
+            0.9953609979935594
+          ],
+          "passed": true
+        }
+      },
+      "actual": {
+        "prone": {
+          "episodes": 112,
+          "timely_holds": 112,
+          "required_successes": 107,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9668386529330562,
+            1.0
+          ],
+          "passed": true
+        },
+        "supine": {
+          "episodes": 534,
+          "timely_holds": 524,
+          "required_successes": 508,
+          "coverage_passed": true,
+          "rate": 0.9812734082397003,
+          "wilson95": [
+            0.9658750713433305,
+            0.9897968865734682
+          ],
+          "passed": true
+        },
+        "left-side": {
+          "episodes": 98,
+          "timely_holds": 98,
+          "required_successes": 94,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9622800098783192,
+            0.9999999999999999
+          ],
+          "passed": true
+        },
+        "right-side": {
+          "episodes": 152,
+          "timely_holds": 149,
+          "required_successes": 145,
+          "coverage_passed": true,
+          "rate": 0.9802631578947368,
+          "wilson95": [
+            0.9435841982454212,
+            0.9932653481129881
+          ],
+          "passed": true
+        }
+      },
+      "overall": {
+        "episodes": 896,
+        "timely_holds": 883,
+        "required_successes": 852,
+        "coverage_passed": true,
+        "rate": 0.9854910714285714,
+        "wilson95": [
+          0.9753354153095205,
+          0.9915015663296635
+        ],
+        "passed": true
+      },
+      "other_release_episodes": 0,
+      "functional_coverage_gate": true,
+      "strict_requested_successes": 574,
+      "wrong_release_episodes": 310
+    },
+    "original-repeat": {
+      "requested": {
+        "prone": {
+          "episodes": 112,
+          "timely_holds": 112,
+          "required_successes": 107,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9668386529330562,
+            1.0
+          ],
+          "passed": true
+        },
+        "supine": {
+          "episodes": 224,
+          "timely_holds": 214,
+          "required_successes": 213,
+          "coverage_passed": true,
+          "rate": 0.9553571428571429,
+          "wilson95": [
+            0.9197865393791537,
+            0.9755728963262823
+          ],
+          "passed": true
+        },
+        "left-side": {
+          "episodes": 224,
+          "timely_holds": 224,
+          "required_successes": 213,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9831397725393022,
+            1.0
+          ],
+          "passed": true
+        },
+        "right-side": {
+          "episodes": 336,
+          "timely_holds": 332,
+          "required_successes": 320,
+          "coverage_passed": true,
+          "rate": 0.9880952380952381,
+          "wilson95": [
+            0.9697949342408834,
+            0.9953609979935594
+          ],
+          "passed": true
+        }
+      },
+      "actual": {
+        "prone": {
+          "episodes": 112,
+          "timely_holds": 112,
+          "required_successes": 107,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9668386529330562,
+            1.0
+          ],
+          "passed": true
+        },
+        "supine": {
+          "episodes": 534,
+          "timely_holds": 523,
+          "required_successes": 508,
+          "coverage_passed": true,
+          "rate": 0.9794007490636704,
+          "wilson95": [
+            0.9634938765239272,
+            0.9884595134632341
+          ],
+          "passed": true
+        },
+        "left-side": {
+          "episodes": 98,
+          "timely_holds": 98,
+          "required_successes": 94,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9622800098783192,
+            0.9999999999999999
+          ],
+          "passed": true
+        },
+        "right-side": {
+          "episodes": 152,
+          "timely_holds": 149,
+          "required_successes": 145,
+          "coverage_passed": true,
+          "rate": 0.9802631578947368,
+          "wilson95": [
+            0.9435841982454212,
+            0.9932653481129881
+          ],
+          "passed": true
+        }
+      },
+      "overall": {
+        "episodes": 896,
+        "timely_holds": 882,
+        "required_successes": 852,
+        "coverage_passed": true,
+        "rate": 0.984375,
+        "wilson95": [
+          0.9739443279139224,
+          0.9906700399743671
+        ],
+        "passed": true
+      },
+      "other_release_episodes": 0,
+      "functional_coverage_gate": true,
+      "strict_requested_successes": 573,
+      "wrong_release_episodes": 310
+    },
+    "contact-knee": {
+      "requested": {
+        "prone": {
+          "episodes": 112,
+          "timely_holds": 112,
+          "required_successes": 107,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9668386529330562,
+            1.0
+          ],
+          "passed": true
+        },
+        "supine": {
+          "episodes": 224,
+          "timely_holds": 215,
+          "required_successes": 213,
+          "coverage_passed": true,
+          "rate": 0.9598214285714286,
+          "wilson95": [
+            0.9254171615003551,
+            0.9787203078884675
+          ],
+          "passed": true
+        },
+        "left-side": {
+          "episodes": 224,
+          "timely_holds": 224,
+          "required_successes": 213,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9831397725393022,
+            1.0
+          ],
+          "passed": true
+        },
+        "right-side": {
+          "episodes": 336,
+          "timely_holds": 332,
+          "required_successes": 320,
+          "coverage_passed": true,
+          "rate": 0.9880952380952381,
+          "wilson95": [
+            0.9697949342408834,
+            0.9953609979935594
+          ],
+          "passed": true
+        }
+      },
+      "actual": {
+        "prone": {
+          "episodes": 112,
+          "timely_holds": 112,
+          "required_successes": 107,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9668386529330562,
+            1.0
+          ],
+          "passed": true
+        },
+        "supine": {
+          "episodes": 534,
+          "timely_holds": 524,
+          "required_successes": 508,
+          "coverage_passed": true,
+          "rate": 0.9812734082397003,
+          "wilson95": [
+            0.9658750713433305,
+            0.9897968865734682
+          ],
+          "passed": true
+        },
+        "left-side": {
+          "episodes": 98,
+          "timely_holds": 98,
+          "required_successes": 94,
+          "coverage_passed": true,
+          "rate": 1.0,
+          "wilson95": [
+            0.9622800098783192,
+            0.9999999999999999
+          ],
+          "passed": true
+        },
+        "right-side": {
+          "episodes": 152,
+          "timely_holds": 149,
+          "required_successes": 145,
+          "coverage_passed": true,
+          "rate": 0.9802631578947368,
+          "wilson95": [
+            0.9435841982454212,
+            0.9932653481129881
+          ],
+          "passed": true
+        }
+      },
+      "overall": {
+        "episodes": 896,
+        "timely_holds": 883,
+        "required_successes": 852,
+        "coverage_passed": true,
+        "rate": 0.9854910714285714,
+        "wilson95": [
+          0.9753354153095205,
+          0.9915015663296635
+        ],
+        "passed": true
+      },
+      "other_release_episodes": 0,
+      "functional_coverage_gate": true,
+      "strict_requested_successes": 574,
+      "wrong_release_episodes": 310
+    }
+  },
+  "focus": {
+    "original-first": [],
+    "original-repeat": [],
+    "contact-knee": []
+  },
+  "recovered": [],
+  "exposed": [
+    176,
+    297,
+    404,
+    439,
+    677
+  ],
+  "total_doses": 111,
+  "cases": {
+    "original-first": {
+      "297": {
+        "command": 137,
+        "actual_pose": "supine",
+        "entered": false,
+        "right_loss_ms": 94,
+        "head_ms": 72,
+        "right_bw_at_head": 0.3057368993759155,
+        "right_continuous_20ms": true,
+        "scope_ms": 202,
+        "loads_before": [
+          0.0,
+          0.0,
+          0.8733611702919006
+        ],
+        "target": -0.2639084756374359,
+        "angle": [
+          -0.27589139342308044,
+          -0.29140326380729675
+        ],
+        "velocity": [
+          -1.1822056770324707,
+          -0.19278883934020996
+        ],
+        "torque_first": -0.0323675200343132,
+        "right20": 0.38178738951683044
+      },
+      "677": {
+        "command": 137,
+        "actual_pose": "supine",
+        "entered": false,
+        "right_loss_ms": 18,
+        "head_ms": 12,
+        "right_bw_at_head": 0.27453550696372986,
+        "right_continuous_20ms": false,
+        "scope_ms": 202,
+        "loads_before": [
+          0.0,
+          0.0,
+          0.9644506573677063
+        ],
+        "target": -0.396041601896286,
+        "angle": [
+          -0.2820238471031189,
+          -0.28150230646133423
+        ],
+        "velocity": [
+          -0.2044014036655426,
+          0.21187202632427216
+        ],
+        "torque_first": -0.1977013647556305,
+        "right20": 0.09789031744003296
+      }
+    },
+    "original-repeat": {
+      "297": {
+        "command": 137,
+        "actual_pose": "supine",
+        "entered": false,
+        "right_loss_ms": 94,
+        "head_ms": 72,
+        "right_bw_at_head": 0.30594050884246826,
+        "right_continuous_20ms": true,
+        "scope_ms": 202,
+        "loads_before": [
+          0.0,
+          0.0,
+          0.8733611702919006
+        ],
+        "target": -0.2639084756374359,
+        "angle": [
+          -0.27589139342308044,
+          -0.2914031445980072
+        ],
+        "velocity": [
+          -1.1822056770324707,
+          -0.1928124576807022
+        ],
+        "torque_first": -0.0323675200343132,
+        "right20": 0.3806002140045166
+      },
+      "677": {
+        "command": 137,
+        "actual_pose": "supine",
+        "entered": false,
+        "right_loss_ms": 18,
+        "head_ms": 12,
+        "right_bw_at_head": 0.27453556656837463,
+        "right_continuous_20ms": false,
+        "scope_ms": 202,
+        "loads_before": [
+          0.0,
+          0.0,
+          0.9644506573677063
+        ],
+        "target": -0.396041601896286,
+        "angle": [
+          -0.2820238471031189,
+          -0.28150230646133423
+        ],
+        "velocity": [
+          -0.2044014036655426,
+          0.21186217665672302
+        ],
+        "torque_first": -0.1977013647556305,
+        "right20": 0.09780318289995193
+      }
+    },
+    "contact-knee": {
+      "297": {
+        "command": 137,
+        "actual_pose": "supine",
+        "entered": false,
+        "right_loss_ms": 94,
+        "head_ms": 72,
+        "right_bw_at_head": 0.3054468333721161,
+        "right_continuous_20ms": true,
+        "scope_ms": 202,
+        "loads_before": [
+          0.0,
+          0.0,
+          0.8733611702919006
+        ],
+        "target": -0.2639084756374359,
+        "angle": [
+          -0.27589139342308044,
+          -0.2914031744003296
+        ],
+        "velocity": [
+          -1.1822056770324707,
+          -0.19282656908035278
+        ],
+        "torque_first": -0.0323675200343132,
+        "right20": 0.38200414180755615
+      },
+      "677": {
+        "command": 137,
+        "actual_pose": "supine",
+        "entered": false,
+        "right_loss_ms": 18,
+        "head_ms": 12,
+        "right_bw_at_head": 0.274527370929718,
+        "right_continuous_20ms": false,
+        "scope_ms": 202,
+        "loads_before": [
+          0.0,
+          0.0,
+          0.9644506573677063
+        ],
+        "target": -0.396041601896286,
+        "angle": [
+          -0.2820238471031189,
+          -0.2815021574497223
+        ],
+        "velocity": [
+          -0.2044014036655426,
+          0.21186242997646332
+        ],
+        "torque_first": -0.1977013647556305,
+        "right20": 0.09787838160991669
+      }
+    }
+  },
+  "case_doses": {
+    "297": {
+      "world": 297,
+      "command": 137,
+      "before": -0.4239084720611572,
+      "after": -0.2639084756374359,
+      "loads": [
+        [
+          0.0,
+          0.0,
+          0.8598851561546326
+        ],
+        [
+          0.0,
+          0.0,
+          0.8693504929542542
+        ],
+        [
+          0.0,
+          0.0,
+          0.8733611702919006
+        ]
+      ]
+    },
+    "677": {
+      "world": 677,
+      "command": 137,
+      "before": -0.5560415983200073,
+      "after": -0.396041601896286,
+      "loads": [
+        [
+          0.0,
+          0.0,
+          1.0239871740341187
+        ],
+        [
+          0.0,
+          0.0,
+          0.9888049960136414
+        ],
+        [
+          0.0,
+          0.0,
+          0.9644506573677063
+        ]
+      ]
+    }
+  },
+  "maintained": {
+    "actual": {
+      "prone": true,
+      "supine": true,
+      "left-side": true,
+      "right-side": true
+    },
+    "requested": {
+      "prone": true,
+      "supine": true,
+      "left-side": true,
+      "right-side": true
+    }
+  },
+  "eligible": false
+}

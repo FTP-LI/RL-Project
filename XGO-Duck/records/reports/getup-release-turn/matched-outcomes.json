@@ -1,0 +1,56 @@
+{
+  "original-first": {
+    "297": {
+      "actual_pose": "supine",
+      "entered": false
+    },
+    "798": {
+      "actual_pose": "supine",
+      "entered": true
+    },
+    "677": {
+      "actual_pose": "supine",
+      "entered": false
+    },
+    "344": {
+      "actual_pose": "supine",
+      "entered": true
+    }
+  },
+  "original-repeat": {
+    "297": {
+      "actual_pose": "supine",
+      "entered": false
+    },
+    "798": {
+      "actual_pose": "supine",
+      "entered": true
+    },
+    "677": {
+      "actual_pose": "supine",
+      "entered": false
+    },
+    "344": {
+      "actual_pose": "supine",
+      "entered": true
+    }
+  },
+  "release-head-roll": {
+    "297": {
+      "actual_pose": "supine",
+      "entered": false
+    },
+    "798": {
+      "actual_pose": "supine",
+      "entered": true
+    },
+    "677": {
+      "actual_pose": "supine",
+      "entered": false
+    },
+    "344": {
+      "actual_pose": "supine",
+      "entered": true
+    }
+  }
+}

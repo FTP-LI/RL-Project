@@ -1,6 +1,10 @@
 # XGO Duck
 
-## 当前入口
+## 当前进度（2026-11-28）
+
+[本次阶段交接](records/handoff/2026-11-28/README.md) · [全流程学习手册](docs/training/sim2real_learning_guide.md) · [当前对照与逐例评分](records/reports/getup-neck-order/README.md)
+
+## 2026-11-22交付入口
 
 训练已暂停。当前目录保存可复现工程与关键结果。完整训练日志、录像和轨迹保存在本机。原厂套机完成标定、走停和飞智黑武士4Pro验收后恢复训练。
 

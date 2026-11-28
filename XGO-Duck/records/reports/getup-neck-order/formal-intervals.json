@@ -1,0 +1,128 @@
+{
+  "original-first": {
+    "297": {
+      "neck_end_run": {
+        "start_ms": 96,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 23
+      },
+      "left_end_run": {
+        "start_ms": 132,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 5
+      },
+      "left_first_both_outward_ms": 104,
+      "neck_higher_after60_ms": 68,
+      "first_left_reduction20ms": null,
+      "end_neck_speed_gap": 0.4341719150543213,
+      "end_left_outward_reduction": 0.10236649861101199,
+      "cumulative_left_reduction_Nms": 0.003162945051826121
+    },
+    "677": {
+      "neck_end_run": {
+        "start_ms": 146,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 32
+      },
+      "left_end_run": {
+        "start_ms": 206,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 2
+      },
+      "left_first_both_outward_ms": 100,
+      "neck_higher_after60_ms": 76,
+      "first_left_reduction20ms": 100,
+      "end_neck_speed_gap": -0.4170036315917969,
+      "end_left_outward_reduction": -0.028899483571335094,
+      "cumulative_left_reduction_Nms": 0.004221837647795807
+    }
+  },
+  "original-repeat": {
+    "297": {
+      "neck_end_run": {
+        "start_ms": 96,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 23
+      },
+      "left_end_run": {
+        "start_ms": 134,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 4
+      },
+      "left_first_both_outward_ms": 104,
+      "neck_higher_after60_ms": 68,
+      "first_left_reduction20ms": null,
+      "end_neck_speed_gap": 0.39069628715515137,
+      "end_left_outward_reduction": 0.049908840324562664,
+      "cumulative_left_reduction_Nms": 0.0028810330087718876
+    },
+    "677": {
+      "neck_end_run": {
+        "start_ms": 114,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 48
+      },
+      "left_end_run": {
+        "start_ms": 194,
+        "end_ms": 208,
+        "sign": 1,
+        "samples": 8
+      },
+      "left_first_both_outward_ms": 100,
+      "neck_higher_after60_ms": 70,
+      "first_left_reduction20ms": 112,
+      "end_neck_speed_gap": -0.9459438323974609,
+      "end_left_outward_reduction": 0.3047976798084099,
+      "cumulative_left_reduction_Nms": 0.0038325754370565597
+    }
+  },
+  "neck-pitch-candidate": {
+    "297": {
+      "neck_end_run": {
+        "start_ms": 96,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 23
+      },
+      "left_end_run": {
+        "start_ms": 132,
+        "end_ms": 140,
+        "sign": 1,
+        "samples": 5
+      },
+      "left_first_both_outward_ms": 84,
+      "neck_higher_after60_ms": 66,
+      "first_left_reduction20ms": null,
+      "end_neck_speed_gap": 1.0997352600097656,
+      "end_left_outward_reduction": 0.06867817641809942,
+      "cumulative_left_reduction_Nms": 0.0030477961786785695
+    },
+    "677": {
+      "neck_end_run": {
+        "start_ms": 138,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 36
+      },
+      "left_end_run": {
+        "start_ms": 206,
+        "end_ms": 208,
+        "sign": -1,
+        "samples": 2
+      },
+      "left_first_both_outward_ms": 98,
+      "neck_higher_after60_ms": 76,
+      "first_left_reduction20ms": 98,
+      "end_neck_speed_gap": -0.5933551788330078,
+      "end_left_outward_reduction": -0.033879979929406445,
+      "cumulative_left_reduction_Nms": 0.004165948475129646
+    }
+  }
+}

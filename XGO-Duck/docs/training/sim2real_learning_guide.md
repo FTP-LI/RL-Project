@@ -1,0 +1,166 @@
+# XGO-Duck从仿真训练到实机验证学习手册
+
+**第一次打开工程，从第1课开始；现在拿着已经装好的套机，先看第7课。** 第1、4、5课可以直接用已有录像和数据动手，电脑无需重新训练。第2、3、6课是以后自己复现实验的路线。第7、8课供你本人在实机旁操作。
+
+| 你手上有什么 | 去哪里 | 这一段要拿到什么 |
+| --- | --- | --- |
+| 只有工程文件 | 第1课看官方效果，第4课读一次修改，第5课查分数 | 能解释一次改动为什么保留或停止 |
+| 一台带NVIDIA显卡的电脑 | 第2课配置环境，第3课做训练对照，第6课导出 | 检查点、推理模型、运行记录 |
+| 一台装好的UNO Q套机 | 第7课验原厂，第8课试自己的策略 | 该机标定记录、原厂对照录像、可用的回退方案 |
+
+**先认三个词。** 策略是把传感器读数和运动指令变成关节动作的程序。PPO是用仿真采样来更新策略的方法。检查点`.pt`保存训练状态，导出的`.onnx`供运行时计算动作。一个项目可以做很多次仿真对照，却一次也不更新权重。
+
+## 第1课　在官方模型上认动作
+
+在VS Code选择“文件→打开文件夹”，选含有`project.json`的XGO-Duck目录。打开[官方策略连续动作录像](../../records/evaluations/duck_switch_roll-stand-walk_development_s1235_20261114T104326/clip-step-0.mp4)。先看前滚翻，再看落地后的站立和前进。暂停在脚第一次碰地的地方，继续播放，看看机身是否稳住。打不开内嵌视频时，用本机播放器打开同一MP4。
+
+![官方滚翻、落地与前进关键帧](../../records/reports/official-route-independent-s1235/keyframes.jpg)
+
+**查答案。** 本工程用官方滚翻与行走模型、固定控制方案和种子1235评估128个仿真场景。120个完成滚翻落地，119个完成整条路线。录像展示一个场景，评分统计全部场景。把“落地”和“完成路线”分别记在笔记中就完成了第一课。[关键帧与原始评分](../../records/reports/official-route-independent-s1235/README.md)
+
+九类动作对应三个原厂模型槽。站立、前进、后退、左转、右转、左平移、右平移共用行走槽；跌倒起身和前滚翻各用一个槽。练习时先固定一个动作，再练“起身→站稳→走停”等切换。[九类动作训练计划](full_training_plan.md) · [原厂和自训练权重清单](../../artifacts/delivery/key_model_iterations.md)
+
+## 第2课　找到工程、训练环境和记录的位置
+
+Windows上的XGO-Duck目录负责保存配置、手册和可查看的记录。WSL里的`~/XGO-Duck/workspace/xgoduck_rl`是实际训练副本。UNO Q在实机上执行推理。本机使用Ubuntu 24.04；官方列出的训练依赖是CUDA显卡、Python 3.12和uv。复现本工程时，以归档提交和依赖锁为准。[官方中文训练教程](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-reinforcement-learning) · [固定源码清单](../../official_resources/source_manifest.json)
+
+**在已有电脑上检查。** 在XGO-Duck目录的VS Code终端选择PowerShell，依次输入：
+
+```powershell
+Get-Location
+Test-Path .\project.json
+wsl --list --verbose
+wsl -d Ubuntu-24.04
+```
+
+出现Linux提示符后执行下列Bash命令。第一行是本机工程位置；换机时填自己的挂载路径。后文的`$duck_project`沿用这次终端会话。
+
+```bash
+cd /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck
+duck_project="$PWD"
+source scripts/setup/project_environment.sh
+nvidia-smi
+cd ~/XGO-Duck/workspace/xgoduck_rl
+.venv/bin/python -c "import torch; print(torch.cuda.is_available())"
+```
+
+**完成标志：** PowerShell返回True，发行版为WSL2，Linux可见显卡，Python输出True。若某一步失败，先处理这一层。新电脑依次安装WSL、Ubuntu，再在工程根目录的可见Linux终端运行`bash scripts/setup/bootstrap_linux.sh --plan-only`查看路径，用`bash scripts/setup/bootstrap_linux.sh --mirror`安装锁定依赖。部署日志写入`records/deployment/`下的日期目录。原生Ubuntu可直接从Linux步骤开始。[首次部署逐步说明](../runbooks/essential_pc_workflow.md) · [本机安装与故障记录](../../records/deployment/2026-10-31/README.md)
+
+## 第3课　做一组能解释的训练
+
+**先读一份完成的实验。** 在Windows的工程根目录执行：
+
+```powershell
+$recipe = Get-Content configs/experiments/velocity_tracking.json -Raw | ConvertFrom-Json
+$recipe.smoke
+$recipe.change | Select-Object key, baseline, candidate
+```
+
+你会看到256个并行场景、种子42、5次迭代，唯一修改是线速度跟踪奖励从3.0提高到3.3。它让跟上指令速度在训练评分里占更大权重。是否走得更准，要在两组相同的测试指令下量出来。
+
+**准备亲自复现时**，在已核验的Linux训练副本用`git diff`或源文件哈希确认没有夹带其他实验改动。以下命令分段执行。第一段会启动历史短训练，适合在单独安排的复现实验中运行。
+
+```bash
+cd "$duck_project"
+bash scripts/training/run_smoke.sh baseline
+```
+
+基线退出码为0后，按同一配方打补丁，再训练候选。补丁作用于Linux训练副本，实验配置与日志仍留在工程目录。
+
+```bash
+cd ~/XGO-Duck/workspace/xgoduck_rl
+git apply --check "$duck_project/configs/experiments/velocity_tracking.patch" &&
+git apply "$duck_project/configs/experiments/velocity_tracking.patch" &&
+bash "$duck_project/scripts/training/run_smoke.sh" candidate
+```
+
+**在哪里看过程：** 每次运行会创建带时间戳的`records/experiments/baseline_smoke_…`或`candidate_smoke_…`目录。在VS Code中打开当次的`training.log`看更新进度，结束后查`exit-code.txt`、配置和检查点。脚本提示源码哈希不匹配时，核对工作副本和补丁状态。对照结束后，如需回到干净基线，在同一副本先用`git apply --reverse --check`带同一补丁路径检查，再用`git apply --reverse`带同一路径仅撤销这份补丁。[训练入口](../../scripts/training/run_smoke.sh) · [可视化、录制与性能比较](../runbooks/pc_training.md)
+
+完整训练先定评价指标，例如速度误差、摔倒率、脚滑和续航步数。固定父权重、种子和预算，只改一个因素。并行数用短运行实测吞吐和显存余量选定；同一组比较使用相同预算。定期录像检查是否一直并腿或用头支撑，出现动作偏离时保留最近完整检查点，先看轨迹再决定是否接续。[历史两组训练结果](../reports/pc_pipeline_validation.md)
+
+## 第4课　从一帧看到修改的效果
+
+打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。
+
+**动手复查。** 在Windows工程根目录的PowerShell中执行：
+
+```powershell
+$t = Get-Content records/reports/getup-neck-order/formal-series.json -Raw | ConvertFrom-Json
+$t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
+    Format-Table ms,command_ms,target,speed,left_moment -AutoSize
+```
+
+每对数字先读297，再读798。在14ms两者颈速约为1.610和1.489rad/s，左脚力矩均为0；到84ms，左脚力矩约为−1.140和0N·m，负号表示使机身向外倾倒。先有颈速差，随后才看见持续的左脚力矩差。把“出现先后”变成“改了会怎样”，还要从同一快照只改一条指令再跑。可以在[逐帧学习例子](getup_learning_path.md)中自己核对候选列。[修改依据及阈值](../../records/reports/getup-neck-order/README.md)
+
+## 第5课　决定晋级、继续查还是归档
+
+在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
+
+```powershell
+$v = Get-Content records/reports/getup-neck-order/verification.json -Raw | ConvertFrom-Json
+$v | Select-Object exposed,fixed_exposed,recovered,maintained,eligible
+$v.rates.requested.supine
+$v.rates.actual.supine
+```
+
+**核对答案：** 535例实际收到修改，固定8例中触发7例、共同恢复0例。请求仰卧的候选为211/224，实际落地仰卧为522/535。前者按预设跌姿分组，后者按真正落地的姿态分组，所以分母不同。本阶段要求至少2个困难例在两遍原控制均未恢复而在候选中恢复，且两种口径的四姿态通过率都保持；本轮PPO更新0次。其他动作使用各自的冻结门槛。[连续训练记录](../../records/training-current.md)
+
+**自己写下一次目标。** 可以照这个句式填：“我想改善____动作；在____帧看到____；只改____；与____父权重或快照比较；用____场景和____指标验收。”把输入、改动原因和预算放入`configs/experiments/`；日志、轨迹和视频跟运行编号保存；在阶段报告写下触发数、实际动作、最终评分和接续点。正式选定权重时，在交付清单登记模型、配置、哈希和对应报告。[工程分类](../project_structure.md) · [当前目标与验收条件](../current_goal.md)
+
+## 第6课　把训练检查点变成可验证的部署文件
+
+在Linux训练副本中选定**同一任务**的实际检查点。下面用环境变量明确输入，先把`ckpt`换为自己选定的真实文件，输出使用新的文件名。
+
+```bash
+cd ~/XGO-Duck/workspace/xgoduck_rl
+ckpt="/你的实际运行目录/model_4.pt"
+test -f "$ckpt" && uv run --locked --offline play Mjlab-Velocity-Flat-XgoDuck --checkpoint-file "$ckpt"
+```
+
+回放时给定前进、后退和转向指令，观察跟踪、脚滑和摔倒。退出回放后导出：
+
+```bash
+onnx="${ckpt%.pt}-walk.onnx"
+test -f "$ckpt" && test ! -e "$onnx" && uv run --locked --offline python scripts/export.py Mjlab-Velocity-Flat-XgoDuck --checkpoint-file "$ckpt" --num-envs 1 --onnx-file "$onnx"
+```
+
+**验证示例。** 打开[基线导出检查](../../records/experiments/baseline_smoke_20261031T230120/export-validation.json)和[候选导出检查](../../records/experiments/candidate_smoke_20261031T230835/export-validation.json)。历史短训练两组各用ONNX驱动仿真1000帧，同时让原网络读取同一批观测，两组超过数值容差的帧数均为0。回放重置数分别是1和6，包含超时。由此可以接受这两份导出的数值一致性；步态质量仍要用第5课的独立任务评分判断。[对比脚本和本机导出流程](../runbooks/essential_pc_workflow.md)
+
+要核验自己刚导出的平地行走模型，在同一Linux工作副本沿用上面的两个变量，运行下列闭环检查。输出目录按时间命名。完成后打开其中的`export-validation.json`，确认`status`为`passed`、`steps_completed`为1000、`mismatch_frames`为0。
+
+```bash
+check_dir="$duck_project/records/evaluations/walk-export-$(date +%Y%m%dT%H%M%S)"
+uv run --locked --offline python "$duck_project/scripts/validation/validate_export.py" --checkpoint "$ckpt" --onnx "$onnx" --output-dir "$check_dir" --steps 1000 --seed 42
+```
+
+**板端接口再查一遍。** 本机已安装构建的输入为单帧61维float32、输出为14维float32。逐项核对关节顺序、默认角、方向、归一化、动作缩放、上一帧动作和50Hz控制周期。嘴部舵机单独控制，所以板上15台舵机与策略14维输出可以同时成立。换舵机ID时，用同一张映射表同时检查读取和下发。[策略关节映射表](../../configs/hardware/policy_joint_mapping.csv) · [板端同版运行时预检与试装步骤](../runbooks/xgo_duck_self_trained_policy_replacement.md)
+
+## 第7课　用原厂程序验自己的套机
+
+先读[现场部署记录](../../records/hardware/2026-11-22/README.md)。最近一次登记为原厂App已自启、15台舵机在线并报告卸力，但IMU初始化反复失败，机械零点待标定。**本机接续点是恢复IMU反馈并完成标定。** 原厂全量包、安装日志和重启后的读回已保存。新板首次部署才从App Lab配网、核对套件、选原厂包和重启验收做起。[原厂安装、参考视频与手柄步骤](../runbooks/xgo_duck_first_deployment_and_vader4pro.md) · [本机全量包清单](../../artifacts/packages/README.md)
+
+官方图文教程标注适用AI 0.3.9，包含15台统一标定后单独复核30号颈部的步骤；本机现场记录是AI 0.3.6。先读控制台构建，再按对应页面上的参考姿势和操作入口执行。手柄也以该机识别名和实测轴向为准。[官方标定与第一次行走](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-guide-07) · [官方蓝牙手柄说明](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-ai-gamepad)
+
+**先练读一次旧记录。** 下列PowerShell只读本机文件。它展示了一个很容易混淆的现象：舵机全部在线，机器人仍可能没有准备好。
+
+```powershell
+$boot = Get-Content records/hardware/2026-11-22/10-control-after-reboot.json -Raw | ConvertFrom-Json
+$state = $boot.samples[0].control
+$state.servo_ids.Count
+$state | Select-Object imu_ok, enabled, full_robot_ready
+```
+
+这次记录的答案是15、False、False、False。网页能打开后，现场仍要看IMU数据是否持续更新。下面四步由操作者在实机旁执行。
+
+1. **通信。** 托架支撑机身、腿和头部留出空间，确认卸力。核对板子今天的IP。本机历史地址为`192.168.1.6`。按现场手册在同一Wi-Fi读状态；SSH能连说明板子可达，控制服务还要单独检查。保存当天的状态原文和时间。
+2. **关节与IMU。** 对照[逐舵机登记表](../../configs/hardware/commissioning_record_template.csv)核对每个ID、安装位置和方向。按已安装构建的参考姿势摆正，执行相应机械中位流程，拍正面和侧面照片并重启读回。恢复IMU连续读数后，按该构建的参考方向静置标定，复查水平、前倾和侧倾响应。机械中位和策略默认站姿分别记录。
+3. **原厂动作。** 先在托架检查默认姿势和卸力，再在地面测试原厂站立10秒。前后、左右平移和左右转各输入并回中3次，录像要包含发令、动作和停下。起身与滚翻各自验收，留出完整动作空间。
+4. **飞智黑武士4Pro。** 使用当前运行时支持的连接方式，在托架上看输入监视器，核对前后、平移、转向三轴的方向、回中值和实际卸力键，再测断联与重连。保存手柄识别名、模式和映射截图，然后才在地面短距离走停。[现场验收表](../runbooks/hardware_acceptance_checklist.md)
+
+## 第8课　只替换一个模型，做完一次实物对照
+
+先备份这只机器的标定、持久设置、原厂App和模型哈希。复制与已装构建匹配的原厂应用作为独立试验App。在电脑副本中一次替换一个槽：行走用`python/xgoduck_walk.onnx`，起身用`python/xgoduck_getup.onnx`，前滚翻用`python/xgoduck_roulade.onnx`。专门训练仰卧的模型还需要保留其仿真已验证的姿态选择与回退路径。[原厂运行时](https://github.com/LuwuDynamics/xgoduck_runtime_arduino) · [本机换模与回退操作](../runbooks/xgo_duck_self_trained_policy_replacement.md)
+
+**亲手验收的顺序：** 卸力检查模型加载及输入输出→托架检查默认姿态和轴向→同一地面、相同指令对比原厂与候选→记录走停、异常与电压→切回原厂复测。若出现方向错误、抖动或断联后仍有动作，先支撑机身并卸力，再停止试验App，按备份恢复原厂应用、服务指向和默认启动项。复核15/15舵机、IMU、站姿和一次走停。
+
+完成后把日期、套件与应用构建、原厂及候选哈希、标定读回、成对录像和回退结果放入`records/hardware/<日期>/`。到这里，你能从任一段实机录像追溯到当时的模型、训练改动、仿真验收条件和这一台机器的标定状态。

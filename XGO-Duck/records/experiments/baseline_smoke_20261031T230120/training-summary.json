@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-10-31T15:08:04.235270+00:00",
+  "status": "passed",
+  "run_id": "baseline_smoke_20261031T230120",
+  "run_kind": "baseline",
+  "smoke": {
+    "num_envs": 256,
+    "max_iterations": 5,
+    "seed": 42
+  },
+  "checkpoint": "/home/atlas/XGO-Duck/workspace/xgoduck_rl/logs/rsl_rl/xgoduck_velocity/2026-10-31_23-01-39_baseline_smoke_20261031T230120/model_4.pt",
+  "checkpoint_iteration": 4,
+  "checkpoint_sha256": "3917c75e92ae3a8063e492639664c00c364834ed0ca13ffdba2c582c7c761e2c",
+  "checkpoint_tensors_checked": 76,
+  "all_checkpoint_tensors_finite": true,
+  "saved_tracking_reward_weight": 3.0,
+  "params_sha256": {
+    "agent.yaml": "8ccbb321812e4af21b2ca66d5f4da6c42de59ad94dd3118481aa2129cacf982a",
+    "env.yaml": "567bd9b10857c05e22247bef3b006af20bd807e137c502596306ceea7a7aa47f"
+  },
+  "scope": "Training pipeline and saved configuration; no gait quality or hardware acceptance"
+}

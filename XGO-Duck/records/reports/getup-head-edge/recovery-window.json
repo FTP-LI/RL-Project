@@ -1,0 +1,634 @@
+{
+  "pre_fork": {
+    "297": {
+      "matched": 798,
+      "first_two_controls_5deg": 112,
+      "ref_first_inside_deg15_before_fork": 128,
+      "control_tilts": {
+        "100": [
+          90.13095092773438,
+          90.12996673583984
+        ],
+        "112": [
+          108.49520111083984,
+          103.00877380371094
+        ],
+        "118": [
+          89.73506927490234,
+          75.3321762084961
+        ],
+        "122": [
+          66.20416259765625,
+          39.47358703613281
+        ],
+        "126": [
+          46.91997528076172,
+          17.97171401977539
+        ],
+        "130": [
+          33.71343994140625,
+          9.507498741149902
+        ],
+        "137": [
+          28.113618850708008,
+          3.3641791343688965
+        ]
+      }
+    },
+    "677": {
+      "matched": 344,
+      "first_two_controls_5deg": 113,
+      "ref_first_inside_deg15_before_fork": 130,
+      "control_tilts": {
+        "100": [
+          90.13068389892578,
+          90.13137817382812
+        ],
+        "112": [
+          107.71286010742188,
+          104.1443862915039
+        ],
+        "118": [
+          90.53630065917969,
+          75.09758758544922
+        ],
+        "122": [
+          66.17635345458984,
+          40.79808807373047
+        ],
+        "126": [
+          47.18329620361328,
+          23.194433212280273
+        ],
+        "130": [
+          34.930816650390625,
+          12.598782539367676
+        ],
+        "137": [
+          33.124473571777344,
+          0.9771873354911804
+        ]
+      }
+    }
+  },
+  "start_control": 137,
+  "end_control": 550,
+  "tilt_limit_deg": 15,
+  "required_hold_s": 3,
+  "previous_snapshot_trial": {
+    "original-first": {
+      "152": {
+        "fork_tilt": 23.05085563659668,
+        "min_tilt_after_fork": 22.777006149291992,
+        "terminal_tilt": 34.03017044067383,
+        "terminal_height": 0.13360662758350372,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "176": {
+        "fork_tilt": 35.13302230834961,
+        "min_tilt_after_fork": 32.410831451416016,
+        "terminal_tilt": 32.873016357421875,
+        "terminal_height": 0.13304077088832855,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "223": {
+        "fork_tilt": 24.977108001708984,
+        "min_tilt_after_fork": 24.977108001708984,
+        "terminal_tilt": 32.9387321472168,
+        "terminal_height": 0.13307735323905945,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "297": {
+        "fork_tilt": 28.113618850708008,
+        "min_tilt_after_fork": 28.113618850708008,
+        "terminal_tilt": 32.465599060058594,
+        "terminal_height": 0.13270194828510284,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "404": {
+        "fork_tilt": 28.60422134399414,
+        "min_tilt_after_fork": 28.60422134399414,
+        "terminal_tilt": 33.158084869384766,
+        "terminal_height": 0.13297000527381897,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "428": {
+        "fork_tilt": 33.68537139892578,
+        "min_tilt_after_fork": 33.67538833618164,
+        "terminal_tilt": 34.57826232910156,
+        "terminal_height": 0.13401249051094055,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "439": {
+        "fork_tilt": 33.43325424194336,
+        "min_tilt_after_fork": 32.595458984375,
+        "terminal_tilt": 32.897315979003906,
+        "terminal_height": 0.13284827768802643,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "677": {
+        "fork_tilt": 33.124473571777344,
+        "min_tilt_after_fork": 31.787036895751953,
+        "terminal_tilt": 32.27071762084961,
+        "terminal_height": 0.13274189829826355,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "798": {
+        "fork_tilt": 3.3641791343688965,
+        "min_tilt_after_fork": 0.9901179075241089,
+        "terminal_tilt": 1.0991390943527222,
+        "terminal_height": 0.13823644816875458,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      },
+      "344": {
+        "fork_tilt": 0.9771873354911804,
+        "min_tilt_after_fork": 0.1724584996700287,
+        "terminal_tilt": 0.1724584996700287,
+        "terminal_height": 0.13813021779060364,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      }
+    },
+    "original-repeat": {
+      "152": {
+        "fork_tilt": 23.05085563659668,
+        "min_tilt_after_fork": 22.777006149291992,
+        "terminal_tilt": 34.03566360473633,
+        "terminal_height": 0.13360682129859924,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "176": {
+        "fork_tilt": 35.13302230834961,
+        "min_tilt_after_fork": 32.372859954833984,
+        "terminal_tilt": 32.859798431396484,
+        "terminal_height": 0.13302621245384216,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "223": {
+        "fork_tilt": 24.977108001708984,
+        "min_tilt_after_fork": 24.977108001708984,
+        "terminal_tilt": 32.93689727783203,
+        "terminal_height": 0.13307565450668335,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "297": {
+        "fork_tilt": 28.113618850708008,
+        "min_tilt_after_fork": 28.113618850708008,
+        "terminal_tilt": 32.461181640625,
+        "terminal_height": 0.13269977271556854,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "404": {
+        "fork_tilt": 28.60422134399414,
+        "min_tilt_after_fork": 28.60422134399414,
+        "terminal_tilt": 33.15719985961914,
+        "terminal_height": 0.13297168910503387,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "428": {
+        "fork_tilt": 33.68537139892578,
+        "min_tilt_after_fork": 33.675376892089844,
+        "terminal_tilt": 34.57728958129883,
+        "terminal_height": 0.13401341438293457,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "439": {
+        "fork_tilt": 33.43325424194336,
+        "min_tilt_after_fork": 32.59853744506836,
+        "terminal_tilt": 32.872039794921875,
+        "terminal_height": 0.13283807039260864,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "677": {
+        "fork_tilt": 33.124473571777344,
+        "min_tilt_after_fork": 31.790700912475586,
+        "terminal_tilt": 32.27729415893555,
+        "terminal_height": 0.13274319469928741,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "798": {
+        "fork_tilt": 3.3641791343688965,
+        "min_tilt_after_fork": 0.9767867922782898,
+        "terminal_tilt": 1.0638564825057983,
+        "terminal_height": 0.13826532661914825,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      },
+      "344": {
+        "fork_tilt": 0.9771873354911804,
+        "min_tilt_after_fork": 0.17804113030433655,
+        "terminal_tilt": 0.17804113030433655,
+        "terminal_height": 0.13813813030719757,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      }
+    },
+    "contact-knee": {
+      "152": {
+        "fork_tilt": 23.05085563659668,
+        "min_tilt_after_fork": 22.777006149291992,
+        "terminal_tilt": 34.03316116333008,
+        "terminal_height": 0.1336091011762619,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "176": {
+        "fork_tilt": 35.13302230834961,
+        "min_tilt_after_fork": 32.32890319824219,
+        "terminal_tilt": 32.85308837890625,
+        "terminal_height": 0.1330234557390213,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "223": {
+        "fork_tilt": 24.977108001708984,
+        "min_tilt_after_fork": 24.977108001708984,
+        "terminal_tilt": 32.935394287109375,
+        "terminal_height": 0.13307563960552216,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "297": {
+        "fork_tilt": 28.113618850708008,
+        "min_tilt_after_fork": 28.113618850708008,
+        "terminal_tilt": 32.47258377075195,
+        "terminal_height": 0.13270364701747894,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "404": {
+        "fork_tilt": 28.60422134399414,
+        "min_tilt_after_fork": 28.60422134399414,
+        "terminal_tilt": 33.16374206542969,
+        "terminal_height": 0.13297322392463684,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "428": {
+        "fork_tilt": 33.68537139892578,
+        "min_tilt_after_fork": 33.67537307739258,
+        "terminal_tilt": 34.57712936401367,
+        "terminal_height": 0.13401292264461517,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "439": {
+        "fork_tilt": 33.43325424194336,
+        "min_tilt_after_fork": 32.61640548706055,
+        "terminal_tilt": 32.88320541381836,
+        "terminal_height": 0.13285274803638458,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "677": {
+        "fork_tilt": 33.124473571777344,
+        "min_tilt_after_fork": 31.821367263793945,
+        "terminal_tilt": 32.27708053588867,
+        "terminal_height": 0.13275128602981567,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "798": {
+        "fork_tilt": 3.3641791343688965,
+        "min_tilt_after_fork": 1.0982484817504883,
+        "terminal_tilt": 1.1813430786132812,
+        "terminal_height": 0.13811783492565155,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      },
+      "344": {
+        "fork_tilt": 0.9771873354911804,
+        "min_tilt_after_fork": 0.17582935094833374,
+        "terminal_tilt": 0.17582935094833374,
+        "terminal_height": 0.13813462853431702,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      }
+    }
+  },
+  "current": {
+    "original-first": {
+      "152": {
+        "fork_tilt": 23.05085563659668,
+        "min_tilt_after_fork": 22.777006149291992,
+        "terminal_tilt": 34.03786087036133,
+        "terminal_height": 0.13360798358917236,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "176": {
+        "fork_tilt": 35.13302230834961,
+        "min_tilt_after_fork": 32.43546676635742,
+        "terminal_tilt": 32.880374908447266,
+        "terminal_height": 0.13305027782917023,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "223": {
+        "fork_tilt": 24.977108001708984,
+        "min_tilt_after_fork": 24.977108001708984,
+        "terminal_tilt": 32.93745040893555,
+        "terminal_height": 0.1330777406692505,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "297": {
+        "fork_tilt": 28.113618850708008,
+        "min_tilt_after_fork": 28.113618850708008,
+        "terminal_tilt": 32.48480224609375,
+        "terminal_height": 0.13271138072013855,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "404": {
+        "fork_tilt": 28.60422134399414,
+        "min_tilt_after_fork": 28.60422134399414,
+        "terminal_tilt": 33.16569519042969,
+        "terminal_height": 0.13297222554683685,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "428": {
+        "fork_tilt": 33.68537139892578,
+        "min_tilt_after_fork": 33.67540740966797,
+        "terminal_tilt": 34.57830810546875,
+        "terminal_height": 0.13401232659816742,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "439": {
+        "fork_tilt": 33.43325424194336,
+        "min_tilt_after_fork": 32.63520050048828,
+        "terminal_tilt": 32.904090881347656,
+        "terminal_height": 0.13285867869853973,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "677": {
+        "fork_tilt": 33.124473571777344,
+        "min_tilt_after_fork": 31.80160903930664,
+        "terminal_tilt": 32.2725830078125,
+        "terminal_height": 0.13274633884429932,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "798": {
+        "fork_tilt": 3.3641791343688965,
+        "min_tilt_after_fork": 0.9765863418579102,
+        "terminal_tilt": 1.065510630607605,
+        "terminal_height": 0.13826176524162292,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      },
+      "344": {
+        "fork_tilt": 0.9771873354911804,
+        "min_tilt_after_fork": 0.17358939349651337,
+        "terminal_tilt": 0.17358939349651337,
+        "terminal_height": 0.1381223052740097,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      }
+    },
+    "original-repeat": {
+      "152": {
+        "fork_tilt": 23.05085563659668,
+        "min_tilt_after_fork": 22.776979446411133,
+        "terminal_tilt": 34.04008483886719,
+        "terminal_height": 0.1336105912923813,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "176": {
+        "fork_tilt": 35.13302230834961,
+        "min_tilt_after_fork": 32.41679382324219,
+        "terminal_tilt": 32.87616729736328,
+        "terminal_height": 0.13304562866687775,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "223": {
+        "fork_tilt": 24.977108001708984,
+        "min_tilt_after_fork": 24.977108001708984,
+        "terminal_tilt": 32.93891143798828,
+        "terminal_height": 0.13307759165763855,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "297": {
+        "fork_tilt": 28.113618850708008,
+        "min_tilt_after_fork": 28.113618850708008,
+        "terminal_tilt": 32.478878021240234,
+        "terminal_height": 0.13270540535449982,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "404": {
+        "fork_tilt": 28.60422134399414,
+        "min_tilt_after_fork": 28.60422134399414,
+        "terminal_tilt": 33.167274475097656,
+        "terminal_height": 0.13297484815120697,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "428": {
+        "fork_tilt": 33.68537139892578,
+        "min_tilt_after_fork": 33.67538070678711,
+        "terminal_tilt": 34.57762145996094,
+        "terminal_height": 0.1340145319700241,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "439": {
+        "fork_tilt": 33.43325424194336,
+        "min_tilt_after_fork": 32.63581466674805,
+        "terminal_tilt": 32.89918518066406,
+        "terminal_height": 0.13286064565181732,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "677": {
+        "fork_tilt": 33.124473571777344,
+        "min_tilt_after_fork": 31.821029663085938,
+        "terminal_tilt": 32.278202056884766,
+        "terminal_height": 0.13275307416915894,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "798": {
+        "fork_tilt": 3.3641791343688965,
+        "min_tilt_after_fork": 1.0133633613586426,
+        "terminal_tilt": 1.0964652299880981,
+        "terminal_height": 0.1382308155298233,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      },
+      "344": {
+        "fork_tilt": 0.9771873354911804,
+        "min_tilt_after_fork": 0.17358939349651337,
+        "terminal_tilt": 0.17358939349651337,
+        "terminal_height": 0.13812483847141266,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      }
+    },
+    "contact-knee": {
+      "152": {
+        "fork_tilt": 23.05085563659668,
+        "min_tilt_after_fork": 22.777006149291992,
+        "terminal_tilt": 34.04110336303711,
+        "terminal_height": 0.13361218571662903,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "176": {
+        "fork_tilt": 35.13302230834961,
+        "min_tilt_after_fork": 32.4127197265625,
+        "terminal_tilt": 32.875267028808594,
+        "terminal_height": 0.13304510712623596,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "223": {
+        "fork_tilt": 24.977108001708984,
+        "min_tilt_after_fork": 24.977108001708984,
+        "terminal_tilt": 32.937713623046875,
+        "terminal_height": 0.1330743432044983,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "297": {
+        "fork_tilt": 28.113618850708008,
+        "min_tilt_after_fork": 28.113618850708008,
+        "terminal_tilt": 32.47804641723633,
+        "terminal_height": 0.13270701467990875,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "404": {
+        "fork_tilt": 28.60422134399414,
+        "min_tilt_after_fork": 28.60422134399414,
+        "terminal_tilt": 33.17008972167969,
+        "terminal_height": 0.13297609984874725,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "428": {
+        "fork_tilt": 33.68537139892578,
+        "min_tilt_after_fork": 33.67536544799805,
+        "terminal_tilt": 34.57805633544922,
+        "terminal_height": 0.13401323556900024,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "439": {
+        "fork_tilt": 33.43325424194336,
+        "min_tilt_after_fork": 32.636474609375,
+        "terminal_tilt": 32.91798400878906,
+        "terminal_height": 0.13286401331424713,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "677": {
+        "fork_tilt": 33.124473571777344,
+        "min_tilt_after_fork": 31.814716339111328,
+        "terminal_tilt": 32.27928161621094,
+        "terminal_height": 0.1327512413263321,
+        "time_inside_tilt_s": 0.0,
+        "longest_inside_tilt_s": 0.0,
+        "time_inside_height_s": 8.28
+      },
+      "798": {
+        "fork_tilt": 3.3641791343688965,
+        "min_tilt_after_fork": 1.004831075668335,
+        "terminal_tilt": 1.0925320386886597,
+        "terminal_height": 0.1382303088903427,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      },
+      "344": {
+        "fork_tilt": 0.9771873354911804,
+        "min_tilt_after_fork": 0.17358939349651337,
+        "terminal_tilt": 0.17471295595169067,
+        "terminal_height": 0.1381230652332306,
+        "time_inside_tilt_s": 8.28,
+        "longest_inside_tilt_s": 8.28,
+        "time_inside_height_s": 8.28
+      }
+    }
+  }
+}

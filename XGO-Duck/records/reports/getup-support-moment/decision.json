@@ -1,0 +1,16 @@
+{
+  "setting": {
+    "command": 101,
+    "joint": "head_pitch",
+    "offset_rad": -0.025,
+    "actual_pose": "supine"
+  },
+  "matched_head_pitch_gaps": [
+    -0.033160001039505005,
+    -0.026559999212622643,
+    -0.033160001039505005,
+    -0.026559999212622643
+  ],
+  "mechanism_sha256": "1bf711979f32f04e0cd3468656f488b5befc6c73a9b8309984dd36a6a7f14fbb",
+  "reason": "Both pairs have smaller positive head moment and normal load at first contact, without a common lever-arm sign. Both successful references lower their head pitch target at control 101, before contact. Test one bounded pulse for early contact loading and later tilt-away."
+}

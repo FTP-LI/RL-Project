@@ -1,0 +1,244 @@
+2026-11-28 22:36:06.209320505 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"
+/home/atlas/XGO-Duck/workspace/xgoduck_rl/.venv/lib/python3.12/site-packages/mjlab/entity/entity.py:149: UserWarning: Actuator config matched 14 joint(s) but the same expressions also match 7 site(s): imu, left_foot, head_camera, tof, head_imu, mouth_tip, right_foot. Add a separate config with transmission_type=TransmissionType.SITE if those should be actuated too.
+  self._add_actuators()
+[mdp] Patches 1-2 active: NaN-safe reward/advantage
+[mdp] Patch 4 active: ONNX export filters passive_* joints
+Setting seed: 1257
+Warp 1.12.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.1
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 3080 Laptop GPU" (16 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /home/atlas/.cache/warp/1.12.0
+Warp DeprecationWarning: The symbol `warp.context.runtime` will soon be removed from the public API. It can still be accessed from `warp._src.context.runtime` but might be changed or removed without notice.
+Module mujoco_warp._src.smooth 95a0b8b load on device 'cuda:0' took 8.88 ms  (cached)
+Module mujoco_warp._src.collision_driver 88f7770 load on device 'cuda:0' took 2.95 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e73b1315 e73b131 load on device 'cuda:0' took 3.11 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_079dfa94 079dfa9 load on device 'cuda:0' took 7.47 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_b282a07a b282a07 load on device 'cuda:0' took 3.60 ms  (cached)
+Module mujoco_warp._src.constraint 27c5750 load on device 'cuda:0' took 5.71 ms  (cached)
+Module _efc_contact_init__locals__kernel_fda71e14 fda71e1 load on device 'cuda:0' took 3.42 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_7974b597 cc0fc30 load on device 'cuda:0' took 3.14 ms  (cached)
+Module _efc_contact_update__locals__kernel_90315d53 90315d5 load on device 'cuda:0' took 3.17 ms  (cached)
+Module mujoco_warp._src.sensor 7fc0378 load on device 'cuda:0' took 6.93 ms  (cached)
+Module mujoco_warp._src.forward f60f76d load on device 'cuda:0' took 5.09 ms  (cached)
+Module mujoco_warp._src.passive 1a5e55c load on device 'cuda:0' took 4.47 ms  (cached)
+Module mujoco_warp._src.forward 8ebfcb1 load on device 'cuda:0' took 5.16 ms  (cached)
+Module mujoco_warp._src.support dd3f924 load on device 'cuda:0' took 2.76 ms  (cached)
+Module _tile_cholesky_factorize_solve__locals__cholesky_factorize_solve_b16bf393 b7e5d5f load on device 'cuda:0' took 135.63 ms  (cached)
+Module mujoco_warp._src.solver b116efb load on device 'cuda:0' took 5.31 ms  (cached)
+Module solve_init_jaref__locals__kernel_5208712d 5208712 load on device 'cuda:0' took 3.33 ms  (cached)
+Module mul_m_dense__locals___mul_m_dense_b66df345 b66df34 load on device 'cuda:0' took 2.85 ms  (cached)
+Module update_constraint_efc__locals__kernel_32935e9d 32935e9 load on device 'cuda:0' took 3.07 ms  (cached)
+Module update_constraint_gauss_cost__locals__kernel_baf8e129 baf8e12 load on device 'cuda:0' took 3.00 ms  (cached)
+Module update_gradient_JTDAJ_dense_tiled__locals__kernel_9404d42c b63011f load on device 'cuda:0' took 3.97 ms  (cached)
+Module update_gradient_cholesky__locals__kernel_5ee47d83 324a2ff load on device 'cuda:0' took 136.80 ms  (cached)
+Module linesearch_jv_fused__locals__kernel_7bf09094 7bf0909 load on device 'cuda:0' took 3.60 ms  (cached)
+Module linesearch_prepare_gauss__locals__kernel_97347d38 97347d3 load on device 'cuda:0' took 3.38 ms  (cached)
+Module update_constraint_efc__locals__kernel_3c1a9816 3c1a981 load on device 'cuda:0' took 3.58 ms  (cached)
+Module _contact_sort__locals__contact_sort_304c86df 6c97b35 load on device 'cuda:0' took 3.08 ms  (cached)
+Module mujoco_warp._src.derivative d0e2fd7 load on device 'cuda:0' took 5.38 ms  (cached)
+Module reset_data__locals__reset_xfrc_applied_e7898c5c e7898c5 load on device 'cuda:0' took 3.24 ms  (cached)
+Module reset_data__locals__reset_qM_10d3c793 10d3c79 load on device 'cuda:0' took 2.62 ms  (cached)
+Module reset_data__locals__reset_mocap_ff71f630 ff71f63 load on device 'cuda:0' took 2.82 ms  (cached)
+Module reset_data__locals__reset_contact_df686d47 df686d4 load on device 'cuda:0' took 3.37 ms  (cached)
+Module reset_data__locals__reset_nworld_6e0d904e 6e0d904 load on device 'cuda:0' took 3.12 ms  (cached)
+[BamActuator] model='m6' joints=14 kt=0.6238 R=4.9102 vin=range=(7.7, 7.7) drop_gain_range=(0.1, 0.1) force_limit=±0.98Nm friction_base=0.0158 friction_viscous=0.0003 envs=896 device=cuda:0
+Module mujoco_warp._src.render_util 94fd13e load on device 'cuda:0' took 3.77 ms  (cached)
+Module mujoco_warp._src.bvh 08f985a load on device 'cuda:0' took 5.02 ms  (cached)
+Module mujoco_warp._src.ray c8f2bb3 load on device 'cuda:0' took 5.59 ms  (cached)
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 896    |
+| Environment device     | cuda:0 |
+| Environment seed       | 1257   |
+| Physics step-size      | 0.004  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 2 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++--------+----------------------------+
+| Index  | Name                       |
++--------+----------------------------+
+|   0    | reset_base                 |
+|   1    | reset_robot_joints         |
+|   2    | reset_action_history       |
+|   3    | set_ground_state           |
++--------+----------------------------+
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++-------+-------------------------------+
+| Index | Name                          |
++-------+-------------------------------+
+|   0   | foot_friction                 |
+|   1   | expand_bam_friction_fields    |
++-------+-------------------------------+
++-----------------------------+
+| Domain Randomization Fields |
++-------+---------------------+
+| Index | Field Name          |
++-------+---------------------+
+|   0   | geom_friction       |
+|   1   | dof_frictionloss    |
+|   2   | dof_damping         |
++-------+---------------------+
+
+Module repeat_array_kernel_39317a34 75ac26a load on device 'cuda:0' took 3.61 ms  (cached)
+Module repeat_array_kernel_39317a34 b699bd8 load on device 'cuda:0' took 2.79 ms  (cached)
+[INFO] <CommandManager> contains 3 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+-----------+----------------------------+
+| Index | Name      |            Type            |
++-------+-----------+----------------------------+
+|   0   | twist     | VelocityCommandCommandOnly |
+|   1   | head_pose |     UniformPoseCommand     |
+|   2   | body_pose |     UniformPoseCommand     |
++-------+-----------+----------------------------+
+
+[INFO] <ActionManager> contains 1 active terms.
++---------------------------------+
+| Active Action Terms (shape: 14) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          14 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 2 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (61,)) |
++-----------+----------------------------------+------------+
+|   Index   | Name                             |   Shape    |
++-----------+----------------------------------+------------+
+|     0     | base_ang_vel                     |    (3,)    |
+|     1     | projected_gravity                |    (3,)    |
+|     2     | joint_pos                        |   (14,)    |
+|     3     | joint_vel                        |   (14,)    |
+|     4     | actions                          |   (14,)    |
+|     5     | command                          |    (3,)    |
+|     6     | head_command                     |    (4,)    |
+|     7     | body_command                     |    (6,)    |
++-----------+----------------------------------+------------+
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (75,)) |
++----------+------------------------------------+------------+
+|  Index   | Name                               |   Shape    |
++----------+------------------------------------+------------+
+|    0     | base_lin_vel                       |    (3,)    |
+|    1     | base_ang_vel                       |    (3,)    |
+|    2     | projected_gravity                  |    (3,)    |
+|    3     | joint_pos                          |   (14,)    |
+|    4     | joint_vel                          |   (14,)    |
+|    5     | actions                            |   (14,)    |
+|    6     | command                            |    (3,)    |
+|    7     | foot_air_time                      |    (2,)    |
+|    8     | foot_contact                       |    (2,)    |
+|    9     | foot_contact_forces                |    (6,)    |
+|    10    | head_command                       |    (4,)    |
+|    11    | body_command                       |    (6,)    |
+|    12    | remaining_time                     |    (1,)    |
++----------+------------------------------------+------------+
+
+[INFO] <TerminationManager> contains 3 active terms.
++------------------------------------------+
+|         Active Termination Terms         |
++-------+-----------------------+----------+
+| Index | Name                  | Time Out |
++-------+-----------------------+----------+
+|   0   | time_out              |   True   |
+|   1   | out_of_terrain_bounds |   True   |
+|   2   | nan_state             |  False   |
++-------+-----------------------+----------+
+
+[INFO] <RewardManager> contains 21 active terms.
++----------------------------------------+
+|          Active Reward Terms           |
++-------+-----------------------+--------+
+| Index | Name                  | Weight |
++-------+-----------------------+--------+
+|   0   | body_ang_vel          |  -0.05 |
+|   1   | angular_momentum      |  -0.02 |
+|   2   | dof_pos_limits        |   -1.0 |
+|   3   | action_rate_l2        |   -0.1 |
+|   4   | pose_stand_legs       |    2.0 |
+|   5   | head_pose_tracking    |   1.25 |
+|   6   | head_pose_bias        |    0.0 |
+|   7   | pose_stand_l1         |   1.25 |
+|   8   | height_stand          |    1.0 |
+|   9   | height_stand_sharp    |    1.0 |
+|   10  | height_stand_l1       |    7.5 |
+|   11  | com_upward_velocity   |   0.75 |
+|   12  | gentle_rise           |  0.005 |
+|   13  | arrival_damping       |    0.0 |
+|   14  | upright_linear        |    1.5 |
+|   15  | upright_sharp         |    1.5 |
+|   16  | standing_composite    |   3.75 |
+|   17  | body_pose_tracking    |    0.0 |
+|   18  | joint_torque_rate_l2  |    0.0 |
+|   19  | self_collisions       |   -1.0 |
+|   20  | late_head_leg_contact |   -2.0 |
++-------+-----------------------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <MetricsManager> contains 1 active terms.
++-------------------------+
+|   Active Metrics Terms  |
++-------+-----------------+
+| Index | Name            |
++-------+-----------------+
+|   0   | mean_action_acc |
++-------+-----------------+
+
+[INFO] <NullRecorderManager> (inactive)
+Setting seed: 1257
+PRE_ROLL_STAND shared 0 0 1600 roll 0
+Module getup_support_credit_device 8417351 load on device 'cuda:0' took 2.92 ms  (cached)
+PRE_ROLL_STAND shared 50 50 1600 roll 0
+PRE_ROLL_STAND shared 100 100 1600 roll 0
+PRE_ROLL_FORK {'physical': {'state_sha256': '39c465b2fafc890244e1425812051b2f0dd0b55f3f4e29983d309aa408d3ba2d', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': '3a728cdc61e6e81f2e81c10487a657e070631117a40451fab9d1502675ff1996'}
+PRE_ROLL_RESTORE original-first {'physical': {'state_sha256': '39c465b2fafc890244e1425812051b2f0dd0b55f3f4e29983d309aa408d3ba2d', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': '3a728cdc61e6e81f2e81c10487a657e070631117a40451fab9d1502675ff1996'}
+Module getup_floor_wrench_trace e946d18 load on device 'cuda:0' took 6.63 ms  (cached)
+PRE_ROLL_STAND original-first 150 150 1600 roll 0
+PRE_ROLL_STAND original-first 200 200 1600 roll 0
+PRE_ROLL_STAND original-first 250 250 1600 roll 0
+PRE_ROLL_STAND original-first 300 300 1600 roll 0
+PRE_ROLL_STAND original-first 350 350 1600 roll 0
+PRE_ROLL_STAND original-first 400 400 1600 roll 0
+PRE_ROLL_STAND original-first 450 450 1600 roll 0
+PRE_ROLL_STAND original-first 500 500 1600 roll 0
+PRE_ROLL_STAND original-first 550 550 1600 roll 0
+PRE_ROLL_STAND original-first 600 600 1600 roll 0
+PRE_ROLL_STAND original-first 600 600 1600 roll 0
+PRE_ROLL_RESTORE original-repeat {'physical': {'state_sha256': '39c465b2fafc890244e1425812051b2f0dd0b55f3f4e29983d309aa408d3ba2d', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': '3a728cdc61e6e81f2e81c10487a657e070631117a40451fab9d1502675ff1996'}
+PRE_ROLL_STAND original-repeat 150 650 1600 roll 0
+PRE_ROLL_STAND original-repeat 200 700 1600 roll 0
+PRE_ROLL_STAND original-repeat 250 750 1600 roll 0
+PRE_ROLL_STAND original-repeat 300 800 1600 roll 0
+PRE_ROLL_STAND original-repeat 350 850 1600 roll 0
+PRE_ROLL_STAND original-repeat 400 900 1600 roll 0
+PRE_ROLL_STAND original-repeat 450 950 1600 roll 0
+PRE_ROLL_STAND original-repeat 500 1000 1600 roll 0
+PRE_ROLL_STAND original-repeat 550 1050 1600 roll 0
+PRE_ROLL_STAND original-repeat 600 1100 1600 roll 0
+PRE_ROLL_STAND original-repeat 600 1100 1600 roll 0
+PRE_ROLL_RESTORE neck-pitch-candidate {'physical': {'state_sha256': '39c465b2fafc890244e1425812051b2f0dd0b55f3f4e29983d309aa408d3ba2d', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': '3a728cdc61e6e81f2e81c10487a657e070631117a40451fab9d1502675ff1996'}
+PRE_ROLL_STAND neck-pitch-candidate 150 1150 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 200 1200 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 250 1250 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 300 1300 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 350 1350 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 400 1400 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 450 1450 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 500 1500 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 550 1550 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 600 1600 1600 roll 0
+PRE_ROLL_STAND neck-pitch-candidate 600 1600 1600 roll 0
+SCORED [] [152, 176, 223, 297, 404, 439, 677] False False

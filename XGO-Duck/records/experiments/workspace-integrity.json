@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-31T15:10:50.092469+00:00",
+  "status": "passed",
+  "scope": "All files from archived training manifest, excluding generated runtime files",
+  "archived_files_verified": 390,
+  "working_copy": "/home/atlas/XGO-Duck/workspace/xgoduck_rl",
+  "modified_files": [
+    {
+      "path": "src/mjlab_microduck/tasks/__init__.py",
+      "sha256": "cbc5112795e5612e546638998ecff2b65c53c97315afa94103f77da6fd8720fd"
+    }
+  ],
+  "official_lock_sha256": "0ef769135d86e63c03663b2df570c0217217b541ab234460a879dff8fb260fa9"
+}

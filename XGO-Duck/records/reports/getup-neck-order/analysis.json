@@ -1,0 +1,419 @@
+{
+  "roles": {
+    "original-first": {
+      "entered": 881,
+      "focus": [],
+      "poses": {
+        "requested": {
+          "prone": {
+            "episodes": 112,
+            "timely_holds": 112,
+            "required_successes": 107,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9668386529330562,
+              1.0
+            ],
+            "passed": true
+          },
+          "supine": {
+            "episodes": 224,
+            "timely_holds": 214,
+            "required_successes": 213,
+            "coverage_passed": true,
+            "rate": 0.9553571428571429,
+            "wilson95": [
+              0.9197865393791537,
+              0.9755728963262823
+            ],
+            "passed": true
+          },
+          "left-side": {
+            "episodes": 224,
+            "timely_holds": 224,
+            "required_successes": 213,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9831397725393022,
+              1.0
+            ],
+            "passed": true
+          },
+          "right-side": {
+            "episodes": 336,
+            "timely_holds": 331,
+            "required_successes": 320,
+            "coverage_passed": true,
+            "rate": 0.9851190476190477,
+            "wilson95": [
+              0.965643398653943,
+              0.9936274364327287
+            ],
+            "passed": true
+          }
+        },
+        "actual": {
+          "prone": {
+            "episodes": 112,
+            "timely_holds": 112,
+            "required_successes": 107,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9668386529330562,
+              1.0
+            ],
+            "passed": true
+          },
+          "supine": {
+            "episodes": 535,
+            "timely_holds": 524,
+            "required_successes": 509,
+            "coverage_passed": true,
+            "rate": 0.9794392523364486,
+            "wilson95": [
+              0.9635614009423147,
+              0.9884811555505532
+            ],
+            "passed": true
+          },
+          "left-side": {
+            "episodes": 97,
+            "timely_holds": 97,
+            "required_successes": 93,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9619059574740523,
+              1.0
+            ],
+            "passed": true
+          },
+          "right-side": {
+            "episodes": 152,
+            "timely_holds": 148,
+            "required_successes": 145,
+            "coverage_passed": true,
+            "rate": 0.9736842105263158,
+            "wilson95": [
+              0.934296226793606,
+              0.9897197641352359
+            ],
+            "passed": true
+          }
+        },
+        "overall": {
+          "episodes": 896,
+          "timely_holds": 881,
+          "required_successes": 852,
+          "coverage_passed": true,
+          "rate": 0.9832589285714286,
+          "wilson95": [
+            0.9725629156705649,
+            0.9898288384668299
+          ],
+          "passed": true
+        },
+        "other_release_episodes": 0,
+        "functional_coverage_gate": true,
+        "strict_requested_successes": 571,
+        "wrong_release_episodes": 311
+      },
+      "video": {
+        "path": "records/evaluations/getup-neck-order-20261128T223609/original-first/clip-step-0.mp4",
+        "sha256": "a67c46f68ebc9b0b39e1b6698e531c686831c2ee0ad3e8d4c25ff146deb55afe",
+        "frames": 301,
+        "actual_seconds": 12.0,
+        "full_route_duration": true,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    },
+    "original-repeat": {
+      "entered": 886,
+      "focus": [],
+      "poses": {
+        "requested": {
+          "prone": {
+            "episodes": 112,
+            "timely_holds": 112,
+            "required_successes": 107,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9668386529330562,
+              1.0
+            ],
+            "passed": true
+          },
+          "supine": {
+            "episodes": 224,
+            "timely_holds": 216,
+            "required_successes": 213,
+            "coverage_passed": true,
+            "rate": 0.9642857142857143,
+            "wilson95": [
+              0.9311215602402679,
+              0.9817939428319412
+            ],
+            "passed": true
+          },
+          "left-side": {
+            "episodes": 224,
+            "timely_holds": 224,
+            "required_successes": 213,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9831397725393022,
+              1.0
+            ],
+            "passed": true
+          },
+          "right-side": {
+            "episodes": 336,
+            "timely_holds": 334,
+            "required_successes": 320,
+            "coverage_passed": true,
+            "rate": 0.9940476190476191,
+            "wilson95": [
+              0.9785600046939111,
+              0.9983661218360735
+            ],
+            "passed": true
+          }
+        },
+        "actual": {
+          "prone": {
+            "episodes": 112,
+            "timely_holds": 112,
+            "required_successes": 107,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9668386529330562,
+              1.0
+            ],
+            "passed": true
+          },
+          "supine": {
+            "episodes": 535,
+            "timely_holds": 527,
+            "required_successes": 509,
+            "coverage_passed": true,
+            "rate": 0.9850467289719627,
+            "wilson95": [
+              0.970773658115572,
+              0.9924038990380312
+            ],
+            "passed": true
+          },
+          "left-side": {
+            "episodes": 97,
+            "timely_holds": 97,
+            "required_successes": 93,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9619059574740523,
+              1.0
+            ],
+            "passed": true
+          },
+          "right-side": {
+            "episodes": 152,
+            "timely_holds": 150,
+            "required_successes": 145,
+            "coverage_passed": true,
+            "rate": 0.9868421052631579,
+            "wilson95": [
+              0.9532989189754386,
+              0.9963841828125377
+            ],
+            "passed": true
+          }
+        },
+        "overall": {
+          "episodes": 896,
+          "timely_holds": 886,
+          "required_successes": 852,
+          "coverage_passed": true,
+          "rate": 0.9888392857142857,
+          "wilson95": [
+            0.9795782343299406,
+            0.9939265885619275
+          ],
+          "passed": true
+        },
+        "other_release_episodes": 0,
+        "functional_coverage_gate": true,
+        "strict_requested_successes": 575,
+        "wrong_release_episodes": 311
+      },
+      "video": {
+        "path": "records/evaluations/getup-neck-order-20261128T223609/original-repeat/clip-step-0.mp4",
+        "sha256": "e596707cdad76e9ab1496ce6e39433f0e63e0461bf9d87b741e9ab6257c95126",
+        "frames": 301,
+        "actual_seconds": 12.0,
+        "full_route_duration": true,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    },
+    "neck-pitch-candidate": {
+      "entered": 882,
+      "focus": [],
+      "poses": {
+        "requested": {
+          "prone": {
+            "episodes": 112,
+            "timely_holds": 112,
+            "required_successes": 107,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9668386529330562,
+              1.0
+            ],
+            "passed": true
+          },
+          "supine": {
+            "episodes": 224,
+            "timely_holds": 211,
+            "required_successes": 213,
+            "coverage_passed": true,
+            "rate": 0.9419642857142857,
+            "wilson95": [
+              0.9032519206301503,
+              0.9657734140251258
+            ],
+            "passed": false
+          },
+          "left-side": {
+            "episodes": 224,
+            "timely_holds": 224,
+            "required_successes": 213,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9831397725393022,
+              1.0
+            ],
+            "passed": true
+          },
+          "right-side": {
+            "episodes": 336,
+            "timely_holds": 335,
+            "required_successes": 320,
+            "coverage_passed": true,
+            "rate": 0.9970238095238095,
+            "wilson95": [
+              0.9833367877100029,
+              0.9994744359677524
+            ],
+            "passed": true
+          }
+        },
+        "actual": {
+          "prone": {
+            "episodes": 112,
+            "timely_holds": 112,
+            "required_successes": 107,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9668386529330562,
+              1.0
+            ],
+            "passed": true
+          },
+          "supine": {
+            "episodes": 535,
+            "timely_holds": 522,
+            "required_successes": 509,
+            "coverage_passed": true,
+            "rate": 0.9757009345794393,
+            "wilson95": [
+              0.9588737494302629,
+              0.9857454732887815
+            ],
+            "passed": true
+          },
+          "left-side": {
+            "episodes": 97,
+            "timely_holds": 97,
+            "required_successes": 93,
+            "coverage_passed": true,
+            "rate": 1.0,
+            "wilson95": [
+              0.9619059574740523,
+              1.0
+            ],
+            "passed": true
+          },
+          "right-side": {
+            "episodes": 152,
+            "timely_holds": 151,
+            "required_successes": 145,
+            "coverage_passed": true,
+            "rate": 0.993421052631579,
+            "wilson95": [
+              0.9636789485378944,
+              0.998837708679649
+            ],
+            "passed": true
+          }
+        },
+        "overall": {
+          "episodes": 896,
+          "timely_holds": 882,
+          "required_successes": 852,
+          "coverage_passed": true,
+          "rate": 0.984375,
+          "wilson95": [
+            0.9739443279139224,
+            0.9906700399743671
+          ],
+          "passed": true
+        },
+        "other_release_episodes": 0,
+        "functional_coverage_gate": false,
+        "strict_requested_successes": 571,
+        "wrong_release_episodes": 311
+      },
+      "video": {
+        "path": "records/evaluations/getup-neck-order-20261128T223609/neck-pitch-candidate/clip-step-0.mp4",
+        "sha256": "a4ee3a510540e08723c0dc9a32b93c1ee2f41091ee383b7c5b767f03c984f27f",
+        "frames": 301,
+        "actual_seconds": 12.0,
+        "full_route_duration": true,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    }
+  },
+  "recovered": [],
+  "exposed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    439,
+    677
+  ],
+  "maintained": false,
+  "eligible": false,
+  "collection_sha256": "2be091e1751ac4b03b100d613bbb977b049c7d3d6321cd9bdaeb493ac65d11d5",
+  "fork": {
+    "state_sha256": "39c465b2fafc890244e1425812051b2f0dd0b55f3f4e29983d309aa408d3ba2d",
+    "fields": 346,
+    "warp_bytes": 249227808,
+    "counters": [
+      100,
+      500
+    ]
+  }
+}

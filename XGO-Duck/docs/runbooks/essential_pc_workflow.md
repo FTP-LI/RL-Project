@@ -1,6 +1,17 @@
 # 电脑环境、仿真与导出复现
 
-本机在Windows 11、WSL2 Ubuntu 24.04和RTX 3080 Laptop GPU上复现。官方训练要求CUDA、Python 3.12和uv，项目源码锁定到`fa621fc77ad9a05d69da13270e86118bdd3603fe`。本轮训练处于暂停状态，先完成[实机部署链路验收](hardware_acceptance_checklist.md)。[官方训练来源](../../official_resources/xgoduck_rl/README.md) · [固定源码清单](../../official_resources/source_manifest.json)
+本机在Windows 11、WSL2 Ubuntu 24.04和RTX 3080 Laptop GPU上复现。官方训练要求CUDA、Python 3.12和uv，项目源码锁定到`fa621fc77ad9a05d69da13270e86118bdd3603fe`。当前PPO暂停，仿真候选筛选与原厂实机验收可并行。续训条件见[当前目标与验收条件](../current_goal.md)。[官方训练来源](../../official_resources/xgoduck_rl/README.md) · [固定源码清单](../../official_resources/source_manifest.json)
+
+## 先选你要做的事
+
+| 我现在想做什么 | 打开哪里 | 完成标志 |
+| --- | --- | --- |
+| 看懂已经跑完的一次实验 | [起身学习手册](../training/getup_learning_path.md) | 能指出哪一组改了什么，以及是否真正站稳 |
+| 在这台电脑复现环境 | 下方第1节，在WSL终端执行Linux命令 | 显卡检查输出True |
+| 自己做一次行走对照 | 第2节的已归档小规模配方 | 得到同种子、同预算的两份记录 |
+| 把检查点转成板端能读的文件 | 第3节的导出与模型预检 | 得到ONNX并通过输入输出核对 |
+
+官方中文教程可对照训练、回放、导出三步。此处的Ubuntu版本是本机记录。[官方强化学习教程](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-reinforcement-learning)
 
 ## 1. 核对来源和环境
 
@@ -18,7 +29,7 @@
 
 ## 2. 小规模基线和单变量修改
 
-实机部署验收完成并恢复训练后，用`bash scripts/training/run_smoke.sh baseline`复现官方小规模基线。该命令核验源码哈希，读取已冻结的256场景、种子42、5次迭代配方，写入原始运行状态、退出码和TensorBoard记录。用同一硬件、并行度、种子、迭代次数和地图比较修改组。[小规模冻结配置](../../configs/experiments/velocity_tracking.json)
+以下为已归档的行走入门实验。需要单独复现该实验时，用`bash scripts/training/run_smoke.sh baseline`复现官方小规模基线。该命令核验源码哈希，读取已冻结的256场景、种子42、5次迭代配方，写入原始运行状态、退出码和TensorBoard记录。用同一硬件、并行度、种子、迭代次数和地图比较修改组。[小规模冻结配置](../../configs/experiments/velocity_tracking.json)
 
 在Linux工作副本备份原任务文件，使用`git apply --check`检查[线速度奖励单变量补丁](../../configs/experiments/velocity_tracking.patch)。补丁只将线速度跟踪权重从3.0改为3.3。其余参数保持一致，回到项目目录运行`bash scripts/training/run_smoke.sh candidate`。保存对应改动、保存点、实测曲线与评估指标。VS Code可直接查看落盘状态、曲线和原始MP4。[代表性曲线和录像](../../records/handoff/2026-11-22/README.md)
 

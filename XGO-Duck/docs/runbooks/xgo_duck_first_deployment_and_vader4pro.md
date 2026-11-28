@@ -4,6 +4,8 @@
 
 离线预检已逐文件核对20份权重，并逐个完成12个ONNX模型的CPU推理、原厂模型来源和14路策略关节顺序检查。完成现场六项记录后再恢复训练。自训练策略的台架和地面测试按第7节单独安排。[电脑端离线预检结果](../../records/hardware/deployment-preparation/essential-bundle-check.json) · [现场验收表](hardware_acceptance_checklist.md)
 
+原厂音视频全量包和基础运动版回退包已放到本机。按第1节确认套件，然后取用对应目录的ZIP及SHA-256。[本机全量包](../../artifacts/packages/README.md)
+
 仓库的11月1日上板记录显示，当时一台UNO Q已导入运动控制应用、联网、设好2Mbps Router并读到15/15舵机，但IMU初始化失败。若为同一块板，本次从**打开已有控制台、核对当前IMU和反馈**开始，按下面的结果选择后续操作。[11月1日上板与IMU排查原记录](https://github.com/FTP-LI/RL-Project/blob/b9d7f58fdde1b74e25ec82ebd78a75931ad61f91/XGO-Duck/bringup/2026-11-01/README.md)
 
 ## 1. 选定与实物匹配的程序
@@ -11,14 +13,14 @@
 | 检查到的配置 | 操作入口 |
 | --- | --- |
 | 包装清单包含相机、USB音频和ToF，扩展板及接线与官方整套音视频配置一致 | 使用XGO Duck AI整套安装包。核对控制台构建信息和标定页。官网当前批量标定与内置蓝牙手柄教程对应XGO Duck AI 0.3.6，标定说明核对到上游提交`d66192d`。 |
-| 包装清单与官方基础款一致，控制台提供逐关节标定 | 使用官方运动控制分支。使用逐关节机械中位流程，网页摇杆先完成基础验收。 |
+| 包装清单与官方基础款一致，控制台提供逐关节标定 | 使用已核对的原厂基础运动构建。使用逐关节机械中位流程，网页摇杆先完成基础验收。 |
 
 套机名称可见于订单，扩展板版本以丝印为准，配件以装箱单和实物为准。为当日建一个记录目录`records/hardware/<日期>/`，先拍清晰的正面、侧面、板卡丝印和电源线照片。准备水平桌面、支撑躯干的标定架或稳定托架、数据用USB-C线、已充电的套机电池以及同一局域网的电脑。台架应留出腿和头部的活动空间。关节活动时手指离开夹缝。[官方整机套件与基础款](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-kit-editions) · [官方整机装配与音视频接线](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-guide-06)
 
 ## 2. 联网并启动原厂程序
 
 1. 让Duck处于支撑状态。断开电池后核对供电与扩展板插头、绝缘和线束走向。首次配置UNO Q时，按官方联网指引用数据线接电脑，在Arduino App Lab选择UNO Q并完成Linux凭据和Wi-Fi设置。记下`Network Info`中的完整IPv4地址。常用账户为`arduino`，密码在本机交互输入。电脑和UNO Q应位于能互访的同一局域网。后续从路由器客户端列表或`Network Info`复查地址。[官方开发板联网与获取IP](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-guide-01) · [Arduino UNO Q用户手册](https://docs.arduino.cc/tutorials/uno-q/user-manual/)
-2. 若板上已有程序，先打开控制页核对构建和当前模式。请求`/api/status`连续两次，确认反馈随时间更新。能正常使用的同一构建可直接复用。更换构建前记录原App的路径、默认App和安装包，按官方页面备份原程序与`data/`，使用同一台Duck的标定和运行配置。[官方软件更新与设备数据备份](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-ai-overview)
+2. 若板上已有程序，先打开控制页核对构建和当前模式。请求`/api/status`连续两次，确认反馈随时间更新。控制页无法连接时，可通过SSH读取应用清单、`version.txt`和核心文件的SHA-256，与所选官方安装包比较。能正常使用的同一构建可直接复用。更换构建前记录原App的路径、默认App和安装包，按官方页面备份原程序与`data/`，使用同一台Duck的标定和运行配置。[现场只读核对方法](../../records/hardware/2026-11-22/README.md) · [官方软件更新与设备数据备份](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-ai-overview)
 
 ### 2.1 整套音视频配置
 
@@ -70,7 +72,7 @@
    sudo bash tools/router-2m.sh
    ~~~
 
-3. 打开`http://<板子IP>:9527/`，验收`Inference only`、舵机15/15和IMU在线。如果机器已经安装了同一套依赖，先复用原App。基础款的标定以该App实际显示的菜单、机械参考和所用构建的说明为准。[官方运动控制分支说明](https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/master/README.md) · [Arduino App Lab导入与管理应用](https://docs.arduino.cc/software/app-lab/apps/manage-apps)
+3. 打开`http://<板子IP>:9527/`，验收`Inference only`、舵机15/15和IMU在线。如果机器已经安装了同一套依赖，先复用原App。基础款的标定以该App实际显示的菜单、机械参考和所用构建的说明为准。[固定提交的原厂基础运动版说明](https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/b401d85d20bb5bfd0237242a8a5ab6847fc962a2/README.md) · [Arduino App Lab导入与管理应用](https://docs.arduino.cc/software/app-lab/apps/manage-apps)
 
 通信检查可在Windows运行`Test-NetConnection -ComputerName <板子IP> -Port 9527`，将尖括号及其中的文字换成真实地址。浏览器能到达控制页但舵机读数不足时，从电池和扩展板供电、舵机线束、重复ID三项排查。控制台无法访问时，先核对当前IP、同网段访问和App运行日志。
 
