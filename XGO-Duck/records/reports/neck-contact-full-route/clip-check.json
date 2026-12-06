@@ -1,0 +1,24 @@
+[
+  {
+    "role": "selected-first",
+    "control_steps": 1125,
+    "simulation_seconds": 22.5,
+    "recorded_frames": 564,
+    "fps": 25.0,
+    "sha256": "bf89d0adf668aca0ddb1433d2ac0a55a7d0cb54202fbe3cf1d50cf5633f15f4d",
+    "complete": null,
+    "landed": 865,
+    "passed": false
+  },
+  {
+    "role": "selected-repeat",
+    "control_steps": 1125,
+    "simulation_seconds": 22.5,
+    "recorded_frames": 564,
+    "fps": 25.0,
+    "sha256": "fecfe341e39f31393ec44ea20156d4b9d3e6a183ca11531bfb0d947312cb0883",
+    "complete": null,
+    "landed": 868,
+    "passed": false
+  }
+]

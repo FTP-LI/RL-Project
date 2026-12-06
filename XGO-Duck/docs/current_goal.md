@@ -2,6 +2,8 @@
 
 ## 当前执行目标
 
+[颈部候选的完整路线复验](../records/reports/neck-contact-full-route/README.md)已归档。两遍左平移准入均为120/128，下一组把颈部脉冲提前40ms，保持幅度和时长。
+
 电脑端交付覆盖起身、站立、前进、后退、左转、右转、左平移、右平移和前滚翻。各动作已有证据、连续路线的原门槛和独立验收顺序统一维护在[九类动作训练总计划](training/full_training_plan.md)。
 
 - 从[滚翻中段颈部俯仰对照](../records/reports/roll-midpoint-neck-contact/README.md)查看本次接触变化、落地和当前晋级决定。

@@ -24,7 +24,7 @@
 
 两遍滚翻起步补录已完成。103与874均在21ms出现左膝目标差，25ms出现力矩差，59–60ms出现实测角差。随后从同一滚翻快照执行了两遍原控制和一次左膝单拍对照。原控制两遍分别落地865和869例，候选866例，右转组准入119/128。保留原权重，沿38个同场景、不同落地结果的配对追踪接触时序。[左膝三路物理复验](../../records/reports/roll-entry-knee-pulse/README.md)[1ms物理记录](../../records/reports/roll-entry-response/README.md)
 
-[滚翻中段颈部俯仰对照](../../records/reports/roll-midpoint-neck-contact/README.md)已完成。两遍原控制落地865和864例，候选873例，七指令最低准入123/128。进入完整开发路线两遍复验。
+[滚翻中段颈部俯仰对照](../../records/reports/roll-midpoint-neck-contact/README.md)已完成。两遍原控制落地865和864例，候选873例，七指令最低准入123/128。完整路线两遍均在22.5秒结束，左平移准入均为120/128。正在对照提前40ms的同幅同持续时间脉冲。[完整路线与场景777](../../records/reports/neck-contact-full-route/README.md)
 
 ## 阶段与剩余验收
 

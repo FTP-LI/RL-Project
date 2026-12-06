@@ -1,0 +1,17 @@
+role,basis,pose,episodes,timely_holds,required_successes,coverage_passed,rate,wilson95,passed
+selected-first,requested,prone,112,112,107,True,1.0,"[0.9668386529330562, 1.0]",True
+selected-first,requested,supine,224,219,213,True,0.9776785714285714,"[0.9488207875406899, 0.9904288165816791]",True
+selected-first,requested,left-side,224,224,213,True,1.0,"[0.9831397725393022, 1.0]",True
+selected-first,requested,right-side,336,335,320,True,0.9970238095238095,"[0.9833367877100029, 0.9994744359677524]",True
+selected-first,actual,prone,112,112,107,True,1.0,"[0.9668386529330562, 1.0]",True
+selected-first,actual,supine,534,529,508,True,0.9906367041198502,"[0.9782706815869533, 0.9959941159780321]",True
+selected-first,actual,left-side,98,98,94,True,1.0,"[0.9622800098783192, 0.9999999999999999]",True
+selected-first,actual,right-side,152,151,145,True,0.993421052631579,"[0.9636789485378944, 0.998837708679649]",True
+selected-repeat,requested,prone,112,112,107,True,1.0,"[0.9668386529330562, 1.0]",True
+selected-repeat,requested,supine,224,217,213,True,0.96875,"[0.9369118960710278, 0.9847816406845681]",True
+selected-repeat,requested,left-side,224,223,213,True,0.9955357142857143,"[0.9751502300668541, 0.9992115087890615]",True
+selected-repeat,requested,right-side,336,334,320,True,0.9940476190476191,"[0.9785600046939111, 0.9983661218360735]",True
+selected-repeat,actual,prone,112,112,107,True,1.0,"[0.9668386529330562, 1.0]",True
+selected-repeat,actual,supine,534,526,508,True,0.9850187265917603,"[0.9707194553267438, 0.9923896384493296]",True
+selected-repeat,actual,left-side,98,98,94,True,1.0,"[0.9622800098783192, 0.9999999999999999]",True
+selected-repeat,actual,right-side,152,150,145,True,0.9868421052631579,"[0.9532989189754386, 0.9963841828125377]",True
