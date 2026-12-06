@@ -116,6 +116,10 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 打开[左脚落地以后，为什么只有一个初态完成换脚？](../../records/reports/walk-second-switch/README.md)。先把双画面慢放停在+320ms，猜下一步哪一边会抬左脚。再读四行接触数据，检查这次抬脚持续了几步。掌握这个例子后，你可以自己区分脚触地、脚承重和连续交替迈步。
 
+### 在右脚重新着地时检查左脚
+
+打开[右脚落地时，左脚为什么还有重量？](../../records/reports/walk-right-landing/README.md)。把慢放停在−40ms，用左脚速度的正负判断哪只小鸭已经开始抬脚。再看到0ms，读脚底间隙和载荷，核对你的判断。最后看一次侧向速度修正能否改变换脚结果。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

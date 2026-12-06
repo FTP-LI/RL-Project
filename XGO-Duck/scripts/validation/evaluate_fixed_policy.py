@@ -71,6 +71,7 @@ def main():
     parser.add_argument('--preflight', action='store_true', help='2 environments, 2 s each; not formal acceptance')
     parser.add_argument('--onnx', type=Path, default=ROOT/'official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx')
     parser.add_argument('--record-foot-loads', action='store_true', help='Record existing two-foot netforce sensor and subtree COM at each control step')
+    parser.add_argument('--lateral-match-plan',type=Path,help='One simulated horizontal root velocity correction after a recorded step')
     parser.add_argument('--camera-env', type=int, default=0, help='Environment index to record')
     parser.add_argument('--stance-load-plan', type=Path, help='Add one recorded stance joint to an existing knee probe')
     variant = parser.add_mutually_exclusive_group()
@@ -177,6 +178,17 @@ def main():
         stance_targets = np.asarray(stance['reference_targets'][str(seed)], dtype=np.float32)
         assert stance_targets.shape == (stance['duration_steps'],n) and np.isfinite(stance_targets).all()
         report['stance_load_probe'] = dict(joint=stance['joint'], plan_sha256=digest(args.stance_load_plan))
+    correction={}
+    if args.lateral_match_plan:
+        assert args.preflight and stance_targets is not None and args.record_foot_loads
+        lateral=json.loads(args.lateral_match_plan.read_text())
+        assert lateral['parent_plan_sha256']==digest(args.stance_load_plan)
+        rows=[row for row in lateral['cases'] if row['seed']==seed]
+        correction={row['env']:row for row in rows}
+        assert len(correction)==len(rows)
+        assert all(isinstance(e,int) and 0<=e<n and isinstance(row['after_step'],int) and row['after_step']>=1
+                   and np.isfinite(row['delta_body_y_m_s']) for e,row in correction.items())
+        report['lateral_correction']=dict(plan_sha256=digest(args.lateral_match_plan),applied=[])
     save_json(output/'evaluation.json', report)
     save_json(ROOT/'records/evaluations/current-evaluation.json', dict(run_id=run_id, pid=os.getpid(), path=str(output)))
     shutil.copy2(protocol_path, output/'protocol.json')
@@ -404,6 +416,29 @@ def main():
                         if stance_targets is not None and condition == 'forward' and step <= len(stance_targets):
                             targets[:,names.index(stance['joint'])] = stance_targets[step-1]
                         sim_action = (targets-sim_home)/sim_scale
+                        if correction and condition=='forward':
+                            for e,row in correction.items():
+                                if step!=row['after_step']+1 or not stats.active[e]:
+                                    continue
+                                # Adjust horizontal motion only, along the projected body +Y axis.
+                                # The previous observation and current target were computed before the pulse.
+                                w,x,y,z=robot.data.root_link_quat_w[e].unbind()
+                                axis=torch.stack((2*(x*y-w*z),1-2*(x*x+z*z)))
+                                axis_sq=axis.square().sum()
+                                assert axis_sq.item()>.9
+                                dv=float(row['delta_body_y_m_s'])*axis/axis_sq
+                                # Edit only the two translational DOFs in the integrated state.
+                                # Derived body velocities may correspond to a different integrator stage.
+                                qvel=wp.to_torch(env.sim.wp_data.qvel)
+                                joint=int(env.sim.mj_model.body_jntadr[trunk])
+                                assert env.sim.mj_model.jnt_type[joint]==mujoco.mjtJoint.mjJNT_FREE
+                                adr=int(env.sim.mj_model.jnt_dofadr[joint])
+                                before=qvel[e].clone()
+                                qvel[e,adr:adr+2]+=dv
+                                diff=qvel[e]-before
+                                torch.testing.assert_close(diff[adr:adr+2],dv)
+                                assert torch.count_nonzero(diff[:adr])==0 and torch.count_nonzero(diff[adr+2:])==0
+                                report['lateral_correction']['applied'].append(dict(env=e,step=step,delta_world_xy=diff[adr:adr+2].cpu().tolist()))
                         obs, _, terminated, truncated, _ = env.step(torch.as_tensor(sim_action, device=env.device, dtype=torch.float32))
                         def cpu(value):
                             return value.detach().cpu().numpy().copy()
