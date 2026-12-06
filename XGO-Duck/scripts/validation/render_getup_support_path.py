@@ -1,0 +1,57 @@
+"""Show the two fixed scenes from release through final roll admission, with common times."""
+import numpy as np
+import mujoco
+import imageio_ffmpeg
+from PIL import Image,ImageDraw
+from mjlab.scene import Scene
+from preflight_nominal_timestep_low_friction import configured
+from review_roll_landing_net_progress import read_window
+from test_getup_support_path import route,KEY,REPORT,ROLES
+from render_getup_recovery_stages import plt
+from kernel import apply_figure_style
+
+
+def main():
+    node=route.read(route.PROJECT)['goal_execution'][KEY];src=route.ROOT/node['collection']
+    col=route.read(src,node['collection_sha256']);cfg=route.read(src.parent/'protocol.json',col['protocol_sha256'])
+    receipts=route.read(src.parent/'supported-receipts.json',col['support_receipts_sha256'])
+    dose={(r['control'],r['world']):True for r in receipts if abs(r['peak_difference_rad'])>1e-5}
+    steps=np.unique(np.r_[np.arange(100,175,5),np.arange(175,326),np.arange(326,601,5),600])
+    states=[]
+    for role in ROLES:
+        run=dict(prefix=col['prefix'],role=role,branch=col['branches'][role])
+        states.append(read_window(src.parent,run,[428,223],100,600,('qpos','head_contact','original_feet')))
+    model=Scene(configured(cfg).scene,device='cpu').compile();sim=mujoco.MjData(model)
+    cam=mujoco.MjvCamera();cam.distance=.51;cam.elevation=-13
+    path=REPORT/'same-start.mp4';writer=imageio_ffmpeg.write_frames(str(path),(960,416),fps=18,codec='libx264');writer.send(None)
+    try:
+        with mujoco.Renderer(model,height=144,width=304) as ren:
+            for k in steps:
+                canvas=Image.new('RGB',(960,416),'#172832');draw=ImageDraw.Draw(canvas)
+                for j,tr in enumerate(states):
+                    for i,w in enumerate((428,223)):
+                        x=8+320*j;y=208*i;ix=k-100;q=tr['qpos'][ix,i]
+                        sim.qpos[:]=q;mujoco.mj_forward(model,sim);a,b,c,d=q[3:7]
+                        cam.azimuth=90+np.degrees(np.arctan2(2*(a*d+b*c),1-2*(c*c+d*d)))
+                        tilt=np.degrees(np.arccos(np.clip(1-2*(b*b+c*c),-1,1)))
+                        cam.lookat[:]=[q[0],q[1],.085];ren.update_scene(sim,camera=cam)
+                        canvas.paste(Image.fromarray(ren.render()),(x,y+25))
+                        label=('Control 1','Control 2','Support path')[j]
+                        draw.text((x,y+6),f'{label}  Scene {w}  Step {k}',fill='white')
+                        draw.text((x,y+173),f'Height {1000*q[2]:.1f} mm   Tilt {tilt:.1f} deg',fill='white')
+                        touched=int(j==2 and dose.get((k-1,w),False))
+                        draw.text((x,y+188),f'Feet {int(tr["original_feet"][ix,i].sum())}   Head {int(tr["head_contact"][ix,i])}   Path active {touched}',fill='white')
+                writer.send(canvas.tobytes())
+    finally:writer.close()
+    dec=imageio_ffmpeg.read_frames(str(path));meta=next(dec);assert sum(1 for _ in dec)==len(steps) and meta['fps']==18
+    route.write(REPORT/'video-check.json',dict(frames=len(steps),fps=18,worlds=[428,223],sha256=route.sha(path)))
+    apply_figure_style(sizes=(10,9,8));fig,axes=plt.subplots(2,1,figsize=(7,4.6),layout='constrained',sharex=True)
+    for role,tr,label in zip(ROLES,states,['Control 1','Control 2','Support path']):
+        q=tr['qpos'][:,0];axes[0].plot(range(100,601),1000*q[:,2],label=label)
+        axes[1].plot(range(100,601),np.rad2deg(np.arccos(np.clip(1-2*(q[:,4]**2+q[:,5]**2),-1,1))))
+    axes[0].axhline(119.158,color='.5',ls=':');axes[1].axhline(15,color='.5',ls=':')
+    axes[0].set_ylabel('Trunk height (mm)');axes[1].set_ylabel('Trunk tilt (deg)');axes[1].set_xlabel('Control step')
+    axes[0].legend(frameon=False);fig.savefig(REPORT/'scene428.png',dpi=160);plt.close(fig)
+
+
+if __name__=='__main__':main()
