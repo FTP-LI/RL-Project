@@ -87,16 +87,20 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
             # Use a single bounded half-gap pulse before the observed change in trunk motion.
             if k not in cfg.get('commands',(cfg['command'],)):return
             gate=supine if candidate_gate is None else supine & candidate_gate(env,k,meter)
-            offset=cfg['offset_rad']
             ids=torch.where(gate & torch.as_tensor(action.mode==GETUP,device=env.device))[0]
             if not len(ids):return
-            # Original targets can already exceed the configured envelope. Admit only a
-            # full in-bounds offset; clamping would add a different dose in those worlds.
-            proposed=term._processed_actions[ids,cols[0]]+offset
-            ids=ids[(proposed>=low[0]) & (proposed<=high[0])]
+            if 'target_floor_rad' in cfg:
+                floor=cfg['target_floor_rad']
+                assert low[0]<=floor<=high[0]
+                ids=ids[term._processed_actions[ids,cols[0]]<floor]
+                if not len(ids):return
+            else:
+                # Preserve the original full-offset admission test.
+                proposed=term._processed_actions[ids,cols[0]]+cfg['offset_rad']
+                ids=ids[(proposed>=low[0]) & (proposed<=high[0])]
             index=(ids[:,None],torch.as_tensor(cols,device=env.device))
             before=term._processed_actions[index].clone()
-            target=before+offset
+            target=torch.full_like(before,floor) if 'target_floor_rad' in cfg else before+cfg['offset_rad']
             for field in ('_processed_actions','previous_target','projected_destination','requested_target'):
                 getattr(term,field)[index]=target
             rows.append((k,ids.cpu().tolist(),(target-before).cpu().tolist()))

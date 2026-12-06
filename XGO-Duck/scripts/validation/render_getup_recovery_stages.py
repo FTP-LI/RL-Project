@@ -17,10 +17,14 @@ from preflight_nominal_timestep_low_friction import configured
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('out',type=Path)
     ap.add_argument('--knee',action='store_true',help='Compare parent and knee pulse for 297 and 677')
+    ap.add_argument('--neck-limit',action='store_true',help='Render the conditional neck target limit and its original control')
+    ap.add_argument('--paired-outcomes',action='store_true',help='Show recovered 404 and affected 531 from the neck experiment')
     args=ap.parse_args()
+    if args.paired_outcomes and not args.neck_limit:
+        ap.error('--paired-outcomes requires --neck-limit')
     out=args.out
-    if args.knee:
-        render_comparison(out)
+    if args.knee or args.neck_limit:
+        render_comparison(out,args.neck_limit,args.paired_outcomes)
         return
     with (out/'timeline.csv').open() as stream:
         rows=[r for r in csv.DictReader(stream) if r['branch']=='original-first']
@@ -49,10 +53,10 @@ def main():
                  [series[w] for w in scenes],['']*4)
 
 
-def render_comparison(out):
-    n=read(ROOT/'project.json')['goal_execution']['getup_tilt_knee']
-    p=ROOT/n['collection'];raw=read(p);scenes=[297,297,677,677]
-    roles=['original-first','tilt-knee']*2
+def render_comparison(out,neck_limit=False,paired_outcomes=False):
+    n=read(ROOT/'project.json')['goal_execution']['getup_neck_limit' if neck_limit else 'getup_tilt_knee']
+    p=ROOT/n['collection'];raw=read(p);scenes=[404,404,531,531] if paired_outcomes else [297,297,677,677]
+    roles=['original-first','neck-limit' if neck_limit else 'tilt-knee']*2
     poses=[];series=[]
     for role,w in zip(roles,scenes):
         points=[]
@@ -62,7 +66,7 @@ def render_comparison(out):
         q=np.array(points);poses.append(q)
         tilt=np.rad2deg(np.arccos(np.clip(1-2*(q[:,4]**2+q[:,5]**2),-1,1)))
         series.append((np.arange(1,len(q)+1)*20,tilt))
-    render_movie(p.parent,out/'knee-slow.mp4',scenes,poses,series,roles)
+    render_movie(p.parent,out/('paired-slow.mp4' if paired_outcomes else 'neck-slow.mp4' if neck_limit else 'knee-slow.mp4'),scenes,poses,series,roles)
 
 
 def render_movie(folder,outvideo,scenes,poses,series,roles):

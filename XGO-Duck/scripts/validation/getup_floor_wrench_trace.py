@@ -29,13 +29,13 @@ def capture(cone:int, floor:int, nr:wp.array[int], pair:wp.array[wp.vec2i], wid:
         fields[i,k,1+j]=pos[s][j]
         fields[i,k,4+j]=sign*v[j];fields[i,k,7+j]=sign*v[3+j]
 
-def hook(env,folder,storage):
+def hook(env,folder,storage,window=(100,113)):
     ids=torch.tensor(WORLDS,device=env.device)
     lookup=np.full(env.num_envs,-1,dtype=np.int32);lookup[WORLDS]=np.arange(4)
     selected=wp.array(lookup,dtype=int,device=env.sim.wp_device)
     trunk=env.sim.mj_model.body('robot/trunk_base').id
     def sample(role,k,meter,dt):
-        if not 100<=k<113:return
+        if not window[0]<=k<window[1]:return
         d=env.sim.wp_data;c=d.contact
         with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):
             counts=wp.zeros(4,dtype=int,device=meter.device)
@@ -44,12 +44,12 @@ def hook(env,folder,storage):
             storage.setdefault(role,[]).append((k,wp.to_torch(counts),wp.to_torch(fields),wp.to_torch(d.subtree_com)[ids,trunk].clone(),wp.to_torch(d.xmat)[ids,trunk].clone(),wp.to_torch(meter.normal)[ids].clone()))
     return sample
 
-def save(folder,storage,ledger):
+def save(folder,storage,ledger,window=(100,113)):
     for role,rows in storage.items():
         k,counts,entries,com,rot,normal=zip(*rows)
         data={key:torch.stack(val).cpu().numpy() for key,val in zip(('count','contacts','com','rot','normal_n'),(counts,entries,com,rot,normal))}
         assert data['count'].max()<=64 and np.isfinite(data['contacts']).all()
-        np.testing.assert_array_equal(k,np.repeat(np.arange(100,113),10))
+        np.testing.assert_array_equal(k,np.repeat(np.arange(*window),10))
         path=folder/role/'solved-wrench.npz'
         np.savez_compressed(path,control=k,worlds=WORLDS,**data)
         from analyze_getup_release_turn import sha

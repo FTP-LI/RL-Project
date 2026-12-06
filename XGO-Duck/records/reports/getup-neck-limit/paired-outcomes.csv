@@ -1,0 +1,13 @@
+scene,role,actual_pose,candidate_dose_steps,min_tilt_first_2s_deg,first_15deg_ms,roll_entered
+404,original-first,supine,5,25.047437192903775,,0
+404,original-repeat,supine,5,24.931729729845454,,0
+404,neck-limit,supine,5,0.21287403314440004,840,1
+531,original-first,supine,5,0.3511513247893164,1040,1
+531,original-repeat,supine,5,0.13867290522208775,1160,1
+531,neck-limit,supine,5,29.475666456507504,,0
+574,original-first,supine,4,3.099179723657319,780,1
+574,original-repeat,supine,4,5.533123382970449,800,1
+574,neck-limit,supine,4,26.01685208372962,,0
+672,original-first,supine,5,0.4207218712658371,980,1
+672,original-repeat,supine,5,0.13773918417675454,1020,1
+672,neck-limit,supine,5,24.502289137621666,,0

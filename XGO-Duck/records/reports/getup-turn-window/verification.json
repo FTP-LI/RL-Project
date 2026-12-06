@@ -1,0 +1,19 @@
+{
+  "collection_sha256": "0e9da7a3dc900fc9e4b931b3d687b1d8d0b0ce704521ef566f1bb62c4541eb40",
+  "fork_sha256": "cb051ac13760059e234549d33b147d4586bf3a2566beafa227800375c159e24e",
+  "first_three_degrees_at_threshold": {
+    "10": 71,
+    "20": 71,
+    "30": 70
+  },
+  "compared_roles": [
+    "original-first",
+    "original-repeat"
+  ],
+  "window_ms": [
+    300,
+    640
+  ],
+  "physics_dt_s": 0.002,
+  "learning_updates": 0
+}
