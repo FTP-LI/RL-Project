@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-07",
+  "script": "scripts/validation/audit_full_motion_training_plan.py",
+  "source_count": 456,
+  "status": "verified-existing-motion-evidence",
+  "motions": 9,
+  "walk": {
+    "seed": 2153,
+    "counts": {
+      "stand": [
+        32,
+        32
+      ],
+      "forward": [
+        32,
+        32
+      ],
+      "backward": [
+        32,
+        32
+      ],
+      "turn-left": [
+        32,
+        32
+      ],
+      "turn-right": [
+        32,
+        32
+      ],
+      "strafe-left": [
+        32,
+        32
+      ],
+      "strafe-right": [
+        32,
+        32
+      ]
+    }
+  },
+  "getup": {
+    "episodes": 3072,
+    "timely_holds": 2983,
+    "required_successes": 2919,
+    "coverage_passed": true,
+    "rate": 0.9710286458333334,
+    "wilson95": [
+      0.9644838201843945,
+      0.976396923750173
+    ],
+    "passed": true
+  },
+  "roll": {
+    "development-b": {
+      "seed": 1026,
+      "passed": 117,
+      "episodes": 128,
+      "minimum": 116
+    },
+    "heldout": {
+      "seed": 2026,
+      "passed": 117,
+      "episodes": 128,
+      "minimum": 116
+    }
+  },
+  "nominal": {
+    "seed": 2256,
+    "complete": 872,
+    "worlds": 896,
+    "commands": {
+      "stand": 125,
+      "forward": 125,
+      "backward": 126,
+      "turn-left": 124,
+      "turn-right": 124,
+      "strafe-left": 123,
+      "strafe-right": 125
+    }
+  },
+  "low_friction_passed": false,
+  "physics_steps": 0,
+  "learning_updates": 0
+}

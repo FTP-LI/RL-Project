@@ -128,6 +128,10 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 在[脚底中心升高时，后内侧为什么反而更低？](../../records/reports/walk-rear-inner/README.md)打开四画面慢放。先跟踪左脚后内侧同一个点，用中心高度加上相对高度，检查它到底升高还是下降。再切换到同一步号的表，判断最早拉开差距的是左髋侧摆、左踝还是机身侧倾。
 
+### 用两个时钟看右脚何时接手
+
+打开[右脚晚一步着地，左脚多抬了多少？](../../records/reports/walk-delay/README.md)。先看同一步号慢放的第72步，再切换到各自着地的0ms。两次读数可以帮你区分“脚停止抬升”和“脚继续抬升，但右脚已承重”。完整进度见[九类动作训练总计划](full_training_plan.md)。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

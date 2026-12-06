@@ -1,0 +1,13 @@
+signal,threshold,first
+right_mm,0.025,70
+right_mm,0.05,70
+right_mm,0.07500000000000001,71
+left_center_mm,0.025,64
+left_center_mm,0.05,64
+left_center_mm,0.07500000000000001,72
+root_mm,0.025,61
+root_mm,0.05,66
+root_mm,0.07500000000000001,71
+left_hip_roll_actual,0.001,60
+left_hip_roll_actual,0.002,61
+left_hip_roll_actual,0.003,61
