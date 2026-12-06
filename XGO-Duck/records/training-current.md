@@ -7,6 +7,7 @@
 |仰卧转正时限制颈部目标|1/8（404）|否|[指令与实测](reports/getup-neck-limit/README.md)|
 |回倒600ms后释放颈部|0/8|否|[回倒时序](reports/getup-rebound/README.md)|
 |35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
+|固定足底支点的质心路径预检|3/10例满足几何条件|动力学同快照评估进行中|[支撑区与25个中间姿态](reports/getup-planted-shift/README.md)|
 |仰卧单帧指令与已训练右侧卧模型四组对照|4/8（152、297、404、439）|实际四姿态保持，请求右侧卧少1例|[四组慢放与两种姿态交叉复核](reports/getup-paired-route/README.md)|
 |右侧卧倾角仍高时由原厂起身策略接管1秒|0/8|两例实际接管，均仍由头和双足支地|[接管慢放与跨种子复查](reports/getup-side-retry/README.md)|
 |右侧卧两遍原控制的420ms物理步重放|4个场景各210帧|562和836在2ms出现约束行地址与速度差|[物理步曲线和复查命令](reports/getup-right-replay/README.md)|

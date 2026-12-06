@@ -182,6 +182,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 **实际右侧卧成绩相同，为什么请求右侧卧还少1例？** 用[四组起身对照](../../records/reports/getup-paired-route/README.md)中的一条PowerShell命令把336例分成两行，查出747实际落成了什么姿态。
 
+**如何在俯视图上读支撑区？** 打开[428的双脚与质心投影](../../records/reports/getup-planted-shift/README.md)，找叉号与阴影边界，再用给出的命令对照428和747。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？

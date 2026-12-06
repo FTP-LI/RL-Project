@@ -17,7 +17,7 @@ def main(mode,action,*,family="getup_support_moment",out=OUT,candidate="moment-c
     if intermediate is not None:
         assert not probe
         roles=(*roles[:2],intermediate,candidate)
-    labels=dict(zip(('shared',*roles),('共同释放','原控制一','原控制二',*(['仅仰卧干预'] if intermediate else []),'单项候选')))
+    labels=dict(zip(('shared',*roles),('共同释放','原控制一','原控制二',*([{'velocity-only':'仅仰卧干预','paired-route':'仰卧干预和右侧卧分流'}.get(intermediate,intermediate)] if intermediate else []),'单项候选')))
     end=probe_end if probe else 600
     assert 100<=wrench_window[0]<wrench_window[1]<=min(160,end)
     if action=='freeze':

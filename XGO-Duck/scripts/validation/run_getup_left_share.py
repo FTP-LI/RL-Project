@@ -50,14 +50,15 @@ def freeze():
 
 from run_getup_early_rotation import capture_before_release, restore_before_release
 
-def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None,observation_selector=None,middle_role=None,new_right_actor=None):
+def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None,observation_selector=None,middle_role=None,new_right_actor=None,right_in_middle=False,physical_override=None):
     slot=actors[p['common_getup_slot']]
     right=actors['getup-right-side']
     if new_right_actor is not None:
         original_right=right
         class SelectedRight(torch.nn.Module):
             def forward(self,obs):
-                policy=new_right_actor if role==ROLES[-1] else original_right
+                active=(role==ROLES[-1]) or (right_in_middle and role==middle_role)
+                policy=new_right_actor if active else original_right
                 return policy(obs)
         right=SelectedRight()
     actor=parent.route.routes({'reference-a':slot,'reference-b':slot,'candidate':right},actors['getup-fallback'],lambda:env.common_step_counter,p)['candidate']
@@ -86,6 +87,13 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
     class Controller(rec.Composition):
         def action(self,k,sensed,previous):
             action=super().action(k,sensed,previous)
+            if physical_override is not None and role==ROLES[-1]:
+                override=physical_override(env,k,action,previous,meter)
+                if override is not None:
+                    ids,sent=override
+                    action.raw[ids]=sent
+                    self.commands.history[GETUP,ids]=sent
+                    return action
             if retry_policy is None or role not in (ROLES[-1],middle_role) or k not in p['left_hip']['commands']:
                 return action
             gate=supine if candidate_gate is None else supine & candidate_gate(env,k,meter)

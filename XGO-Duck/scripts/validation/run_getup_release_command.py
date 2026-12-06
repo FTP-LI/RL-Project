@@ -7,11 +7,12 @@ from run_getup_support_moment import ROOT,common,main as run
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--pivot-route',action='store_true')
     ap.add_argument('--paired-route',action='store_true')
     ap.add_argument('--velocity-gate',action='store_true')
     ap.add_argument('actions',nargs='+',choices=['freeze','sample','score']);args=ap.parse_args()
     original=common.collect
-    def collect(env,plan,*args,**kwargs):
+    def collect(env,plan,actors,folder,*rest,**kwargs):
         cfg=plan['left_hip']
         assert cfg['commands']==[103]
         target=torch.tensor(cfg['target_raw'],device=env.device,dtype=torch.float32)
@@ -26,13 +27,24 @@ def main():
         if 'right_policy' in cfg:
             middle='velocity-only'
             new_right=common.parent.route.guarded_actor(cfg['right_policy'],env.device)
-        return original(env,plan,*args,retry_policy=substitute,raw_selector=select,observation_selector=limit,
-                        middle_role=middle,new_right_actor=new_right,**kwargs)
+        pivot=None
+        if 'pivot' in cfg:
+            from getup_planted_shift_control import PlantedShift
+            pivot=PlantedShift(env,plan,folder)
+            middle='paired-route'
+        result=original(env,plan,actors,folder,*rest,retry_policy=substitute,raw_selector=select,observation_selector=limit,
+                        middle_role=middle,new_right_actor=new_right,right_in_middle=pivot is not None,physical_override=pivot,**kwargs)
+        if pivot is not None:
+            pivot.save()
+            import hashlib
+            rest[-1]['pivot_dose_sha256']=hashlib.sha256((folder/'pivot-control.json').read_bytes()).hexdigest()
+        return result
     with patch.object(common,'collect',collect):
         family='getup_release_velocity' if args.velocity_gate else 'getup_momentum_balance'
         if args.paired_route:family='getup_paired_route'
+        if args.pivot_route:family='getup_planted_pivot'
         for action in args.actions:
-            run('formal',action,family=family,out=ROOT/'records/reports'/family.replace('_','-'),candidate='release-command',intermediate='velocity-only' if args.paired_route else None)
+            run('formal',action,family=family,out=ROOT/'records/reports'/family.replace('_','-'),candidate='release-command',intermediate='paired-route' if args.pivot_route else 'velocity-only' if args.paired_route else None)
 
 
 if __name__=='__main__':main()
