@@ -214,6 +214,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [起身路径自身碰撞复查](../../records/reports/getup-support-path-physical/README.md)中，三组共用第175拍状态。候选在8个场景实际触发，固定8例共同新增0例；223和428规划时头部与躯干严重重叠，实际关节未能跟上。
 
+[自己复查428的三帧](../../records/reports/getup-self-contact-path/README.md)：在表格中查第21、22和72拍，判断起身时双脚何时能独立承担体重，再对照头部高度。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
