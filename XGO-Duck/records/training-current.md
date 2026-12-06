@@ -7,6 +7,7 @@
 |仰卧转正时限制颈部目标|1/8（404）|否|[指令与实测](reports/getup-neck-limit/README.md)|
 |回倒600ms后释放颈部|0/8|否|[回倒时序](reports/getup-rebound/README.md)|
 |35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
+|最早卸载控制帧给右脚10mm前摆目标|0/8|否|[物理步落点与32组轨迹复查](reports/getup-swing-step/README.md)|
 |回倒600ms后短时切换官方起身策略|0/8|否|[同帧换模、整段结局与足底几何](reports/getup-official-retry/README.md)|
 
 以上均为开发种子1257的固定权重对照，学习更新为0。下一项检验右脚摆动时的实际前移和着地位置。

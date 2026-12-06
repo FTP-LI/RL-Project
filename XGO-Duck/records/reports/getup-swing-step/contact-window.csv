@@ -1,0 +1,11 @@
+first_frame_until_load_ms,role,scene,decision_ms,load_at_decision_bw,max_load_between_frames_bw,until_next_load_ms,forward_reach_mm
+46,original-first,223,920,0.0,0.0,26,7.050403618848345
+34,original-first,297,620,0.0,0.0,14,9.262380327152691
+38,original-first,404,700,0.0,0.0,18,8.546076941123975
+28,original-first,677,740,0.0,0.0,8,8.955155302084002
+26,original-repeat,152,640,0.0,0.0,6,9.442785077729196
+50,original-repeat,176,600,0.0,0.0,30,7.2080421985835965
+40,original-repeat,223,900,0.0,0.0,20,6.632652580780365
+30,original-repeat,297,620,0.0,0.0,10,9.275826586516377
+0,original-repeat,404,760,0.0,0.34397364,16,7.727816644053391
+28,original-repeat,439,620,0.0,0.0,8,9.3170451137654

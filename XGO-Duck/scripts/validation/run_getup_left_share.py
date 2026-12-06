@@ -50,11 +50,12 @@ def freeze():
 
 from run_getup_early_rotation import capture_before_release, restore_before_release
 
-def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None):
+def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None):
     slot=actors[p['common_getup_slot']]
     actor=parent.route.routes({'reference-a':slot,'reference-b':slot,'candidate':actors['getup-right-side']},actors['getup-fallback'],lambda:env.common_step_counter,p)['candidate']
     names=p['walking']['joint_names']
     cols=list(range(len(names))) if retry_policy is not None else [names.index(p['left_hip']['joint'])]
+    if swing_offset is not None:cols=[names.index(name) for name in p['left_hip']['swing_joints']]
     n=env.num_envs
     term=env.action_manager.get_term('joint_pos')
 
@@ -104,6 +105,19 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
             gate=supine if candidate_gate is None else supine & candidate_gate(env,k,meter)
             ids=torch.where(gate & torch.as_tensor(action.mode==GETUP,device=env.device))[0]
             if not len(ids):return
+            if swing_offset is not None:
+                index=(ids[:,None],torch.as_tensor(cols,device=env.device))
+                before=term._processed_actions[index].clone()
+                delta=swing_offset(env,k,ids).to(before)
+                target=before+delta
+                valid=((target>=low)&(target<=high)).all(dim=1)
+                if not valid.any():return
+                ids,target,before=ids[valid],target[valid],before[valid]
+                index=(ids[:,None],torch.as_tensor(cols,device=env.device))
+                for field in ('_processed_actions','previous_target','projected_destination','requested_target'):
+                    getattr(term,field)[index]=target
+                rows.append((k,ids.cpu().tolist(),(target-before).cpu().tolist()))
+                return
             if 'target_floor_rad' in cfg:
                 floor=cfg['target_floor_rad']
                 assert low[0]<=floor<=high[0]
@@ -163,7 +177,7 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
         np.savez_compressed(path,control=clock,dt=dt,worlds=worlds,load_bw=torch.stack(force).cpu().numpy()/meter.weight,torque_nm=torch.stack(effort).cpu().numpy(),motor_ctrl=torch.stack(motor_ctrl).cpu().numpy(),sample_qpos=torch.stack(qpos).cpu().numpy(),sample_qvel=torch.stack(qvel).cpu().numpy())
         receipt=ledger['prefix'] if name=='shared' else ledger['branches'][name]
         receipt['native_sha256']=sha(path)
-    write(folder/'hip-knee-targets.json',dict(joints=names if retry_policy is not None else [p['left_hip']['joint']],rows=rows))
+    write(folder/'hip-knee-targets.json',dict(joints=names if retry_policy is not None else [names[c] for c in cols],rows=rows))
     ledger['dose_sha256']=sha(folder/'hip-knee-targets.json')
 
 def score():
