@@ -17,3 +17,12 @@
 1. 打开[等预算训练双列原片](paired-training.mp4)，左侧为对照，右侧为候选。两组均从8秒回合的起点播放至终点，文件包含201帧。
 2. 打开[逐次训练曲线](learning.png)，第5次更新跨过释放点，第17次更新跨过重置点。结合[控制组逐次指标](../../experiments/duck-getup-release-guidance-control-e3072-s7411-20261207/learning-metrics.jsonl)和[候选组逐次指标](../../experiments/duck-getup-release-guidance-candidate-e3072-s7411-20261207/learning-metrics.jsonl)查看每次更新的控制拍数。
 3. 在[恢复与导出核验](training-verification.json)中找到arms下的control与candidate，再查看groups中的guidance_inputs。n应为362，target_leg_rms_rad就是上文所列的目标角误差。其他仰卧观测另有1198条，也可查看候选的输出变化。
+
+## 对照和候选权重
+
+|训练分组|仿真推理文件|恢复训练文件|
+|---|---|---|
+|等预算对照|[仰卧起身ONNX](../../../artifacts/duck-getup-release-guidance-control-e3072-s7411-20261207/policy.onnx)|[策略、价值网络与Adam恢复点](../../experiments/duck-getup-release-guidance-control-e3072-s7411-20261207/model-final.pt)|
+|腿部目标候选|[仰卧起身ONNX](../../../artifacts/duck-getup-release-guidance-candidate-e3072-s7411-20261207/policy.onnx)|[策略、价值网络与Adam恢复点](../../experiments/duck-getup-release-guidance-candidate-e3072-s7411-20261207/model-final.pt)|
+
+本阶段文件用于开发复验。最终仿真交付仍按九动作和连续路线的验收结果选取。

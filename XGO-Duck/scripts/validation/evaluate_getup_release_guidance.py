@@ -71,7 +71,7 @@ if __name__=='__main__':
     labels=dict(shared='共同释放',parent='父权重第一遍',repeat='父权重第二遍',control='原奖励续训',candidate='仰卧腿部目标续训')
     with (Path.home()/'XGO-Duck/training.lock').open('a') as lock,torch.inference_mode(),patch.multiple(base,
             KEY=KEY,STAGE=STAGE,PLAN=PLAN,REPORT=REPORT,ROLES=ROLES,SLOTS=SLOTS,LABELS=labels),patch.multiple(base.driver,
-            KEY=KEY,STAGE=STAGE,PLAN=PLAN,REPORT=REPORT,ROLES=ROLES,collect=base.collect),patch.multiple(base.parent,
+            KEY=KEY,STAGE=STAGE,PLAN=PLAN,REPORT=REPORT/'formal-observer',ROLES=ROLES,collect=base.collect),patch.multiple(base.parent,
             config=base.release.base.configured,PLAN=PLAN,RecordedObserver=base.weights.forward.RetryObserver),patch.object(
                 base.release.comparison.feedback,'components',base.driver.isolated_components):
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
