@@ -112,6 +112,10 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 从[左脚抬起之前，右脚什么时候接过重量？](../../records/reports/walk-load-transfer/README.md)打开四组同步慢放，停在第15步。先猜哪只脚承重，再用PowerShell读出同一时刻两脚各承担多少牛顿。完成后，换一个种子检验自己的判断，并查表区分一次抬脚和持续交替迈步。
 
+### 从一次抬脚追到下一次换脚
+
+打开[左脚落地以后，为什么只有一个初态完成换脚？](../../records/reports/walk-second-switch/README.md)。先把双画面慢放停在+320ms，猜下一步哪一边会抬左脚。再读四行接触数据，检查这次抬脚持续了几步。掌握这个例子后，你可以自己区分脚触地、脚承重和连续交替迈步。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

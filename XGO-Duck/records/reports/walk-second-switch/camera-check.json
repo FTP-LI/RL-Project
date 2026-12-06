@@ -1,0 +1,9 @@
+{
+  "replay_max_vertical_force_delta_N": 0.10495185852050781,
+  "replay_max_joint_angle_delta_rad": 3.732740879058838e-05,
+  "shown_contact_frames_match": true,
+  "recordings": [
+    "985e29626fcf0ca3ad94f626e127b56301a967f16c22829982c7805d46719a92",
+    "95d49c9bd66de3cd03375ac7621882dd5bdbff6b061e981aacf606421206b72f"
+  ]
+}

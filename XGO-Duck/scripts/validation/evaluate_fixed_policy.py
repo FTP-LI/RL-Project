@@ -71,6 +71,7 @@ def main():
     parser.add_argument('--preflight', action='store_true', help='2 environments, 2 s each; not formal acceptance')
     parser.add_argument('--onnx', type=Path, default=ROOT/'official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx')
     parser.add_argument('--record-foot-loads', action='store_true', help='Record existing two-foot netforce sensor and subtree COM at each control step')
+    parser.add_argument('--camera-env', type=int, default=0, help='Environment index to record')
     parser.add_argument('--stance-load-plan', type=Path, help='Add one recorded stance joint to an existing knee probe')
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument('--diagnostic-variant', choices=('reference_repeat', 'runtime_home', 'runtime_filter', 'actuator_kp6'))
@@ -270,6 +271,9 @@ def main():
             cfg.commands[name].ranges = ((0.0, 0.0),)*len(cfg.commands[name].ranges)
             cfg.commands[name].zero_command_prob = 1.0
             cfg.commands[name].resampling_time_range = (1000.0, 1000.0)
+        cam = args.camera_env
+        assert 0 <= cam < n
+        cfg.viewer.env_idx = cam
         cfg.viewer.width, cfg.viewer.height = 960, 720
         cfg.viewer.distance, cfg.viewer.elevation = 1.2, -20
         cfg.viewer.max_extra_envs = 0
@@ -330,7 +334,7 @@ def main():
                            foot_sites=foot_names,
                            remaining_events={name:dict(mode=value.mode, function=value.func.__name__) for name,value in cfg.events.items()},
                            adapter='obs joint_pos += sim_home-policy_home; previous raw model action; applied=alpha*filtered_history+(1-alpha)*raw; sim_action=(policy_home+scale*applied-sim_home)/sim_scale',
-                           frame_policy='25 fps env 0 only through first outcome; timestamp list saved; no reset footage'))
+                           frame_policy=f'25 fps env {cam} only through first outcome; timestamp list saved; no reset footage'))
         horizon = round(seconds/env.step_dt)
         assert abs(horizon*env.step_dt-seconds) < 1e-6
         media.set_ffmpeg(imageio_ffmpeg.get_ffmpeg_exe())
@@ -352,7 +356,7 @@ def main():
             trace.update({name:[] for name in ('policy_joint_targets','foot_positions','root_quaternion','self_collision')})
             if args.record_foot_loads:
                 trace.update(foot_force_world=[], robot_com_world=[])
-            video_path = output/'videos'/f'{condition}_env0.mp4'
+            video_path = output/'videos'/f'{condition}_env{cam}.mp4'
             frames_at = []
             with media.VideoWriter(str(video_path), shape=(720,960), fps=25, qp=22) as video:
                 def frame(step, outcome):
@@ -360,7 +364,7 @@ def main():
                     image = Image.fromarray(pixels)
                     draw = ImageDraw.Draw(image)
                     draw.rectangle((0, 0, 960, 56), fill=(16, 25, 34))
-                    draw.text((12, 8), f'{condition} | env 0 | seed {seed} | t={step*env.step_dt:.2f}s | {outcome}', fill='white')
+                    draw.text((12, 8), f'{condition} | env {cam} | seed {seed} | t={step*env.step_dt:.2f}s | {outcome}', fill='white')
                     draw.text((12, 30), f'command vx={command[0]:.2f} vy={command[1]:.2f} yaw={command[2]:.2f} | {mode} | ONNX inference, no training', fill='white')
                     video.add_image(np.asarray(image))
                     frames_at.append(step*env.step_dt)
@@ -434,8 +438,8 @@ def main():
                             root_quaternion=cpu(robot.data.root_link_quat_w),
                             self_collision=cpu(env.scene['self_collision'].data.found)).items():
                             trace[key].append(value)
-                        if active[0] and (step%2 == 0 or not stats.active[0]):
-                            frame(step, 'running' if stats.active[0] else stats.reason[0])
+                        if active[cam] and (step%2 == 0 or not stats.active[cam]):
+                            frame(step, 'running' if stats.active[cam] else stats.reason[cam])
                         previous = actions
                         if step%100 == 0 or not stats.active.any() or step == horizon:
                             print(f'{condition}: {step}/{horizon} steps | first episodes active {stats.active.sum()}/{n} | {time.monotonic()-wall_start:.1f}s wall', flush=True)
@@ -452,7 +456,7 @@ def main():
             result.update(condition=condition, command=command_list, seed=seed,
                           finite_observations_and_actions=True, wall_seconds=time.monotonic()-wall_start,
                           video=dict(path=str(video_path.relative_to(output)), sha256=digest(video_path),
-                                     frame_times_seconds=frames_at, env_index=0, outcome=stats.reason[0]))
+                                     frame_times_seconds=frames_at, env_index=cam, outcome=stats.reason[cam]))
             limits = evaluation['criteria_per_condition']
             result['meets_numeric_criteria'] = bool(
                 result['full_episode_survival'] >= limits['full_episode_survival_min']
