@@ -106,7 +106,7 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 接着做[把前进指令从0.15调到0.20，小鸭迈步了吗？](../../records/reports/baseline-forward-020/README.md)。用同一份权重、同六个初态，数一数支撑脚有没有轮换，再比较实际前向速度。
 
-接下来学习[第一只脚离地以前，哪项先变了？](../../records/reports/reference-step-020/README.md)。以参考策略第一次抬脚为零点，向前读关节指令与实测角，再看只替换一个关节能否让基线迈步。
+接下来学习[第一只脚离地以前，哪项先变了？](../../records/reports/reference-step-020/README.md)。以参考策略第一次抬脚为零点，向前读关节指令与实测角，再看只替换一个关节能否让基线迈步。最后用“左膝动到了，脚起来了吗？”的两行数据，自己区分膝角接近参考和脚真正离地。
 
 ## 第4课　从一帧看到修改的效果
 

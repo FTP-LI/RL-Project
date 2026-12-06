@@ -22,7 +22,7 @@ def main():
     plan_path=args.output/"probe-plan.json"
     plan=read(plan_path)
     duration=plan["duration_steps"]
-    episodes,panels=[],[]
+    episodes,panels,delivery=[],[],[]
     for seed in (1001,1002,1003):
         br,b,bd=load_run(BASE,seed,"baseline",BASE_HASH)
         rr,r,rd=load_run(args.reference,seed,"official",OFFICIAL_HASH)
@@ -38,6 +38,24 @@ def main():
         np.testing.assert_array_equal(target[:duration,:,j],r["requested_joint_targets"][:duration,:,j])
         stop=np.load(pd/"stop-trace.npz")
         np.testing.assert_array_equal(stop["requested_joint_targets"],stop["policy_joint_targets"])
+        for env in range(2):
+            mask = r["active"][:,env]
+            lift,_,_ = swing_events(r["contact"][mask,env])
+            # Without a reference toe-off, compare at release of the override.
+            step = lift or duration
+            i = step-1
+            assert all(t["active"][i,env] for t in (r,b,p))
+            row = dict(seed=seed,env=env,step=step,anchor="lift" if lift else "end_of_override",
+                       override_active=int(step<=duration))
+            for label,t in (("base",b),("ref",r),("probe",p)):
+                row[label+"_target_rad"] = float(t["requested_joint_targets"][i,env,j])
+                row[label+"_angle_rad"] = float(t["joint_positions"][i,env,j])
+                z = t["foot_positions"][:,env,0,2]
+                row[label+"_foot_rise_mm"] = float((z[i]-z[0])*1000)
+                row[label+"_left_contact"] = int(t["contact"][i,env,0])
+            row["base_knee_error_rad"] = abs(row["base_angle_rad"]-row["ref_angle_rad"])
+            row["probe_knee_error_rad"] = abs(row["probe_angle_rad"]-row["ref_angle_rad"])
+            delivery.append(row)
         for label,t,folder in (("baseline",b,bd),("reference",r,rd),("probe",p,pd)):
             for env in range(2):
                 active=t["active"][:,env]
@@ -55,6 +73,7 @@ def main():
             if seed==1001:
                 times,images=video_panel(folder)
                 panels.append((label,times,images,t["contact"][:,0],t["joint_positions"][:,0,j]))
+    write_csv(args.output/"knee-delivery.csv",delivery)
     write_csv(args.output/"outcomes.csv",episodes)
     anchor=next(e["lift"] for e in episodes if e["seed"]==1001 and e["env"]==0 and e["model"]=="reference")
     assert anchor
