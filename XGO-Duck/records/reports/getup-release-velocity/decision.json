@@ -1,0 +1,47 @@
+{
+  "setting": {
+    "command": 103,
+    "commands": [
+      103
+    ],
+    "actual_pose": "supine",
+    "target_raw": [
+      -0.6219200491905212,
+      -0.5414037704467773,
+      0.44664981961250305,
+      -1.6987507343292236,
+      -0.07789629697799683,
+      0.41304537653923035,
+      -0.04216846451163292,
+      -0.6373147964477539,
+      -0.011398985981941223,
+      0.8601726293563843,
+      0.4676092565059662,
+      -1.027625322341919,
+      0.9189379215240479,
+      -0.12177848815917969
+    ],
+    "threshold": 0.3477201759815216,
+    "velocity_center": [
+      -2.8158814907073975,
+      -2.962057113647461,
+      -0.8215031027793884,
+      -6.146554470062256,
+      0.6890240907669067,
+      2.732600212097168,
+      0.7470521926879883,
+      2.431766986846924,
+      -0.6711314916610718,
+      4.61395263671875,
+      -3.621988296508789,
+      -6.949830055236816,
+      7.929882526397705,
+      0.434469997882843
+    ],
+    "velocity_threshold": 1.3134477138519287
+  },
+  "source": "getup_rebound",
+  "source_collection": "6a5d519e8667e1dab84a9dc0e38fe26f02527c69dcdbed92ec15270610c486ff",
+  "success_count": 525,
+  "rule": "Retain the command gate and donor. Additionally require the Euclidean deviation of the 14 observed joint velocities from the successful cohort median vector to exceed the median deviation. Freeze before the next simulation."
+}

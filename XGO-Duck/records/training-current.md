@@ -7,6 +7,7 @@
 |仰卧转正时限制颈部目标|1/8（404）|否|[指令与实测](reports/getup-neck-limit/README.md)|
 |回倒600ms后释放颈部|0/8|否|[回倒时序](reports/getup-rebound/README.md)|
 |35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
+|增加关节速度条件再替换起身指令|3/8（152、297、439）|实际右侧卧148/152，原控制两遍150/152|[分组结果、慢放与恢复点核验](reports/getup-release-velocity/README.md)|
 |释放后60ms替换一帧整身指令|3/8（152、297、439）|两种仰卧口径均比第二遍原控制少1例|[转正动量、慢放与逐姿态结果](reports/getup-momentum-balance/README.md)|
 |最早卸载控制帧给右脚10mm前摆目标|0/8|否|[物理步落点与32组轨迹复查](reports/getup-swing-step/README.md)|
 |回倒600ms后短时切换官方起身策略|0/8|否|[同帧换模、整段结局与足底几何](reports/getup-official-retry/README.md)|

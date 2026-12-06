@@ -7,7 +7,8 @@ from run_getup_support_moment import ROOT,common,main as run
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('actions',nargs='+',choices=['freeze','sample','score']);actions=ap.parse_args().actions
+    ap.add_argument('--velocity-gate',action='store_true')
+    ap.add_argument('actions',nargs='+',choices=['freeze','sample','score']);args=ap.parse_args()
     original=common.collect
     def collect(env,plan,*args,**kwargs):
         cfg=plan['left_hip']
@@ -15,10 +16,16 @@ def main():
         target=torch.tensor(cfg['target_raw'],device=env.device,dtype=torch.float32)
         def select(raw):return torch.linalg.vector_norm(raw-target,dim=1)>cfg['threshold']
         def substitute(x):return target.expand(len(x),-1)
-        return original(env,plan,*args,retry_policy=substitute,raw_selector=select,**kwargs)
+        limit=None
+        if 'velocity_threshold' in cfg:
+            center=torch.tensor(cfg['velocity_center'],device=env.device,dtype=torch.float32)
+            def limit(x):
+                return torch.linalg.vector_norm(x[:,20:34]-center,dim=1)>cfg['velocity_threshold']
+        return original(env,plan,*args,retry_policy=substitute,raw_selector=select,observation_selector=limit,**kwargs)
     with patch.object(common,'collect',collect):
-        for action in actions:
-            run('formal',action,family='getup_momentum_balance',out=ROOT/'records/reports/getup-momentum-balance',candidate='release-command')
+        family='getup_release_velocity' if args.velocity_gate else 'getup_momentum_balance'
+        for action in args.actions:
+            run('formal',action,family=family,out=ROOT/'records/reports'/family.replace('_','-'),candidate='release-command')
 
 
 if __name__=='__main__':main()

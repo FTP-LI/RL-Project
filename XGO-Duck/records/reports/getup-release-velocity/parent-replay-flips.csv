@@ -1,0 +1,7 @@
+experiment,total_flips,right_flips,right_matched,w562,w836
+getup_tilt_knee,7,4,152,1/0,1/1
+getup_rebound,7,3,153,1/1,0/1
+getup_official_retry,6,3,153,1/1,1/1
+getup_swing_step,4,2,151,0/1,1/1
+getup_momentum_balance,6,2,154,1/0,0/1
+getup_release_velocity,4,2,152,1/1,1/1

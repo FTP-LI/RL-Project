@@ -1,0 +1,52 @@
+{
+  "run": "duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827",
+  "checkpoint_sha256": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+  "updates": 17,
+  "historical_sampler_replay": [
+    {
+      "run": "duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827",
+      "release": 100,
+      "tracked": 32,
+      "actual_supine": 18,
+      "command_exposure": 4,
+      "combined_exposure": 4
+    },
+    {
+      "run": "duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827",
+      "release": 100,
+      "tracked": 32,
+      "actual_supine": 18,
+      "command_exposure": 5,
+      "combined_exposure": 5
+    }
+  ],
+  "optimizers": {
+    "actor": {
+      "parameters": 2,
+      "steps": [
+        4571
+      ]
+    },
+    "critic": {
+      "parameters": 8,
+      "steps": [
+        8210
+      ]
+    }
+  },
+  "observations": 224,
+  "max_action_error": 1.0579824447631836e-06,
+  "slots": {
+    "getup-fallback": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+    "getup-supine": "21d52e554c25fe3e7c5091c28a68934c59bbf94a65bbc5523dd915066759a5f6",
+    "getup-right-side": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+    "stand-and-base": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "forward-official": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a",
+    "turn-right": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481",
+    "official-forward-roll": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97",
+    "retained-supine-transfer": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+    "retained-solved-load-roll": "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a",
+    "continued-solved-load-roll": "b0cd637357a6c2a732852eb1c7b7151c46277edc4a74708298496ba07561a196",
+    "early-support-continuity-roll": "2582b7092d86179228f22aa4976b602efe990ac4bfacf7857fd1c35d3f9abd3d"
+  }
+}

@@ -1,4 +1,5 @@
 """Replay the parent at the intervention, check the next action history, and rescore the fixed cohort."""
+import argparse
 import json
 import numpy as np
 import onnxruntime as ort
@@ -6,15 +7,18 @@ from check_getup_35_transfer import ROOT,checked
 from check_getup_rebound import FIXED,read_trace
 from verify_getup_rebound import save
 
-OUT=ROOT/'records/reports/getup-momentum-balance'
 
 
 def main():
-    n=json.loads((ROOT/'project.json').read_bytes())['goal_execution']['getup_momentum_balance']
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--velocity-gate',action='store_true')
+    family='getup_release_velocity' if parser.parse_args().velocity_gate else 'getup_momentum_balance'
+    out=ROOT/'records/reports'/family.replace('_','-')
+    n=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][family]
     path=checked(ROOT/n['collection'],n['collection_sha256']);folder=path.parent
     raw=json.loads(path.read_bytes());cfg=json.loads((folder/'protocol.json').read_bytes())
     score=json.loads(checked(ROOT/n['result'],n['result_sha256']).read_bytes())
-    decision=json.loads((OUT/'decision.json').read_bytes())['setting'];assert decision==cfg['left_hip']
+    decision=json.loads((out/'decision.json').read_bytes())['setting'];assert decision==cfg['left_hip']
     fork=json.loads(checked(folder/'fork.json',raw['fork_sha256']).read_bytes())
     journal=json.loads(checked(folder/'hip-knee-targets.json',raw['dose_sha256']).read_bytes())
     assert len(journal['rows'])==1 and journal['joints']==cfg['walking']['joint_names']
@@ -38,7 +42,10 @@ def main():
             for w in np.flatnonzero((pose=='supine')&(mode==0)):
                 parent=ort_actor.run(None,{ort_actor.get_inputs()[0].name:x[0,w][None]})[0][0]
                 gap=np.linalg.norm(parent-target)
-                if gap>decision['threshold']:
+                velocity_ok=True
+                if 'velocity_threshold' in decision:
+                    velocity_ok=np.linalg.norm(x[0,w,20:34]-decision['velocity_center'])>decision['velocity_threshold']
+                if gap>decision['threshold'] and velocity_ok:
                     selected.append(w);np.testing.assert_allclose(sent[0,w],target,atol=2e-6)
                     np.testing.assert_allclose(deltas[ids.index(w)],target-parent,atol=1e-5)
                 else:np.testing.assert_allclose(sent[0,w],parent,atol=1e-5)
@@ -87,11 +94,21 @@ def main():
             post.append(dict(basis=basis,pose=pose,**{r:f'{v}/{n}' for r,v,n in zip(roles,n0,d0)}))
     eligible=len(recovered)>=2 and kept and score['roles'][roles[-1]]['poses']['functional_coverage_gate']
     assert [list(map(int,recovered)),kept,eligible]==[score['recovered'],score['maintained'],score['eligible']]
-    for file,values in [('trial-impulses',impulses),('postures',post),('fixed-eight',rows),('curves',curves),('command-example',joint_rows)]:save(OUT,file+'.csv',values)
+    for file,values in [('trial-impulses',impulses),('postures',post),('fixed-eight',rows),('curves',curves),('command-example',joint_rows)]:save(out,file+'.csv',values)
+    if 'velocity_threshold' in decision:
+        exposed=np.zeros(len(ends[roles[0]]),bool)
+        exposed[ids]=True
+        strata=[]
+        for label,mask in [('active',exposed),('inactive',~exposed)]:
+            each={r:int(np.sum(mask&ends[r])) for r in roles}
+            strata.append(dict(selection=label,size=int(mask.sum()),**each,
+                gained=' '.join(map(str,gained[mask[gained]])),lost=' '.join(map(str,lost[mask[lost]]))))
+        assert sum(row['size'] for row in strata)==len(exposed)
+        save(out,'trigger-outcomes.csv',strata)
     receipt=dict(exposed=len(ids),fixed_exposed=sorted(set(ids)&set(FIXED)),entered=[int(ends[r].sum()) for r in roles],
         recovered=list(map(int,recovered)),gained=gained.tolist(),lost=lost.tolist(),triggered_lost=sorted(set(ids)&set(map(int,lost))),
         maintained=kept,eligible=eligible,learning_updates=raw['learning_updates'],collection_sha256=n['collection_sha256'],fork_sha256=raw['fork_sha256'])
-    (OUT/'verification.json').write_text(json.dumps(receipt,indent=2));print(receipt)
+    (out/'verification.json').write_text(json.dumps(receipt,indent=2));print(receipt)
 
 
 if __name__=='__main__':main()
