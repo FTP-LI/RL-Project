@@ -11,6 +11,7 @@ from replay_first_walk_comparison import ROOT, REFERENCE, ARCHIVE, sha
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--group', choices=['full','half','early','original'], help='Replay one archived control configuration')
     args = parser.parse_args()
     report = ROOT / 'records/reports'
     protocol = Path('configs/experiments/formal_velocity_tracking.json')
@@ -19,6 +20,8 @@ def main():
     assert sha(model) == run['onnx_sha256']
     for name, plan in [('full','walk-sole-edge/plan.json'), ('half','walk-rear-inner/half-hip.json'),
                        ('early','walk-delay/early-end.json'), ('original',None)]:
+        if args.group and name!=args.group:
+            continue
         scene = args.output.resolve() / name
         scripts = scene / 'scripts/validation'
         scripts.mkdir(parents=True, exist_ok=False)

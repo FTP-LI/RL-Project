@@ -30,6 +30,7 @@ def main():
     parser.add_argument("--stance-load-plan",type=Path)
     parser.add_argument("--lateral-match-plan",type=Path)
     parser.add_argument("--sole-height-plan",type=Path)
+    parser.add_argument('--swing-hip-pitch',action='store_true')
     args = parser.parse_args()
     if args.first_step_probe and not args.baseline_forward_020:
         parser.error("The one-joint probe requires --baseline-forward-020")
@@ -74,6 +75,7 @@ def main():
             config.write_text(json.dumps(protocol, indent=2))
             subprocess.run([sys.executable, str(scripts / "evaluate_fixed_policy.py"), "--preflight",
                             "--onnx", str(models[label]),
+                            *(["--swing-hip-pitch"] if args.swing_hip_pitch else []),
                             *(["--sole-height-plan",str(args.sole_height_plan.resolve())] if args.sole_height_plan else []),
                             *(["--lateral-match-plan",str(args.lateral_match_plan.resolve())] if args.lateral_match_plan else []),
                             *(["--stance-load-plan",str(args.stance_load_plan.resolve())] if args.stance_load_plan else []),

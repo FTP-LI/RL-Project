@@ -134,6 +134,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 再用[右脚接手后，左脚何时真正离地？](../../records/reports/walk-substeps/README.md)练习读5ms数据。把地面接触点数和竖直力放在一起看，找出成功例左脚第一次完全离地的那一行。
 
+接着看[左脚最后怎样离地？](../../records/reports/walk-left-clear/README.md)。先读脚底最低点，再核对左髋指令实际在哪个初态发出。这样可以自己区分“参数改了”和“这个场景真的用到了新参数”。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

@@ -86,7 +86,10 @@ def main():
     variant.add_argument('--walking-supplement', action='store_true',
                          help='Frozen left/right strafe supplement; reuse compatible saved five-command traces')
     parser.add_argument('--touchdown-substeps', action='store_true', help='Save solver contacts around right touchdown')
+    parser.add_argument('--swing-hip-pitch',action='store_true',help='Test +0.02 rad of left hip pitch for four controls after right liftoff')
     args = parser.parse_args()
+    if args.swing_hip_pitch and (not args.stance_load_plan or args.sole_height_plan or args.lateral_match_plan):
+        parser.error('Swing pitch requires the archived stance setup without another leg offset')
     if args.touchdown_substeps and not (args.preflight and args.record_foot_loads):
         parser.error('Touchdown recording requires preflight and foot-load recording')
     if args.heldout_plan and args.preflight:
@@ -373,6 +376,10 @@ def main():
             obs, _ = env.reset(seed=seed)
             previous = np.zeros((n, 14), dtype=np.float32)
             filtered = np.zeros_like(previous)
+            if args.swing_hip_pitch:
+                had_left_swing = np.zeros(n, dtype=bool)
+                pulse_start = np.full(n, -100, dtype=int)
+                report.setdefault('swing_pitch_steps', {})[condition] = []
             initial_xy = robot.data.root_link_pos_w[:, :2].detach().cpu().numpy().copy()
             initial_joint_positions = robot.data.joint_pos[:, joint_ids].detach().cpu().numpy().copy()
             stats = FirstEpisodeMetrics(initial_xy, horizon, env.step_dt)
@@ -433,6 +440,16 @@ def main():
                         if sole_plan and condition=="forward" and sole_plan["start"]<=step<=sole_plan["end"]:
                             targets[sole_plan["env"],names.index(sole_plan["joint"])]+=sole_plan["delta"]
                             report["sole_height_probe"]["applied_steps"].append(step)
+                        if args.swing_hip_pitch and condition=='forward' and step>1:
+                            # Trigger from the preceding sample. Preserve policy history and the other 13 targets.
+                            left, right = trace['contact'][-1].T
+                            start = had_left_swing & left & ~right & (pulse_start==-100) & stats.active
+                            pulse_start[start] = step
+                            had_left_swing |= ~left & right & stats.active
+                            active_pulse = (step-pulse_start < 4) & stats.active
+                            targets[active_pulse,names.index('left_hip_pitch')] += 0.02
+                            if active_pulse.any():
+                                report['swing_pitch_steps'][condition].append([step,np.flatnonzero(active_pulse).tolist()])
                         sim_action = (targets-sim_home)/sim_scale
                         if correction and condition=='forward':
                             for e,row in correction.items():
