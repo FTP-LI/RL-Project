@@ -1,4 +1,5 @@
 """Render a time-aligned comparison from saved poses and verified tilt curves."""
+import argparse
 import csv
 import json
 import os
@@ -8,8 +9,13 @@ from render_getup_recovery_stages import ROOT, render_movie, plt, sha
 
 
 def main():
-    output=ROOT/'records/reports/getup-rebound'
-    n=json.loads((ROOT/'project.json').read_bytes())['goal_execution']['getup_rebound']
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--official-retry',action='store_true')
+    retry=parser.parse_args().official_retry
+    key='getup_official_retry' if retry else 'getup_rebound'
+    candidate='official-retry' if retry else 'late-neck'
+    output=ROOT/'records/reports'/key.replace('_','-')
+    n=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][key]
     path=ROOT/n['collection']
     raw=json.loads(path.read_bytes())
     with (output/'curves.csv').open() as f:rows=list(csv.DictReader(f))
@@ -17,7 +23,7 @@ def main():
     first=next(iter(scores['recovered']),404)
     other=297 if first!=297 else 677
     scenes=[first,first,other,other]
-    roles=['original-first','late-neck']*2
+    roles=['original-first',candidate]*2
     poses=[];series=[]
     for w,r in zip(scenes,roles):
         chunks=[]
@@ -36,7 +42,7 @@ def main():
         apply_figure_style(sizes=(11,10,9))
     fig,axes=plt.subplots(2,1,figsize=(7.6,4.8),sharex=True,sharey=True,layout='constrained')
     for w,ax in zip([first,other],axes):
-        for r,color,style,label in [('original-first','#4f6270','-','Original 1'),('original-repeat','#a77328','--','Original 2'),('late-neck','#007777','-','Delayed neck release')]:
+        for r,color,style,label in [('original-first','#4f6270','-','Original 1'),('original-repeat','#a77328','--','Original 2'),(candidate,'#007777','-','Official get-up retry' if retry else 'Delayed neck release')]:
             sel=[v for v in rows if v['scene']==str(w) and v['role']==r]
             x=np.array([int(v['release_ms'])/1000 for v in sel]);y=[float(v['tilt_deg']) for v in sel]
             ax.plot(x,y,style,c=color,label=label,lw=1.8)

@@ -1,5 +1,17 @@
 # 当前训练与评估记录
 
+## 低摩擦起身的近期复验
+
+|修改|固定8例共同恢复|两种姿态口径均保持|记录|
+|---|---:|---|---|
+|仰卧转正时限制颈部目标|1/8（404）|否|[指令与实测](reports/getup-neck-limit/README.md)|
+|回倒600ms后释放颈部|0/8|否|[回倒时序](reports/getup-rebound/README.md)|
+|35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
+|回倒600ms后短时切换官方起身策略|0/8|否|[同帧换模、整段结局与足底几何](reports/getup-official-retry/README.md)|
+
+以上均为开发种子1257的固定权重对照，学习更新为0。下一项检验右脚摆动时的实际前移和着地位置。
+
+
 
 首次学习从[仿真训练到实机验证学习手册](../docs/training/sim2real_learning_guide.md)进入。要复查当前结果，先播放[颈部与左脚的50倍慢放](reports/getup-neck-order/neck-order.mp4)，按[逐帧练习](../docs/training/getup_learning_path.md)读取2、14和84ms的同次仿真数据。
 

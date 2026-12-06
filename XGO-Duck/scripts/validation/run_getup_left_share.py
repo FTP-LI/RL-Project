@@ -50,11 +50,11 @@ def freeze():
 
 from run_getup_early_rotation import capture_before_release, restore_before_release
 
-def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None):
+def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None):
     slot=actors[p['common_getup_slot']]
     actor=parent.route.routes({'reference-a':slot,'reference-b':slot,'candidate':actors['getup-right-side']},actors['getup-fallback'],lambda:env.common_step_counter,p)['candidate']
     names=p['walking']['joint_names']
-    cols=[names.index(p['left_hip']['joint'])]
+    cols=list(range(len(names))) if retry_policy is not None else [names.index(p['left_hip']['joint'])]
     n=env.num_envs
     term=env.action_manager.get_term('joint_pos')
 
@@ -75,6 +75,20 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
             role=next(order)
             return state
     class Controller(rec.Composition):
+        def action(self,k,sensed,previous):
+            action=super().action(k,sensed,previous)
+            if retry_policy is None or role!=ROLES[-1] or k not in p['left_hip']['commands']:
+                return action
+            gate=supine & candidate_gate(env,k,meter)
+            ids=torch.where(gate & torch.as_tensor(action.mode==GETUP,device=env.device))[0]
+            if len(ids):
+                before=action.raw[ids].clone()
+                actual=retry_policy(action.actor_input[ids])
+                action.raw[ids]=actual
+                self.commands.history[GETUP,ids]=actual
+                rows.append((k,ids.cpu().tolist(),(actual-before).cpu().tolist()))
+            return action
+
         def apply(self,term,previous,k,action):
             super().apply(term,previous,k,action)
             cfg=p['left_hip']
@@ -83,6 +97,7 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
                 gravity=rec.projected_gravity(rec.cpu(env.scene['robot'].data.root_link_quat_w))
                 poses=np.asarray(rec.classify_release(gravity,p['environment']['criteria']['release_alignment_min']))
                 supine.copy_(torch.as_tensor(poses==cfg['actual_pose'],device=env.device))
+            if retry_policy is not None:return
             # At command 103 both successful references request a smaller left hip pitch.
             # Use a single bounded half-gap pulse before the observed change in trunk motion.
             if k not in cfg.get('commands',(cfg['command'],)):return
@@ -148,7 +163,7 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
         np.savez_compressed(path,control=clock,dt=dt,worlds=worlds,load_bw=torch.stack(force).cpu().numpy()/meter.weight,torque_nm=torch.stack(effort).cpu().numpy(),motor_ctrl=torch.stack(motor_ctrl).cpu().numpy(),sample_qpos=torch.stack(qpos).cpu().numpy(),sample_qvel=torch.stack(qvel).cpu().numpy())
         receipt=ledger['prefix'] if name=='shared' else ledger['branches'][name]
         receipt['native_sha256']=sha(path)
-    write(folder/'hip-knee-targets.json',dict(joints=[p['left_hip']['joint']],rows=rows))
+    write(folder/'hip-knee-targets.json',dict(joints=names if retry_policy is not None else [p['left_hip']['joint']],rows=rows))
     ledger['dose_sha256']=sha(folder/'hip-knee-targets.json')
 
 def score():
