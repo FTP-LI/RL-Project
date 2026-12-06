@@ -1,0 +1,25 @@
+role,requested,actual,total,timely,failed_ids
+original-first,left-side,left-side,97,97,
+original-first,left-side,supine,127,127,
+original-first,prone,prone,112,112,
+original-first,right-side,right-side,152,149,419 428 836
+original-first,right-side,supine,184,184,
+original-first,supine,supine,224,217,152 176 223 297 404 439 677
+original-repeat,left-side,left-side,97,97,
+original-repeat,left-side,supine,127,127,
+original-repeat,prone,prone,112,112,
+original-repeat,right-side,right-side,152,149,32 419 428
+original-repeat,right-side,supine,184,184,
+original-repeat,supine,supine,224,217,152 176 223 297 404 439 677
+velocity-only,left-side,left-side,97,97,
+velocity-only,left-side,supine,127,127,
+velocity-only,prone,prone,112,112,
+velocity-only,right-side,right-side,152,147,155 419 428 805 863
+velocity-only,right-side,supine,184,184,
+velocity-only,supine,supine,224,217,145 176 218 223 283 404 677
+release-command,left-side,left-side,97,97,
+release-command,left-side,supine,127,127,
+release-command,prone,prone,112,112,
+release-command,right-side,right-side,152,149,419 428 562
+release-command,right-side,supine,184,183,747
+release-command,supine,supine,224,218,145 176 218 223 283 677

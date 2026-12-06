@@ -1,0 +1,9 @@
+basis,pose,original-first,original-repeat,velocity-only,release-command
+requested,supine,217/224,217/224,217/224,218/224
+requested,prone,112/112,112/112,112/112,112/112
+requested,left-side,224/224,224/224,224/224,224/224
+requested,right-side,333/336,333/336,331/336,332/336
+actual,supine,528/535,528/535,528/535,528/535
+actual,prone,112/112,112/112,112/112,112/112
+actual,left-side,97/97,97/97,97/97,97/97
+actual,right-side,149/152,149/152,147/152,149/152

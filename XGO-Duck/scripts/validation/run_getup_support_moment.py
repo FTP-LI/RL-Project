@@ -8,13 +8,16 @@ import run_getup_left_share as common
 import getup_floor_wrench_trace as wrench
 from analyze_getup_release_turn import read,sha,ROOT
 OUT=ROOT/'records/reports/getup-support-moment'
-def main(mode,action,*,family="getup_support_moment",out=OUT,candidate="moment-candidate",probe_end=114,wrench_window=(100,113)):
+def main(mode,action,*,family="getup_support_moment",out=OUT,candidate="moment-candidate",probe_end=114,wrench_window=(100,113),intermediate=None):
     report=out
     probe=mode=='probe'
     key=family+('_probe' if probe else '')
     stage=key.replace('_','-');plan=ROOT/'configs/experiments'/(key+'.json')
     roles=('original-first','original-repeat') if probe else ('original-first','original-repeat',candidate)
-    labels=dict(zip(('shared',*roles),('共同释放','原控制一','原控制二','单项候选')))
+    if intermediate is not None:
+        assert not probe
+        roles=(*roles[:2],intermediate,candidate)
+    labels=dict(zip(('shared',*roles),('共同释放','原控制一','原控制二',*(['仅仰卧干预'] if intermediate else []),'单项候选')))
     end=probe_end if probe else 600
     assert 100<=wrench_window[0]<wrench_window[1]<=min(160,end)
     if action=='freeze':

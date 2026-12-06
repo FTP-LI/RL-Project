@@ -50,9 +50,17 @@ def freeze():
 
 from run_getup_early_rotation import capture_before_release, restore_before_release
 
-def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None,observation_selector=None):
+def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None,observation_selector=None,middle_role=None,new_right_actor=None):
     slot=actors[p['common_getup_slot']]
-    actor=parent.route.routes({'reference-a':slot,'reference-b':slot,'candidate':actors['getup-right-side']},actors['getup-fallback'],lambda:env.common_step_counter,p)['candidate']
+    right=actors['getup-right-side']
+    if new_right_actor is not None:
+        original_right=right
+        class SelectedRight(torch.nn.Module):
+            def forward(self,obs):
+                policy=new_right_actor if role==ROLES[-1] else original_right
+                return policy(obs)
+        right=SelectedRight()
+    actor=parent.route.routes({'reference-a':slot,'reference-b':slot,'candidate':right},actors['getup-fallback'],lambda:env.common_step_counter,p)['candidate']
     names=p['walking']['joint_names']
     cols=list(range(len(names))) if retry_policy is not None else [names.index(p['left_hip']['joint'])]
     if swing_offset is not None:cols=[names.index(name) for name in p['left_hip']['swing_joints']]
@@ -65,7 +73,7 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
     motors=actuator._global_ctrl_ids[[list(actuator._target_names).index(n) for n in ['right_hip_pitch','right_knee']]]
     meter=base.SolvedFloorLoad(env,single_foot_minimum=.1,both_feet_minimum=.65)
     native={r:[] for r in ('shared',*SAMPLES)}
-    rows=[]
+    rows=[];middle_rows=[]
     supine=torch.zeros(n,device=env.device,dtype=torch.bool)
     role='shared'
     order=iter(SAMPLES)
@@ -78,7 +86,7 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
     class Controller(rec.Composition):
         def action(self,k,sensed,previous):
             action=super().action(k,sensed,previous)
-            if retry_policy is None or role!=ROLES[-1] or k not in p['left_hip']['commands']:
+            if retry_policy is None or role not in (ROLES[-1],middle_role) or k not in p['left_hip']['commands']:
                 return action
             gate=supine if candidate_gate is None else supine & candidate_gate(env,k,meter)
             if raw_selector is not None:gate=gate & raw_selector(action.raw)
@@ -89,13 +97,14 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
                 actual=retry_policy(action.actor_input[ids])
                 action.raw[ids]=actual
                 self.commands.history[GETUP,ids]=actual
-                rows.append((k,ids.cpu().tolist(),(actual-before).cpu().tolist()))
+                journal=middle_rows if role==middle_role else rows
+                journal.append((k,ids.cpu().tolist(),(actual-before).cpu().tolist()))
             return action
 
         def apply(self,term,previous,k,action):
             super().apply(term,previous,k,action)
             cfg=p['left_hip']
-            if role!=ROLES[-1]: return
+            if role not in (ROLES[-1],middle_role): return
             if k==100:
                 gravity=rec.projected_gravity(rec.cpu(env.scene['robot'].data.root_link_quat_w))
                 poses=np.asarray(rec.classify_release(gravity,p['environment']['criteria']['release_alignment_min']))
@@ -181,6 +190,9 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
         receipt['native_sha256']=sha(path)
     write(folder/'hip-knee-targets.json',dict(joints=names if retry_policy is not None else [names[c] for c in cols],rows=rows))
     ledger['dose_sha256']=sha(folder/'hip-knee-targets.json')
+    if middle_role is not None:
+        write(folder/'middle-dose.json',dict(joints=names,rows=middle_rows))
+        ledger['middle_dose_sha256']=sha(folder/'middle-dose.json')
 
 def score():
     import run_getup_support_interruption as previous
