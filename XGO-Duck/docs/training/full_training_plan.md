@@ -22,7 +22,7 @@
 
 </details>
 
-两遍滚翻起步补录已完成。103与874均在21ms出现左膝目标差，25ms出现力矩差，59–60ms出现实测角差。下一项检验只改变滚翻第2拍的左膝目标。[1ms物理记录](../../records/reports/roll-entry-response/README.md)
+两遍滚翻起步补录已完成。103与874均在21ms出现左膝目标差，25ms出现力矩差，59–60ms出现实测角差。随后从同一滚翻快照执行了两遍原控制和一次左膝单拍对照。原控制两遍分别落地865和869例，候选866例，右转组准入119/128。保留原权重，沿38个同场景、不同落地结果的配对追踪接触时序。[左膝三路物理复验](../../records/reports/roll-entry-knee-pulse/README.md)[1ms物理记录](../../records/reports/roll-entry-response/README.md)
 
 ## 阶段与剩余验收
 

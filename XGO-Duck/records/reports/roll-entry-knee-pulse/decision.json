@@ -1,0 +1,182 @@
+{
+  "protocol_sha256": "12faa2287f0da962b548839c4dcef6de4f109fb19d779637da6756eff3fb6f88",
+  "collection_sha256": "ef8b77f722d00a2ada1f93be4853fcf24bc03adb6e5d4555d56d2e5742adb9cd",
+  "roles": {
+    "selected-first": {
+      "rolls": 886,
+      "landed": 865,
+      "admission": {
+        "stand": 123,
+        "forward": 124,
+        "backward": 123,
+        "turn-left": 121,
+        "turn-right": 123,
+        "strafe-left": 124,
+        "strafe-right": 127
+      },
+      "pulse_applied": 0
+    },
+    "selected-repeat": {
+      "rolls": 886,
+      "landed": 869,
+      "admission": {
+        "stand": 123,
+        "forward": 123,
+        "backward": 125,
+        "turn-left": 125,
+        "turn-right": 124,
+        "strafe-left": 125,
+        "strafe-right": 124
+      },
+      "pulse_applied": 0
+    },
+    "left-knee-pulse": {
+      "rolls": 886,
+      "landed": 866,
+      "admission": {
+        "stand": 126,
+        "forward": 125,
+        "backward": 126,
+        "turn-left": 123,
+        "turn-right": 119,
+        "strafe-left": 123,
+        "strafe-right": 124
+      },
+      "pulse_applied": 886
+    }
+  },
+  "both_controls_missed_after_entry": [],
+  "reference_disagreement": [
+    12,
+    23,
+    26,
+    127,
+    163,
+    167,
+    171,
+    207,
+    222,
+    250,
+    254,
+    326,
+    333,
+    338,
+    339,
+    354,
+    437,
+    481,
+    513,
+    536,
+    560,
+    569,
+    585,
+    607,
+    620,
+    642,
+    676,
+    678,
+    680,
+    743,
+    756,
+    759,
+    768,
+    808,
+    815,
+    821,
+    854,
+    869
+  ],
+  "new_landings_vs_both": [],
+  "lost_landings_vs_both": [
+    125,
+    228,
+    239,
+    269,
+    342,
+    359,
+    590,
+    591,
+    598,
+    624,
+    650,
+    652,
+    658,
+    758,
+    763,
+    814,
+    826,
+    889,
+    893
+  ],
+  "focused": [
+    {
+      "role": "selected-first",
+      "world": 103,
+      "target_delta_rad": 0.0,
+      "roll_entered": 1,
+      "peak_supported_deg": 337.80331872871227,
+      "landed": 1,
+      "admitted": 1,
+      "roll_outcome": "passed"
+    },
+    {
+      "role": "selected-first",
+      "world": 874,
+      "target_delta_rad": 0.0,
+      "roll_entered": 1,
+      "peak_supported_deg": 364.6007785655245,
+      "landed": 1,
+      "admitted": 1,
+      "roll_outcome": "passed"
+    },
+    {
+      "role": "selected-repeat",
+      "world": 103,
+      "target_delta_rad": 0.0,
+      "roll_entered": 1,
+      "peak_supported_deg": 335.7890410539024,
+      "landed": 1,
+      "admitted": 1,
+      "roll_outcome": "passed"
+    },
+    {
+      "role": "selected-repeat",
+      "world": 874,
+      "target_delta_rad": 0.0,
+      "roll_entered": 1,
+      "peak_supported_deg": 350.6217342566515,
+      "landed": 1,
+      "admitted": 1,
+      "roll_outcome": "passed"
+    },
+    {
+      "role": "left-knee-pulse",
+      "world": 103,
+      "target_delta_rad": -0.04800000786781311,
+      "roll_entered": 1,
+      "peak_supported_deg": 351.6882405681958,
+      "landed": 1,
+      "admitted": 1,
+      "roll_outcome": "passed"
+    },
+    {
+      "role": "left-knee-pulse",
+      "world": 874,
+      "target_delta_rad": -0.04800000786781311,
+      "roll_entered": 1,
+      "peak_supported_deg": 358.2122764147201,
+      "landed": 1,
+      "admitted": 1,
+      "roll_outcome": "passed"
+    }
+  ],
+  "reserved_seed_used": false,
+  "learning_updates": 0,
+  "admission_checks": {
+    "scene103_recovered_against_both": false,
+    "scene874_kept": true,
+    "at_least_best_reference_landing": false,
+    "all_command_entry_counts_at_least_122": false
+  },
+  "original_route_still_reachable": false
+}
