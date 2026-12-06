@@ -15,7 +15,7 @@ from check_second_switch import PARENT,PARENT_PLAN
 from replay_first_walk_comparison import sha,ROOT
 
 
-def geometry(t,info,offset=None,band_mm=.5):
+def sole_model(band_mm=.5):
     xml=Path(sys.prefix).parent/"src/mjlab_microduck/robot/xgoduck/robot_walk.xml"
     m=mujoco.MjModel.from_xml_path(str(xml))
     d=mujoco.MjData(m)
@@ -44,6 +44,11 @@ def geometry(t,info,offset=None,band_mm=.5):
     cross=xy[:,0]*nxt[:,1]-nxt[:,0]*xy[:,1]
     center=(cross[:,None]*(xy+nxt)).sum(axis=0)/(3*cross.sum())
     ref=np.r_[center,-(center@normal[:2]+normal[3])/normal[2]]@neutral
+    return m,d,geom,vertices,ref,body,center,neutral,forward,outer,bottom
+
+
+def geometry(t,info,offset=None,band_mm=.5):
+    m,d,geom,vertices,ref,body,center,neutral,forward,outer,bottom=sole_model(band_mm)
     ad=[m.jnt_qposadr[m.joint(n).id] for n in info["model_metadata"]["joint_names"].split(",")]
     ankle=info["model_metadata"]["joint_names"].split(",").index("left_ankle")
     left,right=[m.site(side+"_foot").id for side in ("left","right")]
