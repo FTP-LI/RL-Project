@@ -1,0 +1,5 @@
+role,group,total,parent_first,parent_repeat,entered,common_gained,common_lost
+control,supine_policy,535,527,526,527,,316
+control,all_other_policies,361,358,358,358,,
+candidate,supine_policy,535,527,526,525,,672 779
+candidate,all_other_policies,361,358,358,360,114 419,

@@ -1,0 +1,7 @@
+model,parent_observations,n,leg_target_rms_rad
+parent,eligible,47,0.13075388627139428
+parent,other_routed,488,0.06266466167628393
+control,eligible,47,0.13062567911131215
+control,other_routed,488,0.062456716756632995
+candidate,eligible,47,0.11170922232844357
+candidate,other_routed,488,0.06189721051888465

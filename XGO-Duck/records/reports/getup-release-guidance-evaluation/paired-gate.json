@@ -1,0 +1,18 @@
+{
+  "arms": {
+    "control": {
+      "recovered": [],
+      "maintained": false,
+      "entered": 885,
+      "full_route_ready": false
+    },
+    "candidate": {
+      "recovered": [],
+      "maintained": false,
+      "entered": 885,
+      "full_route_ready": false
+    }
+  },
+  "seed": 1257,
+  "reserved_seed": 2247
+}
