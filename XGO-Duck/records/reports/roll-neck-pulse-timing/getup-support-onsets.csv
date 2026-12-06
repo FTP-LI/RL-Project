@@ -1,0 +1,11 @@
+world,successful_role,signal,threshold,first_of_three_ms,success,repeat
+223,distributed-repeat,head,1,1040,0,1
+223,distributed-repeat,feet,1,960,1,2
+223,distributed-repeat,tilt_deg,3,800,21.439264029918668,24.496097293600382
+223,distributed-repeat,height_mm,3,980,139.75092,136.5221
+223,distributed-repeat,angular_speed,0.3,740,2.5819552,2.2507029
+428,distributed-reference,head,1,540,0,1
+428,distributed-reference,feet,1,900,0,2
+428,distributed-reference,tilt_deg,3,280,51.34543039164939,48.172786439898225
+428,distributed-reference,height_mm,3,480,139.9496,136.60927
+428,distributed-reference,angular_speed,0.3,360,4.206215,2.1064417

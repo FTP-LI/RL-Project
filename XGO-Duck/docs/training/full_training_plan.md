@@ -26,6 +26,8 @@
 
 [滚翻中段颈部俯仰对照](../../records/reports/roll-midpoint-neck-contact/README.md)已完成。两遍原控制落地865和864例，候选873例，七指令最低准入123/128。完整路线两遍均在22.5秒结束，左平移准入均为120/128。正在对照提前40ms的同幅同持续时间脉冲。[完整路线与场景777](../../records/reports/neck-contact-full-route/README.md)
 
+[滚翻颈部动作提前40ms](../../records/reports/roll-neck-pulse-timing/README.md)完成三路短程对照。两遍参照和候选分别有860、864、851例完成滚翻落地（各896例）。候选停在短程门槛，继续复查起身与滚翻阶段的失分。
+
 ## 阶段与剩余验收
 
 | 阶段 | 已有证据 | 完成条件与后续工作 |

@@ -1,0 +1,16 @@
+{
+  "world": 777,
+  "frames": 192,
+  "fps": 15,
+  "simulated_interval_ms": [
+    0,
+    10500
+  ],
+  "sha256": "ad63b2fafad07af984cef358b475ac2965d301179096a7c78a8e2fe414674766",
+  "columns": [
+    "selected-first",
+    "selected-repeat",
+    "neck-40ms-earlier"
+  ],
+  "angle_is_measured": true
+}

@@ -1,0 +1,111 @@
+{
+  "roles": {
+    "selected-first": {
+      "sent_controls": [
+        627,
+        628,
+        629,
+        630,
+        631
+      ],
+      "touched": 883,
+      "rolls": 883,
+      "landed": 860,
+      "admission": {
+        "stand": 121,
+        "forward": 125,
+        "backward": 125,
+        "turn-left": 124,
+        "turn-right": 118,
+        "strafe-left": 121,
+        "strafe-right": 126
+      },
+      "worst_head_penetration_480_700ms_mm": 0.6061462163925171
+    },
+    "selected-repeat": {
+      "sent_controls": [
+        627,
+        628,
+        629,
+        630,
+        631
+      ],
+      "touched": 883,
+      "rolls": 883,
+      "landed": 864,
+      "admission": {
+        "stand": 122,
+        "forward": 125,
+        "backward": 126,
+        "turn-left": 122,
+        "turn-right": 122,
+        "strafe-left": 123,
+        "strafe-right": 124
+      },
+      "worst_head_penetration_480_700ms_mm": 0.6330158710479736
+    },
+    "neck-40ms-earlier": {
+      "sent_controls": [
+        625,
+        626,
+        627,
+        628,
+        629
+      ],
+      "touched": 883,
+      "rolls": 883,
+      "landed": 851,
+      "admission": {
+        "stand": 119,
+        "forward": 121,
+        "backward": 120,
+        "turn-left": 123,
+        "turn-right": 123,
+        "strafe-left": 122,
+        "strafe-right": 123
+      },
+      "worst_head_penetration_480_700ms_mm": 0.654883623123169
+    }
+  },
+  "collection_sha256": "296dcdb26c64a8beaaa104110c0429885070eb03eeb7035c8a2866ca3cd258cd",
+  "protocol_sha256": "4a2b11d72702ddc437915b19114fc5ce69057347d947d21a8a613ee45ac9904d",
+  "original_route_still_reachable": false,
+  "new_landings_vs_both": [
+    474,
+    591,
+    880
+  ],
+  "lost_landings_vs_both": [
+    32,
+    61,
+    72,
+    76,
+    79,
+    86,
+    114,
+    248,
+    333,
+    400,
+    461,
+    500,
+    502,
+    509,
+    572,
+    596,
+    600,
+    620,
+    691,
+    695,
+    734,
+    743,
+    751,
+    789,
+    804,
+    847,
+    857,
+    895
+  ],
+  "development_seed": 1257,
+  "reserved_seed_used": false,
+  "learning_updates": 0
+}
