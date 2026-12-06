@@ -1,4 +1,5 @@
 """Independently replay every switched action, verify motor mapping, and score the full trial."""
+import argparse
 import hashlib
 import json
 import numpy as np
@@ -13,7 +14,10 @@ def checked(path, digest):
 
 
 def main():
-    node=json.loads((ROOT/'project.json').read_bytes())['goal_execution']['getup_official_retry']
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--right-side',action='store_true')
+    side=parser.parse_args().right_side
+    family='getup_side_retry' if side else 'getup_official_retry'
+    node=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][family]
     path=checked(ROOT/node['collection'],node['collection_sha256']);folder=path.parent
     out=(ROOT/node['result']).parent
     score=json.loads(checked(ROOT/node['result'],node['result_sha256']).read_bytes())
@@ -45,6 +49,21 @@ def main():
         assert meta['joint_names'].split(',')==dose['joints'] and float(meta['action_scale'])==1.
         return lambda row:session.run(None,{session.get_inputs()[0].name:row[None]})[0].ravel()
     parent=actor(ROOT/current['model'],current['model_sha256'])
+    if side:
+        g=x[0,:,3:6].astype(float)
+        g/=np.maximum(1e-12,np.linalg.norm(g,axis=1,keepdims=True))
+        align=plan['dual_route']['alignment']
+        right=(np.abs(g).argmax(1)==1)&(g[:,1]<=-align)
+        supine=(-g[:,0]>=align)
+        def model(slot):
+            m=plan['models'][slot]
+            return actor(ROOT/m['model'],m['model_sha256'])
+        right_policy=model('getup-right-side');fallback=model('getup-fallback')
+    def parent_for(w,row):
+        if side:
+            if right[w]:return right_policy(row)
+            if not supine[w]:return fallback(row)
+        return parent(row)
     official=actor(ROOT/cfg['policy'],cfg['sha256'])
     observed=np.zeros(mode.shape,dtype=bool);errors=[];response=[]
     example=[]
@@ -53,26 +72,32 @@ def main():
         assert len(set(ids))==len(ids) and not observed[i,ids].any()
         observed[i,ids]=True
         for w,diff in zip(ids,delta):
-            ref=official(x[i,w]);orig=parent(x[i,w])
+            ref=official(x[i,w]);orig=parent_for(w,x[i,w])
             discrepancies=[max(abs(actions[i,w]-ref)),max(abs(diff-(ref-orig))),
-                max(abs(target[i,w]-(ref+home))),max(abs(x[i+1,w,34:48]-ref))]
+                max(abs(target[i,w]-(ref+home))),max(abs(x[i+1,w,34:48]-ref)) if mode[i+1,w]==0 else 0.]
             assert max(discrepancies)<2e-5,(k,w,discrepancies)
             errors.append(discrepancies)
-            if w==404 and not example:
+            if w==(428 if side else 404) and not example:
                 example=[dict(control=k,scene=w,joint=name,parent_raw=orig[j],official_raw=ref[j],sent_raw=actions[i,w,j],
                     home_rad=home[j],sent_target_rad=target[i,w,j],history_next=x[i+1,w,34+j]) for j,name in enumerate(dose['joints'])]
     if example:save(out,'example.csv',example)
     expected=np.zeros_like(observed)
-    for event in measure(angles[role],ends[role]):
-        w=event['scene']
-        if poses[w]!='supine':continue
-        elapsed=20*np.arange(len(expected))-event['onset_ms']
-        expected[:,w]=(elapsed>=600)&(elapsed<1600)&(mode[:,w]==0)
-        if event['regain_ms'] is not None:expected[:,w]&=elapsed<event['regain_ms']
+    if side:
+        i=cfg['command']-100
+        trigger=(poses=='right-side')&(angles[role][i-1]>=cfg['min_tilt_deg'])&(mode[i]==0)
+        limit=i+cfg['duration_controls']
+        expected[i:limit]=trigger[None,:]&(mode[i:limit]==0)
+    else:
+        for event in measure(angles[role],ends[role]):
+            w=event['scene']
+            if poses[w]!='supine':continue
+            elapsed=20*np.arange(len(expected))-event['onset_ms']
+            expected[:,w]=(elapsed>=600)&(elapsed<1600)&(mode[:,w]==0)
+            if event['regain_ms'] is not None:expected[:,w]&=elapsed<event['regain_ms']
     np.testing.assert_array_equal(observed,expected)
     for w in np.flatnonzero(observed.any(0)):
         ix=np.flatnonzero(observed[:,w]);last=ix[-1]+1
-        if mode[last,w]==0:np.testing.assert_allclose(actions[last,w],parent(x[last,w]),atol=2e-5)
+        if mode[last,w]==0:np.testing.assert_allclose(actions[last,w],parent_for(w,x[last,w]),atol=2e-5)
         response.append(dict(scene=w,start_ms=ix[0]*20,switched_controls=len(ix),end_ms=(ix[-1]+1)*20,
             tilt_before=angles[role][ix[0]-1,w],tilt_end=angles[role][ix[-1],w],
             minimum_during=angles[role][ix,w].min()))
@@ -99,7 +124,7 @@ def main():
     eligible=len(recovered)>=2 and held and score['roles'][role]['poses']['functional_coverage_gate']
     assert [recovered,held,eligible]==[score['recovered'],score['maintained'],score['eligible']]
     result=dict(entered=[int(ends[r].sum()) for r in roles],exposed=len(response),
-        fixed_exposed=sorted(set(FIXED)&set(np.flatnonzero(observed.any(0)))),switched_controls=int(observed.sum()),
+        fixed_exposed=sorted(set(FIXED)&set(map(int,np.flatnonzero(observed.any(0))))),switched_controls=int(observed.sum()),
         max_errors_raw_difference_target_history=np.max(errors,axis=0).tolist(),gained=gained.tolist(),lost=lost.tolist(),
         recovered=recovered,maintained=held,eligible=eligible,learning_updates=raw['learning_updates'],
         official_sha256=cfg['sha256'],fork_sha256=raw['fork_sha256'],collection_sha256=node['collection_sha256'])

@@ -1,0 +1,31 @@
+{
+  "entered": [
+    885,
+    883,
+    885
+  ],
+  "exposed": 2,
+  "fixed_exposed": [
+    428
+  ],
+  "switched_controls": 100,
+  "max_errors_raw_difference_target_history": [
+    0.0,
+    1.430511474609375e-06,
+    3.6716461204733264e-08,
+    0.0
+  ],
+  "gained": [
+    218
+  ],
+  "lost": [
+    283
+  ],
+  "recovered": [],
+  "maintained": false,
+  "eligible": false,
+  "learning_updates": 0,
+  "official_sha256": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3",
+  "fork_sha256": "65fbfd304cf5a319e45bd457921561e3b3a49cee99294fd34f1955590544bafc",
+  "collection_sha256": "ee3e8eae389bcfaf3b119b13e8b2968b82b4673be5d6171abc10e3ae1bc0c991"
+}

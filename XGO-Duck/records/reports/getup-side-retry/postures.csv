@@ -1,0 +1,9 @@
+basis,pose,original-first,original-repeat,official-retry
+requested,prone,112/112,112/112,112/112
+requested,supine,215/224,216/224,215/224
+requested,left-side,224/224,223/224,224/224
+requested,right-side,334/336,332/336,334/336
+actual,prone,112/112,112/112,112/112
+actual,supine,522/532,523/532,523/532
+actual,left-side,98/98,98/98,98/98
+actual,right-side,153/154,150/154,152/154

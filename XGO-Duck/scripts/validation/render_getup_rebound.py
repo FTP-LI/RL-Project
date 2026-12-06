@@ -11,8 +11,10 @@ from render_getup_recovery_stages import ROOT, render_movie, plt, sha
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--official-retry',action='store_true')
-    retry=parser.parse_args().official_retry
+    parser.add_argument('--right-side',action='store_true')
+    args=parser.parse_args();retry=args.official_retry or args.right_side
     key='getup_official_retry' if retry else 'getup_rebound'
+    if args.right_side:key='getup_side_retry'
     candidate='official-retry' if retry else 'late-neck'
     output=ROOT/'records/reports'/key.replace('_','-')
     n=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][key]
@@ -22,6 +24,10 @@ def main():
     scores=json.loads((output/'verification.json').read_bytes())
     first=next(iter(scores['recovered']),404)
     other=297 if first!=297 else 677
+    if args.right_side:
+        with (output/'switches.csv').open() as f: exposed=[int(row['scene']) for row in csv.DictReader(f)]
+        first=428 if 428 in exposed else exposed[0]
+        other=next((w for w in exposed if w!=first),562 if first!=562 else 836)
     scenes=[first,first,other,other]
     roles=['original-first',candidate]*2
     poses=[];series=[]

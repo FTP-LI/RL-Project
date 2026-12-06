@@ -1,0 +1,4 @@
+seed,actual_right,eligible,eligible_entered,eligible_failed,missed_failure,source,collection_sha256
+1260,162,3,0,3,0,duck-roll-entry-bank-friction080-s1260-20261123T000421,eb591835e0157ce3bafd93f387c2258726d793d71c33aae0c00be72396fa7a4c
+1262,136,4,0,4,0,duck-roll-entry-early-load-friction080-s1262-20261127T160949,86e4eb05f5cdf04d1c0f4a5182256b62dca953bd7e2f0d119561ee26147b3c25
+1263,151,6,0,6,0,duck-roll-entry-early-load-friction080-s1263-20261127T161253,10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3
