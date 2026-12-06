@@ -1,0 +1,21 @@
+{
+  "entry_response_sha256": "70cec5f2f180fe275582fd184fea18b67e90599b921d5055ccb92755605d99bf",
+  "qpos_joint_addresses": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "controls": 1140,
+  "solver_launches": 6900
+}
