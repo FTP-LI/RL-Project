@@ -1,0 +1,295 @@
+{
+  "source_commit": "4bcadd8b488264c8eaa144027fdd9c0b919b3757",
+  "bootstrap_exit_code": 0,
+  "runs": {
+    "baseline": {
+      "run_name": "baseline_smoke_20261206T222209",
+      "training_wall_seconds": 53,
+      "training_budget": {
+        "num_envs": 256,
+        "max_iterations": 5,
+        "seed": 42
+      },
+      "training_source_sha256": "c7295505c6876f7b46a0595912189b7dd8a5e30adf149d8e44172717061b035e",
+      "checkpoint_sha256": "4bb3b64642de02aa2ebdc2d805ce43992e46d849c84ffb5ed51c33e60a91c08c",
+      "onnx_sha256": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+      "export": {
+        "status": "passed",
+        "steps_completed": 1000,
+        "mismatch_frames": 0,
+        "max_absolute_action_difference": 1.9371509552001953e-07,
+        "simulation_resets_including_timeouts": 5
+      },
+      "evaluation_id": "custom_onnx_preflight_20261206T222638_s1001",
+      "seed": 1001,
+      "num_envs": 2,
+      "episode_seconds": 2,
+      "conditions": [
+        {
+          "condition": "stop",
+          "command": [
+            0,
+            0,
+            0
+          ],
+          "full_episode_survival": 1.0,
+          "fall_count_excluding_timeouts": 0,
+          "linear_xy_mae_m_s": 0.002826602866653047,
+          "yaw_mae_rad_s": 0.028075021880727035
+        },
+        {
+          "condition": "forward",
+          "command": [
+            0.15,
+            0,
+            0
+          ],
+          "full_episode_survival": 1.0,
+          "fall_count_excluding_timeouts": 0,
+          "linear_xy_mae_m_s": 0.14686589121818544,
+          "yaw_mae_rad_s": 0.01646732368561061
+        },
+        {
+          "condition": "backward",
+          "command": [
+            -0.1,
+            0,
+            0
+          ],
+          "full_episode_survival": 1.0,
+          "fall_count_excluding_timeouts": 0,
+          "linear_xy_mae_m_s": 0.10076661769300699,
+          "yaw_mae_rad_s": 0.037317946684343045
+        },
+        {
+          "condition": "turn_left",
+          "command": [
+            0,
+            0,
+            0.4
+          ],
+          "full_episode_survival": 1.0,
+          "fall_count_excluding_timeouts": 0,
+          "linear_xy_mae_m_s": 0.0031672291767790737,
+          "yaw_mae_rad_s": 0.37357081487774846
+        },
+        {
+          "condition": "turn_right",
+          "command": [
+            0,
+            0,
+            -0.4
+          ],
+          "full_episode_survival": 1.0,
+          "fall_count_excluding_timeouts": 0,
+          "linear_xy_mae_m_s": 0.004463188714307762,
+          "yaw_mae_rad_s": 0.42679321870207787
+        }
+      ],
+      "trace_video_verification": {
+        "checked_at": "2026-12-06T14:28:28.938233+00:00",
+        "status": "passed",
+        "report_sha256": "8785033aa148e65bb8c5add7c3bff9eb89498e936909950cf206bcdf2e13a790",
+        "scope": "Independent saved-trace metric recomputation and full video decode; no hardware claims",
+        "run_id": "custom_onnx_preflight_20261206T222638_s1001",
+        "checks": [
+          {
+            "condition": "stop",
+            "episodes": 2,
+            "trace_sha256": "278dc3a02d3f645023dc90100ed3b79475083e0e6bf14bd0e1fe638e7ea7b8bd",
+            "video_sha256": "edd61c6da30cbe8966400376730c33ee7863a047e17a83116cedd3a6f3dd14ff",
+            "decoded_frames": 51,
+            "duration_seconds": 2.04,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "forward",
+            "episodes": 2,
+            "trace_sha256": "c9de10d241a9ab54de8491ed86fe60f85efd8a25cc2aac1363ab6f59336e9732",
+            "video_sha256": "a336857be629170e3d9de11e75aef619a84e6ffcff54223c8364aadc2caaaf1f",
+            "decoded_frames": 51,
+            "duration_seconds": 2.04,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "backward",
+            "episodes": 2,
+            "trace_sha256": "4a1c68ab7e4e9bb00915064b3c853e6cdc05a60ac43b2e38d9c0c19121468033",
+            "video_sha256": "43f69ad9ff63bc28344ea01edd59e78af3b3f697bf2175b9aa234950f03f13bb",
+            "decoded_frames": 51,
+            "duration_seconds": 2.04,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "turn_left",
+            "episodes": 2,
+            "trace_sha256": "b0bdb0731a74902e678a21c8230520003f9651e0ab45a75ac3f1021951e69f7a",
+            "video_sha256": "3c760b1dd963fa10715c33627dca5f2e7f96d73968a3adce13da74ba0d7fde1f",
+            "decoded_frames": 51,
+            "duration_seconds": 2.04,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "turn_right",
+            "episodes": 2,
+            "trace_sha256": "2655a3490ef5df91c3213336a4f1924b013b438ccc115ee9cce9e9f1a1fc0a32",
+            "video_sha256": "6481cc4089f0161a2779b8a3fedfa6ef4ebb8c2b8650edc1af39677752d17e89",
+            "decoded_frames": 51,
+            "duration_seconds": 2.04,
+            "observations_saved": true,
+            "drift_recomputed": true
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "run_name": "candidate_smoke_20261206T222430",
+      "training_wall_seconds": 33,
+      "training_budget": {
+        "num_envs": 256,
+        "max_iterations": 5,
+        "seed": 42
+      },
+      "training_source_sha256": "cbc5112795e5612e546638998ecff2b65c53c97315afa94103f77da6fd8720fd",
+      "checkpoint_sha256": "d2dccb29b97a3c405644e2498e36ac3ff930cb8b2f5840e4e2e91cf539dd6600",
+      "onnx_sha256": "c84b5c1f9af30742a32be197c67f34660d9be1423009c348f8fdd0feb25beba2",
+      "export": {
+        "status": "passed",
+        "steps_completed": 1000,
+        "mismatch_frames": 0,
+        "max_absolute_action_difference": 1.7881393432617188e-07,
+        "simulation_resets_including_timeouts": 15
+      },
+      "evaluation_id": "custom_onnx_preflight_20261206T222747_s1001",
+      "seed": 1001,
+      "num_envs": 2,
+      "episode_seconds": 2,
+      "conditions": [
+        {
+          "condition": "stop",
+          "command": [
+            0,
+            0,
+            0
+          ],
+          "full_episode_survival": 0.0,
+          "fall_count_excluding_timeouts": 2,
+          "linear_xy_mae_m_s": 0.22382847263550312,
+          "yaw_mae_rad_s": 0.2501874648298937
+        },
+        {
+          "condition": "forward",
+          "command": [
+            0.15,
+            0,
+            0
+          ],
+          "full_episode_survival": 0.0,
+          "fall_count_excluding_timeouts": 2,
+          "linear_xy_mae_m_s": 0.3421659492120859,
+          "yaw_mae_rad_s": 0.1997993911454867
+        },
+        {
+          "condition": "backward",
+          "command": [
+            -0.1,
+            0,
+            0
+          ],
+          "full_episode_survival": 0.0,
+          "fall_count_excluding_timeouts": 2,
+          "linear_xy_mae_m_s": 0.18344039228307366,
+          "yaw_mae_rad_s": 0.27163811600908183
+        },
+        {
+          "condition": "turn_left",
+          "command": [
+            0,
+            0,
+            0.4
+          ],
+          "full_episode_survival": 0.0,
+          "fall_count_excluding_timeouts": 2,
+          "linear_xy_mae_m_s": 0.19669190634440326,
+          "yaw_mae_rad_s": 0.34893393951392027
+        },
+        {
+          "condition": "turn_right",
+          "command": [
+            0,
+            0,
+            -0.4
+          ],
+          "full_episode_survival": 0.0,
+          "fall_count_excluding_timeouts": 2,
+          "linear_xy_mae_m_s": 0.23874588514560277,
+          "yaw_mae_rad_s": 0.6821893265646093
+        }
+      ],
+      "trace_video_verification": {
+        "checked_at": "2026-12-06T14:28:30.284250+00:00",
+        "status": "passed",
+        "report_sha256": "8b0f1aa5c7a94f6f5ad23326d216c576fffcc8cf19e3824e1a81c92b9d1e3d89",
+        "scope": "Independent saved-trace metric recomputation and full video decode; no hardware claims",
+        "run_id": "custom_onnx_preflight_20261206T222747_s1001",
+        "checks": [
+          {
+            "condition": "stop",
+            "episodes": 2,
+            "trace_sha256": "4b4761d99ea60399868ac639956e041fe0e212d767abb42a73f4c09c8975d717",
+            "video_sha256": "df12a342d0f87f0aa29eb20c4bf4064c535ee31d71e988d55bbf245afae04a9e",
+            "decoded_frames": 26,
+            "duration_seconds": 1.04,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "forward",
+            "episodes": 2,
+            "trace_sha256": "b77d9b302499bced636ef87270793c862d80101448b64583c7dea7b1855cbbe0",
+            "video_sha256": "e9e7df5969dabc0039dcb8db4b72e603ed093e1e89b0102f9454615b8a95b36c",
+            "decoded_frames": 32,
+            "duration_seconds": 1.28,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "backward",
+            "episodes": 2,
+            "trace_sha256": "1c403176b5b2bca1a548a4cb57171759a5b98a81272b99c0a057a32994a19608",
+            "video_sha256": "4045606eaf13132efffec51d7593295a480f1334c1c2b51596d8ed28de1eca82",
+            "decoded_frames": 23,
+            "duration_seconds": 0.92,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "turn_left",
+            "episodes": 2,
+            "trace_sha256": "0f90f7e3b231157f040e45a34fc86dfff0de10fc832da11336cedcfde080598b",
+            "video_sha256": "1ba92bc0c16c05fa6a10c2638446c035e4f584d1812a8f29db02c66aaefb38f3",
+            "decoded_frames": 28,
+            "duration_seconds": 1.12,
+            "observations_saved": true,
+            "drift_recomputed": true
+          },
+          {
+            "condition": "turn_right",
+            "episodes": 2,
+            "trace_sha256": "8bfb1d6880a247723c9d7ac0018a5aa00c73a39f737cc3ee3348320b7c146563",
+            "video_sha256": "6a1981aee551946620920a8147e9b14c95f6329100470182ebaccc6d15531d79",
+            "decoded_frames": 22,
+            "duration_seconds": 0.88,
+            "observations_saved": true,
+            "drift_recomputed": true
+          }
+        ]
+      }
+    }
+  },
+  "bootstrap_wall_seconds": 380
+}
