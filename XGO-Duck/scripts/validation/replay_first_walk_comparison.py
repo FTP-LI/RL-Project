@@ -21,11 +21,17 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New directory for the paired replay")
+    parser.add_argument("--baseline-forward-020", action="store_true",
+                        help="Compare the archived 0.15 m/s runs with the same baseline at 0.20 m/s")
     args = parser.parse_args()
     output = args.output.resolve()
     runs = json.loads(REFERENCE.read_text())["runs"]
-    models = {"official": ROOT / "official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx"}
-    assert sha(models["official"]) == OFFICIAL_HASH
+    models = {}
+    if args.baseline_forward_020:
+        runs = {"baseline": runs["baseline"]}
+    else:
+        models["official"] = ROOT / "official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx"
+        assert sha(models["official"]) == OFFICIAL_HASH
     for label, run in runs.items():
         model, = (ARCHIVE / "checkpoints").glob("*" + run["run_name"] + "/model_4-walk.onnx")
         assert sha(model) == run["onnx_sha256"]
@@ -33,7 +39,10 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     for seed in (1001, 1002, 1003):
         # Historical baseline and candidate already have the complete seed-1001 clips.
-        for label in (("official",) if seed == 1001 else models):
+        labels = ("official",) if seed == 1001 else models
+        if args.baseline_forward_020:
+            labels = ("baseline",)
+        for label in labels:
             scene = output / f"{seed}-{label}"
             scripts = scene / "scripts/validation"
             scripts.mkdir(parents=True)
@@ -44,6 +53,9 @@ def main():
             evaluation["development_seed"] = seed
             # Keep the stop reset before forward exactly as in the archived evaluations.
             evaluation["commands"] = {key: evaluation["commands"][key] for key in ("stop", "forward")}
+            if args.baseline_forward_020:
+                assert evaluation["commands"]["forward"] == [0.15, 0, 0]
+                evaluation["commands"]["forward"][0] = 0.20
             config = scene / "configs/experiments/formal_velocity_tracking.json"
             config.parent.mkdir(parents=True)
             config.write_text(json.dumps(protocol, indent=2))

@@ -1,0 +1,131 @@
+[
+  {
+    "seed": 1001,
+    "weight_sha256": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+    "stop_repeat_max_abs": {
+      "initial_xy": 0.0,
+      "initial_joint_positions": 0.0,
+      "xy": 2.980232238769531e-07,
+      "velocity": 7.860566256567836e-06,
+      "yaw_rate": 0.0002556989202275872,
+      "observations": 0.0005975663661956787,
+      "actions": 6.631016731262207e-06,
+      "applied_actions": 6.631016731262207e-06,
+      "requested_joint_targets": 6.616115570068359e-06,
+      "joint_positions": 8.67992639541626e-06,
+      "joint_velocities": 0.0005975563544780016,
+      "foot_speed": 1.1355063179507852e-05,
+      "policy_joint_targets": 6.616115570068359e-06,
+      "foot_positions": 3.8743019104003906e-07,
+      "root_quaternion": 2.682209014892578e-06,
+      "self_collision": 0.0,
+      "mean_vx_by_env_delta": [
+        4.819594323635101e-08,
+        0.0
+      ]
+    },
+    "matched_reset_fields": [
+      "initial_xy",
+      "initial_joint_positions",
+      "60 nonintervention observation fields"
+    ],
+    "traces_sha256": [
+      "c9de10d241a9ab54de8491ed86fe60f85efd8a25cc2aac1363ab6f59336e9732",
+      "1d1f15b7b88f25a54dbb602ae8073967dae3b9a5d6fa66bb1535c875b1118b9e"
+    ],
+    "videos_sha256": [
+      "a336857be629170e3d9de11e75aef619a84e6ffcff54223c8364aadc2caaaf1f",
+      "a6847eef7f7c9c0388cfff3cc3238bcde59df1b63de9d1e9325c9501a49f48db"
+    ],
+    "runs": [
+      "custom_onnx_preflight_20261206T222638_s1001",
+      "custom_onnx_preflight_20261206T231833_s1001"
+    ]
+  },
+  {
+    "seed": 1002,
+    "weight_sha256": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+    "stop_repeat_max_abs": {
+      "initial_xy": 0.0,
+      "initial_joint_positions": 0.0,
+      "xy": 4.9591064453125e-05,
+      "velocity": 0.005234017036855221,
+      "yaw_rate": 0.0363503061234951,
+      "observations": 0.07917506992816925,
+      "actions": 0.0012058019638061523,
+      "applied_actions": 0.0012058019638061523,
+      "requested_joint_targets": 0.0012058019638061523,
+      "joint_positions": 0.0006458759307861328,
+      "joint_velocities": 0.07917506992816925,
+      "foot_speed": 0.001600354560650885,
+      "policy_joint_targets": 0.0012058019638061523,
+      "foot_positions": 1.2531876564025879e-05,
+      "root_quaternion": 0.00021765741985291243,
+      "self_collision": 0.0,
+      "mean_vx_by_env_delta": [
+        0.0,
+        -0.00022094161249697208
+      ]
+    },
+    "matched_reset_fields": [
+      "initial_xy",
+      "initial_joint_positions",
+      "60 nonintervention observation fields"
+    ],
+    "traces_sha256": [
+      "f743297ab5e147ea3a2bac2d27ac7b1c6069124a634ccfda486211092bafb356",
+      "4192587c68c7067a38caca018588af8ac60249d23c9147bd846c3e72ff8c9e24"
+    ],
+    "videos_sha256": [
+      "8aaf59f381c19ac8ee5d4e4bd85d897ab12033ee01c99e1b45d3f1e25790b429",
+      "2743997ff3d52b9faf2204744ef83eb711402ed47e480c114860342e215b71f5"
+    ],
+    "runs": [
+      "custom_onnx_preflight_20261206T223841_s1002",
+      "custom_onnx_preflight_20261206T231925_s1002"
+    ]
+  },
+  {
+    "seed": 1003,
+    "weight_sha256": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+    "stop_repeat_max_abs": {
+      "initial_xy": 0.0,
+      "initial_joint_positions": 0.0,
+      "xy": 0.0,
+      "velocity": 0.0,
+      "yaw_rate": 0.0,
+      "observations": 0.0,
+      "actions": 0.0,
+      "applied_actions": 0.0,
+      "requested_joint_targets": 0.0,
+      "joint_positions": 0.0,
+      "joint_velocities": 0.0,
+      "foot_speed": 0.0,
+      "policy_joint_targets": 0.0,
+      "foot_positions": 0.0,
+      "root_quaternion": 0.0,
+      "self_collision": 0.0,
+      "mean_vx_by_env_delta": [
+        0.0,
+        0.0
+      ]
+    },
+    "matched_reset_fields": [
+      "initial_xy",
+      "initial_joint_positions",
+      "60 nonintervention observation fields"
+    ],
+    "traces_sha256": [
+      "ffcaa5d966d3ed2814ca9535dab82cdef95e49d03ca1ecc1c00fdd199ec60681",
+      "fd5dfedb830b9109a6db5c04f31b6eb877ea4cef1aef90241252ccec3e8f08bc"
+    ],
+    "videos_sha256": [
+      "8bd8ae7408a4fb5b8be98c41c887a80787f2de43b3a165011256d302b5a9c6b1",
+      "c54925f143e1188ab08d64a4315758dc3ada25b22bb4379a1bdab4fd3626ad69"
+    ],
+    "runs": [
+      "custom_onnx_preflight_20261206T224150_s1003",
+      "custom_onnx_preflight_20261206T232016_s1003"
+    ]
+  }
+]
