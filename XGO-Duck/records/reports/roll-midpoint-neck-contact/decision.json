@@ -1,0 +1,75 @@
+{
+  "collection_sha256": "e8cc2af96d5b78830b4c3d4ed4965480f3f23b1e7d639a98c5efa9597aa86433",
+  "protocol_sha256": "1c3044c1f4ef0d9f5be5bb9bb2946f8b19b1be0d3d6ea8db3668d660b3e80aec",
+  "roles": {
+    "selected-first": {
+      "rolls": 886,
+      "landed": 865,
+      "admission": {
+        "stand": 122,
+        "forward": 126,
+        "backward": 125,
+        "turn-left": 123,
+        "turn-right": 122,
+        "strafe-left": 121,
+        "strafe-right": 126
+      },
+      "offset_worlds": 0,
+      "head_contact_frames_580_640ms": 3165,
+      "head_penetration_520_800ms_max_mm": 2.3459906578063965
+    },
+    "selected-repeat": {
+      "rolls": 886,
+      "landed": 864,
+      "admission": {
+        "stand": 124,
+        "forward": 127,
+        "backward": 122,
+        "turn-left": 123,
+        "turn-right": 122,
+        "strafe-left": 122,
+        "strafe-right": 124
+      },
+      "offset_worlds": 0,
+      "head_contact_frames_580_640ms": 3149,
+      "head_penetration_520_800ms_max_mm": 2.068622350692749
+    },
+    "mid-roll-neck-pitch": {
+      "rolls": 886,
+      "landed": 873,
+      "admission": {
+        "stand": 125,
+        "forward": 127,
+        "backward": 124,
+        "turn-left": 124,
+        "turn-right": 125,
+        "strafe-left": 123,
+        "strafe-right": 125
+      },
+      "offset_worlds": 886,
+      "head_contact_frames_580_640ms": 3178,
+      "head_penetration_520_800ms_max_mm": 2.199275016784668
+    }
+  },
+  "new_landings_vs_both": [
+    117,
+    808,
+    814
+  ],
+  "lost_landings_vs_both": [
+    2,
+    37,
+    38,
+    116,
+    210,
+    344,
+    394,
+    400,
+    583,
+    736
+  ],
+  "original_route_still_reachable": true,
+  "development_seed": 1257,
+  "reserved_seed_used": false,
+  "learning_updates": 0
+}

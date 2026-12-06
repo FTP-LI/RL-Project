@@ -9,6 +9,8 @@
 |35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
 |固定足底支点的质心路径预检|3/10例满足几何条件|动力学同快照评估进行中|[支撑区与25个中间姿态](reports/getup-planted-shift/README.md)|
 |仰卧单帧指令与已训练右侧卧模型四组对照|4/8（152、297、404、439）|实际四姿态保持，请求右侧卧少1例|[四组慢放与两种姿态交叉复核](reports/getup-paired-route/README.md)|
+[滚翻中段颈部俯仰对照](reports/roll-midpoint-neck-contact/README.md)记录同一快照的两遍原控制和一组候选。三路落地依次为865、864、873例（各896例），候选七项指令中最低准入123/128。
+
 [最新低摩擦路线复验](reports/getup-guidance-full-route/README.md)按每项指令记录准入与完成情况。[全局目标](../docs/training/full_training_plan.md)列出固定8例起身、两遍开发回归与独立验收的先后顺序。
 |冻结权重后复核仰卧起身|两种续训权重均共同恢复0/8。固定输入下297目标误差下降，真实轨迹仍未站稳|采用已通过起身门槛的组合做两遍原低摩擦连续路线|[四组结果、逐帧动作与同步慢放](reports/getup-release-guidance-evaluation/README.md)|
 |仰卧释放动作的等预算续训|两组各17次更新、每组1,253,376条转移；362条训练观测的腿部误差为对照0.11830rad、候选0.10119rad|已核验恢复点、ONNX和完整录像，进入四组同释放物理评估|[训练曲线、原片与核验](reports/getup-release-guidance/README.md)|

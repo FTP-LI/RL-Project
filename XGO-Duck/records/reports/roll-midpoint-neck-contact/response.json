@@ -1,0 +1,43 @@
+{
+  "previous_cases": [
+    12,
+    26,
+    163,
+    167,
+    326,
+    333,
+    354,
+    560,
+    585,
+    607,
+    620,
+    642,
+    676,
+    678,
+    680,
+    743,
+    756,
+    768,
+    815,
+    821,
+    854,
+    869
+  ],
+  "roles": {
+    "selected-first": {
+      "head_at_previous_event": 18,
+      "head_samples": 78
+    },
+    "selected-repeat": {
+      "head_at_previous_event": 19,
+      "head_samples": 78
+    },
+    "mid-roll-neck-pitch": {
+      "head_at_previous_event": 17,
+      "head_samples": 76
+    }
+  },
+  "median_delta_neck_response_rad": 0.011045947670936584,
+  "positive_response_scenes": 22,
+  "comparison": "candidate displacement minus mean of two control displacements, 540-640 ms"
+}

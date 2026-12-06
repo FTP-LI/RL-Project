@@ -4,6 +4,7 @@
 
 电脑端交付覆盖起身、站立、前进、后退、左转、右转、左平移、右平移和前滚翻。各动作已有证据、连续路线的原门槛和独立验收顺序统一维护在[九类动作训练总计划](training/full_training_plan.md)。
 
+- 从[滚翻中段颈部俯仰对照](../records/reports/roll-midpoint-neck-contact/README.md)查看本次接触变化、落地和当前晋级决定。
 - 从[最新低摩擦路线复验](../records/reports/getup-guidance-full-route/README.md)查看每遍实际运行到哪一拍、各项指令还剩多少场景，以及首次失分阶段。
 - 从[仰卧起身配对训练](../records/reports/getup-release-guidance/README.md)下载两组ONNX和恢复点，按[冻结权重复验](../records/reports/getup-release-guidance-evaluation/README.md)区分模型输出误差与实际起身效果。
 - 两遍开发路线均达标后进入独立种子2247。实机标定与换模保持暂停。
