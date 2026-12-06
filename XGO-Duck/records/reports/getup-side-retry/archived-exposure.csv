@@ -1,0 +1,7 @@
+experiment,role,side,eligible,eventual_pass,eventual_failure,all_fail,eligible_ids
+getup_swing_step,original-first,151,3,0,3,3,235 428 562
+getup_swing_step,original-repeat,151,1,0,1,1,428
+getup_momentum_balance,original-first,154,3,0,3,3,90 428 836
+getup_momentum_balance,original-repeat,154,3,0,3,3,90 428 562
+getup_release_velocity,original-first,152,2,0,2,2,9 428
+getup_release_velocity,original-repeat,152,2,0,2,2,155 428

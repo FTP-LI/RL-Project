@@ -12,6 +12,7 @@ from run_getup_support_moment import ROOT, common, main as run
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--right-side',action='store_true')
     parser.add_argument('actions', nargs='+', choices=('freeze', 'sample', 'score'))
     args = parser.parse_args()
     original = common.collect
@@ -46,11 +47,21 @@ def main():
             recovered.logical_or_((onset>=0) & (tilt<=pre_rebound))
             return (onset>=0) & ~recovered & (elapsed>=cfg['wait_controls']) & (elapsed<cfg['wait_controls']+cfg['duration_controls'])
 
+        if cfg['actual_pose']=='right-side':
+            latched=torch.zeros_like(recovered)
+            def side_gate(env,k,meter):
+                if k==cfg['command']:
+                    q=env.scene['robot'].data.root_link_quat_w
+                    tilt=torch.rad2deg(torch.acos((1-2*(q[:,1].square()+q[:,2].square())).clamp(-1,1)))
+                    latched.copy_(tilt>=cfg['min_tilt_deg'])
+                return latched
+            gate=side_gate
         return original(env, plan, *args, candidate_gate=gate,retry_policy=retry_policy, **kwargs)
 
     with patch.object(common, 'collect', collect):
+        family='getup_side_retry' if args.right_side else 'getup_official_retry'
         for action in args.actions:
-            run('formal',action,family='getup_official_retry',out=ROOT/'records/reports/getup-official-retry',candidate='official-retry')
+            run('formal',action,family=family,out=ROOT/'records/reports'/family.replace('_','-'),candidate='official-retry')
 
 
 if __name__ == '__main__':
