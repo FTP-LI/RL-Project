@@ -1,0 +1,208 @@
+{
+  "roles": {
+    "selected-first": {
+      "complete": 888,
+      "entered": 888,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 334,
+            "terminal": 334,
+            "complete": 334
+          },
+          "supine": {
+            "total": 224,
+            "timely": 218,
+            "terminal": 218,
+            "complete": 218
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 153,
+            "timely": 151,
+            "terminal": 151,
+            "complete": 151
+          },
+          "supine": {
+            "total": 534,
+            "timely": 528,
+            "terminal": 528,
+            "complete": 528
+          }
+        }
+      }
+    },
+    "selected-repeat": {
+      "complete": 888,
+      "entered": 888,
+      "fixed": [
+        152,
+        297,
+        404,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 332,
+            "terminal": 332,
+            "complete": 332
+          },
+          "supine": {
+            "total": 224,
+            "timely": 220,
+            "terminal": 220,
+            "complete": 220
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 153,
+            "timely": 149,
+            "terminal": 149,
+            "complete": 149
+          },
+          "supine": {
+            "total": 534,
+            "timely": 530,
+            "terminal": 530,
+            "complete": 530
+          }
+        }
+      }
+    },
+    "pivot-ankle-level": {
+      "complete": 886,
+      "entered": 887,
+      "fixed": [
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 334,
+            "terminal": 334,
+            "complete": 334
+          },
+          "supine": {
+            "total": 224,
+            "timely": 216,
+            "terminal": 216,
+            "complete": 216
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 153,
+            "timely": 151,
+            "terminal": 151,
+            "complete": 151
+          },
+          "supine": {
+            "total": 534,
+            "timely": 526,
+            "terminal": 526,
+            "complete": 526
+          }
+        }
+      }
+    }
+  },
+  "fixed_joint_gains": [],
+  "attributable_fixed_gains": [],
+  "common_losses": [
+    145,
+    152
+  ],
+  "exposed": [
+    428
+  ],
+  "both_pose_coverage": true,
+  "maintained_both_repeats": false,
+  "continue_training": false,
+  "maximum_applied_rad": 0.07999999076128006,
+  "reserved_seed_used": false,
+  "learning_updates": 0
+}
