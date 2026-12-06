@@ -1,0 +1,7 @@
+seed,env,lift,right_share_50_until_lift,right_share_55_until_lift,right_share_60_until_lift,both_vs_baseline_3pct,both_vs_baseline_5pct,both_vs_baseline_10pct,both_vs_knee_3pct,both_vs_knee_5pct,both_vs_knee_10pct
+1001,0,15,6,11,12,2,2,2,2,2,2
+1001,1,,,,,,,,,,
+1002,0,,,,,,,,,,
+1002,1,63,5,27,43,2,2,5,2,2,5
+1003,0,19,5,19,19,1,1,1,1,1,1
+1003,1,22,5,5,5,5,5,5,2,5,5

@@ -1,0 +1,146 @@
+[
+  {
+    "seed": 1001,
+    "model": "baseline",
+    "trace_sha256": "81133108f604da9f2f8abe7e4dceed38e6ff2536cf683d23e96a1fa69b776360",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 1.002853512763977,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      null
+    ],
+    "recorded_lifts": [
+      null,
+      null
+    ]
+  },
+  {
+    "seed": 1001,
+    "model": "official",
+    "trace_sha256": "5131b5f67f2030d9384714af6ea6cee8c9575178ac96857bf2ba46ede78f0c5d",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 1.0011788606643677,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      15,
+      null
+    ],
+    "recorded_lifts": [
+      15,
+      null
+    ]
+  },
+  {
+    "seed": 1001,
+    "model": "knee",
+    "trace_sha256": "66c0a6a37e1872de09b2a88fb2fc327cd1d796a24552816c5cd4329e357b5c23",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 1.002853512763977,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      null
+    ],
+    "recorded_lifts": [
+      null,
+      null
+    ]
+  },
+  {
+    "seed": 1002,
+    "model": "baseline",
+    "trace_sha256": "d297be073f254a981e751aa2392978b25cb2f97753b0fe8871e2a121b631ee40",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 0.9950523972511292,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      null
+    ],
+    "recorded_lifts": [
+      null,
+      null
+    ]
+  },
+  {
+    "seed": 1002,
+    "model": "official",
+    "trace_sha256": "5e66c35012d639f35632a1fb59eafc08f525ce57b2ce7ed4647556f9a332524e",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 0.9956977367401123,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      63
+    ],
+    "recorded_lifts": [
+      null,
+      63
+    ]
+  },
+  {
+    "seed": 1002,
+    "model": "knee",
+    "trace_sha256": "dd8875cd50cf0a59fe1c4576e724bc5d11474e9a3903c5561bdcaf07b1519c19",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 0.9950523972511292,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      null
+    ],
+    "recorded_lifts": [
+      null,
+      null
+    ]
+  },
+  {
+    "seed": 1003,
+    "model": "baseline",
+    "trace_sha256": "a6c652a28eb34372806f601f9ae8042a255b297048532687890f1bad39a01108",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 0.9995592832565308,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      null
+    ],
+    "recorded_lifts": [
+      null,
+      null
+    ]
+  },
+  {
+    "seed": 1003,
+    "model": "official",
+    "trace_sha256": "35b7bcaefdf238cd2b8098ceeb3595a737c9ab357a84cc2b7bf9ecc515fb87f4",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 0.9983745217323303,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      19,
+      22
+    ],
+    "recorded_lifts": [
+      19,
+      22
+    ]
+  },
+  {
+    "seed": 1003,
+    "model": "knee",
+    "trace_sha256": "b44679ce8fe038178ddc12afac267bf3a00e37181596b48f51d4607e58232a19",
+    "weight_N": 7.8263068741960105,
+    "stop_force_to_weight": 0.9995592832565308,
+    "initial_observation_max_delta": 0.0,
+    "original_lifts": [
+      null,
+      null
+    ],
+    "recorded_lifts": [
+      null,
+      null
+    ]
+  }
+]

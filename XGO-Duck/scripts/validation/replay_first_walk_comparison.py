@@ -26,6 +26,8 @@ def main():
     group.add_argument("--baseline-forward-020", action="store_true",
                         help="Compare the archived 0.15 m/s runs with the same baseline at 0.20 m/s")
     parser.add_argument("--first-step-probe",type=Path,help="Frozen target plan for baseline 0.20 replay")
+    parser.add_argument("--record-foot-loads",action="store_true")
+    parser.add_argument("--stance-load-plan",type=Path)
     args = parser.parse_args()
     if args.first_step_probe and not args.baseline_forward_020:
         parser.error("The one-joint probe requires --baseline-forward-020")
@@ -70,6 +72,8 @@ def main():
             config.write_text(json.dumps(protocol, indent=2))
             subprocess.run([sys.executable, str(scripts / "evaluate_fixed_policy.py"), "--preflight",
                             "--onnx", str(models[label]),
+                            *(["--stance-load-plan",str(args.stance_load_plan.resolve())] if args.stance_load_plan else []),
+                            *(["--record-foot-loads"] if args.record_foot_loads else []),
                             *(["--first-step-probe",str(args.first_step_probe.resolve())] if args.first_step_probe else [])], check=True,
                            env={**os.environ, "MUJOCO_GL": "egl", "PYTHONUNBUFFERED": "1"})
             result, = (scene / "records/evaluations").glob("*preflight*")

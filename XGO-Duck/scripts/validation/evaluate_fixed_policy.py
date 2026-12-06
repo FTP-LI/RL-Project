@@ -70,6 +70,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preflight', action='store_true', help='2 environments, 2 s each; not formal acceptance')
     parser.add_argument('--onnx', type=Path, default=ROOT/'official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx')
+    parser.add_argument('--record-foot-loads', action='store_true', help='Record existing two-foot netforce sensor and subtree COM at each control step')
+    parser.add_argument('--stance-load-plan', type=Path, help='Add one recorded stance joint to an existing knee probe')
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument('--diagnostic-variant', choices=('reference_repeat', 'runtime_home', 'runtime_filter', 'actuator_kp6'))
     variant.add_argument('--command-amplitude', action='store_true', help='Frozen command magnitude diagnostic; never replaces formal low-speed acceptance')
@@ -83,6 +85,8 @@ def main():
     args = parser.parse_args()
     if args.heldout_plan and args.preflight:
         parser.error('Held-out data cannot be used for a preflight')
+    if args.stance_load_plan and not (args.first_step_probe and args.record_foot_loads):
+        parser.error('The stance probe requires the knee probe and load recording')
     if args.first_step_probe and not args.preflight:
         parser.error('First-step probe requires --preflight')
     protocol_path = STRAFE if args.walking_supplement else (MECHANISM if args.mechanism_variant else (AMPLITUDE if args.command_amplitude else PROTOCOL))
@@ -164,6 +168,14 @@ def main():
         assert probe.shape == (plan['duration_steps'],n) and np.isfinite(probe).all()
         report['first_step_probe'] = dict(joint=plan['joint'], duration_steps=len(probe),
                                           plan_sha256=digest(args.first_step_probe))
+    stance_targets = None
+    if args.stance_load_plan:
+        stance = json.loads(args.stance_load_plan.read_text())
+        assert stance['parent_plan_sha256'] == digest(args.first_step_probe)
+        assert stance['baseline_hash'] == report['model_sha256'] and stance['joint'].startswith('right_')
+        stance_targets = np.asarray(stance['reference_targets'][str(seed)], dtype=np.float32)
+        assert stance_targets.shape == (stance['duration_steps'],n) and np.isfinite(stance_targets).all()
+        report['stance_load_probe'] = dict(joint=stance['joint'], plan_sha256=digest(args.stance_load_plan))
     save_json(output/'evaluation.json', report)
     save_json(ROOT/'records/evaluations/current-evaluation.json', dict(run_id=run_id, pid=os.getpid(), path=str(output)))
     shutil.copy2(protocol_path, output/'protocol.json')
@@ -275,6 +287,15 @@ def main():
             check_environment(ROOT, selection, output/'env.yaml')
         env = ManagerBasedRlEnv(cfg=cfg, device='cuda:0', render_mode='rgb_array')
         robot = env.scene['robot']
+        if args.record_foot_loads:
+            import warp as wp
+            loads = env.scene['feet_ground_contact']
+            slots = [s.primary_name.split('/')[-1] for s in loads._slots if s.field_name == 'force']
+            assert slots == ['left_foot_collision', 'right_foot_collision'] and loads.cfg.reduce == 'netforce'
+            trunk = env.sim.mj_model.body('robot/trunk_base').id
+            com = wp.to_torch(env.sim.wp_data.subtree_com)
+            report['load_sensor'] = dict(order=slots, frame='world', units='N', reduction='netforce',
+                robot_weight_N=float(env.sim.mj_model.body_subtreemass[trunk] * -env.sim.mj_model.opt.gravity[2]))
         joint_ids, physical_joint_names = robot.find_joints(names, preserve_order=True)
         assert physical_joint_names == names
         action_term = env.action_manager.get_term('joint_pos')
@@ -329,6 +350,8 @@ def main():
             # as well as fixed-policy interventions. Logging does not modify
             # actions, physics, sampling horizon or acceptance thresholds.
             trace.update({name:[] for name in ('policy_joint_targets','foot_positions','root_quaternion','self_collision')})
+            if args.record_foot_loads:
+                trace.update(foot_force_world=[], robot_com_world=[])
             video_path = output/'videos'/f'{condition}_env0.mp4'
             frames_at = []
             with media.VideoWriter(str(video_path), shape=(720,960), fps=25, qp=22) as video:
@@ -374,6 +397,8 @@ def main():
                         # policy's raw action history retain the normal evaluator semantics.
                         if probe is not None and condition == 'forward' and step <= len(probe):
                             targets[:,names.index(plan['joint'])] = probe[step-1]
+                        if stance_targets is not None and condition == 'forward' and step <= len(stance_targets):
+                            targets[:,names.index(stance['joint'])] = stance_targets[step-1]
                         sim_action = (targets-sim_home)/sim_scale
                         obs, _, terminated, truncated, _ = env.step(torch.as_tensor(sim_action, device=env.device, dtype=torch.float32))
                         def cpu(value):
@@ -385,6 +410,9 @@ def main():
                         joint_velocities = cpu(robot.data.joint_vel[:, joint_ids])
                         foot_speed = np.linalg.norm(cpu(robot.data.site_lin_vel_w[:, feet, :2]), axis=2)
                         contact = cpu(env.scene['feet_ground_contact'].data.found).reshape(n,2,-1).any(axis=2)
+                        if args.record_foot_loads:
+                            trace['foot_force_world'].append(cpu(loads.data.force))
+                            trace['robot_com_world'].append(cpu(com[:,trunk]))
                         term, timeout = cpu(terminated), cpu(truncated)
                         fell = cpu(env.termination_manager.get_term('fell_over'))
                         nan = cpu(env.termination_manager.get_term('nan_state'))
