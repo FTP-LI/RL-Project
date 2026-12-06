@@ -85,7 +85,10 @@ def main():
                          help='Preflight only: replay one recorded reference joint target before first lift')
     variant.add_argument('--walking-supplement', action='store_true',
                          help='Frozen left/right strafe supplement; reuse compatible saved five-command traces')
+    parser.add_argument('--touchdown-substeps', action='store_true', help='Save solver contacts around right touchdown')
     args = parser.parse_args()
+    if args.touchdown_substeps and not (args.preflight and args.record_foot_loads):
+        parser.error('Touchdown recording requires preflight and foot-load recording')
     if args.heldout_plan and args.preflight:
         parser.error('Held-out data cannot be used for a preflight')
     if args.stance_load_plan and not (args.first_step_probe and args.record_foot_loads):
@@ -360,6 +363,9 @@ def main():
         assert abs(horizon*env.step_dt-seconds) < 1e-6
         media.set_ffmpeg(imageio_ffmpeg.get_ffmpeg_exe())
         print(f'EVALUATION {run_id}: {n} episodes x {seconds}s x {len(evaluation["commands"])} commands; no training', flush=True)
+        if args.touchdown_substeps:
+            from touchdown_substeps import SolverRecorder
+            recorder = SolverRecorder(env, output)
         for condition, command_list in evaluation['commands'].items():
             wall_start = time.monotonic()
             command = np.asarray(command_list, dtype=np.float32)
@@ -451,6 +457,8 @@ def main():
                                 torch.testing.assert_close(diff[adr:adr+2],dv)
                                 assert torch.count_nonzero(diff[:adr])==0 and torch.count_nonzero(diff[adr+2:])==0
                                 report['lateral_correction']['applied'].append(dict(env=e,step=step,delta_world_xy=diff[adr:adr+2].cpu().tolist()))
+                        if args.touchdown_substeps:
+                            recorder.control_step(condition, step)
                         obs, _, terminated, truncated, _ = env.step(torch.as_tensor(sim_action, device=env.device, dtype=torch.float32))
                         def cpu(value):
                             return value.detach().cpu().numpy().copy()
@@ -519,6 +527,8 @@ def main():
             save_json(output/'evaluation.json', report)
             print(f'{condition}: survival={result["full_episode_survival"]:.3f}, falls={result["fall_count_excluding_timeouts"]}, xy MAE={result["linear_xy_mae_m_s"]:.4f}, yaw MAE={result["yaw_mae_rad_s"]:.4f}', flush=True)
         report['status'] = 'completed'
+        if args.touchdown_substeps:
+            recorder.finish()
         report['meets_all_numeric_criteria'] = all(v['meets_numeric_criteria'] for v in report['conditions'])
         report['meets_all_reference_criteria'] = not args.preflight and diagnostic is None and not args.command_amplitude and not args.mechanism_variant and not args.walking_supplement and report['meets_all_numeric_criteria']
     except BaseException as error:

@@ -1,0 +1,121 @@
+{
+  "full": {
+    "trace_fields_checked": 25,
+    "first_different_step_by_field": {
+      "0": {},
+      "1": {}
+    },
+    "substeps": 4,
+    "max_endpoint_force_difference_N": 4.76837158203125e-07
+  },
+  "half": {
+    "trace_fields_checked": 25,
+    "first_different_step_by_field": {
+      "0": {},
+      "1": {
+        "xy": 40,
+        "velocity": 37,
+        "yaw_rate": 37,
+        "observations": 38,
+        "actions": 38,
+        "applied_actions": 38,
+        "requested_joint_targets": 38,
+        "joint_positions": 37,
+        "joint_velocities": 37,
+        "contact": 61,
+        "foot_speed": 37,
+        "policy_joint_targets": 38,
+        "foot_positions": 38,
+        "root_quaternion": 38,
+        "foot_force_world": 37,
+        "robot_com_world": 40
+      }
+    },
+    "substeps": 4,
+    "max_endpoint_force_difference_N": 4.76837158203125e-07
+  },
+  "early": {
+    "trace_fields_checked": 25,
+    "first_different_step_by_field": {
+      "0": {
+        "xy": 44,
+        "velocity": 44,
+        "yaw_rate": 44,
+        "observations": 45,
+        "actions": 45,
+        "applied_actions": 45,
+        "requested_joint_targets": 45,
+        "joint_positions": 44,
+        "joint_velocities": 44,
+        "foot_speed": 44,
+        "policy_joint_targets": 45,
+        "foot_positions": 44,
+        "root_quaternion": 44,
+        "foot_force_world": 44,
+        "robot_com_world": 44
+      },
+      "1": {
+        "xy": 63,
+        "velocity": 62,
+        "yaw_rate": 62,
+        "observations": 63,
+        "actions": 63,
+        "applied_actions": 63,
+        "requested_joint_targets": 63,
+        "joint_positions": 62,
+        "joint_velocities": 62,
+        "contact": 84,
+        "foot_speed": 62,
+        "policy_joint_targets": 63,
+        "foot_positions": 63,
+        "root_quaternion": 62,
+        "foot_force_world": 62,
+        "robot_com_world": 63
+      }
+    },
+    "substeps": 4,
+    "max_endpoint_force_difference_N": 4.76837158203125e-07
+  },
+  "original": {
+    "trace_fields_checked": 25,
+    "first_different_step_by_field": {
+      "0": {
+        "xy": 44,
+        "velocity": 44,
+        "yaw_rate": 44,
+        "observations": 45,
+        "actions": 45,
+        "applied_actions": 45,
+        "requested_joint_targets": 45,
+        "joint_positions": 44,
+        "joint_velocities": 44,
+        "foot_speed": 44,
+        "policy_joint_targets": 45,
+        "foot_positions": 44,
+        "root_quaternion": 44,
+        "foot_force_world": 44,
+        "robot_com_world": 44
+      },
+      "1": {
+        "xy": 67,
+        "velocity": 67,
+        "yaw_rate": 66,
+        "observations": 68,
+        "actions": 68,
+        "applied_actions": 68,
+        "requested_joint_targets": 68,
+        "joint_positions": 66,
+        "joint_velocities": 66,
+        "contact": 84,
+        "foot_speed": 66,
+        "policy_joint_targets": 68,
+        "foot_positions": 67,
+        "root_quaternion": 67,
+        "foot_force_world": 66,
+        "robot_com_world": 67
+      }
+    },
+    "substeps": 4,
+    "max_endpoint_force_difference_N": 4.76837158203125e-07
+  }
+}

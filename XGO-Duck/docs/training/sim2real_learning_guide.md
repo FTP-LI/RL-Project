@@ -132,6 +132,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 打开[右脚晚一步着地，左脚多抬了多少？](../../records/reports/walk-delay/README.md)。先看同一步号慢放的第72步，再切换到各自着地的0ms。两次读数可以帮你区分“脚停止抬升”和“脚继续抬升，但右脚已承重”。完整进度见[九类动作训练总计划](full_training_plan.md)。
 
+再用[右脚接手后，左脚何时真正离地？](../../records/reports/walk-substeps/README.md)练习读5ms数据。把地面接触点数和竖直力放在一起看，找出成功例左脚第一次完全离地的那一行。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。
