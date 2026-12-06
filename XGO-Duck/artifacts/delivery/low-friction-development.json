@@ -1,0 +1,136 @@
+{
+  "scope": "low-friction simulated development route",
+  "evaluation_seed": 1257,
+  "foot_friction": 0.8,
+  "selected": "admitted-pivot-getup",
+  "seven_command_routes": {
+    "stand": "base",
+    "forward": "official",
+    "backward": "base",
+    "turn-left": "base",
+    "turn-right": "ppo-candidate",
+    "strafe-left": "base",
+    "strafe-right": "base"
+  },
+  "supine_slot": "guidance-supine-choice",
+  "roll_slot": "trained-solved-load-roll",
+  "supine_release_and_pivot": {
+    "command": 103,
+    "commands": [
+      103
+    ],
+    "actual_pose": "supine",
+    "target_raw": [
+      -0.6219200491905212,
+      -0.5414037704467773,
+      0.44664981961250305,
+      -1.6987507343292236,
+      -0.07789629697799683,
+      0.41304537653923035,
+      -0.04216846451163292,
+      -0.6373147964477539,
+      -0.011398985981941223,
+      0.8601726293563843,
+      0.4676092565059662,
+      -1.027625322341919,
+      0.9189379215240479,
+      -0.12177848815917969
+    ],
+    "threshold": 0.3477201759815216,
+    "velocity_center": [
+      -2.8158814907073975,
+      -2.962057113647461,
+      -0.8215031027793884,
+      -6.146554470062256,
+      0.6890240907669067,
+      2.732600212097168,
+      0.7470521926879883,
+      2.431766986846924,
+      -0.6711314916610718,
+      4.61395263671875,
+      -3.621988296508789,
+      -6.949830055236816,
+      7.929882526397705,
+      0.434469997882843
+    ],
+    "velocity_threshold": 1.3134477138519287,
+    "right_policy": {
+      "model": "artifacts/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/policy.onnx",
+      "model_sha256": "ca87ec3cf277d91f25af52e9634637b8a0deca6f70659a1aad790572c9637489",
+      "seed": 1257
+    },
+    "pivot": {
+      "control": 175,
+      "tilt_deg": 25,
+      "minimum_each_load_bw": 0.01,
+      "max_motion_controls": 150,
+      "hold_controls": 25,
+      "return_controls": 25,
+      "max_tilt_increase_deg": 15,
+      "sole_normal_local": [
+        [
+          -0.9973838945207629,
+          0.0102272932400721,
+          -0.07155955158873087
+        ],
+        [
+          -0.9968783693405505,
+          0.014379500787901456,
+          0.07763212413697917
+        ]
+      ]
+    }
+  },
+  "models": {
+    "getup-fallback": {
+      "onnx": "artifacts/delivery/trained/getup-pose-routing/fallback.onnx",
+      "sha256": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f"
+    },
+    "getup-supine": {
+      "onnx": "artifacts/duck-getup-friction-exposure-candidate-s5617-20261122T143922/policy.onnx",
+      "sha256": "21d52e554c25fe3e7c5091c28a68934c59bbf94a65bbc5523dd915066759a5f6",
+      "checkpoint": "records/experiments/duck-getup-friction-exposure-candidate-s5617-20261122T143922/model-final.pt",
+      "checkpoint_sha256": "fb0521a6c26f8d335b79942b45263f563bbe300350fe414e7a82a9f9918446d1"
+    },
+    "getup-right-side": {
+      "onnx": "artifacts/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/policy.onnx",
+      "sha256": "ca87ec3cf277d91f25af52e9634637b8a0deca6f70659a1aad790572c9637489",
+      "checkpoint": "records/experiments/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/model-final.pt",
+      "checkpoint_sha256": "0636c4e7b69e191238e8482f24f20f09327620de939d0bb80a3a981411350b4a"
+    },
+    "stand-and-base": {
+      "onnx": "artifacts/delivery/trained/walk-common-base.onnx",
+      "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1"
+    },
+    "forward-official": {
+      "onnx": "artifacts/delivery/official/walk-simulation-reference.onnx",
+      "sha256": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a"
+    },
+    "turn-right": {
+      "onnx": "artifacts/delivery/trained/walk-right-support.onnx",
+      "sha256": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481"
+    },
+    "official-forward-roll": {
+      "onnx": "artifacts/delivery/official/xgoduck_roulade.onnx",
+      "sha256": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97"
+    },
+    "getup-supine-transfer-duration-reward": {
+      "onnx": "artifacts/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/policy.onnx",
+      "sha256": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+      "checkpoint": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt",
+      "checkpoint_sha256": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454"
+    },
+    "trained-solved-load-roll": {
+      "onnx": "artifacts/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/policy.onnx",
+      "sha256": "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a",
+      "checkpoint": "records/experiments/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/profile-final.pt",
+      "checkpoint_sha256": "507ebbb633f586bf491b07e0c29e4bf8edfc07049a0655a2e198c180190f3936"
+    },
+    "guidance-supine-choice": {
+      "onnx": "artifacts/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/policy.onnx",
+      "sha256": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+      "checkpoint": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt",
+      "checkpoint_sha256": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454"
+    }
+  }
+}

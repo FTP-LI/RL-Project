@@ -196,6 +196,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 **把慢放放大到1ms。** 在[滚翻起步复查](../../records/reports/roll-entry-response/README.md)按步骤筛选103与874，分别读目标角、力矩、实测角和载荷，看看同一条指令要多久才表现为可见的膝角变化。
 
+**在电脑上核对当前路线使用哪份权重。** 打开[低摩擦开发路线模型清单](../../artifacts/delivery/low-friction-development.json)，找到`supine_slot`（仰卧起身）和`roll_slot`（滚翻）。在已部署的训练环境中，从工程根目录运行`python scripts/validation/check_low_friction_delivery.py`。预期末行是`10 route slots, 9 distinct ONNX files verified`。其中两个名字指向同一份仰卧起身权重。脚本先核对文件指纹，再给每个网络输入61个零值，检查能否输出14个有限关节指令。判断机器人能否完成动作，还要看对应路线的仿真结果。[两遍连续路线](../../records/reports/getup-guidance-full-route/README.md)
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
