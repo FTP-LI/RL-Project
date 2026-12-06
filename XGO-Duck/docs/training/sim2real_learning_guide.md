@@ -120,6 +120,10 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 打开[右脚落地时，左脚为什么还有重量？](../../records/reports/walk-right-landing/README.md)。把慢放停在−40ms，用左脚速度的正负判断哪只小鸭已经开始抬脚。再看到0ms，读脚底间隙和载荷，核对你的判断。最后看一次侧向速度修正能否改变换脚结果。
 
+### 分辨整只脚偏低和脚掌倾斜
+
+打开[左脚是整只偏低，还是一侧先压住地面？](../../records/reports/walk-sole-edge/README.md)，把双画面停在−160ms。先比较两只脚橙点的位置，再把中心高度差和倾斜贡献相加，复算最低点相差多少。最后检查左髋侧摆目标改变后，初态0能不能靠自己把左脚抬起来。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

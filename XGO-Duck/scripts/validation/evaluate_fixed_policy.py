@@ -71,6 +71,7 @@ def main():
     parser.add_argument('--preflight', action='store_true', help='2 environments, 2 s each; not formal acceptance')
     parser.add_argument('--onnx', type=Path, default=ROOT/'official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx')
     parser.add_argument('--record-foot-loads', action='store_true', help='Record existing two-foot netforce sensor and subtree COM at each control step')
+    parser.add_argument('--sole-height-plan',type=Path,help='Test one left leg target offset during a fixed window')
     parser.add_argument('--lateral-match-plan',type=Path,help='One simulated horizontal root velocity correction after a recorded step')
     parser.add_argument('--camera-env', type=int, default=0, help='Environment index to record')
     parser.add_argument('--stance-load-plan', type=Path, help='Add one recorded stance joint to an existing knee probe')
@@ -178,6 +179,14 @@ def main():
         stance_targets = np.asarray(stance['reference_targets'][str(seed)], dtype=np.float32)
         assert stance_targets.shape == (stance['duration_steps'],n) and np.isfinite(stance_targets).all()
         report['stance_load_probe'] = dict(joint=stance['joint'], plan_sha256=digest(args.stance_load_plan))
+    sole_plan=None
+    if args.sole_height_plan:
+        assert args.preflight and stance_targets is not None and args.record_foot_loads and not args.lateral_match_plan
+        sole=json.loads(args.sole_height_plan.read_text())
+        assert sole["parent_sha256"]==digest(args.stance_load_plan) and sole["joint"] in ("left_hip_yaw","left_hip_roll","left_hip_pitch","left_knee","left_ankle")
+        assert 0<=sole["env"]<n and 1<=sole["start"]<=sole["end"] and abs(sole["delta"])<=.1
+        sole_plan=sole if seed==sole["seed"] else None
+        report["sole_height_probe"]=dict(plan_sha256=digest(args.sole_height_plan),applied_steps=[])
     correction={}
     if args.lateral_match_plan:
         assert args.preflight and stance_targets is not None and args.record_foot_loads
@@ -415,6 +424,9 @@ def main():
                             targets[:,names.index(plan['joint'])] = probe[step-1]
                         if stance_targets is not None and condition == 'forward' and step <= len(stance_targets):
                             targets[:,names.index(stance['joint'])] = stance_targets[step-1]
+                        if sole_plan and condition=="forward" and sole_plan["start"]<=step<=sole_plan["end"]:
+                            targets[sole_plan["env"],names.index(sole_plan["joint"])]+=sole_plan["delta"]
+                            report["sole_height_probe"]["applied_steps"].append(step)
                         sim_action = (targets-sim_home)/sim_scale
                         if correction and condition=='forward':
                             for e,row in correction.items():

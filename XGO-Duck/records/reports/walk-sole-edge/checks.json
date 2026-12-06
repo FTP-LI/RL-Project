@@ -1,0 +1,37 @@
+[
+  {
+    "seed": 1001,
+    "max_initial_obs_difference": 0.0,
+    "intervened_steps": [],
+    "trace_sha256": "57c54aac7cd7894c4f9851e51817d386a0a30c13449dba23c7110afc62de38f3"
+  },
+  {
+    "seed": 1002,
+    "max_initial_obs_difference": 0.0,
+    "intervened_steps": [],
+    "trace_sha256": "f7bd131d21964930593f0d55dd6f223832c997a88db125744a88553a9fd09c46"
+  },
+  {
+    "seed": 1003,
+    "max_initial_obs_difference": 0.0,
+    "intervened_steps": [
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "trace_sha256": "932c078ec4b20022c5e093aadc93e81fde3ae56bb6fe4dc52d94db65d4cc1155"
+  }
+]
