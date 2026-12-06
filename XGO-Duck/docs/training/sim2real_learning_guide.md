@@ -142,6 +142,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 再做[双脚都受力以后，为什么还没站起来？](../../records/reports/getup-recovery-stages/README.md)。用同一段影片分别按释放时间和躯干倾角对齐，找出双足承重、躯干转正和连续站稳三个条件中最先缺少的条件。
 
+最后用[在60°处给右膝一次额外指令](../../records/reports/getup-tilt-knee/README.md)核对三个结果：右膝是否收到指令、躯干是否更快转正、整段是否通过。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

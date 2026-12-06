@@ -16,7 +16,12 @@ from preflight_nominal_timestep_low_friction import configured
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('out',type=Path)
-    out=ap.parse_args().out
+    ap.add_argument('--knee',action='store_true',help='Compare parent and knee pulse for 297 and 677')
+    args=ap.parse_args()
+    out=args.out
+    if args.knee:
+        render_comparison(out)
+        return
     with (out/'timeline.csv').open() as stream:
         rows=[r for r in csv.DictReader(stream) if r['branch']=='original-first']
     scenes=[297,798,677,344]
@@ -40,9 +45,29 @@ def main():
     for chunk in raw['branches']['original-first']['chunks']:
         source=sub/chunk['file'];assert sha(source)==chunk['sha256']
         with np.load(source) as z:poses.extend(z['qpos'][:,scenes])
-    model=Scene(configured(read(p.parent/'protocol.json')).scene,device='cpu').compile()
+    render_movie(p.parent,out/'recovery.mp4',scenes,[np.array(poses)[:,i] for i in range(4)],
+                 [series[w] for w in scenes],['']*4)
+
+
+def render_comparison(out):
+    n=read(ROOT/'project.json')['goal_execution']['getup_tilt_knee']
+    p=ROOT/n['collection'];raw=read(p);scenes=[297,297,677,677]
+    roles=['original-first','tilt-knee']*2
+    poses=[];series=[]
+    for role,w in zip(roles,scenes):
+        points=[]
+        for ch in raw['branches'][role]['chunks']:
+            path=p.parent/role/ch['file'];assert sha(path)==ch['sha256']
+            with np.load(path) as z:points.extend(z['qpos'][:,w])
+        q=np.array(points);poses.append(q)
+        tilt=np.rad2deg(np.arccos(np.clip(1-2*(q[:,4]**2+q[:,5]**2),-1,1)))
+        series.append((np.arange(1,len(q)+1)*20,tilt))
+    render_movie(p.parent,out/'knee-slow.mp4',scenes,poses,series,roles)
+
+
+def render_movie(folder,outvideo,scenes,poses,series,roles):
+    model=Scene(configured(read(folder/'protocol.json')).scene,device='cpu').compile()
     data=mujoco.MjData(model);cam=mujoco.MjvCamera();cam.distance=.55;cam.elevation=-15
-    outvideo=out/'recovery.mp4'
     enc=imageio_ffmpeg.write_frames(str(outvideo),(640,416),fps=12.5,codec='libx264')
     enc.send(None)
     # Slow the first 1.4 seconds then sample every 200 ms to show the rest of the scoring horizon.
@@ -51,14 +76,14 @@ def main():
         for k in samples:
             canvas=Image.new('RGB',(640,416),'#172834');dr=ImageDraw.Draw(canvas)
             for i,w in enumerate(scenes):
-                data.qpos[:]=poses[k][i];mujoco.mj_forward(model,data)
+                data.qpos[:]=poses[i][k];mujoco.mj_forward(model,data)
                 a,b,e,f=data.qpos[3:7];cam.azimuth=90+np.degrees(np.arctan2(2*(a*f+b*e),1-2*(e*e+f*f)))
                 cam.lookat[:]=[data.qpos[0],data.qpos[1],.085]
                 renderer.update_scene(data,camera=cam)
                 x=(i%2)*320;y=(i//2)*208
                 canvas.paste(Image.fromarray(renderer.render()),(x+10,y+22))
-                t,ang=series[w]
-                dr.text((x+9,y+5),f'{w}   release +{t[k]} ms   tilt {ang[k]:.1f} deg',fill='white')
+                t,ang=series[i]
+                dr.text((x+9,y+5),f'{w} {roles[i]}  release +{t[k]} ms   tilt {ang[k]:.1f} deg',fill='white')
             enc.send(canvas.tobytes())
     enc.close()
     frames=imageio_ffmpeg.read_frames(str(outvideo))
