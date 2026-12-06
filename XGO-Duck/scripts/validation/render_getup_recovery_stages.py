@@ -69,13 +69,14 @@ def render_comparison(out,neck_limit=False,paired_outcomes=False):
     render_movie(p.parent,out/('paired-slow.mp4' if paired_outcomes else 'neck-slow.mp4' if neck_limit else 'knee-slow.mp4'),scenes,poses,series,roles)
 
 
-def render_movie(folder,outvideo,scenes,poses,series,roles):
+def render_movie(folder,outvideo,scenes,poses,series,roles,samples=None):
     model=Scene(configured(read(folder/'protocol.json')).scene,device='cpu').compile()
     data=mujoco.MjData(model);cam=mujoco.MjvCamera();cam.distance=.55;cam.elevation=-15
     enc=imageio_ffmpeg.write_frames(str(outvideo),(640,416),fps=12.5,codec='libx264')
     enc.send(None)
     # Slow the first 1.4 seconds then sample every 200 ms to show the rest of the scoring horizon.
-    samples=[*range(70),*range(79,450,10)]
+    if samples is None:
+        samples=[*range(70),*range(79,450,10)]
     with mujoco.Renderer(model,height=170,width=300) as renderer:
         for k in samples:
             canvas=Image.new('RGB',(640,416),'#172834');dr=ImageDraw.Draw(canvas)

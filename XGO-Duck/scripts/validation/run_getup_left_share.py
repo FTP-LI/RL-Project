@@ -92,7 +92,13 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
             if 'target_floor_rad' in cfg:
                 floor=cfg['target_floor_rad']
                 assert low[0]<=floor<=high[0]
-                ids=ids[term._processed_actions[ids,cols[0]]<floor]
+                if 'max_lead_rad' in cfg:
+                    address=env.sim.mj_model.joint('robot/'+cfg['joint']).qposadr[0]
+                    floor=(env.sim.data.qpos[ids,address]+cfg['max_lead_rad']).clamp(min=float(low[0]),max=float(floor))
+                    changed=term._processed_actions[ids,cols[0]]<floor
+                    ids,floor=ids[changed],floor[changed]
+                else:
+                    ids=ids[term._processed_actions[ids,cols[0]]<floor]
                 if not len(ids):return
             else:
                 # Preserve the original full-offset admission test.
@@ -100,7 +106,10 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
                 ids=ids[(proposed>=low[0]) & (proposed<=high[0])]
             index=(ids[:,None],torch.as_tensor(cols,device=env.device))
             before=term._processed_actions[index].clone()
-            target=torch.full_like(before,floor) if 'target_floor_rad' in cfg else before+cfg['offset_rad']
+            if 'target_floor_rad' in cfg:
+                target=floor[:,None] if torch.is_tensor(floor) else torch.full_like(before,floor)
+            else:
+                target=before+cfg['offset_rad']
             for field in ('_processed_actions','previous_target','projected_destination','requested_target'):
                 getattr(term,field)[index]=target
             rows.append((k,ids.cpu().tolist(),(target-before).cpu().tolist()))

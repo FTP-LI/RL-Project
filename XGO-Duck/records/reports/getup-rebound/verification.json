@@ -1,0 +1,25 @@
+{
+  "collection_sha256": "6a5d519e8667e1dab84a9dc0e38fe26f02527c69dcdbed92ec15270610c486ff",
+  "fork_sha256": "59cba52fba76400d7a722965be3e6d7b4333f20063203dbb1c30bce6ee240946",
+  "exposed": 9,
+  "exposed_fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    439,
+    677
+  ],
+  "gained": [],
+  "lost": [],
+  "recovered": [],
+  "maintained": false,
+  "eligible": false,
+  "entered": [
+    884,
+    885,
+    885
+  ],
+  "learning_updates": 0
+}
