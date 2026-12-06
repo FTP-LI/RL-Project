@@ -1,0 +1,68 @@
+{
+  "matched_start": true,
+  "parent_checkpoint": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+  "input_source": "e3f13d730e9f9a8f9124772ab1950e4f70e80bc19152fd5a00c7dc4cecfa4923",
+  "arms": {
+    "control": {
+      "run": "duck-getup-release-guidance-control-e3072-s7411-20261207",
+      "updates": 17,
+      "transitions": 1253376,
+      "checkpoint_sha256": "2ce2c0c4c3dea28fffc85fcd2e154b85131b7c355139e13960834f2758deb81b",
+      "onnx_sha256": "b7e1cc121adaa1f43020c463abe17c39ff3a8cefc278114752fffdafa8f3b864",
+      "video": "clip-step-0.mp4",
+      "video_sha256": "5d14d2247e3696fb0fdffd4b03d2587c2aa362ad9d178e7f34e3b4bde6ac1b1a",
+      "groups": {
+        "guidance_inputs": {
+          "n": 362,
+          "target_leg_rms_rad": 0.11830471816560295,
+          "parent_leg_rms_rad": 0.11848442607766034,
+          "change_from_parent_rms_rad": 0.006049831863492727
+        },
+        "other_supine": {
+          "n": 1198,
+          "target_leg_rms_rad": 0.06214592848470734,
+          "parent_leg_rms_rad": 0.062387008928357766,
+          "change_from_parent_rms_rad": 0.005933238193392754
+        },
+        "other_postures": {
+          "n": 1512,
+          "target_leg_rms_rad": 1.0636763762781363,
+          "parent_leg_rms_rad": 1.0632808239020988,
+          "change_from_parent_rms_rad": 0.0056045176461339
+        }
+      },
+      "final_sample_stable": 0.0
+    },
+    "candidate": {
+      "run": "duck-getup-release-guidance-candidate-e3072-s7411-20261207",
+      "updates": 17,
+      "transitions": 1253376,
+      "checkpoint_sha256": "35936e9935995ccbda3dfcea1d05f35ad1b068f2522cca57d2e22080f819f2e9",
+      "onnx_sha256": "6d46763086e7cc0b1814c813cb7eb706b149841d5583f0109ca839f8db006eb6",
+      "video": "clip-step-0.mp4",
+      "video_sha256": "82cded2401cc99523ef6304eb24a2bb89187320620d61bd602abfc10eaef26d4",
+      "groups": {
+        "guidance_inputs": {
+          "n": 362,
+          "target_leg_rms_rad": 0.10118548789408482,
+          "parent_leg_rms_rad": 0.11848442607766034,
+          "change_from_parent_rms_rad": 0.03559805080294609
+        },
+        "other_supine": {
+          "n": 1198,
+          "target_leg_rms_rad": 0.06574070582555341,
+          "parent_leg_rms_rad": 0.062387008928357766,
+          "change_from_parent_rms_rad": 0.03597141057252884
+        },
+        "other_postures": {
+          "n": 1512,
+          "target_leg_rms_rad": 1.058235100951107,
+          "parent_leg_rms_rad": 1.0632808239020988,
+          "change_from_parent_rms_rad": 0.009244943968951702
+        }
+      },
+      "final_sample_stable": 0.0
+    }
+  },
+  "scope": "Training-observation fit; physical effects require same-release evaluation."
+}

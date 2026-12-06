@@ -1,0 +1,8 @@
+{
+  "run_id": "duck-getup-release-guidance-candidate-e3072-s7411-20261207",
+  "updates": 17,
+  "controls": 408,
+  "record": "records/experiments/duck-getup-release-guidance-candidate-e3072-s7411-20261207",
+  "checkpoint_sha256": "35936e9935995ccbda3dfcea1d05f35ad1b068f2522cca57d2e22080f819f2e9",
+  "onnx_sha256": "6d46763086e7cc0b1814c813cb7eb706b149841d5583f0109ca839f8db006eb6"
+}

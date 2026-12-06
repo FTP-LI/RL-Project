@@ -1,0 +1,12 @@
+{
+  "seed": 7411,
+  "updates": 17,
+  "collection": "c02e8750cc6086137d07c5ec71b84a2080c0e1035977d5b380548073b90d4027",
+  "inputs_sha256": "e3f13d730e9f9a8f9124772ab1950e4f70e80bc19152fd5a00c7dc4cecfa4923",
+  "guidance_multiplier": 1.0,
+  "runs": {
+    "control": "duck-getup-release-guidance-control-e3072-s7411-20261207",
+    "candidate": "duck-getup-release-guidance-candidate-e3072-s7411-20261207"
+  },
+  "rule": "Same starting checkpoint and Adam states, release seed, rewards, leg-row mask, parent preservation and 408 controls per arm. Only candidate adds squared leg target error on the 362 exposed preview observations, scaled by anchor weight and 1/(2 sigma squared). Evaluate exported models under unchanged original physical gates."
+}

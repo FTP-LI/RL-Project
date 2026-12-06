@@ -1,0 +1,18 @@
+{
+  "admitted_stage": "getup-pivot-stand-entry",
+  "admission_collection": "c02e8750cc6086137d07c5ec71b84a2080c0e1035977d5b380548073b90d4027",
+  "seed": 7409,
+  "worlds": 3072,
+  "controls": 104,
+  "actual_supine": 1560,
+  "eligible": 362,
+  "target_rms_rad": 0.12069312486131878,
+  "stochastic_rms_rad": 0.09951381385326385,
+  "seconds": 30.96201409599996,
+  "checkpoint_sha256": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+  "updates": 0,
+  "hardware_io": false,
+  "gate_stage": "getup-pivot-stand-entry",
+  "gate_collection_sha256": "c02e8750cc6086137d07c5ec71b84a2080c0e1035977d5b380548073b90d4027",
+  "scope": "supine release intervention exposure only"
+}
