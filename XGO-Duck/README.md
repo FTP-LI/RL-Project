@@ -1,12 +1,15 @@
 # XGO Duck
 
-## 当前进度（2026-11-28）
+第一次下载工程，先打开[全流程学习手册](docs/training/sim2real_learning_guide.md)。在[九类动作训练总计划](docs/training/full_training_plan.md)查看各阶段门槛，跟随[最新低摩擦路线复验](records/reports/getup-guidance-full-route/README.md)复查两遍滚翻落地与七指令的结果。
+
+
+## 2026年11月28日阶段归档
 
 [本次阶段交接](records/handoff/2026-11-28/README.md) · [全流程学习手册](docs/training/sim2real_learning_guide.md) · [当前对照与逐例评分](records/reports/getup-neck-order/README.md)
 
 ## 2026-11-22交付入口
 
-训练已暂停。当前目录保存可复现工程与关键结果。完整训练日志、录像和轨迹保存在本机。原厂套机完成标定、走停和飞智黑武士4Pro验收后恢复训练。
+截至2026年11月22日，训练曾暂停。该次交付保存了可复现工程与关键结果。完整训练日志、录像和轨迹保存在本机。当时列出的套机验收包含标定、走停与飞智黑武士4Pro。电脑端后续进度见文首总计划。
 
 - [关键成果与复现入口](records/handoff/2026-11-22/README.md)
 - [电脑环境、仿真与导出](docs/runbooks/essential_pc_workflow.md)

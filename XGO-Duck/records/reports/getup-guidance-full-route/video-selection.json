@@ -1,0 +1,12 @@
+{
+  "command": "strafe-left",
+  "limiting_role": "selected-first",
+  "miss": 103,
+  "reference": 0,
+  "miss_stage": "insufficient-ground-supported-rotation",
+  "pose": [
+    "supine",
+    "supine"
+  ],
+  "common_end_control": 1125
+}

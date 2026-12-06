@@ -1,5 +1,19 @@
 # 当前目标与验收条件
 
+## 当前执行目标
+
+电脑端交付覆盖起身、站立、前进、后退、左转、右转、左平移、右平移和前滚翻。各动作已有证据、连续路线的原门槛和独立验收顺序统一维护在[九类动作训练总计划](training/full_training_plan.md)。
+
+- 从[最新低摩擦路线复验](../records/reports/getup-guidance-full-route/README.md)查看每遍实际运行到哪一拍、各项指令还剩多少场景，以及首次失分阶段。
+- 从[仰卧起身配对训练](../records/reports/getup-release-guidance/README.md)下载两组ONNX和恢复点，按[冻结权重复验](../records/reports/getup-release-guidance-evaluation/README.md)区分模型输出误差与实际起身效果。
+- 两遍开发路线均达标后进入独立种子2247。实机标定与换模保持暂停。
+
+<details><summary>展开此前各阶段的目标和实验原始记录</summary>
+
+
+
 固定8例共同恢复至少2例，且请求姿态与实际落地姿态四项通过率保持后再续训。当前共同恢复0例，下一处复查297在80–84ms提前产生的左脚接触。
 
 [当前进度归档](../records/handoff/2026-11-28/README.md) · [本轮评分](../records/reports/getup-neck-order/verification.json)
+
+</details>
