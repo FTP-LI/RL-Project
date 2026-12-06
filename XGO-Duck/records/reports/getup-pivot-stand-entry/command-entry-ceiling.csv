@@ -1,0 +1,29 @@
+role,command,assigned,entered_roll,minimum_complete,remaining_loss_budget,missing_worlds
+original-first,stand,128,128,122,6,
+original-first,forward,128,125,122,3,283 439 836
+original-first,backward,128,127,122,5,152
+original-first,turn-left,128,124,122,2,297 404 677 863
+original-first,turn-right,128,127,122,5,359
+original-first,strafe-left,128,124,122,2,32 176 223 428
+original-first,strafe-right,128,128,122,6,
+original-repeat,stand,128,127,122,5,419
+original-repeat,forward,128,126,122,4,439 836
+original-repeat,backward,128,127,122,5,152
+original-repeat,turn-left,128,124,122,2,297 404 574 677
+original-repeat,turn-right,128,127,122,5,359
+original-repeat,strafe-left,128,124,122,2,176 223 263 428
+original-repeat,strafe-right,128,127,122,5,235
+pivot-getup,stand,128,126,122,4,218 531
+pivot-getup,forward,128,128,122,6,
+pivot-getup,backward,128,127,122,5,152
+pivot-getup,turn-left,128,126,122,4,404 677
+pivot-getup,turn-right,128,128,122,6,
+pivot-getup,strafe-left,128,125,122,3,176 223 428
+pivot-getup,strafe-right,128,128,122,6,
+release-command,stand,128,124,122,2,145 218 419 531
+release-command,forward,128,128,122,6,
+release-command,backward,128,126,122,4,152 618
+release-command,turn-left,128,126,122,4,404 677
+release-command,turn-right,128,128,122,6,
+release-command,strafe-left,128,125,122,3,176 223 428
+release-command,strafe-right,128,128,122,6,

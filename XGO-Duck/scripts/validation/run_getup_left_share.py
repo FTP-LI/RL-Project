@@ -50,7 +50,7 @@ def freeze():
 
 from run_getup_early_rotation import capture_before_release, restore_before_release
 
-def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None,observation_selector=None,middle_role=None,new_right_actor=None,right_in_middle=False,physical_override=None):
+def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None,observation_selector=None,middle_role=None,new_right_actor=None,right_in_middle=False,physical_override=None,middle_override=None):
     slot=actors[p['common_getup_slot']]
     right=actors['getup-right-side']
     if new_right_actor is not None:
@@ -87,8 +87,9 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
     class Controller(rec.Composition):
         def action(self,k,sensed,previous):
             action=super().action(k,sensed,previous)
-            if physical_override is not None and role==ROLES[-1]:
-                override=physical_override(env,k,action,previous,meter)
+            handler=physical_override if role==ROLES[-1] else middle_override if role==middle_role else None
+            if handler is not None:
+                override=handler(env,k,action,previous,meter)
                 if override is not None:
                     ids,sent=override
                     action.raw[ids]=sent

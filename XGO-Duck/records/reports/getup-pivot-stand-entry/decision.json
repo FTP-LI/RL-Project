@@ -1,0 +1,88 @@
+{
+  "setting": {
+    "command": 103,
+    "commands": [
+      103
+    ],
+    "actual_pose": "supine",
+    "target_raw": [
+      -0.6219200491905212,
+      -0.5414037704467773,
+      0.44664981961250305,
+      -1.6987507343292236,
+      -0.07789629697799683,
+      0.41304537653923035,
+      -0.04216846451163292,
+      -0.6373147964477539,
+      -0.011398985981941223,
+      0.8601726293563843,
+      0.4676092565059662,
+      -1.027625322341919,
+      0.9189379215240479,
+      -0.12177848815917969
+    ],
+    "threshold": 0.3477201759815216,
+    "velocity_center": [
+      -2.8158814907073975,
+      -2.962057113647461,
+      -0.8215031027793884,
+      -6.146554470062256,
+      0.6890240907669067,
+      2.732600212097168,
+      0.7470521926879883,
+      2.431766986846924,
+      -0.6711314916610718,
+      4.61395263671875,
+      -3.621988296508789,
+      -6.949830055236816,
+      7.929882526397705,
+      0.434469997882843
+    ],
+    "velocity_threshold": 1.3134477138519287,
+    "right_policy": {
+      "model": "artifacts/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/policy.onnx",
+      "model_sha256": "ca87ec3cf277d91f25af52e9634637b8a0deca6f70659a1aad790572c9637489",
+      "seed": 1257
+    },
+    "pivot": {
+      "control": 175,
+      "tilt_deg": 25,
+      "minimum_each_load_bw": 0.01,
+      "max_motion_controls": 150,
+      "hold_controls": 25,
+      "return_controls": 25,
+      "max_tilt_increase_deg": 15,
+      "sole_normal_local": [
+        [
+          -0.9973838945207629,
+          0.0102272932400721,
+          -0.07155955158873087
+        ],
+        [
+          -0.9968783693405505,
+          0.014379500787901456,
+          0.07763212413697917
+        ]
+      ]
+    },
+    "stand_entry": {
+      "each_foot_min_bw": 0.01,
+      "tilt_deg": 15,
+      "angular_speed_rad_s": 1,
+      "end_control": 550
+    }
+  },
+  "arms": [
+    "original-first",
+    "original-repeat",
+    "paired-route",
+    "release-command"
+  ],
+  "rule": "Change only the destination of the pivot handback to the existing zero-command standing policy. Preserve 25 controls of fade, 2rad/s slew, safety abort and actual recovery scoring. Freeze all weights.",
+  "roles": [
+    "original-first",
+    "original-repeat",
+    "pivot-getup",
+    "release-command"
+  ]
+}

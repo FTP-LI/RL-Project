@@ -1,0 +1,5 @@
+role,scene,entry_release_ms,entry_height_mm,entry_tilt_deg,entry_head_contact,entry_both_feet,peak_height_mm,longest_upright_supported_ms,longest_head_free_two_feet_ms,height_at_9s_mm,tilt_at_9s_deg
+pivot-getup,419,4000,139.8457,2.5134153,0,1,139.91992,5020,5020,139.91309,2.822165
+pivot-getup,428,4000,109.0039,3.6787112,1,1,133.49908,0,140,133.4743,35.69939
+release-command,419,4000,122.56917,23.884315,1,0,132.7433,0,60,132.6388,35.12287
+release-command,428,4000,100.65563,6.6902895,1,1,117.975815,0,120,99.32086,42.005928

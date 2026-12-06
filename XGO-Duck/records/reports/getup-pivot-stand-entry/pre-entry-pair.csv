@@ -1,0 +1,3 @@
+scene,handback_control,position_difference_at_handback_mm,orientation_difference_at_handback_deg,first_over_1mm_or_1deg_release_ms,max_position_delta_before_handback_mm,max_orientation_delta_before_handback_deg
+419,300,26.709,23.497508381003666,200,41.54282,34.19425490086339
+428,300,19.200386,11.366361765640105,160,35.96284,18.695657060908726

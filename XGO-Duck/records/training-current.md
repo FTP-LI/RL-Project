@@ -9,6 +9,7 @@
 |35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
 |固定足底支点的质心路径预检|3/10例满足几何条件|动力学同快照评估进行中|[支撑区与25个中间姿态](reports/getup-planted-shift/README.md)|
 |仰卧单帧指令与已训练右侧卧模型四组对照|4/8（152、297、404、439）|实际四姿态保持，请求右侧卧少1例|[四组慢放与两种姿态交叉复核](reports/getup-paired-route/README.md)|
+|转正后由站立策略接手|固定8例恢复297和439，双口径保持；428切换后最高117.98mm|仰卧分支进入等预算续训，开发路线待复验|[慢放、实际载荷与训练准入](reports/getup-pivot-stand-entry/README.md)|
 |转脚后由双脚接住机身|428和863转正，均未站稳；固定8例共同恢复297和439|两种右侧卧口径均比第二遍原控制少1例，继续冻结权重，检验站立策略接手|[轨迹、慢放与四姿态计数](reports/getup-planted-pivot/README.md)|
 |右侧卧倾角仍高时由原厂起身策略接管1秒|0/8|两例实际接管，均仍由头和双足支地|[接管慢放与跨种子复查](reports/getup-side-retry/README.md)|
 |右侧卧两遍原控制的420ms物理步重放|4个场景各210帧|562和836在2ms出现约束行地址与速度差|[物理步曲线和复查命令](reports/getup-right-replay/README.md)|

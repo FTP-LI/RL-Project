@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "scene": 419,
+      "control": 300,
+      "tilt_deg": 23.88431739807129,
+      "observed_angular_speed": 0.08950851112604141,
+      "feet_bw": [
+        0.0,
+        0.08778225630521774
+      ],
+      "accepted": false
+    },
+    {
+      "scene": 428,
+      "control": 300,
+      "tilt_deg": 6.6902899742126465,
+      "observed_angular_speed": 0.08617780357599258,
+      "feet_bw": [
+        0.16444364190101624,
+        0.18756522238254547
+      ],
+      "accepted": true
+    }
+  ],
+  "observed": 2
+}

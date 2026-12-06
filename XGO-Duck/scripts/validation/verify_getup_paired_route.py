@@ -39,10 +39,14 @@ def stable_frames(folder,parts,config,addresses,standing=False):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--pivot',action='store_true')
-    pivot=parser.parse_args().pivot
+    parser.add_argument('--stand-entry',action='store_true')
+    args=parser.parse_args();handoff=args.stand_entry;pivot=handoff or args.pivot
     key='getup_planted_pivot' if pivot else 'getup_paired_route'
     out=ROOT/'records/reports'/key.replace('_','-')
     roles=('original-first','original-repeat','paired-route','release-command') if pivot else ROLES
+    if handoff:
+        key='getup_pivot_stand_entry';out=ROOT/'records/reports/getup-pivot-stand-entry'
+        roles=(*roles[:2],'pivot-getup',roles[-1])
     node=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][key]
     p=checked(ROOT/node['collection'],node['collection_sha256']);raw=json.loads(p.read_bytes());folder=p.parent
     cfg=json.loads((folder/'protocol.json').read_bytes());rule=json.loads((out/'decision.json').read_bytes())['setting']
@@ -104,9 +108,9 @@ def main():
                           np.where(-g[:,0]>=threshold,slots[0],'getup-fallback'))
         wanted=np.array(rule['target_raw']);center=np.array(rule['velocity_center']);expected_ids=set()
         pivot_values={}
-        if pivot and role==roles[-1]:
+        if pivot and (role==roles[-1] or handoff and role==roles[2]):
             from verify_getup_pivot_motion import replay
-            pivot_values=replay(folder,raw,cfg,mode,target,sent,x,tilt,ends,assigned,actors,out)
+            pivot_values=replay(folder,raw,cfg,mode,target,sent,x,tilt,ends,assigned,actors,out,role,session('stand-and-base') if handoff and role==roles[-1] else None)
         for i in (0,3,4,74,125,200):
             maxerr=0.;peak_delta=0.
             for w in np.flatnonzero(mode[i]==0):
@@ -140,6 +144,19 @@ def main():
     recovered=sorted(set(FIXED)&set(np.flatnonzero(outcomes[roles[-1]]&~outcomes[roles[0]]&~outcomes[roles[1]])))
     eligible=len(recovered)>=2 and kept and score['roles'][roles[-1]]['poses']['functional_coverage_gate']
     assert [recovered,kept,eligible]==[score['recovered'],score['maintained'],score['eligible']]
+    if handoff:
+        ceiling=[]
+        for role in roles:
+            groups=cfg['seven_command']['groups']
+            ids=np.concatenate(list(groups.values()))
+            np.testing.assert_array_equal(np.sort(ids),np.arange(len(outcomes[role])))
+            for name,ids in groups.items():
+                valid=outcomes[role][ids]
+                threshold=cfg['seven_command']['minimum_by_command'][name]
+                ceiling.append(dict(role=role,command=name,assigned=len(ids),entered_roll=int(valid.sum()),
+                    minimum_complete=threshold,remaining_loss_budget=int(valid.sum())-threshold,
+                    missing_worlds=' '.join(map(str,np.asarray(ids)[~valid]))))
+        save(out,'command-entry-ceiling.csv',ceiling)
     a,b=roles[2:];both=latched[a]&latched[b]
     rows=[]
     for label,mask in [('right-in-both',both),('other-in-both',~latched[a]&~latched[b]),('route-disagreed',latched[a]^latched[b])]:

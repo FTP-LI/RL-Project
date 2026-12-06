@@ -1,0 +1,34 @@
+{
+  "middle_recovered": [
+    297,
+    439
+  ],
+  "middle_maintained": true,
+  "entered": [
+    883,
+    882,
+    888,
+    885
+  ],
+  "recovered": [
+    297,
+    439
+  ],
+  "maintained": true,
+  "eligible": true,
+  "supine_dose": [
+    0,
+    0,
+    42,
+    43
+  ],
+  "right_route": [
+    152,
+    152,
+    152,
+    152
+  ],
+  "learning_updates": 0,
+  "collection": "c02e8750cc6086137d07c5ec71b84a2080c0e1035977d5b380548073b90d4027",
+  "fork": "62317661a8fd89246756c8bdca1aabf6b6a4970bb414241da0188ae5b0117e4d"
+}
