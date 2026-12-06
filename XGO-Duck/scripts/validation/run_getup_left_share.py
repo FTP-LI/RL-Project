@@ -50,7 +50,7 @@ def freeze():
 
 from run_getup_early_rotation import capture_before_release, restore_before_release
 
-def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None):
+def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample_hook=None,retry_policy=None,swing_offset=None,raw_selector=None):
     slot=actors[p['common_getup_slot']]
     actor=parent.route.routes({'reference-a':slot,'reference-b':slot,'candidate':actors['getup-right-side']},actors['getup-fallback'],lambda:env.common_step_counter,p)['candidate']
     names=p['walking']['joint_names']
@@ -80,7 +80,8 @@ def collect(env,p,actors,folder,observer,watch,ledger,candidate_gate=None,sample
             action=super().action(k,sensed,previous)
             if retry_policy is None or role!=ROLES[-1] or k not in p['left_hip']['commands']:
                 return action
-            gate=supine & candidate_gate(env,k,meter)
+            gate=supine if candidate_gate is None else supine & candidate_gate(env,k,meter)
+            if raw_selector is not None:gate=gate & raw_selector(action.raw)
             ids=torch.where(gate & torch.as_tensor(action.mode==GETUP,device=env.device))[0]
             if len(ids):
                 before=action.raw[ids].clone()

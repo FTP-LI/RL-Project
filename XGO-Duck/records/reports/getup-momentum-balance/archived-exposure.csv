@@ -1,0 +1,9 @@
+family,role,eligible,fixed,selected_parent_success,selected_parent_failure
+getup_rebound,original-first,59,152 223 297 404 439,53,6
+getup_rebound,original-repeat,59,152 223 297 404 439,53,6
+getup_swing_step,original-first,58,152 223 297 404 439,52,6
+getup_swing_step,original-repeat,59,152 223 297 404 439,53,6
+getup_official_retry,original-first,55,152 223 297 404 439,49,6
+getup_official_retry,original-repeat,55,152 223 297 404 439,50,5
+getup_tilt_knee,original-first,59,152 223 297 404 439,52,7
+getup_tilt_knee,original-repeat,59,152 223 297 404 439,53,6

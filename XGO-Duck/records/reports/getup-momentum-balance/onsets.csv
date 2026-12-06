@@ -1,0 +1,13 @@
+experiment,threshold_deg_s,first_of_15_frames_ms
+getup_swing_step,10,196
+getup_swing_step,20,208
+getup_swing_step,30,266
+getup_official_retry,10,190
+getup_official_retry,20,206
+getup_official_retry,30,224
+getup_rebound,10,186
+getup_rebound,20,206
+getup_rebound,30,266
+getup_tilt_knee,10,186
+getup_tilt_knee,20,206
+getup_tilt_knee,30,224

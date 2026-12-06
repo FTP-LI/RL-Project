@@ -1,0 +1,33 @@
+{
+  "setting": {
+    "command": 103,
+    "commands": [
+      103
+    ],
+    "actual_pose": "supine",
+    "target_raw": [
+      -0.6219200491905212,
+      -0.5414037704467773,
+      0.44664981961250305,
+      -1.6987507343292236,
+      -0.07789629697799683,
+      0.41304537653923035,
+      -0.04216846451163292,
+      -0.6373147964477539,
+      -0.011398985981941223,
+      0.8601726293563843,
+      0.4676092565059662,
+      -1.027625322341919,
+      0.9189379215240479,
+      -0.12177848815917969
+    ],
+    "threshold": 0.3477201759815216
+  },
+  "source": "getup_rebound",
+  "role": "original-first",
+  "scene": 853,
+  "successful_actual_supine": 525,
+  "collection_sha256": "6a5d519e8667e1dab84a9dc0e38fe26f02527c69dcdbed92ec15270610c486ff",
+  "commands_sha256": "3ec6f9c6c6dab0aac1fbdc8991ca8898f8ee11d0d697ff8d0e9cdfd262d95d8f",
+  "rule": "At release +60ms only, replace the full action if its Euclidean distance to this observed successful action exceeds the frozen successful-case 90th percentile. Carry the actual action into policy history."
+}

@@ -1,0 +1,40 @@
+{
+  "exposed": 59,
+  "fixed_exposed": [
+    152,
+    223,
+    297,
+    404,
+    439
+  ],
+  "entered": [
+    883,
+    885,
+    885
+  ],
+  "recovered": [
+    152,
+    297,
+    439
+  ],
+  "gained": [
+    90,
+    152,
+    297,
+    439
+  ],
+  "lost": [
+    145,
+    235,
+    672
+  ],
+  "triggered_lost": [
+    145,
+    672
+  ],
+  "maintained": false,
+  "eligible": false,
+  "learning_updates": 0,
+  "collection_sha256": "68fd14b4cd4779c06e38b0e451f3e6f44c797054aef804c7b40de7a512153489",
+  "fork_sha256": "816e02bb39185b78443a00a3fc2382aa3db3c73a5086ba8cdd5a8e5835aa13de"
+}
