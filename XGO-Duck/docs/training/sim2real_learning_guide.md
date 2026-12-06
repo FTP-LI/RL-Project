@@ -138,7 +138,7 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 最后做[从同一状态复测左髋俯仰](../../records/reports/walk-pitch-fork/README.md)。先检查两遍原控制是否逐项相同，再用第71和74步区分指令变化和实际关节响应。
 
-起身示例见[左脚为什么提前受力？](../../records/reports/getup-left-impact/README.md)。把297和677的82ms样本放在一起看，先查脚底是否越过地面，再查这一帧脚与地面的竖直力。
+起身示例见[左脚为什么提前受力？](../../records/reports/getup-left-impact/README.md)。把297和677的82ms样本放在一起看，先查脚底是否越过地面，再查这一帧脚与地面的竖直力。然后用[固定8例逐例表](../../records/reports/getup-left-impact/fixed-eight.csv)核对反向偏移是否让任一场景完成起身并站稳。
 
 ## 第4课　从一帧看到修改的效果
 

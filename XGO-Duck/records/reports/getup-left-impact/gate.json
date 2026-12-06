@@ -1,0 +1,182 @@
+{
+  "roles": [
+    "original-first",
+    "original-repeat",
+    "neck-reverse"
+  ],
+  "entered": [
+    885,
+    887,
+    884
+  ],
+  "fixed_scenes": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "fixed_exposed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    439,
+    677
+  ],
+  "recovered": [],
+  "posture": {
+    "requested": {
+      "prone": {
+        "counts": [
+          [
+            112,
+            112
+          ],
+          [
+            112,
+            112
+          ],
+          [
+            112,
+            112
+          ]
+        ],
+        "maintained": true
+      },
+      "supine": {
+        "counts": [
+          [
+            216,
+            224
+          ],
+          [
+            216,
+            224
+          ],
+          [
+            214,
+            224
+          ]
+        ],
+        "maintained": false
+      },
+      "left-side": {
+        "counts": [
+          [
+            224,
+            224
+          ],
+          [
+            224,
+            224
+          ],
+          [
+            224,
+            224
+          ]
+        ],
+        "maintained": true
+      },
+      "right-side": {
+        "counts": [
+          [
+            333,
+            336
+          ],
+          [
+            335,
+            336
+          ],
+          [
+            334,
+            336
+          ]
+        ],
+        "maintained": false
+      }
+    },
+    "actual": {
+      "prone": {
+        "counts": [
+          [
+            112,
+            112
+          ],
+          [
+            112,
+            112
+          ],
+          [
+            112,
+            112
+          ]
+        ],
+        "maintained": true
+      },
+      "supine": {
+        "counts": [
+          [
+            527,
+            535
+          ],
+          [
+            527,
+            535
+          ],
+          [
+            524,
+            535
+          ]
+        ],
+        "maintained": false
+      },
+      "left-side": {
+        "counts": [
+          [
+            97,
+            97
+          ],
+          [
+            97,
+            97
+          ],
+          [
+            97,
+            97
+          ]
+        ],
+        "maintained": true
+      },
+      "right-side": {
+        "counts": [
+          [
+            149,
+            152
+          ],
+          [
+            151,
+            152
+          ],
+          [
+            151,
+            152
+          ]
+        ],
+        "maintained": true
+      }
+    }
+  },
+  "maintained": false,
+  "eligible": false,
+  "dose_count": 535,
+  "fork_sha256": "0ca2be82e60d4fab18a295abcd65c0932bc49644e4f20957c78f7fcead149d13",
+  "collection_sha256": "596f898248759fecffa1e4df5db71a0492e568718ead205304252fedb95024ca",
+  "score_sha256": "c2bd7512f33d59fef3640a072a2e8ac064f041930ed4a0b6b6ba9469ff31a4b0",
+  "total_transitions": 1433600,
+  "learning_updates": 0
+}
