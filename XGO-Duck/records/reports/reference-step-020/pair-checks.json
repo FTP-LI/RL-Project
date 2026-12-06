@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 1001,
+    "initial_max_delta": 0.0,
+    "baseline": "1d1f15b7b88f25a54dbb602ae8073967dae3b9a5d6fa66bb1535c875b1118b9e",
+    "reference": "72ab3fbc80738bfc8d4f434c5c1edf9b5030936aacb98e3d1c46d7a157f52db9"
+  },
+  {
+    "seed": 1002,
+    "initial_max_delta": 0.0,
+    "baseline": "4192587c68c7067a38caca018588af8ac60249d23c9147bd846c3e72ff8c9e24",
+    "reference": "7a8d1951f86a91b60d90b45e3cb229e68125abbdea7698dddf132ba384af7148"
+  },
+  {
+    "seed": 1003,
+    "initial_max_delta": 0.0,
+    "baseline": "fd5dfedb830b9109a6db5c04f31b6eb877ea4cef1aef90241252ccec3e8f08bc",
+    "reference": "30e42962641cf5abbf0b70ede2fceecb77a48f84856ce8ca932cc573ea3ed0e0"
+  }
+]

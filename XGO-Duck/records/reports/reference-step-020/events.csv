@@ -1,0 +1,7 @@
+seed,env,lift,first_swing_side,alternation,confirmed,support_gap,ref_vx,ref_outcome,target_15,target_30,target_60,angle_15,angle_30,angle_60
+1001,0,15,left,19,19,15,0.10721415281295776,horizon_complete,1,1,1,3,6,12
+1001,1,,,,,,0.0024196431040763855,horizon_complete,1,1,1,3,3,5
+1002,0,,,,,,0.0016712748911231756,horizon_complete,1,1,1,3,6,13
+1002,1,63,left,68,68,63,0.050936345010995865,horizon_complete,1,1,1,3,9,62
+1003,0,19,left,23,23,19,0.11552257835865021,horizon_complete,1,1,1,3,6,15
+1003,1,22,left,25,25,22,0.1074991226196289,horizon_complete,1,1,1,3,7,21

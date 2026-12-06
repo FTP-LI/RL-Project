@@ -21,9 +21,14 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New directory for the paired replay")
-    parser.add_argument("--baseline-forward-020", action="store_true",
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--official-forward-020", action="store_true", help="Replay official reference at 0.20 m/s")
+    group.add_argument("--baseline-forward-020", action="store_true",
                         help="Compare the archived 0.15 m/s runs with the same baseline at 0.20 m/s")
+    parser.add_argument("--first-step-probe",type=Path,help="Frozen target plan for baseline 0.20 replay")
     args = parser.parse_args()
+    if args.first_step_probe and not args.baseline_forward_020:
+        parser.error("The one-joint probe requires --baseline-forward-020")
     output = args.output.resolve()
     runs = json.loads(REFERENCE.read_text())["runs"]
     models = {}
@@ -32,6 +37,8 @@ def main():
     else:
         models["official"] = ROOT / "official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx"
         assert sha(models["official"]) == OFFICIAL_HASH
+    if args.official_forward_020:
+        runs = {}
     for label, run in runs.items():
         model, = (ARCHIVE / "checkpoints").glob("*" + run["run_name"] + "/model_4-walk.onnx")
         assert sha(model) == run["onnx_sha256"]
@@ -42,6 +49,8 @@ def main():
         labels = ("official",) if seed == 1001 else models
         if args.baseline_forward_020:
             labels = ("baseline",)
+        elif args.official_forward_020:
+            labels = ("official",)
         for label in labels:
             scene = output / f"{seed}-{label}"
             scripts = scene / "scripts/validation"
@@ -53,14 +62,15 @@ def main():
             evaluation["development_seed"] = seed
             # Keep the stop reset before forward exactly as in the archived evaluations.
             evaluation["commands"] = {key: evaluation["commands"][key] for key in ("stop", "forward")}
-            if args.baseline_forward_020:
+            if args.baseline_forward_020 or args.official_forward_020:
                 assert evaluation["commands"]["forward"] == [0.15, 0, 0]
                 evaluation["commands"]["forward"][0] = 0.20
             config = scene / "configs/experiments/formal_velocity_tracking.json"
             config.parent.mkdir(parents=True)
             config.write_text(json.dumps(protocol, indent=2))
             subprocess.run([sys.executable, str(scripts / "evaluate_fixed_policy.py"), "--preflight",
-                            "--onnx", str(models[label])], check=True,
+                            "--onnx", str(models[label]),
+                            *(["--first-step-probe",str(args.first_step_probe.resolve())] if args.first_step_probe else [])], check=True,
                            env={**os.environ, "MUJOCO_GL": "egl", "PYTHONUNBUFFERED": "1"})
             result, = (scene / "records/evaluations").glob("*preflight*")
             subprocess.run([sys.executable, str(ROOT / "scripts/validation/verify_fixed_evaluation.py"),

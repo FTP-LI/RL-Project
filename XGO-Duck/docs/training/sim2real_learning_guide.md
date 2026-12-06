@@ -106,6 +106,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 接着做[把前进指令从0.15调到0.20，小鸭迈步了吗？](../../records/reports/baseline-forward-020/README.md)。用同一份权重、同六个初态，数一数支撑脚有没有轮换，再比较实际前向速度。
 
+接下来学习[第一只脚离地以前，哪项先变了？](../../records/reports/reference-step-020/README.md)。以参考策略第一次抬脚为零点，向前读关节指令与实测角，再看只替换一个关节能否让基线迈步。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

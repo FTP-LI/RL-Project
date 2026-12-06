@@ -76,11 +76,15 @@ def main():
     variant.add_argument('--heldout-plan', type=Path, help='Frozen final-model selection; consumes one held-out attempt')
     variant.add_argument('--mechanism-variant', choices=('reference', 'foot_contact', 'hip_roll_guard'),
                          help='Frozen short fixed-weight adduction diagnostic; never formal acceptance')
+    variant.add_argument('--first-step-probe', type=Path,
+                         help='Preflight only: replay one recorded reference joint target before first lift')
     variant.add_argument('--walking-supplement', action='store_true',
                          help='Frozen left/right strafe supplement; reuse compatible saved five-command traces')
     args = parser.parse_args()
     if args.heldout_plan and args.preflight:
         parser.error('Held-out data cannot be used for a preflight')
+    if args.first_step_probe and not args.preflight:
+        parser.error('First-step probe requires --preflight')
     protocol_path = STRAFE if args.walking_supplement else (MECHANISM if args.mechanism_variant else (AMPLITUDE if args.command_amplitude else PROTOCOL))
     protocol = json.loads(protocol_path.read_text())
     if args.walking_supplement:
@@ -151,6 +155,15 @@ def main():
                   linear_xy_error_definition='time_mean_planar_l2_then_episode_mean',
                   packages={name: importlib.metadata.version(name) for name in
                             ('mjlab', 'torch', 'mujoco', 'mujoco-warp', 'onnxruntime')})
+    probe = None
+    if args.first_step_probe:
+        plan = json.loads(args.first_step_probe.read_text())
+        assert report['model_sha256'] == plan['baseline_hash']
+        assert evaluation['commands']['forward'] == [0.2,0,0]
+        probe = np.asarray(plan['reference_targets'][str(seed)],dtype=np.float32)
+        assert probe.shape == (plan['duration_steps'],n) and np.isfinite(probe).all()
+        report['first_step_probe'] = dict(joint=plan['joint'], duration_steps=len(probe),
+                                          plan_sha256=digest(args.first_step_probe))
     save_json(output/'evaluation.json', report)
     save_json(ROOT/'records/evaluations/current-evaluation.json', dict(run_id=run_id, pid=os.getpid(), path=str(output)))
     shutil.copy2(protocol_path, output/'protocol.json')
@@ -357,6 +370,10 @@ def main():
                             roll=[names.index(side+'_hip_roll') for side in ('left','right')]
                             bound=np.deg2rad(protocol['hip_roll_target_guard_deg'])
                             targets[:,roll]=np.clip(targets[:,roll],-bound,bound)
+                        # Intervene only after policy inference. All other targets and the
+                        # policy's raw action history retain the normal evaluator semantics.
+                        if probe is not None and condition == 'forward' and step <= len(probe):
+                            targets[:,names.index(plan['joint'])] = probe[step-1]
                         sim_action = (targets-sim_home)/sim_scale
                         obs, _, terminated, truncated, _ = env.step(torch.as_tensor(sim_action, device=env.device, dtype=torch.float32))
                         def cpu(value):
