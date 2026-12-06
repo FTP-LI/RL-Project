@@ -140,6 +140,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 起身示例见[左脚为什么提前受力？](../../records/reports/getup-left-impact/README.md)。把297和677的82ms样本放在一起看，先查脚底是否越过地面，再查这一帧脚与地面的竖直力。然后用[固定8例逐例表](../../records/reports/getup-left-impact/fixed-eight.csv)核对反向偏移是否让任一场景完成起身并站稳。
 
+再做[双脚都受力以后，为什么还没站起来？](../../records/reports/getup-recovery-stages/README.md)。用同一段影片分别按释放时间和躯干倾角对齐，找出双足承重、躯干转正和连续站稳三个条件中最先缺少的条件。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

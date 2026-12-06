@@ -1,0 +1,17 @@
+{
+  "original-first": {
+    "entered": 885,
+    "native_sha256": "662b57df6f5ac844f8e39af378863560bd5d7c0f96b24b28383a1d02941fc83e",
+    "fixed_focus": []
+  },
+  "original-repeat": {
+    "entered": 887,
+    "native_sha256": "7ffac2548d611c043c783a7fbc9d925b5981487d327be6bbc088d7644c33fc36",
+    "fixed_focus": []
+  },
+  "neck-reverse": {
+    "entered": 884,
+    "native_sha256": "fb1ea5c7ff9d4833639755e8b7777904b993b93c22925fdde648b1791beff408",
+    "fixed_focus": []
+  }
+}
