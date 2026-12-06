@@ -102,6 +102,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 完整训练先定评价指标，例如速度误差、摔倒率、脚滑和续航步数。固定父权重、种子和预算，只改一个因素。并行数用短运行实测吞吐和显存余量选定；同一组比较使用相同预算。定期录像检查是否一直并腿或用头支撑，出现动作偏离时保留最近完整检查点，先看轨迹再决定是否接续。[历史两组训练结果](../reports/pc_pipeline_validation.md)
 
+完成短训练后，可以用普通电脑做[小鸭站住了，为什么还没往前走？](../../records/reports/first-walk-comparison/README.md)。先看三组同步慢放，再从逐步表找出候选开始倾斜、左脚失去接触和仿真判定摔倒的三个时刻。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

@@ -1,0 +1,59 @@
+"""Replay published walking weights against the two local first-course exports in WSL."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+REFERENCE = ROOT / "records/reports/pc-first-run/results.json"
+ARCHIVE = ROOT / "records/experiments/pc-first-run-20261206"
+OFFICIAL_HASH = "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db"
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="New directory for the paired replay")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    runs = json.loads(REFERENCE.read_text())["runs"]
+    models = {"official": ROOT / "official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx"}
+    assert sha(models["official"]) == OFFICIAL_HASH
+    for label, run in runs.items():
+        model, = (ARCHIVE / "checkpoints").glob("*" + run["run_name"] + "/model_4-walk.onnx")
+        assert sha(model) == run["onnx_sha256"]
+        models[label] = model
+    output.mkdir(parents=True, exist_ok=False)
+    for seed in (1001, 1002, 1003):
+        # Historical baseline and candidate already have the complete seed-1001 clips.
+        for label in (("official",) if seed == 1001 else models):
+            scene = output / f"{seed}-{label}"
+            scripts = scene / "scripts/validation"
+            scripts.mkdir(parents=True)
+            for name in ("evaluate_fixed_policy.py", "evaluation_metrics.py"):
+                shutil.copy2(ROOT / "scripts/validation" / name, scripts / name)
+            protocol = json.loads((ROOT / "configs/experiments/formal_velocity_tracking.json").read_text())
+            evaluation = protocol["evaluation"]
+            evaluation["development_seed"] = seed
+            # Keep the stop reset before forward exactly as in the archived evaluations.
+            evaluation["commands"] = {key: evaluation["commands"][key] for key in ("stop", "forward")}
+            config = scene / "configs/experiments/formal_velocity_tracking.json"
+            config.parent.mkdir(parents=True)
+            config.write_text(json.dumps(protocol, indent=2))
+            subprocess.run([sys.executable, str(scripts / "evaluate_fixed_policy.py"), "--preflight",
+                            "--onnx", str(models[label])], check=True,
+                           env={**os.environ, "MUJOCO_GL": "egl", "PYTHONUNBUFFERED": "1"})
+            result, = (scene / "records/evaluations").glob("*preflight*")
+            subprocess.run([sys.executable, str(ROOT / "scripts/validation/verify_fixed_evaluation.py"),
+                            str(result)], check=True)
+
+
+if __name__ == "__main__":
+    main()

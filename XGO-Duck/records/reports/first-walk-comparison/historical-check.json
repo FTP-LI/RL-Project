@@ -1,0 +1,46 @@
+{
+  "historical_preflight": {
+    "run": "official_walk_preflight_20261101T004815_s1001",
+    "model": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "report_hash": "4f935f6f9b8783afd2a24b4d2c20a083237ba66fbce8b54c06dda81740eda4d6",
+    "trace_hash": "6751bdaa31be7fff7ffe9a7448633801850e8cd6e7db9ee5b3def96f33b78e90",
+    "xy_error": 0.07474680716171861,
+    "displacement_m_median": 0.003291934888273708
+  },
+  "paired_replay": {
+    "run": "custom_onnx_preflight_20261206T223606_s1001",
+    "model": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "report_hash": "286bdac5ae9fe3a6f2a851be30d9903b9f63caa9ad110c01164ec0419d54835f",
+    "trace_hash": "a30ad229a5d8229d397947137334ef2b6e676de6633794ab944fb3799366417f",
+    "xy_error": 0.14836436077021062,
+    "displacement_m_median": 0.003291934888273708
+  },
+  "historical_amplitude": {
+    "run": "official_walk_amplitude_diagnostic_20261101T023405_s1001",
+    "model": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "seed": 1001,
+    "episodes": 32,
+    "seconds": 20,
+    "report_hash": "89da8a82c2657d8cc5cdf1e593a2b4394b9eb385c50a9c8c189d805dd9b05805",
+    "results": [
+      {
+        "condition": "forward_low",
+        "command": [
+          0.15,
+          0,
+          0
+        ],
+        "final_displacement_m_median": 0.0035400079680656085
+      },
+      {
+        "condition": "forward_keyboard",
+        "command": [
+          0.2,
+          0,
+          0
+        ],
+        "final_displacement_m_median": 2.6673328571372403
+      }
+    ]
+  }
+}

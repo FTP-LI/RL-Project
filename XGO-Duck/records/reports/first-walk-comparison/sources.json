@@ -1,0 +1,128 @@
+[
+  {
+    "seed": 1001,
+    "model": "official",
+    "run": "custom_onnx_preflight_20261206T223606_s1001",
+    "weight": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "trace": "a30ad229a5d8229d397947137334ef2b6e676de6633794ab944fb3799366417f",
+    "video": "52d9c1dc00eca20762a190ce122e27f840d80aaf4f85d2c89c28fe2c1d77b407",
+    "initial_max_difference": 0.0,
+    "stop_falls": 0,
+    "stop_steps": [
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 1001,
+    "model": "baseline",
+    "run": "custom_onnx_preflight_20261206T222638_s1001",
+    "weight": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+    "trace": "c9de10d241a9ab54de8491ed86fe60f85efd8a25cc2aac1363ab6f59336e9732",
+    "video": "a336857be629170e3d9de11e75aef619a84e6ffcff54223c8364aadc2caaaf1f",
+    "initial_max_difference": 0.0,
+    "stop_falls": 0,
+    "stop_steps": [
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 1001,
+    "model": "candidate",
+    "run": "custom_onnx_preflight_20261206T222747_s1001",
+    "weight": "c84b5c1f9af30742a32be197c67f34660d9be1423009c348f8fdd0feb25beba2",
+    "trace": "b77d9b302499bced636ef87270793c862d80101448b64583c7dea7b1855cbbe0",
+    "video": "e9e7df5969dabc0039dcb8db4b72e603ed093e1e89b0102f9454615b8a95b36c",
+    "initial_max_difference": 0.0,
+    "stop_falls": 2,
+    "stop_steps": [
+      49,
+      44
+    ]
+  },
+  {
+    "seed": 1002,
+    "model": "official",
+    "run": "custom_onnx_preflight_20261206T223731_s1002",
+    "weight": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "trace": "fd6a94e8e60b729c2c07771700d9982adb3a3fd134aec4363674128af05b6ece",
+    "video": "fd7b4c9609abed44b73b5add7ea8ba2ffa40b388a1090271d44d81807fc06a8a",
+    "initial_max_difference": 0.0,
+    "stop_falls": 0,
+    "stop_steps": [
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 1002,
+    "model": "baseline",
+    "run": "custom_onnx_preflight_20261206T223841_s1002",
+    "weight": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+    "trace": "f743297ab5e147ea3a2bac2d27ac7b1c6069124a634ccfda486211092bafb356",
+    "video": "8aaf59f381c19ac8ee5d4e4bd85d897ab12033ee01c99e1b45d3f1e25790b429",
+    "initial_max_difference": 0.0,
+    "stop_falls": 0,
+    "stop_steps": [
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 1002,
+    "model": "candidate",
+    "run": "custom_onnx_preflight_20261206T223946_s1002",
+    "weight": "c84b5c1f9af30742a32be197c67f34660d9be1423009c348f8fdd0feb25beba2",
+    "trace": "e7031b4021d3a264e2f7e02e11bd9a3e32cf560ed1695d7a18b3377f35080d13",
+    "video": "2ed46ffe7a3c6bcb3653c1e87ad0634e7bf5d0a08ca4abe4c90340374bb3fc28",
+    "initial_max_difference": 0.0,
+    "stop_falls": 2,
+    "stop_steps": [
+      44,
+      60
+    ]
+  },
+  {
+    "seed": 1003,
+    "model": "official",
+    "run": "custom_onnx_preflight_20261206T224043_s1003",
+    "weight": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "trace": "e0af182dc23781e14a1bb0ef89b25f645d4f62bb032d971b9c4024e941bf9221",
+    "video": "5dddabcc4fd6811109cbab6bbc84c8f8cd0e086dd04277d520a36bfaec765874",
+    "initial_max_difference": 0.0,
+    "stop_falls": 0,
+    "stop_steps": [
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 1003,
+    "model": "baseline",
+    "run": "custom_onnx_preflight_20261206T224150_s1003",
+    "weight": "6fa5fa4a1edef473152f1982708b26a58aa2a5a4445a2f46e123a1d38aec7818",
+    "trace": "ffcaa5d966d3ed2814ca9535dab82cdef95e49d03ca1ecc1c00fdd199ec60681",
+    "video": "8bd8ae7408a4fb5b8be98c41c887a80787f2de43b3a165011256d302b5a9c6b1",
+    "initial_max_difference": 0.0,
+    "stop_falls": 0,
+    "stop_steps": [
+      100,
+      100
+    ]
+  },
+  {
+    "seed": 1003,
+    "model": "candidate",
+    "run": "custom_onnx_preflight_20261206T224254_s1003",
+    "weight": "c84b5c1f9af30742a32be197c67f34660d9be1423009c348f8fdd0feb25beba2",
+    "trace": "ad450f15101d73e31bc891d51cc57fbfbcf5f5a9bc11fef9bff6cea77f9e3bde",
+    "video": "224ccb73f4f5b004fbc934fe96ce6c60aaee0c168c587314464b08fa510cc242",
+    "initial_max_difference": 0.0,
+    "stop_falls": 2,
+    "stop_steps": [
+      43,
+      46
+    ]
+  }
+]
