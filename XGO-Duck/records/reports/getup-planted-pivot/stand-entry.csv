@@ -1,0 +1,3 @@
+scene,before_control,release_ms,height_mm,tilt_deg,angular_speed_rad_s,both_feet,head_contact,stand_raw_target_gap_rad,first_slew_capped_gap_rad,posture_screen
+428,300,4000,103.62795,3.150016,0.020019226,1,1,1.4009903120994567,0.04,1
+863,300,4000,110.89769,5.6217976,0.025643423,1,1,1.2399300384521483,0.04,1

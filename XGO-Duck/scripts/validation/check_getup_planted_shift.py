@@ -14,7 +14,7 @@ from verify_getup_rebound import save
 OUT=ROOT/'records/reports/getup-planted-shift'
 
 
-def solve_posture(model,data,ref,addresses,normal_local,*,pivot,full_range,generate_path):
+def solve_posture(model,data,ref,addresses,normal_local,*,pivot,full_range,generate_path,turn_fraction=1.):
     root=model.body('robot/trunk_base').id
     ids=[model.geom('robot/'+name+'_collision').id for name in ['left_foot','right_foot','head']]
     meshes=[]
@@ -34,7 +34,7 @@ def solve_posture(model,data,ref,addresses,normal_local,*,pivot,full_range,gener
         for j,m in enumerate(v):
             n=start_mat[j]@normal_local[j]
             axis=np.cross(n,[0,0,1]);length=np.linalg.norm(axis)
-            turn=Rotation.from_rotvec(axis/max(length,1e-12)*np.arctan2(length,n[2])).as_matrix()
+            turn=Rotation.from_rotvec(axis/max(length,1e-12)*(turn_fraction*np.arctan2(length,n[2]))).as_matrix()
             target_rot[j]=turn@start_mat[j]
             low=m[:,2]<=m[:,2].min()+.0003
             local=meshes[j][low].mean(axis=0);pivot_local.append(local)
@@ -56,7 +56,7 @@ def solve_posture(model,data,ref,addresses,normal_local,*,pivot,full_range,gener
     target=minimize(lambda x:x@x,interior.x[:2],jac=lambda x:2*x,
         constraints=[dict(type='ineq',fun=lambda x:rhs-h[:,:2]@x-aim,jac=lambda x:-h[:,:2])],
         method='SLSQP',options={'ftol':1e-9})
-    assert target.success or np.min(rhs-h[:,:2]@target.x-aim)>-1e-6,(w,target.message)
+    assert target.success or np.min(rhs-h[:,:2]@target.x-aim)>-1e-6,target.message
     goal=com+target.x/1000
     start_head=verts(2)[:,2].min()
     def residual(d):

@@ -1,0 +1,25 @@
+role,requested,actual,total,timely,failed_ids
+original-first,left-side,left-side,98,98,
+original-first,left-side,supine,126,126,
+original-first,prone,prone,112,112,
+original-first,right-side,right-side,154,151,428 562 863
+original-first,right-side,supine,182,182,
+original-first,supine,supine,224,215,152 176 223 283 297 404 439 574 677
+original-repeat,left-side,left-side,98,98,
+original-repeat,left-side,supine,126,126,
+original-repeat,prone,prone,112,112,
+original-repeat,right-side,right-side,154,153,428
+original-repeat,right-side,supine,182,181,618
+original-repeat,supine,supine,224,216,152 176 223 297 404 439 574 677
+paired-route,left-side,left-side,98,98,
+paired-route,left-side,supine,126,126,
+paired-route,prone,prone,112,111,132
+paired-route,right-side,right-side,154,153,428
+paired-route,right-side,supine,182,181,618
+paired-route,supine,supine,224,217,145 176 218 223 283 404 677
+release-command,left-side,left-side,98,98,
+release-command,left-side,supine,126,126,
+release-command,prone,prone,112,112,
+release-command,right-side,right-side,154,152,428 863
+release-command,right-side,supine,182,181,618
+release-command,supine,supine,224,216,145 152 176 218 223 404 677 779
