@@ -1,0 +1,10 @@
+{
+  "setting": {
+    "command": 103,
+    "joint": "neck_pitch",
+    "offset_rad": -0.1,
+    "actual_pose": "supine"
+  },
+  "evidence_sha256": "c358743eea57fa9aab98275c3c98cba8419b945fe391ce060e210f8bae558d5d",
+  "basis": "Test the opposite sign at the same command. Positive pulse increased rotation-driven downward sole velocity in both failed scenes. The sign response is untested."
+}

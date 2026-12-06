@@ -138,6 +138,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 最后做[从同一状态复测左髋俯仰](../../records/reports/walk-pitch-fork/README.md)。先检查两遍原控制是否逐项相同，再用第71和74步区分指令变化和实际关节响应。
 
+起身示例见[左脚为什么提前受力？](../../records/reports/getup-left-impact/README.md)。把297和677的82ms样本放在一起看，先查脚底是否越过地面，再查这一帧脚与地面的竖直力。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。

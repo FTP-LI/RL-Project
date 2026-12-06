@@ -1,0 +1,10 @@
+{
+  "run_id": "getup-left-impact-20261207T015323",
+  "collection_sha256": "1ef7223d665e5696eff94421f7b85e86f9bdd1fc636d8b9acfbcf8c514863043",
+  "controls": 310,
+  "physics_substeps": 1550,
+  "active_branch": "original-first",
+  "learning_updates": 0,
+  "refusal": "observer-heartbeat-stale",
+  "published_controls": 300
+}
