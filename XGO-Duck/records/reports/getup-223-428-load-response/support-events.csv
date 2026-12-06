@@ -1,0 +1,5 @@
+role,world,head_unload_ms,head_reloaded_ms,both_loaded_ms,final_tilt_deg,final_100ms_mean_head_bw
+selected-first,223,614,800,680,33.993538,0.19225135
+selected-first,428,300,518,514,33.916298,0.34348348
+selected-repeat,223,630,842,716,34.111237,0.20224033
+selected-repeat,428,356,550,504,33.969074,0.31062442
