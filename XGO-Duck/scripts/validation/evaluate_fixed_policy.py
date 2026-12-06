@@ -87,7 +87,10 @@ def main():
                          help='Frozen left/right strafe supplement; reuse compatible saved five-command traces')
     parser.add_argument('--touchdown-substeps', action='store_true', help='Save solver contacts around right touchdown')
     parser.add_argument('--swing-hip-pitch',action='store_true',help='Test +0.02 rad of left hip pitch for four controls after right liftoff')
+    parser.add_argument('--fork-pitch',action='store_true',help='Compare two original controls and a left hip pitch pulse from step 69')
     args = parser.parse_args()
+    if args.fork_pitch and (not args.stance_load_plan or args.sole_height_plan or args.swing_hip_pitch or args.touchdown_substeps or args.lateral_match_plan):
+        parser.error('Use a fork with the unmodified stance control only')
     if args.swing_hip_pitch and (not args.stance_load_plan or args.sole_height_plan or args.lateral_match_plan):
         parser.error('Swing pitch requires the archived stance setup without another leg offset')
     if args.touchdown_substeps and not (args.preflight and args.record_foot_loads):
@@ -408,7 +411,15 @@ def main():
                 # Persistent manager buffers are reused by reset between conditions.
                 # no_grad avoids allocating inference-only tensors inside the loop.
                 with torch.no_grad():
-                    for step in range(1, horizon+1):
+                    clock = ((None,s) for s in range(1,horizon+1))
+                    if args.fork_pitch and condition=='forward':
+                        from walk_pitch_fork import PitchFork
+                        fork = PitchFork(env,output)
+                        clock = fork.clock(horizon)
+                    for branch,step in clock:
+                        if branch and step==70:
+                            obs,previous,filtered,stats = fork.begin(branch,obs,previous,filtered,stats,trace)
+
                         actor = obs['actor'].detach().cpu().numpy().copy()
                         assert actor.shape == (n,61)
                         np.testing.assert_allclose(actor[:,48:51], np.broadcast_to(command,(n,3)), atol=1e-6, rtol=0)
@@ -450,6 +461,8 @@ def main():
                             targets[active_pulse,names.index('left_hip_pitch')] += 0.02
                             if active_pulse.any():
                                 report['swing_pitch_steps'][condition].append([step,np.flatnonzero(active_pulse).tolist()])
+                        if branch=='pitch' and 71<=step<=74:
+                            targets[0,names.index('left_hip_pitch')] += .02
                         sim_action = (targets-sim_home)/sim_scale
                         if correction and condition=='forward':
                             for e,row in correction.items():
@@ -510,7 +523,9 @@ def main():
                             root_quaternion=cpu(robot.data.root_link_quat_w),
                             self_collision=cpu(env.scene['self_collision'].data.found)).items():
                             trace[key].append(value)
-                        if active[cam] and (step%2 == 0 or not stats.active[cam]):
+                        if branch and branch!='resume':
+                            fork.record(branch,step,trace)
+                        if branch in (None,'resume') and active[cam] and (step%2 == 0 or not stats.active[cam]):
                             frame(step, 'running' if stats.active[cam] else stats.reason[cam])
                         previous = actions
                         if step%100 == 0 or not stats.active.any() or step == horizon:

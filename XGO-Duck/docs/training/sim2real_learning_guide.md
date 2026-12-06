@@ -136,6 +136,8 @@ bash "$duck_project/scripts/training/run_smoke.sh" candidate
 
 接着看[左脚最后怎样离地？](../../records/reports/walk-left-clear/README.md)。先读脚底最低点，再核对左髋指令实际在哪个初态发出。这样可以自己区分“参数改了”和“这个场景真的用到了新参数”。
 
+最后做[从同一状态复测左髋俯仰](../../records/reports/walk-pitch-fork/README.md)。先检查两遍原控制是否逐项相同，再用第71和74步区分指令变化和实际关节响应。
+
 ## 第4课　从一帧看到修改的效果
 
 打开[颈部与左脚的50倍慢放](../../records/reports/getup-neck-order/neck-order.mp4)。上排依次是297的两遍原控制、297的候选、同姿态成功例798。观察录像底部的仿真时钟。0ms表示释放，策略每20ms给出一次目标，物理状态每2ms记一帧。
