@@ -378,3 +378,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 想区分策略请求、实际发送的角度和关节受力，可跟着[左膝目标与实测角度的差距](../../records/reports/getup-training-standing-motor/README.md)复查第6拍。
 
 只想先弄懂权重文件怎样变成关节指令，可以用CPU完成[在电脑上复算一次站立策略输出](../../records/reports/standing-onnx-example/README.md)。示例随工程附上25拍观测。
+
+[支撑稳定后提前离开第一段等待](../../records/reports/getup-early-settled-dwell/README.md)中，428连续站稳3.16秒，固定8例新增1例。下一步用同快照核对机身转速对交接的影响。

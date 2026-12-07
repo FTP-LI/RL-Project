@@ -1,0 +1,12 @@
+{
+  "frames": 191,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Earlier path",
+  "sha256": "ed1595947166f1b18ad3fc01f1b7848c4b8c5ac02589cc468f500564297586fd"
+}
