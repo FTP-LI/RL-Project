@@ -1,0 +1,7 @@
+seed,arm,first_control,end_tilt_deg,left_underload_ms,right_underload_ms,head_reload_ms,longest_supported_ms
+1262,trained-first,419,84.40079498291016,312,440,396,196
+1262,trained-repeat,419,84.4615249633789,312,440,396,196
+1262,twelve-control,419,40.40645217895508,280,384,376,204
+1263,trained-first,424,39.65117645263672,268,408,336,164
+1263,trained-repeat,424,41.805294036865234,268,408,336,164
+1263,twelve-control,424,34.69184112548828,204,364,364,148

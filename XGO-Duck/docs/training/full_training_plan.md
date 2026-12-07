@@ -142,3 +142,5 @@
 训练种子1262和1263已完成头部离地约束的逐拍几何检查和原生电机回放。固定起身门槛维持，继续检验站立策略交接。[原始载荷、慢放和复算](../../records/reports/getup-training-floor-entry-dynamics/README.md)
 
 [同一交接姿态下比较官方和自训练策略](../../records/reports/getup-training-standing-actors/README.md)记录了两例的左脚减载、头部重新受力和右脚减载顺序，可按4毫秒载荷表复查。
+
+交接时长和首次动作历史各做了一次单变量对照。用[25拍和12拍交接](../../records/reports/getup-training-standing-blend/README.md)及[第一次站立指令的历史输入](../../records/reports/getup-training-standing-history/README.md)检查策略请求、发送目标和实测关节角的差距。

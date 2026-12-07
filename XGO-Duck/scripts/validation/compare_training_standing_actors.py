@@ -13,8 +13,8 @@ from getup_release_scene_state import SceneReleaseSnapshot
 from screen_getup_terminal_height_reserve import ROOT,checked
 
 
-def compare(env,cfg,seed,step,path,first,addresses,previous,native,meter,short_blend=False):
-    out=ROOT/"records/reports"/("getup-training-standing-blend" if short_blend else "getup-training-standing-actors")
+def compare(env,cfg,seed,step,path,first,addresses,previous,native,meter,variant='actor'):
+    out=ROOT/"records/reports"/{"blend":"getup-training-standing-blend","history":"getup-training-standing-history","actor":"getup-training-standing-actors"}[variant]
     out.mkdir(exist_ok=True)
     holder=SimpleNamespace(previous=previous.clone(),history=torch.zeros_like(previous),previous_features=None)
     fork=SceneReleaseSnapshot(env,holder,2*1024**3)
@@ -24,12 +24,14 @@ def compare(env,cfg,seed,step,path,first,addresses,previous,native,meter,short_b
     robot=env.scene["robot"]
     joints,names=robot.find_joints(cfg["walking"]["joint_names"],preserve_order=True)
     limits=robot.data.soft_joint_pos_limits[0,joints]
-    for name,key in (("trained-first","stand-and-base"),("trained-repeat","stand-and-base"),("twelve-control" if short_blend else "official","stand-and-base" if short_blend else "forward-official")):
+    for name,key in (("trained-first","stand-and-base"),("trained-repeat","stand-and-base"),({"blend":"twelve-control","history":"previous-target","actor":"official"}[variant],"forward-official" if variant=="actor" else "stand-and-base")):
         assert fork.restore()==receipt
         actor=cfg["models"][key]
         model=checked(ROOT/actor["model"],actor["model_sha256"])
         session=ort.InferenceSession(str(model),providers=["CPUExecutionProvider"])
         home=torch.as_tensor(cfg["policy_home"][key],device=env.device,dtype=torch.float32)
+        if name=='previous-target':
+            holder.history=holder.previous-home
         rows=[];positions=[];targets=[];requests=[]
         blend_controls=12 if name=="twelve-control" else cfg["upright_transfer"]["blend_controls"]
         def measure(*args,**kwargs):

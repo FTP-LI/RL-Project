@@ -82,7 +82,7 @@ def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, c
                         first_ready=control
                         if compare_actors:
                             from compare_training_standing_actors import compare
-                            compare(env,cfg,seed,control,path,first,addresses,previous,native,meter,compare_actors=='blend')
+                            compare(env,cfg,seed,control,path,first,addresses,previous,native,meter,compare_actors if isinstance(compare_actors,str) else 'actor')
                     if first_ready is not None:
                         x=model_input(sensed,action._offset,home,history)
                         x[:,48:]=0.
@@ -165,5 +165,6 @@ if __name__=="__main__":
     parser.add_argument('--compare-stand',action='store_true')
     parser.add_argument('--compare-actors',action='store_true')
     parser.add_argument('--compare-blend',action='store_true')
+    parser.add_argument('--compare-history',action='store_true')
     args=parser.parse_args()
-    main(args.seed,args.from_entry or args.compare_actors or args.compare_blend,args.compare_stand or args.compare_actors or args.compare_blend,('blend' if args.compare_blend else args.compare_actors))
+    main(args.seed,args.from_entry or args.compare_actors or args.compare_blend or args.compare_history,args.compare_stand or args.compare_actors or args.compare_blend or args.compare_history,('history' if args.compare_history else 'blend' if args.compare_blend else args.compare_actors))

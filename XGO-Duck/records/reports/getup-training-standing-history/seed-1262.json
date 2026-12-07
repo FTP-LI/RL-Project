@@ -1,0 +1,35 @@
+{
+  "first_stand_command": 422,
+  "restore": {
+    "state_sha256": "a78a7b186ad2d123d744d4762e61bcdef3a95fa3a6978eb4c87c37b4d5fb1fd1",
+    "fields": 332,
+    "warp_bytes": 235228,
+    "counters": [
+      247,
+      1235
+    ]
+  },
+  "runs": {
+    "trained-first": {
+      "blend_controls": 25,
+      "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+      "physics_samples": 645,
+      "end_tilt_deg": 46.885475158691406,
+      "head_loaded_samples": 501
+    },
+    "trained-repeat": {
+      "blend_controls": 25,
+      "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+      "physics_samples": 645,
+      "end_tilt_deg": 47.75564956665039,
+      "head_loaded_samples": 498
+    },
+    "previous-target": {
+      "blend_controls": 25,
+      "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+      "physics_samples": 645,
+      "end_tilt_deg": 30.46092414855957,
+      "head_loaded_samples": 504
+    }
+  }
+}

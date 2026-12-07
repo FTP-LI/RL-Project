@@ -372,3 +372,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 用[头部离地后能否靠双脚站稳](../../records/reports/getup-training-floor-entry-dynamics/README.md)练习把关节目标、同步慢放和实际受力对在同一拍。
 
 [同一交接姿态下比较官方和自训练策略](../../records/reports/getup-training-standing-actors/README.md)记录了两例的左脚减载、头部重新受力和右脚减载顺序，可按4毫秒载荷表复查。
+
+交接时长和首次动作历史各做了一次单变量对照。用[25拍和12拍交接](../../records/reports/getup-training-standing-blend/README.md)及[第一次站立指令的历史输入](../../records/reports/getup-training-standing-history/README.md)检查策略请求、发送目标和实测关节角的差距。

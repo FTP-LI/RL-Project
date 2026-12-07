@@ -1,4 +1,5 @@
 """Render measured entry replay poses and solved loads on the same 4-ms clock."""
+import argparse
 from pathlib import Path
 import json
 
@@ -10,8 +11,9 @@ from PIL import Image,ImageDraw
 from screen_getup_terminal_height_reserve import ROOT, checked, geometry
 
 
-def main():
-    folder=ROOT/"records/reports/getup-training-standing-actors"
+def main(variant="actors"):
+    folder=ROOT/"records/reports"/f"getup-training-standing-{variant}"
+    last, candidate_label={"actors":("official","Official reference"),"history":("previous-target","Previous target history"),"blend":("twelve-control","12-control blend")}[variant]
     node=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]["getup_dwell_timing"]
     cfg=json.loads(checked(ROOT/node["protocol"],node["protocol_sha256"]).read_bytes())
     model=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile()
@@ -20,7 +22,7 @@ def main():
     cam.distance=.54
     cam.elevation=-14
     traces=[]
-    for name in ("trained-first","trained-repeat","official"):
+    for name in ("trained-first","trained-repeat",last):
         key=f"seed-1263-{name}"
         with np.load(folder/(key+".npz")) as z:
             poses=z["qpos"]
@@ -40,7 +42,7 @@ def main():
             for i in indices:
                 canvas=Image.new("RGB",(1200,288),"#19212a")
                 draw=ImageDraw.Draw(canvas)
-                for side,((poses,table),label) in enumerate(zip(traces,("Self-trained 1","Self-trained 2","Official reference"))):
+                for side,((poses,table),label) in enumerate(zip(traces,("Original 1","Original 2",candidate_label))):
                     q=poses[i]
                     sim.qpos[:]=q
                     mujoco.mj_forward(model,sim)
@@ -58,4 +60,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("variant",nargs="?",default="actors",choices=("actors","history","blend"))
+    main(parser.parse_args().variant)

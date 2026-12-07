@@ -47,7 +47,7 @@ def main():
             assert expected in {hashlib.sha256(x).hexdigest() for x in (raw,lf,lf.replace(b'\n',b'\r\n'))}
             with trace.open() as f:
                 dose={(r['role'],int(r['control']),int(r['world'])):True for r in csv.DictReader(f)}
-            indicator='Dwell change' if 'shortened_dwell' in cfg else 'Earlier entry' if transfer and 'tilt_by_role' in cfg['upright_transfer'] else 'Stand blend' if transfer else 'COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
+            indicator='Earlier path' if 'early_settled_dwell' in cfg else 'Dwell change' if 'shortened_dwell' in cfg else 'Earlier entry' if transfer and 'tilt_by_role' in cfg['upright_transfer'] else 'Stand blend' if transfer else 'COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
         steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
     if 'shortened_dwell' in cfg:
         steps=np.unique(np.r_[np.arange(100,321,10),np.arange(321,456),np.arange(456,541,5),np.arange(541,577),np.arange(577,601,3),600])
@@ -58,11 +58,11 @@ def main():
     # The immutable comparison snapshot is restored at 175. Use its source trajectory up to that frame.
     for branch in states[1:]:
         for field in branch:branch[field][:76]=states[0][field][:76]
-    if 'shortened_dwell' in cfg:
+    if 'shortened_dwell' in cfg or 'early_settled_dwell' in cfg:
         # Repeated and shortened branches restore the first full-dwell state at control 331.
         for branch in states[2:]:
             for field in branch:
-                branch[field][:232] = states[1][field][:232]
+                branch[field][:late-100+1] = states[1][field][:late-100+1]
     model=Scene(configured(cfg).scene,device='cpu').compile();sim=mujoco.MjData(model)
     cam=mujoco.MjvCamera();cam.distance=.51;cam.elevation=-13
     path=REPORT/'same-start.mp4';writer=imageio_ffmpeg.write_frames(str(path),(1280,416),fps=18,codec='libx264');writer.send(None)
