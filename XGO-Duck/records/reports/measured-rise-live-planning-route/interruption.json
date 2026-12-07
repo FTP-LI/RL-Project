@@ -1,0 +1,15 @@
+{
+  "status": "review-required",
+  "reason": "AssertionError('observer-heartbeat-stale')",
+  "collection_sha256": "26a4e5d08a7bcada7253cfe72a84ce5deba021fac66700cacf135c08d06e0b8a",
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "reserved_seed_used": false,
+  "first_control": 1125,
+  "second_last_recorded_control": 200,
+  "first_entered_roll": 888,
+  "first_admitted_command": 872,
+  "first_video_sha256": "77725f61c1037e63b509747fdf1e0e5588ff40c89519f7f68fab949b5270fa6e",
+  "first_video_frames": 564
+}

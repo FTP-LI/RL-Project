@@ -433,3 +433,7 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 [上一批规模对照](reports/getup-observed-throughput-20261116/README.md) · [官方与自训模型](../artifacts/delivery/iteration_record.md) · [全流程报告](../docs/reports/development_report.html) · [全部目标](../docs/current_goal.md)
 
 两个训练种子的25个几何可行入口已全部复验。25例都找到路径，末端持续站稳至少500毫秒为7例，至少3000毫秒为3例。另在两个训练快照中验证：首个合格支撑拍接管会比两拍判据提前20毫秒，14个实际关节目标均发生变化。[入口覆盖](reports/getup-portable-entry-bank/README.md) · [首拍实际目标](reports/getup-training-first-supported/first-motor-packet.csv)
+
+## 前进组在滚翻后还差几例
+
+开发种子1257第一遍在前进指令入口达到119/128，门槛为122/128。未进入滚翻4例，已进入滚翻但未获准前进5例，合计9例。第二遍因观察器心跳超时停在第200拍。固定8例的站立交接继续单独复验。打开[逐组数据和录像](../records/reports/measured-rise-live-planning-route/README.md)，可复算该门槛的3例缺口。

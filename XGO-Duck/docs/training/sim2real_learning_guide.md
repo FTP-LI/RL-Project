@@ -407,3 +407,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 ### 从25条轨迹自己算站稳比例
 
 打开[入口覆盖表与慢放](../../records/reports/getup-portable-entry-bank/README.md)。先看已复验的分母：两个种子分别是10和15。再筛选slow_support_ms大于等于500，共7例；改成大于等于3000，共3例。回到仰卧场景47与109，分别查longest_slow_ms和slow_support_ms，区分中途短暂站稳和一直站到结束。两列报告的数字都可以从发布的物理步数据独立重算。
+
+## 前进组在滚翻后还差几例
+
+开发种子1257第一遍在前进指令入口达到119/128，门槛为122/128。未进入滚翻4例，已进入滚翻但未获准前进5例，合计9例。第二遍因观察器心跳超时停在第200拍。固定8例的站立交接继续单独复验。打开[逐组数据和录像](../../records/reports/measured-rise-live-planning-route/README.md)，可复算该门槛的3例缺口。

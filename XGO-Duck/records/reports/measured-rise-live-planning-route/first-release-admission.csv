@@ -1,0 +1,8 @@
+command,entered_command,missed_before_roll,rolled_without_command,short_by
+stand,127,1,0,0
+forward,119,4,5,3
+backward,125,0,3,0
+turn-left,125,1,2,0
+turn-right,125,1,2,0
+strafe-left,126,1,1,0
+strafe-right,125,0,3,0

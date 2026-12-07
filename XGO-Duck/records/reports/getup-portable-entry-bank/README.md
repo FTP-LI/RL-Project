@@ -22,3 +22,11 @@
 2. 在[逐场结果](coverage.csv)中查47与109。slow_support_ms是录像结束前连续站稳的时长，longest_slow_ms是整段最长时长。end_of_best_interval记录打断最长时段的全部条件。例如right-foot-light+speed表示同一个物理步既发生右脚减载，又发生转速超限。
 3. 查看[载荷和倾角曲线](entry-pairs.png)。如需比较接手先后，打开[按首次连续双足承重对齐的逐帧数据](aligned-support.csv)，按种子筛选并找到relative_ms等于0的行。零点是第300拍之后连续20毫秒头部卸载、双脚各承重至少0.10倍体重的起点。此处只按接触定义零点。
 4. 在[差异发生时间](aligned-support.json)核对阈值读数。持续20毫秒的差异按偏航转速0.5弧度/秒、倾角3°、单脚载荷0.15倍体重分别判断。47与109是倾角先达到阈值（+304毫秒），174与121是左脚载荷先达到阈值（+44毫秒）。两个样本对显示的先后顺序不同，单靠其中一项无法解释全部失稳。
+
+## 从下载的工程重算
+
+在VS Code打开XGO-Duck目录后，在已安装NumPy的Python环境中运行：
+
+    python scripts/validation/review_measured_rise_entry_bank.py
+
+终端应依次打印种子1262的10/10和种子1263的15/15。末段连续站稳至少500毫秒的场景数分别为3和4。脚本优先读取本机已有的物理轨迹，其余场景从[轻量物理信号包](physical-signals.npz)读取。

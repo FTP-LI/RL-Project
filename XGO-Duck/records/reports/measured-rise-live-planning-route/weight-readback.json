@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07T05:36:46.281501+00:00",
+  "scope": "archived delivery bytes only",
+  "files": [
+    {
+      "path": "artifacts/delivery/official/xgoduck_walk.onnx",
+      "role": "official-reference",
+      "bytes": 793706,
+      "sha256": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db"
+    },
+    {
+      "path": "artifacts/delivery/official/xgoduck_getup.onnx",
+      "role": "official-reference",
+      "bytes": 793706,
+      "sha256": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3"
+    },
+    {
+      "path": "artifacts/delivery/official/xgoduck_roulade.onnx",
+      "role": "official-reference",
+      "bytes": 793686,
+      "sha256": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97"
+    },
+    {
+      "path": "artifacts/delivery/official/walk-simulation-reference.onnx",
+      "role": "official-reference",
+      "bytes": 793909,
+      "sha256": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a"
+    },
+    {
+      "path": "artifacts/delivery/trained/walk-baseline-5000.onnx",
+      "role": "development-archive",
+      "bytes": 793849,
+      "sha256": "611e8d9b67912f6eebff008c71d80649f4de8afbff871ee57361e8fcc6937e38"
+    },
+    {
+      "path": "artifacts/delivery/trained/walk-baseline-5000.pt",
+      "role": "development-archive",
+      "bytes": 4843445,
+      "sha256": "350a1a7300213e94ba6f9e98a3662ffa40bf2b8995153e51f2f60460ce80ceb7"
+    },
+    {
+      "path": "artifacts/delivery/trained/getup-supine-weighted.onnx",
+      "role": "development-archive",
+      "bytes": 793879,
+      "sha256": "7bf26eb03cd78bc6d8a95bd8ac35b4bae7409b3ede05ef99b4e6adf41b871065"
+    },
+    {
+      "path": "artifacts/delivery/trained/getup-supine-weighted.pt",
+      "role": "development-archive",
+      "bytes": 4853320,
+      "sha256": "2dea7ca4ca8026422bd51febceeaeed269e7917599ecbbd43f0fe8c0d2d1c811"
+    },
+    {
+      "path": "artifacts/delivery/trained/roll-angle-control.onnx",
+      "role": "development-archive",
+      "bytes": 794034,
+      "sha256": "336e5f531cf1906f8a440eff4a7882120e06f3cebab70019f0e1537175c4444a"
+    },
+    {
+      "path": "artifacts/delivery/trained/roll-angle-control.pt",
+      "role": "development-archive",
+      "bytes": 4831313,
+      "sha256": "9450911e6891d519f8614ef0597270ab967aad0b4803306b31bcc4dd01933772"
+    }
+  ]
+}
