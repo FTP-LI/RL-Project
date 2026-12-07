@@ -469,3 +469,13 @@ python scripts/validation/check_roll_case94_example.py
 |双脚多撑了112毫秒，最后能否站稳|[场景47延后交接的完整回合](../../records/reports/getup-stand-forward-speed-training/README.md)|
 |脚向前挪了，怎样确认它真的接住身体|[场景133右脚的离地、落地与头部承重顺序](../../records/reports/getup-capture-step-training/README.md)|
 |怎样分清两份官方权重，怎样看脚尖是否接住质心|[600帧权重对照和落地后28毫秒](../../records/reports/getup-official-capture-step/README.md)|
+
+### 自己检查套机权重的第一步
+
+在VS Code打开XGO-Duck文件夹，在PowerShell运行下面的命令。每行对应一只脚；空白表示在这段记录里没有观察到该事件。先读原控制A，再对照原控制B和套机候选。
+
+```powershell
+Import-Csv records/reports/getup-runtime-capture-step/foot-events.csv | Where-Object world -eq '133' | Format-Table role,foot,lift_ms,land_ms,head_ms
+```
+
+在候选的右脚行可以找到296、564、356。按时间排成“抬右脚→头部受力→右脚着地”，再对着慢放找这三个动作。最后看结尾持稳时间，判断这步是否救回了机器人。[慢放、曲线与六例结果](../../records/reports/getup-runtime-capture-step/README.md)

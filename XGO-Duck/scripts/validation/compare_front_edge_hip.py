@@ -26,8 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False):
-    official_step=official_step or runtime_step
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False):
+    official_step=official_step or runtime_step or moving_edge
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
     pre_stand_fork=neck_slew or capture_step
@@ -57,6 +57,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         out=OUT.with_name("getup-official-capture-step")
         np.testing.assert_array_equal(cfg["policy_home"]["stand-and-base"],cfg["policy_home"]["forward-official"])
         official_actor=guarded_actor(cfg["models"]["forward-official"],"cpu")
+    if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
         from getup_runtime_forward_reference import RuntimeForwardReference
         runtime_actor=RuntimeForwardReference(names,config["stand"])
@@ -83,6 +84,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if capture_step:
         from getup_capture_step_request import CaptureStepRequest
         watch=CaptureStepRequest(config)
+        if moving_edge: alternate_watch=CaptureStepRequest(config,moving_edge=True)
     if exact_neck:
         from getup_supported_neck_slew import SupportedNeckSlew
         limiter=SupportedNeckSlew(model,names)
@@ -90,6 +92,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         if control<300 or forked:return
         prefix_rows.append([control,*forces,pose[2],tilt]);prefix_poses.append(pose.copy())
         if watch is not None:watch.observe(control,forces[1:4],pose[2],tilt)
+        if moving_edge:alternate_watch.observe(control,forces[1:4],pose[2],tilt)
     warmup_changes=[]
     def controller(env,protocol,k,original,addresses,last,previous,native,meter):
         nonlocal state,start,forked
@@ -126,7 +129,12 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         if pre_stand_fork:branch=(k==300)
         if (capture_step or exact_neck) and k>=300 and not forked:
             if capture_step:
+                if moving_edge:
+                    # Preserve both event histories before consuming the fork packet so each branch consumes it once.
+                    saved_rules=[{a:copy(getattr(w,a)) for a in ("support_samples","armed_at","crossings","start","stopped","active","edge_history")} for w in (watch,alternate_watch)]
+                    alt=alternate_watch.request(k,pose,v,load,state.replay.entry is not None)
                 branch=watch.request(k,pose,v,load,state.replay.entry is not None)
+                if moving_edge:branch=branch or alt
             else:
                 probe=duplicate(state)
                 preview=probe.step(k-start,pose,v,x,prev,load[1:],head)
@@ -142,6 +150,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if neck_slew:comparison_role="supported-neck-slew"
             if capture_step:comparison_role="forward-capture-step"
             if official_step:comparison_role="official-forward-capture"
+            if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
             for role in ("original-a","original-b",comparison_role):
                 assert snap.restore()==proof;law=duplicate(state);candidate=role==comparison_role
@@ -155,6 +164,11 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     elif official_step and candidate:request.forward_actor=official_actor
                     for attr in ("support_samples","armed_at","crossings","start","stopped","active"):
                         setattr(request,attr,getattr(watch,attr))
+                    if moving_edge:
+                        request.forward_actor=official_actor
+                        request.moving_edge=candidate
+                        for attr,value in saved_rules[int(candidate)].items():
+                            setattr(request,attr,copy(value))
                     law.config=dict(config,actor=request.actor)
                     law.replay.r=law.config
                 if neck_slew and candidate:
@@ -268,4 +282,5 @@ if __name__=="__main__":
     parser.add_argument("--exact-neck",action="store_true")
     parser.add_argument("--official-step",action="store_true")
     parser.add_argument("--runtime-step",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step)
+    parser.add_argument("--moving-edge",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge)

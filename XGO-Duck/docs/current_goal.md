@@ -4,7 +4,7 @@
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 最近一次开发复验共同新增0例。训练入口的短时前进请求实际改变4/6例，三组均持稳2/6，新增恢复0例。 | 仿真前进权重使133左脚在头部承重前28毫秒着地，终点仍未持稳。现单独检验官方套机运行时的前进权重。[落地点实测](../records/reports/getup-official-capture-step/README.md)[补步载荷与落脚时序](../records/reports/getup-capture-step-training/README.md) |
+| 固定8例起身 | 最近一次开发复验共同新增0例。训练入口的短时前进请求实际改变4/6例，三组均持稳2/6，新增恢复0例。 | 仿真前进权重使133左脚在头部承重前28毫秒着地，终点仍未持稳。套机前进权重复验新增0例。现比较固定与移动支撑前缘的补步时机。[套机对照](../records/reports/getup-runtime-capture-step/README.md)[落地点实测](../records/reports/getup-official-capture-step/README.md)[补步载荷与落脚时序](../records/reports/getup-capture-step-training/README.md) |
 | 低摩擦连续路线 | 滚翻首拍重力取三拍均值后落地871/896，站立、左平移各有121/128例进入指令阶段。 | 保留原策略，按场景复查两遍原控制之间的差异，独立种子2247继续保留。[同快照评分与慢放](../records/reports/roll-entry-gravity-comparison/README.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 

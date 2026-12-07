@@ -6,7 +6,9 @@ from getup_forward_support_feedback import ForwardSupportFeedback
 
 
 class CaptureStepRequest:
-    def __init__(self, config):
+    def __init__(self, config, moving_edge=False):
+        self.moving_edge=moving_edge
+        self.edge_history=[]
         self.kin=ForwardSupportFeedback(config["model"],config["addr"],config["names"])
         self.base_actor=config["actor"]
         self.forward_actor=self.base_actor
@@ -33,13 +35,25 @@ class CaptureStepRequest:
             mujoco.mj_forward(m,d);mujoco.mj_subtreeVel(m,d)
             f=d.xmat[self.kin.root].reshape(3,3)[:2,0].copy();f/=np.linalg.norm(f)
             speed=d.subtree_linvel[self.kin.root,:2]@f
-            points=[]
-            for force,verts,g in zip(loads[1:],self.kin.vertices,self.kin.geoms):
+            leading=[]
+            for side,(force,verts,g) in enumerate(zip(loads[1:],self.kin.vertices,self.kin.geoms)):
                 if force<.01:continue
                 cloud=verts@d.geom_xmat[g].reshape(3,3).T+d.geom_xpos[g]
-                points.extend(cloud[cloud[:,2]<=.001,:2]@f)
-            cross=bool(points and speed>0 and loads[0]<=.01 and
-                       d.subtree_com[self.kin.root,:2]@f+.30*speed-max(points)>.002)
+                low=cloud[cloud[:,2]<=.001,:2]
+                if len(low):
+                    point=low[np.argmax(low@f)].copy()
+                    leading.append((float(point@f),side,point))
+            cross=False
+            if leading and loads[0]<=.01:
+                edge,side,point=max(leading,key=lambda item:item[0])
+                relative_speed=speed
+                if self.moving_edge:
+                    self.edge_history=(self.edge_history+[(k,side,point)])[-3:]
+                    if len(self.edge_history)==3 and all(s==side and t==k-2+i for i,(t,s,_) in enumerate(self.edge_history)):
+                        relative_speed-=float(f@(point-self.edge_history[0][2])/.04)
+                cross=speed>0 and d.subtree_com[self.kin.root,:2]@f+.30*relative_speed-edge>.002
+            else:
+                self.edge_history.clear()
             self.crossings=self.crossings+1 if cross else 0
             if self.crossings>=2 and standing:self.start=k
         if self.start is not None and k-self.start<25 and not self.stopped:
