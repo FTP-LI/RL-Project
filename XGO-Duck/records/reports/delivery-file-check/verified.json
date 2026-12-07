@@ -1,0 +1,386 @@
+{
+  "registry_sha256": "1c8c0f04e64d0c668f145d44f481b86a72bc6d86913d42da399e68098312d009",
+  "protocol": "Registry bytes, zero-input CPU inference, checkpoint dictionary inspection",
+  "models": [
+    {
+      "file": "official/walk-simulation-reference.onnx",
+      "sha256": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a",
+      "bytes": 793909,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "official/xgoduck_getup.onnx",
+      "sha256": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3",
+      "bytes": 793706,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "official/xgoduck_roulade.onnx",
+      "sha256": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97",
+      "bytes": 793686,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "official/xgoduck_walk.onnx",
+      "sha256": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+      "bytes": 793706,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/getup-pose-routing/fallback.onnx",
+      "sha256": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+      "bytes": 793884,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/getup-pose-routing/fallback.pt",
+      "sha256": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+      "bytes": 4859464,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "actor_optimizer_state_dict",
+        "critic_optimizer_state_dict",
+        "completed_updates",
+        "actor_steps_this_run",
+        "critic_steps_this_run",
+        "control_steps",
+        "cpu_rng",
+        "cuda_rng",
+        "minibatch_rng",
+        "anchor_rng"
+      ],
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      }
+    },
+    {
+      "file": "trained/getup-pose-routing/right-side.onnx",
+      "sha256": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+      "bytes": 793881,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/getup-pose-routing/right-side.pt",
+      "sha256": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48",
+      "bytes": 4853320,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "actor_optimizer_state_dict",
+        "critic_optimizer_state_dict",
+        "completed_updates",
+        "actor_steps_this_run",
+        "critic_steps_this_run",
+        "control_steps",
+        "cpu_rng",
+        "cuda_rng",
+        "minibatch_rng",
+        "anchor_rng"
+      ],
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      }
+    },
+    {
+      "file": "trained/getup-pose-routing/supine.onnx",
+      "sha256": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db",
+      "bytes": 793896,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/getup-pose-routing/supine.pt",
+      "sha256": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5",
+      "bytes": 3286710,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "actor_optimizer_state_dict",
+        "critic_optimizer_state_dict",
+        "completed_updates",
+        "actor_steps_this_run",
+        "critic_steps_this_run",
+        "control_steps",
+        "cpu_rng",
+        "cuda_rng",
+        "minibatch_rng",
+        "anchor_rng"
+      ],
+      "optimizers": {
+        "actor_optimizer_state_dict": 2,
+        "critic_optimizer_state_dict": 8
+      }
+    },
+    {
+      "file": "trained/getup-supine-weighted.onnx",
+      "sha256": "7bf26eb03cd78bc6d8a95bd8ac35b4bae7409b3ede05ef99b4e6adf41b871065",
+      "bytes": 793879,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/getup-supine-weighted.pt",
+      "sha256": "2dea7ca4ca8026422bd51febceeaeed269e7917599ecbbd43f0fe8c0d2d1c811",
+      "bytes": 4853320,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "actor_optimizer_state_dict",
+        "critic_optimizer_state_dict",
+        "completed_updates",
+        "actor_steps_this_run",
+        "critic_steps_this_run",
+        "control_steps",
+        "cpu_rng",
+        "cuda_rng",
+        "minibatch_rng",
+        "anchor_rng"
+      ],
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      }
+    },
+    {
+      "file": "trained/roll-angle-control.onnx",
+      "sha256": "336e5f531cf1906f8a440eff4a7882120e06f3cebab70019f0e1537175c4444a",
+      "bytes": 794034,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/roll-angle-control.pt",
+      "sha256": "9450911e6891d519f8614ef0597270ab967aad0b4803306b31bcc4dd01933772",
+      "bytes": 4831313,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "optimizer_state_dict",
+        "iter",
+        "infos"
+      ],
+      "optimizers": {
+        "optimizer_state_dict": 17
+      }
+    },
+    {
+      "file": "trained/walk-baseline-5000.onnx",
+      "sha256": "611e8d9b67912f6eebff008c71d80649f4de8afbff871ee57361e8fcc6937e38",
+      "bytes": 793849,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/walk-baseline-5000.pt",
+      "sha256": "350a1a7300213e94ba6f9e98a3662ffa40bf2b8995153e51f2f60460ce80ceb7",
+      "bytes": 4843445,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "optimizer_state_dict",
+        "iter",
+        "infos"
+      ],
+      "optimizers": {
+        "optimizer_state_dict": 17
+      }
+    },
+    {
+      "file": "trained/walk-common-base.onnx",
+      "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+      "bytes": 793909,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/walk-common-base.pt",
+      "sha256": "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea",
+      "bytes": 4855016,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "actor_optimizer_state_dict",
+        "critic_optimizer_state_dict",
+        "action_rng",
+        "batch_rng",
+        "cpu_rng",
+        "cuda_rng",
+        "arm",
+        "completed_updates",
+        "controls",
+        "actor_steps",
+        "critic_steps",
+        "protocol_sha256",
+        "shared_value_sha256",
+        "recovery_boundary"
+      ],
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      }
+    },
+    {
+      "file": "trained/walk-right-support.onnx",
+      "sha256": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481",
+      "bytes": 793909,
+      "inputs": {
+        "obs": [
+          1,
+          61
+        ]
+      },
+      "outputs": [
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "file": "trained/walk-right-support.pt",
+      "sha256": "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68",
+      "bytes": 4855016,
+      "keys": [
+        "actor_state_dict",
+        "critic_state_dict",
+        "actor_optimizer_state_dict",
+        "critic_optimizer_state_dict",
+        "action_rng",
+        "batch_rng",
+        "cpu_rng",
+        "cuda_rng",
+        "arm",
+        "completed_updates",
+        "controls",
+        "actor_steps",
+        "critic_steps",
+        "protocol_sha256",
+        "shared_value_sha256",
+        "recovery_boundary"
+      ],
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      }
+    }
+  ]
+}

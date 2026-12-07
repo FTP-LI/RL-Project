@@ -545,3 +545,7 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 ```
 
 先比侧向速度的绝对值，再比前向速度。候选侧向约0.005m/s，接近零，前向却增到约0.026m/s。两个方向都读完，再查结尾连续持稳时间。
+
+### 下载权重后先试一次推理
+
+用CPU核对文件并让模型计算一帧，然后在VS Code里查看14个关节的输出形状和对应保存点的优化器状态。[操作示例及逐文件结果](../../records/reports/delivery-file-check/README.md)
