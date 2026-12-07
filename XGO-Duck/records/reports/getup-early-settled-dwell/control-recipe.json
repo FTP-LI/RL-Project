@@ -1,0 +1,26 @@
+{
+  "protocol_sha256": "5dc1add174413e3fb59bc7c6da49008c63bf9b4166a9022f4e22050b72b3e5c7",
+  "early_settled_dwell": {
+    "first_check": 300,
+    "original_transition": 335,
+    "matched_previous_controls": 5,
+    "max_joint_velocity_rad_s": 0.1,
+    "min_foot_bw": 0.1
+  },
+  "secondary_snapshot_control": 300,
+  "standing_gate": {
+    "min_foot_bw": 0.1,
+    "min_height_m": 0.11916,
+    "speed_rad_s": 1.0,
+    "tilt_deg": 15.0,
+    "consecutive": 2,
+    "blend_controls": 25
+  },
+  "roles": [
+    "selected-first",
+    "full-dwell-first",
+    "full-dwell-repeat",
+    "settled-early"
+  ],
+  "hardware_io": false
+}

@@ -65,6 +65,7 @@ def collect(env,cfg,actors,folder,observer,watch,ledger):
 
             if k==START:
                 self.selected_paths={};self.integral={};self.ready={};self.transfer={};self.advance_clock={}
+                self.drive_dofs=torch.as_tensor(self.addr,dtype=torch.long,device=env.device)-1
                 selected_now={s['scene'] for s in self.selection}
                 for s in selected:
                     w=s['world'];assert w in selected_now
@@ -113,7 +114,7 @@ def collect(env,cfg,actors,folder,observer,watch,ledger):
                     # Five previous commands and all remaining plateau samples must equal the last target.
                     plateau=path[k-START-5:335-START]
                     stationary=bool((plateau-plateau[-1]).abs().max()<1e-7)
-                    speed=float(env.sim.data.qvel[w,self.addr-1].abs().max())
+                    speed=float(env.sim.data.qvel[w,self.drive_dofs].abs().max())
                     if stationary and speed<=.10 and bool(loads[w].min()>=.10):
                         self.advance_clock[w]=335-k
                 clock=k+self.advance_clock.get(w,0)
