@@ -10,13 +10,13 @@ from figure_style import apply_figure_style
 ROOT=Path(__file__).resolve().parents[2]
 
 
-def main(official=False,runtime=False,moving_edge=False):
-    folder=ROOT/"records/reports"/("getup-moving-edge-capture" if moving_edge else "getup-runtime-capture-step" if runtime else "getup-official-capture-step" if official else "getup-capture-step-training")
+def main(official=False,runtime=False,moving_edge=False,zero_speed=False):
+    folder=ROOT/"records/reports"/("getup-walk-zero-request" if zero_speed else "getup-moving-edge-capture" if moving_edge else "getup-runtime-capture-step" if runtime else "getup-official-capture-step" if official else "getup-capture-step-training")
     with (folder/"foot-motion.csv").open() as f:rows=list(csv.DictReader(f))
     with (folder/"foot-events.csv").open() as f:events=list(csv.DictReader(f))
     apply_figure_style(font="DejaVu Sans",sizes=(11,10,9))
     fig,axes=plt.subplots(2,3,figsize=(9.4,5.2),layout="constrained",sharex=True,sharey=True)
-    candidate="moving-front-preview" if moving_edge else "runtime-forward-capture" if runtime else "official-forward-capture" if official else "forward-capture-step"
+    candidate="zero-speed-walk" if zero_speed else "moving-front-preview" if moving_edge else "runtime-forward-capture" if runtime else "official-forward-capture" if official else "forward-capture-step"
     for i,w in enumerate((47,133)):
         for j,role in enumerate(("original-a","original-b",candidate)):
             ax=axes[i,j]
@@ -28,7 +28,7 @@ def main(official=False,runtime=False,moving_edge=False):
             if heads:ax.axvline(int(heads[0]),ls=":",color="#a1422d",lw=1.1)
             ax.axhline(0,lw=.6,color="#999999")
             if j==0:ax.set_ylabel(f"Scene {w}\nForward travel (mm)")
-            if i==0:ax.set_title(("Original A","Original B","Moving front" if moving_edge else "Kit runtime" if runtime else "Official forward" if official else "Forward request")[j])
+            if i==0:ax.set_title(("Original A","Original B","Zero speed" if zero_speed else "Moving front" if moving_edge else "Kit runtime" if runtime else "Official forward" if official else "Forward request")[j])
             if i==1:ax.set_xlabel("Time from shared fork (ms)" if moving_edge else "Time from request (ms)")
     axes[0,0].legend(loc="best",fontsize=8)
     fig.savefig(folder/"foot-and-com-travel.png",dpi=300)
@@ -36,4 +36,4 @@ def main(official=False,runtime=False,moving_edge=False):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--official",action="store_true");p.add_argument("--runtime",action="store_true");p.add_argument("--moving-edge",action="store_true");main(**vars(p.parse_args()))
+    p=argparse.ArgumentParser();p.add_argument("--official",action="store_true");p.add_argument("--runtime",action="store_true");p.add_argument("--moving-edge",action="store_true");p.add_argument("--zero-speed",action="store_true");main(**vars(p.parse_args()))

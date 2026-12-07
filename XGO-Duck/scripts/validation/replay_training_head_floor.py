@@ -15,7 +15,7 @@ from getup_support_credit_device import SolvedFloorLoad
 from screen_getup_terminal_height_reserve import ROOT, checked, geometry
 
 
-def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, compare_actors=False, target_provider=None, physics_observer=None):
+def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, compare_actors=False, target_provider=None, physics_observer=None,contact_recorder=None):
     setup = geometry.configured(cfg)
     # Compare precomputed joint targets through the native motors, with the policy router bypassed.
     source_action = setup.actions['joint_pos']
@@ -48,6 +48,7 @@ def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, c
             result = native(*args, **kwargs)
             with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(dev)),sync_enter=True,sync_exit=True):
                 meter.capture()
+                if contact_recorder is not None:contact_recorder.capture(control,meter)
             loads = (wp.to_torch(meter.normal)[0] / meter.weight).cpu().numpy().copy()
             q = env.sim.data.qpos[0].cpu().numpy().copy()
             poses.append(q)

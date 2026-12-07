@@ -6,7 +6,7 @@ from review_native_stand_transfer import CASES,OUT,ROOT
 from screen_training_support_edge import geometry,read
 
 
-def main(official=False,available=False,runtime=False,moving_edge=False):
+def main(official=False,available=False,runtime=False,moving_edge=False,zero_speed=False):
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/node["protocol"],node["protocol_sha256"])
     model=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile();d=mujoco.MjData(model)
@@ -19,6 +19,7 @@ def main(official=False,available=False,runtime=False,moving_edge=False):
     rows=[]
     if runtime:out=out.with_name("getup-runtime-capture-step")
     if moving_edge:out=out.with_name("getup-moving-edge-capture")
+    if zero_speed:out=out.with_name("getup-walk-zero-request")
     for seed,world in CASES:
         folder=out/f"seed-{seed}-world-{world}"
         if available and not (folder/"receipt.json").exists():continue
@@ -55,4 +56,4 @@ def main(official=False,available=False,runtime=False,moving_edge=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--official",action="store_true");p.add_argument("--available",action="store_true")
     p.add_argument("--runtime",action="store_true")
-    p.add_argument("--moving-edge",action="store_true");args=p.parse_args();main(args.official,args.available,args.runtime,args.moving_edge)
+    p.add_argument("--moving-edge",action="store_true");p.add_argument("--zero-speed",action="store_true");args=p.parse_args();main(args.official,args.available,args.runtime,args.moving_edge,args.zero_speed)

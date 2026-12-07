@@ -6,9 +6,10 @@ from review_native_stand_transfer import OUT,ROOT
 from screen_training_support_edge import geometry,read,ForwardSupportFeedback
 
 
-def main(runtime=False,moving_edge=False):
+def main(runtime=False,moving_edge=False,zero_speed=False):
     folder=OUT.with_name("getup-runtime-capture-step" if runtime else "getup-official-capture-step")
     if moving_edge:folder=folder.with_name("getup-moving-edge-capture")
+    if zero_speed:folder=folder.with_name("getup-walk-zero-request")
     case=folder/"seed-1262-world-133"
     info=read(case/"receipt.json")
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
@@ -44,4 +45,4 @@ def main(runtime=False,moving_edge=False):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--runtime",action="store_true");p.add_argument("--moving-edge",action="store_true");main(**vars(p.parse_args()))
+    p=argparse.ArgumentParser();p.add_argument("--runtime",action="store_true");p.add_argument("--moving-edge",action="store_true");p.add_argument("--zero-speed",action="store_true");main(**vars(p.parse_args()))

@@ -12,8 +12,9 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/"records/reports/getup-official-capture-step"
 
 
-def main(available=False,runtime=False):
+def main(available=False,runtime=False,zero_speed=False):
     folder=OUT.with_name("getup-runtime-capture-step") if runtime else OUT
+    if zero_speed:folder=OUT.with_name("getup-walk-zero-request")
     cfg=json.loads((ROOT/"configs/experiments/getup_dwell_timing.json").read_bytes())
     sessions={}
     for key in ("stand-and-base","forward-official"):
@@ -44,9 +45,10 @@ def main(available=False,runtime=False):
             assert len(obs)==info["requested_packets"]
             key="forward-official" if role=="official-forward-capture" else "stand-and-base"
             if runtime:key="runtime-forward" if role=="runtime-forward-capture" else "forward-official"
+            if zero_speed:key="forward-official"
             error=[];disagreement=[]
             for x,y in zip(obs,actual):
-                assert x[48]==np.float32(.20) and not x[49:].any()
+                assert x[48]==np.float32(0. if zero_speed and role=="zero-speed-walk" else .20) and not x[49:].any()
                 estimates={k:s.run(None,{s.get_inputs()[0].name:x[None]})[0][0] for k,s in sessions.items()}
                 if runtime:
                     adapted=x.copy()
@@ -59,6 +61,7 @@ def main(available=False,runtime=False):
                 disagreement.append(float(np.sqrt(np.mean((estimates["runtime-forward" if runtime else "stand-and-base"]-estimates["forward-official"])**2))))
             if len(obs):
                 if role=="original-a":common=obs[0].copy()
+                elif zero_speed:np.testing.assert_array_equal(np.delete(obs[0],48),np.delete(common,48))
                 else:np.testing.assert_array_equal(obs[0],common)
             rows.append(dict(seed=seed,world=world,role=role,model=key,packets=len(obs),
                              max_replay_error=max(error) if error else "",
@@ -71,4 +74,5 @@ def main(available=False,runtime=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");p.add_argument("--runtime",action="store_true")
-    args=p.parse_args();main(args.available,args.runtime)
+    p.add_argument("--zero-speed",action="store_true")
+    args=p.parse_args();main(args.available,args.runtime,args.zero_speed)

@@ -491,3 +491,16 @@ Import-Csv records/reports/getup-moving-edge-capture/foot-events.csv |
 ```
 
 这一行应读到336、380、564和约62.75。564减380得到184ms，说明左脚确实向前落下，头部却已先撑地。再看原控制列，三列横轴均从同一快照算起，可以直接比较。[六例结果与质心曲线](../../records/reports/getup-moving-edge-capture/README.md)
+
+### 自己判断“把脚提前放下”能否接住身体
+
+打开[零速对照的同步慢放](../../records/reports/getup-walk-zero-request/first-standing-forks.mp4)，找到第二行右列的左脚离地。用以下命令检查场景133当时的脚底位置。
+
+```powershell
+Import-Csv records/reports/getup-walk-zero-request/swing-touch-reach.csv |
+    Where-Object { $_.world -eq '133' -and $_.role -eq 'zero-speed-walk' -and $_.foot -eq 'left' } |
+    Sort-Object { [double]$_.vertical_touch_margin_mm } -Descending |
+    Select-Object -First 1 ms,sole_gap_mm,vertical_touch_margin_mm
+```
+
+预期读到400ms、离地约2.34mm、余量约−1.47mm。最后一列比较的是假设竖直落脚时脚底最靠前的触地点与质心；负数表示触地点仍在质心后面。再读[六例结尾成绩和原轨迹复查](../../records/reports/getup-walk-zero-request/README.md)，区分脚在哪里、何时承重和最终是否站稳。

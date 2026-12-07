@@ -14,7 +14,7 @@ def sustained(mask,start):
     return int(valid[0]) if len(valid) else None
 
 
-def main(available=False,official=False,runtime=False,moving_edge=False):
+def main(available=False,official=False,runtime=False,moving_edge=False,zero_speed=False):
     ref=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/ref["protocol"],ref["protocol_sha256"])
     m=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile();d=mujoco.MjData(m)
@@ -28,6 +28,7 @@ def main(available=False,official=False,runtime=False,moving_edge=False):
     if runtime:folder=folder.with_name("getup-runtime-capture-step")
     if runtime:candidate="runtime-forward-capture"
     if moving_edge:folder=folder.with_name("getup-moving-edge-capture");candidate="moving-front-preview"
+    if zero_speed:folder=folder.with_name("getup-walk-zero-request");candidate="zero-speed-walk"
     for seed,w in CASES:
         case=folder/f"seed-{seed}-world-{w}"
         if available and not (case/"receipt.json").exists():continue
@@ -75,4 +76,4 @@ def main(available=False,official=False,runtime=False,moving_edge=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");p.add_argument("--official",action="store_true")
     p.add_argument("--runtime",action="store_true")
-    p.add_argument("--moving-edge",action="store_true");args=p.parse_args();main(args.available,args.official,args.runtime,args.moving_edge)
+    p.add_argument("--moving-edge",action="store_true");p.add_argument("--zero-speed",action="store_true");args=p.parse_args();main(args.available,args.official,args.runtime,args.moving_edge,args.zero_speed)

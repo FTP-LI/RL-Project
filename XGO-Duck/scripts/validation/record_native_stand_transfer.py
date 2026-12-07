@@ -7,7 +7,7 @@ from compare_front_edge_hip import ROOT,checked,geometry,guarded_actor,rollout
 
 OUT=ROOT/"records/reports/getup-native-stand-transfer"
 
-def main(seed,world):
+def main(seed,world,contact_repeat=None):
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     node=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"];cf=nodes["getup_dwell_timing"]
     src=checked(ROOT/node["collection"],node["collection_sha256"]);raw=json.loads(src.read_bytes())
@@ -49,9 +49,15 @@ def main(seed,world):
             path_requested=nominal,pre_blend=pre,actor_destination=actor.copy(),desired=desired,delivered=target.copy(),
             actual_angle=pos[addr].copy(),actual_speed=vel[addr-1].copy()))
         return target
-    a,qtrace,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,v,175,target_provider=controller)
+    recorder=None
+    if contact_repeat is not None:
+        from record_loaded_contact_points import PointRecorder
+        recorder=PointRecorder()
+    a,qtrace,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,v,175,target_provider=controller,contact_recorder=recorder)
     assert dt==.004 and len(a)==1880
-    out=OUT/f"seed-{seed}-world-{world}";out.mkdir(parents=True,exist_ok=True)
+    parent=OUT if recorder is None else OUT.with_name("getup-loaded-contact-motion")/contact_repeat
+    out=parent/f"seed-{seed}-world-{world}";out.mkdir(parents=True,exist_ok=True)
+    if recorder is not None:recorder.save(out/"solved-points.npz")
     np.savez_compressed(out/"transfer.npz",**{key:np.asarray([row[key] for row in rows]) for key in rows[0]},
         qpos=qtrace,measurements=a,joints=names)
     (out/"receipt.json").write_text(json.dumps(dict(seed=seed,world=world,entry=cache.saved,control_packets=len(rows),
@@ -59,4 +65,5 @@ def main(seed,world):
     print(seed,world,"standing at",state.replay.entry,"verified",len(rows),"packets",flush=True)
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("seed",type=int);parser.add_argument("world",type=int)
-    a=parser.parse_args();main(a.seed,a.world)
+    parser.add_argument("--contact-repeat",choices=("original-a","original-b"))
+    a=parser.parse_args();main(a.seed,a.world,a.contact_repeat)
