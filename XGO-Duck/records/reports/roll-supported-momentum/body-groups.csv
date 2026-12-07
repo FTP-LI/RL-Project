@@ -1,0 +1,16 @@
+body,group
+robot/trunk_base,trunk
+robot/yaw2roll,left_leg
+robot/hip_l,left_leg
+robot/upper_leg_left,left_leg
+robot/leg,left_leg
+robot/ankle_left,left_leg
+robot/neck,head_neck
+robot/neck_pitch,head_neck
+robot/yaw_roll_motion,head_neck
+robot/jaw_soft,head_neck
+robot/bearing_roll,right_leg
+robot/hip_l_2,right_leg
+robot/upper_leg_right,right_leg
+robot/leg_2,right_leg
+robot/ankle_right,right_leg

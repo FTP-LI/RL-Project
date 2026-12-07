@@ -1,0 +1,12 @@
+{
+  "frames": 181,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Stand blend",
+  "sha256": "1e203a0c40607104a0c973881849efa40006fa06bbde7928c7fbd8d59c5f9c78"
+}
