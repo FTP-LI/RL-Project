@@ -148,3 +148,5 @@
 [支撑稳定后提前离开第一段等待](../../records/reports/getup-early-settled-dwell/README.md)中，428连续站稳3.16秒，固定8例新增1例。下一步用同快照核对机身转速对交接的影响。
 
 用于后续连续路线的[实测状态起身路径规划](../../records/reports/getup-measured-path-preflight/README.md)已在两个训练种子的同刻姿态与求解载荷上通过几何检查；动态执行仍需按控制拍边界验证。
+
+[交接时机身转速的同快照复验](../../records/reports/getup-settled-transfer-speed/README.md)共同新增0例。两次独立释放分别通过404和428，需在相同试验内达到固定8例门槛。

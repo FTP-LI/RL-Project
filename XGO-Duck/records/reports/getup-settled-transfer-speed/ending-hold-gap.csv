@@ -1,0 +1,16 @@
+role,world,stable_from,stable_through,ending_stable_ms,samples_missing,roll_entry
+selected-first,152,176,550,7500,0,1
+selected-first,297,176,550,7500,0,1
+selected-first,439,176,550,7500,0,1
+early-first,152,176,550,7500,0,1
+early-first,297,176,550,7500,0,1
+early-first,404,396,550,3100,0,1
+early-first,439,176,550,7500,0,1
+early-repeat,152,176,550,7500,0,1
+early-repeat,297,176,550,7500,0,1
+early-repeat,404,397,550,3080,0,1
+early-repeat,439,176,550,7500,0,1
+speed-gated,152,176,550,7500,0,1
+speed-gated,297,176,550,7500,0,1
+speed-gated,404,397,550,3080,0,1
+speed-gated,439,176,550,7500,0,1

@@ -1,0 +1,12 @@
+{
+  "frames": 185,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Speed gate",
+  "sha256": "06b9b5fa0286420fe85b380cbebeae747c14c69a9467153b7ee2f7b096164589"
+}

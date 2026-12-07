@@ -382,3 +382,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 [支撑稳定后提前离开第一段等待](../../records/reports/getup-early-settled-dwell/README.md)中，428连续站稳3.16秒，固定8例新增1例。下一步用同快照核对机身转速对交接的影响。
 
 跟着[控制拍边界的规划与实测姿态](../../records/reports/getup-measured-path-dynamics/README.md)复查为什么规划路径能够转正，实际机器人却重新靠头部支撑。
+
+练习区分不同起始条件下的通过编号，可查看[交接转速与固定场景复验](../../records/reports/getup-settled-transfer-speed/README.md)。
