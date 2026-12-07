@@ -1,0 +1,93 @@
+{
+  "status": "collected",
+  "reason": null,
+  "learning_updates": 0,
+  "seed": 1257,
+  "snapshots": {
+    "selected-first": {
+      "physical": {
+        "state_sha256": "d3d96e8ebd89fc703d98fba6ed63e252f4707648fab866a9921066a0d25d43ac",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          600,
+          3000
+        ]
+      },
+      "controller_sha256": "04e6e16e6b0e2d0c4af146211bbe13b654d6073fef698a597adbce37c04dccb8",
+      "file_sha256": "e17c2054cf001b31cf05c24fd542d0c0f76f2a055ce30b97b3582fe93f679019"
+    },
+    "selected-repeat": {
+      "physical": {
+        "state_sha256": "69ecbc2468b6dc297822972e090a058614179da50dc528484c55a902a236cce0",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          600,
+          3000
+        ]
+      },
+      "controller_sha256": "ac1557c4e8ef213dd0980e7ce7ff625b4a367b4538e4125677079931d8ab0a16",
+      "file_sha256": "d052d22aed09ae6609a2d0e87c6f9bdb1fc1bcd8de843c02d7f58491dba5a44e"
+    }
+  },
+  "branches": {
+    "selected-first": {
+      "controls": 1125,
+      "last_stored": 1125,
+      "command_admission": {
+        "stand": 123,
+        "forward": 122,
+        "backward": 126,
+        "turn-left": 120,
+        "turn-right": 124,
+        "strafe-left": 122,
+        "strafe-right": 125
+      },
+      "reason": "complete-command-gate-unreachable-at-entry"
+    },
+    "selected-repeat": {
+      "controls": 1125,
+      "last_stored": 1125,
+      "command_admission": {
+        "stand": 126,
+        "forward": 122,
+        "backward": 123,
+        "turn-left": 121,
+        "turn-right": 124,
+        "strafe-left": 122,
+        "strafe-right": 126
+      },
+      "reason": "complete-command-gate-unreachable-at-entry"
+    }
+  },
+  "trigger": [],
+  "scores": {
+    "selected-first": {
+      "controls": 1125,
+      "passed_development_gate": false,
+      "command_admission": {
+        "stand": 123,
+        "forward": 122,
+        "backward": 126,
+        "turn-left": 120,
+        "turn-right": 124,
+        "strafe-left": 122,
+        "strafe-right": 125
+      }
+    },
+    "selected-repeat": {
+      "controls": 1125,
+      "passed_development_gate": false,
+      "command_admission": {
+        "stand": 126,
+        "forward": 122,
+        "backward": 123,
+        "turn-left": 121,
+        "turn-right": 124,
+        "strafe-left": 122,
+        "strafe-right": 126
+      }
+    }
+  }
+}

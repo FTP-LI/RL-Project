@@ -1,0 +1,58 @@
+{
+  "status": "verified-selected-actor-development-repeat",
+  "score_sha256": "b6f3bf872389907a1c19ac66937b66f85c285432f2f930d3d1ced1cb6d3245a2",
+  "protocol_sha256": "82d56f769439dd9071c7a0c0f657c1516167e078cb78056e6c7e83932eac1e25",
+  "collection_sha256": "b47faf1064041635e56d211821bd0e7fe1104f6601045ef57c0ff365048f87fd",
+  "both_passed": false,
+  "development_seed": 1257,
+  "independent_seed_reserved": 2247,
+  "roles": {
+    "selected-first": {
+      "controls": 1125,
+      "complete": null,
+      "command_admission": {
+        "stand": 123,
+        "forward": 122,
+        "backward": 126,
+        "turn-left": 120,
+        "turn-right": 124,
+        "strafe-left": 122,
+        "strafe-right": 125
+      },
+      "video": {
+        "path": "records/evaluations/online-route-with-entry-receipts/selected-first/clip-step-0.mp4",
+        "sha256": "467ca10032432e87dc1068b26d93b9ac9939d684a299885a746a540afa777a65",
+        "frames": 564,
+        "actual_seconds": 22.5,
+        "full_route_duration": false,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    },
+    "selected-repeat": {
+      "controls": 1125,
+      "complete": null,
+      "command_admission": {
+        "stand": 126,
+        "forward": 122,
+        "backward": 123,
+        "turn-left": 121,
+        "turn-right": 124,
+        "strafe-left": 122,
+        "strafe-right": 126
+      },
+      "video": {
+        "path": "records/evaluations/online-route-with-entry-receipts/selected-repeat/clip-step-0.mp4",
+        "sha256": "0c61351a565026970d6a203dab66af369e6876a84f92b24af3590d285fabe542",
+        "frames": 564,
+        "actual_seconds": 22.5,
+        "full_route_duration": false,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    }
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "reserved_seed_used": false
+}

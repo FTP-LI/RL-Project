@@ -3,7 +3,7 @@
 
 ## 当前开发评估
 
-当前执行低摩擦全路线开发验收，两遍分别保存在线滚翻入口。种子1257用于开发，种子2247保留给独立验收。原控制回放已经完成，两遍中第216号均未重现历史回倒。[回放结果与慢放](reports/recorded-entry-native-return/README.md) · [本轮在线路线协议](experiments/online-route-with-entry-receipts/protocol.md)
+低摩擦路线两遍运行至第1125步。左转组准入120/128、121/128，均低于122/128门槛。两遍均有3例未完成起身到站立，另有5例、4例未完成滚翻落地。权重保持冻结。[开发评估与第404号对照](reports/online-route-with-entry-receipts/README.md)
 
 起身续训仍以固定8例共同新增至少2例为条件。最近的站立交接对照共同新增0例。请求姿态和实际落地姿态各自的限时通过率均达到95%。[按两种姿态口径复算](reports/getup-blend-end-tilt/README.md)
 

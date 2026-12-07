@@ -583,3 +583,8 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 
 
 磁盘恢复练习：两条轨迹在第615步都是右脚离地、头部接触，到第709步却分别为274.53°和358.04°。用四行筛选结果复核这个差别。[双画面录像和PowerShell复查](../../records/reports/online-route-with-entry-snapshots/README.md)
+
+
+### 左转组为什么在指令发出前失分
+
+两遍正式评估分别有120/128、121/128例获准左转。用第404号的一遍站稳和一遍失稳观察交接，再按阶段复算缺口。[三栏慢放、速度曲线与PowerShell练习](../../records/reports/online-route-with-entry-receipts/README.md)

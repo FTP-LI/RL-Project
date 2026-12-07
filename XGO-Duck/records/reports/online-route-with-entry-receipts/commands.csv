@@ -1,0 +1,15 @@
+role,command,assigned,admitted,complete,minimum
+selected-first,stand,128,123,,122
+selected-first,forward,128,122,,122
+selected-first,backward,128,126,,122
+selected-first,turn-left,128,120,,122
+selected-first,turn-right,128,124,,122
+selected-first,strafe-left,128,122,,122
+selected-first,strafe-right,128,125,,122
+selected-repeat,stand,128,126,,122
+selected-repeat,forward,128,122,,122
+selected-repeat,backward,128,123,,122
+selected-repeat,turn-left,128,121,,122
+selected-repeat,turn-right,128,124,,122
+selected-repeat,strafe-left,128,122,,122
+selected-repeat,strafe-right,128,126,,122
