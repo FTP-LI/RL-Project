@@ -275,6 +275,8 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 [在双脚支撑下把颈部转回站立姿态](../../records/reports/getup-supported-neck-return/README.md)。第400拍后颈部成功回正，但5例在260至360毫秒时质心已越过双脚前缘。固定8例仍通过3例，保留原权重。
 
+[抬头时用双踝抑制机身前倾](../../records/reports/getup-forward-support/README.md)。在223的离线记录里找到第406拍，再检查新轨迹中实际送达的踝部修正和双脚承重。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
