@@ -50,6 +50,8 @@
 
 [用同一个存档复查起身](../../records/reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。
 
+[起身末段的躯干倾角](../../records/reports/getup-terminal-tilt/README.md)。从同一个第175拍存档检查原倾角上限和8度上限，先看规划，再看实际。
+
 ## 阶段与剩余验收
 
 | 阶段 | 已有证据 | 完成条件与后续工作 |

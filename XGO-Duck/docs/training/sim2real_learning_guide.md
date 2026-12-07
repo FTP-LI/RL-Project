@@ -248,6 +248,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [用同一个存档复查起身](../../records/reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。
 
+[起身末段的躯干倾角](../../records/reports/getup-terminal-tilt/README.md)。从同一个第175拍存档检查原倾角上限和8度上限，先看规划，再看实际。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？

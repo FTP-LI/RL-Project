@@ -1,5 +1,7 @@
 # 当前训练与评估记录
 
+[起身末段的躯干倾角](reports/getup-terminal-tilt/README.md)。从同一个第175拍存档检查原倾角上限和8度上限，先看规划，再看实际。
+
 [用同一个存档复查起身](reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。
 
 [沿前后方向找出428离地前的偏差](reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
