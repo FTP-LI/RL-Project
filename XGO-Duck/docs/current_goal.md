@@ -586,3 +586,7 @@ CUDA固定策略核验完成46,080条转移，128次自动重置全部通过。�
 有24个控制包通过执行器目标回读，固定8例共同新增0例。本阶段保留现有权重，继续分析首次失稳时刻。[逐例复查、曲线和慢放](../records/reports/getup-pitch-hold-development/README.md)
 
 同一快照下，俯仰修正令176的总转速略降、404的总转速略升。执行器回读确认24个修正包，固定8例共同新增1例。四姿态限时覆盖门槛达到，与原路线和两遍原控制相比，各姿态通过数均保持。[对照慢放与读数步骤](../records/reports/getup-first-pitch-packet/README.md)
+
+### 站立交接结束时的倾角
+
+同快照单包试验完成后，开始开发种子1257的896场景复验。只调整首次交接的倾角预报条件；评分前先核对实际下发目标。[执行方案](../records/experiments/getup-blend-end-tilt/protocol.md) · [历史观测和预测逐行比较](../records/reports/getup-first-pitch-packet/blend-end-forecast.csv)
