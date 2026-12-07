@@ -1,0 +1,10 @@
+{
+  "last_saved_control": 709,
+  "stop_control": 710,
+  "entered_roll": 887,
+  "eligible_last": 887,
+  "largest_saved_native_depth_mm": 0.0,
+  "guard_limit_mm": 5.0,
+  "world_at_stop": null,
+  "forecast_below_floor_by_5mm": 1
+}

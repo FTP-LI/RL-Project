@@ -503,3 +503,8 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 站立接管末端倾角复验完成。共延后0个控制包，0个场景的目标发生可回读的改变。固定8例共同新增0例。请求姿态与实际落地姿态的限时通过率均达到95%。各姿态限时通过数保持。[观察接管时刻与动作结果](reports/getup-blend-end-tilt/README.md)
 
 低摩擦在线连续路线已开始。VS Code中打开本地`records/experiments/live-first-support-full-route/run.log`，LIVE_RISE_PLAN_START显示本遍需要规划的场景数，PRE_ROLL_STAND显示物理推进拍数。[路线配置与门槛](experiments/live-first-support-full-route/protocol.md)
+
+
+### 前滚翻后回倒的同场景复查
+
+第216号场景几何转角达到358.84°，按支撑条件计入的角度最高323.24°。第710步触发头部保护，记录截至第709步。完整路线与续训仍待验收。[查看三栏慢放、逐步数据和复查方法](reports/live-first-support-full-route/README.md)
