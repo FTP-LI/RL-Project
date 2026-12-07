@@ -1,0 +1,10 @@
+role,world,handoff_control,changed_controls,first_changed_step,peak_change_rad,first_1s_pitch_rms_rad_s,longest_stable_ms,terminal_stable_steps,complete
+first-support-a,176,370,0,,0.0,0.9891851300120247,60,3,0
+first-support-b,176,370,0,,0.0,0.9791894427890524,60,3,0
+supported-pitch-damping,176,370,24,370,0.03999999910593033,0.8546881205406545,60,3,0
+first-support-a,223,372,0,,0.0,0.5554003771098975,2740,138,0
+first-support-b,223,373,0,,0.0,1.4906976688929978,0,0,0
+supported-pitch-damping,223,372,25,378,0.011476099491119385,0.5788131307060683,3000,150,1
+first-support-a,677,392,0,,0.0,1.9028612359888557,0,0,0
+first-support-b,677,392,0,,0.0,1.8511920273990117,0,0,0
+supported-pitch-damping,677,392,9,392,0.027532465755939484,1.7876641245050473,0,0,0

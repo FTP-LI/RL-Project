@@ -1,5 +1,7 @@
 # 当前训练记录
 
+右髋俯仰反馈实际改变9个场景的目标。候选完整起身并进入滚翻892/896，固定8例通过5例，相对现用路线与两遍原控制共同新增1例。[右髋俯仰反馈与三组慢放](reports/getup-supported-pitch-damping/README.md)
+
 两个入口仅改变头部偏航后的准入分别为872/896和868/896，最低指令组均为121/128。保留原权重。已按1ms接触力复算转角，下一步检查双脚落地后短暂卸载的时间与实际承重。[单关节慢放与七组计数](./reports/roll-entry-head-yaw-only/README.md)·[接触力与评分边界](./reports/roll-midturn-solved-loads/README.md)
 
 两个第600步快照的横向重力中位数候选，滚翻落地分别为877/896、865/896，最低指令组分别为123/128、121/128。[244号的两个入口、六组同步慢放和逐场复查](reports/roll-entry-lateral-median/README.md)

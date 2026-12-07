@@ -1,0 +1,23 @@
+{
+  "corrected_packets": 277,
+  "changed_worlds": [
+    145,
+    176,
+    218,
+    223,
+    235,
+    404,
+    419,
+    428,
+    677
+  ],
+  "verified_common_fixed_gains": [
+    223
+  ],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "independent_seed_used": false,
+  "collection_sha256": "a4374ab086a1ad201ebbdd293ae8b08dc0e310df5ccad8b3fa0d0d5fdbafd1da"
+}

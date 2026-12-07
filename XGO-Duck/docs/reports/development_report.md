@@ -1,5 +1,7 @@
 # XGO-Duck 开发与部署报告
 
+右髋俯仰反馈实际改变9个场景的目标。候选完整起身并进入滚翻892/896，固定8例通过5例，相对现用路线与两遍原控制共同新增1例。[右髋俯仰反馈与三组慢放](../../records/reports/getup-supported-pitch-damping/README.md)
+
 两遍在线路线中，进入滚翻后失分的26例和23例均未达到330°有效转角。逐拍复算确认两遍都在落地计时之前失分。[按接触状态拆分转角](../../records/reports/online-roll-failure-stages/README.md)
 
 两个入口仅改变头部偏航后的准入分别为872/896和868/896，最低指令组均为121/128。保留原权重。已按1ms接触力复算转角，下一步检查双脚落地后短暂卸载的时间与实际承重。[单关节慢放与七组计数](../../records/reports/roll-entry-head-yaw-only/README.md)·[接触力与评分边界](../../records/reports/roll-midturn-solved-loads/README.md)
