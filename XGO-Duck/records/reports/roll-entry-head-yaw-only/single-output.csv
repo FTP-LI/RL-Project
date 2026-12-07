@@ -1,0 +1,7 @@
+snapshot,arm,admitted,minimum_group,changed_yaw,other_max_rad,gain,loss
+selected-first,original-a,867,122,0,0.0,,
+selected-first,original-b,868,122,0,0.0,,
+selected-first,lateral-median,872,121,888,0.0,2,15
+selected-repeat,original-a,864,121,0,0.0,,
+selected-repeat,original-b,867,122,0,0.0,,
+selected-repeat,lateral-median,868,121,887,0.0,1,18

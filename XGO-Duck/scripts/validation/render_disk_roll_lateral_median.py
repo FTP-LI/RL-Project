@@ -13,21 +13,22 @@ ROOT=Path(__file__).resolve().parents[2]
 STAGE="roll-entry-lateral-median"
 
 
-def main():
+def main(stage=STAGE):
     spec=json.loads((ROOT/"configs/experiments/roll_entry_lateral_median.json").read_bytes())
     cfg=json.loads((ROOT/"configs/experiments/online_route_with_entry_receipts.json").read_bytes())
-    out=ROOT/"records/reports"/STAGE
+    out=ROOT/"records/reports"/stage
     out.mkdir(exist_ok=True)
     panels=[]
     for role in spec["role_order"]:
         for arm in spec["arms"]:
-            folder=ROOT/"records/evaluations"/STAGE/role/arm
+            folder=ROOT/"records/evaluations"/stage/role/arm
             with (folder/"disk-continuation.csv").open() as f:
                 metrics=list(csv.DictReader(f))
             with np.load(folder/"world-244-poses.npz") as z:
                 q=z["qpos"]
             assert len(q)==len(metrics) and all(int(r["step"])==601+i for i,r in enumerate(metrics))
-            panels.append((role,arm,metrics,q))
+            label = "head yaw only" if stage=="roll-entry-head-yaw-only" and arm=="lateral-median" else arm
+            panels.append((role,label,metrics,q))
     stop=min(len(q) for _,_,_,q in panels)
     # Slow at take-off and first contact, then show landing and command admission.
     indices=list(range(min(stop,55)))+list(range(55,min(stop,190),2))+list(range(190,stop,8))
@@ -66,4 +67,7 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--stage",default=STAGE,choices=(STAGE,"roll-entry-head-yaw-only"))
+    main(parser.parse_args().stage)

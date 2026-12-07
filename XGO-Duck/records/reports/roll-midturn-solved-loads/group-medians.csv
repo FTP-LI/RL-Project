@@ -1,0 +1,5 @@
+arm,admitted,worlds,endpoint_air_deg,unsupported_below_1pct_deg,unsupported_below_0p1pct_deg,mixed_controls,no_endpoint_contact_but_earlier_load,endpoint_contact_but_partial_unload,unsupported_ms
+original-a,0,27,35.083,13.126,13.126,15.0,5.0,11.0,36.0
+original-a,1,860,12.293,11.46,11.46,14.0,2.0,13.0,32.0
+original-b,0,24,34.636,12.602,12.602,15.0,5.0,11.0,34.5
+original-b,1,863,8.674,11.517,11.517,14.0,1.0,13.0,32.0

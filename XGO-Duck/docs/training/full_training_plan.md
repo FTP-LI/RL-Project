@@ -1,6 +1,6 @@
 # XGO-Duck九类动作训练总计划
 
-第553号在前两批仅候选失分，第三批三组均在第756步站稳满2秒。896例中连续三批共同新增和共同失分均为0例。已转入同一入口首拍只改变头部偏航输出的对照。[三批逐场评分与553号同步慢放](../../records/reports/roll-entry-repeated-loss/README.md)
+两个入口仅改变头部偏航后的准入分别为872/896和868/896，最低指令组均为121/128。保留原权重。已按1ms接触力复算转角，下一步检查双脚落地后短暂卸载的时间与实际承重。[单关节慢放与七组计数](../../records/reports/roll-entry-head-yaw-only/README.md)·[接触力与评分边界](../../records/reports/roll-midturn-solved-loads/README.md)
 
 两个第600步快照的横向重力中位数候选，滚翻落地分别为877/896、865/896，最低指令组分别为123/128、121/128。[244号的两个入口、六组同步慢放和逐场复查](../../records/reports/roll-entry-lateral-median/README.md)
 

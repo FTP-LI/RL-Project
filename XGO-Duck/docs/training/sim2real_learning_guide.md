@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|一拍显示腾空，这20ms里脚一直没有用力吗？|看21号从821至840ms的20次力读数，再自己数有载荷的次数。[1ms接触力与20ms评分曲线](../../records/reports/roll-midturn-solved-loads/README.md)；[只换首拍头部偏航的对照](../../records/reports/roll-entry-head-yaw-only/README.md)|
 |机器人看着已翻过一圈，为何没有开始计时？|从244号的几何转角扣去腾空折减，再与330°门槛比较。[两遍完整路线的逐场角度复查](../../records/reports/online-roll-failure-stages/README.md)|
 |怎么判断一次改动的效果能否重复？|看82号三列慢放，再用PowerShell筛出两批都失分的553号。[同一滚翻入口复跑与逐场核验](../../records/reports/roll-entry-lateral-response/README.md)；再看第三批发生了什么。[553号连续站稳的100拍](../../records/reports/roll-entry-repeated-loss/README.md)|
 |双脚都踩地，为什么一遍站稳、一遍失稳？|在第404号交接慢放中暂停于0ms，分别读取仿真机身和传感器估计的倾倒方向。[站立交接曲线与慢放](../../records/reports/standing-handoff-motion/README.md)|
