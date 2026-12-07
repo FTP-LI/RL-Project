@@ -1,0 +1,12 @@
+{
+  "frames": 185,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Support path hip yaw",
+  "sha256": "5e2d1743be9ceec935a1b6157edc0c4ae02b4b21e9f226d47bea2289bb8b6643"
+}

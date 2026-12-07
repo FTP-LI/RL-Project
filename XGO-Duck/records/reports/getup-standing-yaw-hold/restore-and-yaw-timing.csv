@@ -1,0 +1,11 @@
+world,original,first_original_entry,first_candidate_entry,first_candidate_change,first_recorded_target_difference,first_joint_difference,first_velocity_difference,first_head_flag_difference
+176,early-first,398,398,398,377,372,375,378
+176,early-repeat,398,398,398,370,367,367,369
+223,early-first,393,373,373,372,368,368,367
+223,early-repeat,393,373,373,372,368,368,367
+404,early-first,366,366,366,366,368,368,
+404,early-repeat,366,366,366,366,367,367,
+428,early-first,370,370,370,370,367,367,
+428,early-repeat,370,370,370,370,368,368,
+677,early-first,393,393,393,381,381,381,
+677,early-repeat,393,393,393,385,382,382,

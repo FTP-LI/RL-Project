@@ -394,3 +394,12 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 练习区分“信号看起来有差异”和“真的换了动作”：在[头部载荷交接](../../records/reports/getup-settled-head-load/README.md)里查428的第369拍与第372拍，确认关节指令是否改变。
 
 用[一张逐场表和一张指令表](../../records/reports/getup-measured-fork-paths/README.md)判断404和428能否都算作新恢复。然后在[两个新场景](../../records/reports/getup-portable-unseen-entry/README.md)中自己用数组运算核对支撑时间。
+
+### 自己判断223为什么不能直接归功于髋偏航修改
+
+在VS Code中打开XGO-Duck目录，用PowerShell运行下面两行。同一个场景号会出现两行，分别对应两遍原控制。
+
+    $timing = Import-Csv 'records/reports/getup-standing-yaw-hold/restore-and-yaw-timing.csv'
+    $timing | Where-Object world -eq '223' | Format-Table original,first_head_flag_difference,first_candidate_change,first_original_entry,first_candidate_entry
+
+两行的关键数字都是367、373、393、373。头部接触先在第367拍出现差异，修改的关节目标到第373拍才开始发送。两遍原控制直到第393拍才交给站立策略。由此可以同时记下两个结论：本轮候选确实多通过了223；它提前交接的原因还需单独对照。[223的逐拍记录和同步慢放](../../records/reports/getup-standing-yaw-hold/README.md)
