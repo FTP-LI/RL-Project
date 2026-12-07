@@ -1,0 +1,31 @@
+{
+  "protocol_sha256": "0e2fdd00695fb1f9771847ab5b98636cd445b11e6bb7ab200e96ca565381c622",
+  "transfer": {
+    "min_foot_bw": 0.1,
+    "min_height_m": 0.11916,
+    "speed_rad_s": 1.0,
+    "tilt_deg": 8.0,
+    "consecutive": 2,
+    "blend_controls": 25,
+    "tilt_by_role": {
+      "eight-first": 8.0,
+      "eight-repeat": 8.0,
+      "fifteen-tilt": 15.0
+    }
+  },
+  "standing_model": {
+    "model": "artifacts/delivery/trained/walk-common-base.onnx",
+    "model_sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "seed": 1257
+  },
+  "roles": [
+    "selected-first",
+    "eight-first",
+    "eight-repeat",
+    "fifteen-tilt"
+  ],
+  "fork_control": 400,
+  "development_seed": 1257,
+  "friction": 0.8,
+  "worlds": 896
+}
