@@ -1,5 +1,7 @@
 # 当前目标与验收条件
 
+训练已暂停。[本次归档、最后日志位置与恢复入口](../records/experiments/roll-midturn-neck-ablation/README.md)
+
 在开发种子1257的896个场景中，右髋位置补偿实际改变3例，完整起身并进入滚翻892/896。固定8例通过6例，相对现用路线和两遍原控制共同新增且收到修正的有0例。[质心前移、右髋补偿与站稳时长](../records/reports/getup-standing-foot-bearing/README.md)
 
 ## 全局任务怎么往下走
