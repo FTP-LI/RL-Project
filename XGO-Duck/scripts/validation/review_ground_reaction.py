@@ -31,6 +31,8 @@ def analyze(path, model):
     n = len(controls)
     speed = np.empty((n, 2))
     forward = np.empty_like(speed)
+    com_z = np.empty(n)
+    tilt_deg = np.empty(n)
     forces = np.zeros((n, 4, 3))
     for i in range(n):
         data.qpos[:] = q[i]
@@ -38,6 +40,8 @@ def analyze(path, model):
         mujoco.mj_forward(model, data)
         mujoco.mj_subtreeVel(model, data)
         speed[i] = data.subtree_linvel[body, :2]
+        com_z[i] = data.subtree_com[body, 2]
+        tilt_deg[i] = np.rad2deg(np.arccos(np.clip(data.xmat[body].reshape(3,3)[2,2], -1, 1)))
         forward[i] = data.xmat[body].reshape(3, 3)[:2, 0]
         frame = points[offsets[i]:offsets[i + 1]]
         np.add.at(forces[i], frame[:, 0].astype(int), frame[:, 5:8])
@@ -60,7 +64,8 @@ def analyze(path, model):
         anchor = before[-1] + 1
         if anchor < n and not head[anchor]:
             axis = forward[anchor] / np.linalg.norm(forward[anchor])
-            for ticks in (5, 10, 25, 50):
+            lateral = np.array([-axis[1], axis[0]])
+            for ticks in range(1, 151):
                 end = anchor + ticks
                 if end >= n:
                     continue
@@ -68,6 +73,7 @@ def analyze(path, model):
                 windows.append(dict(**base, release_control=int(controls[anchor]), standing_control=entry,
                                     ms=ticks*4, head_returns=int(head[anchor:end+1].any()),
                                     initial_m_s=speed[anchor] @ axis, final_m_s=speed[end] @ axis,
+                                    lateral_m_s=speed[end] @ lateral, height_m=com_z[end], tilt_deg=tilt_deg[end],
                                     predicted_delta_m_s=sum(by_kind), other_m_s=by_kind[0],
                                     head_m_s=by_kind[1], left_m_s=by_kind[2], right_m_s=by_kind[3]))
     return audit, windows

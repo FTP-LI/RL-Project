@@ -26,14 +26,14 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False):
     pressure_planar=pressure_planar or pressure_patch
     pressure_share=pressure_share or pressure_planar
     official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
     pre_stand_fork=neck_slew or capture_step or pressure_share
-    standing_fork=stand_history or com_wait
+    standing_fork=stand_history or com_wait or path_window
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     source=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
     f=checked(ROOT/source["collection"],source["collection_sha256"]);col=json.loads(f.read_bytes())
@@ -51,6 +51,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     out=OUT.with_name("getup-front-edge-horizon-training") if compare_horizon else OUT
     if allocation:out=OUT.with_name("getup-knee-capacity-training")
     if stand_history:out=OUT.with_name("getup-stand-history-training")
+    if path_window:out=OUT.with_name("getup-path-window")
     if com_wait:out=OUT.with_name("getup-stand-forward-speed-training")
     if neck_slew:out=OUT.with_name("getup-supported-neck-slew-training")
     if capture_step:out=OUT.with_name("getup-capture-step-training")
@@ -169,6 +170,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             snap=SceneReleaseSnapshot(env,mem,2*1024**3);proof=snap.verify()
             receipt.update(fork_control=k,fork=proof,arms={})
             comparison_role="first-stand-history" if stand_history else "front-hip"
+            if path_window:comparison_role="path-window"
             if com_wait:comparison_role="wait-forward-speed"
             if neck_slew:comparison_role="supported-neck-slew"
             if capture_step:comparison_role="forward-capture-step"
@@ -190,6 +192,9 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     branch_pressure.patches=pressure_patch and candidate
                     branch_points=PointRecorder()
                     starting_points=point_recorder.points[-1].copy() if point_recorder.points else np.empty((0,5))
+                if path_window:
+                    from record_ground_reaction import GroundReactionRecorder
+                    ground_recorder=GroundReactionRecorder()
                 if capture_step and (candidate or official_step):
                     from getup_capture_step_request import CaptureStepRequest
                     request=CaptureStepRequest(config)
@@ -219,6 +224,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     result=native(*args,**kwargs)
                     with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):
                         meter.capture()
+                        if path_window:ground_recorder.capture(step,meter)
                         if pressure_share:branch_points.capture(step,meter)
                     forces=(wp.to_torch(meter.normal)[0]/meter.weight).cpu().numpy().copy();loads=forces[1:4]
                     p=env.sim.data.qpos[0].cpu().numpy().copy();tilt=np.degrees(np.arccos(np.clip(1-2*(p[4]**2+p[5]**2),-1,1)))
@@ -232,6 +238,11 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                         if stand_history and candidate and step==k:
                             # Only the first standing observation gets the preceding physical target in standing coordinates.
                             law.replay.history[:]=prior-config["stand"]
+                        if path_window and candidate and step-k<30:
+                            # Isolate the existing rise controller through the 600ms observation window.
+                            # This changes only when standing can start, then restores the usual entry rule.
+                            assert law.replay.entry is None
+                            law.replay.count=min(law.replay.count,config["gate"]["consecutive"]-2)
                         if com_wait and candidate and law.replay.entry is None and step-k<5:
                             # Give the existing trajectory up to five control packets while COM moves forward.
                             import mujoco
@@ -304,6 +315,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 if pressure_share:
                     branch_points.save(folder/(role+"-solved-points.npz"))
                     np.save(folder/"fork-points.npy",starting_points)
+                if path_window:ground_recorder.save(folder/(role+"-ground.npz"))
                 output=folder/(role+".npz")
                 np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
@@ -340,4 +352,5 @@ if __name__=="__main__":
     parser.add_argument("--pressure-share",action="store_true")
     parser.add_argument("--pressure-planar",action="store_true")
     parser.add_argument("--pressure-patch",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch)
+    parser.add_argument("--path-window",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window)
