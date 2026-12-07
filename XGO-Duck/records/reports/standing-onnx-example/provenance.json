@@ -1,0 +1,34 @@
+{
+  "scene": 428,
+  "role": "full-dwell-first",
+  "source_collection_sha256": "758bab6df15f92adc5e4999e08fef00ad52a5fff8a9d0a90e0066d8e558de07a",
+  "source_observations_sha256": "9e7c826661606ef9332615c496830aa47a9e2a2920671079c67fe9a9df446e66",
+  "source_targets_sha256": "5e8ff3d4a758d1fd142b2ecc8c9f9ebf92c5300fd4fbf6930a264c1dc7bf9ee4",
+  "example_sha256": "58e26558245b5e565fdf2aac330d1813e2bac71ef9f0722c7262121371a11f1b",
+  "joint_names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "models": {
+    "stand-and-base": {
+      "path": "artifacts/delivery/trained/walk-common-base.onnx",
+      "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1"
+    },
+    "forward-official": {
+      "path": "artifacts/delivery/official/walk-simulation-reference.onnx",
+      "sha256": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a"
+    }
+  }
+}

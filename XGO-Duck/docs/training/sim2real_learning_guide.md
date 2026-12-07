@@ -376,3 +376,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 交接时长和首次动作历史各做了一次单变量对照。用[25拍和12拍交接](../../records/reports/getup-training-standing-blend/README.md)及[第一次站立指令的历史输入](../../records/reports/getup-training-standing-history/README.md)检查策略请求、发送目标和实测关节角的差距。
 
 想区分策略请求、实际发送的角度和关节受力，可跟着[左膝目标与实测角度的差距](../../records/reports/getup-training-standing-motor/README.md)复查第6拍。
+
+只想先弄懂权重文件怎样变成关节指令，可以用CPU完成[在电脑上复算一次站立策略输出](../../records/reports/standing-onnx-example/README.md)。示例随工程附上25拍观测。
