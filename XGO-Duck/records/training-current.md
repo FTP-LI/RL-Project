@@ -1,5 +1,7 @@
 # 当前训练与评估记录
 
+[先移重心再抬头的动力学复验](reports/getup-head-release-balance-physical/README.md)：按同一第175拍复核，固定8例共同新增0例。[复查颈部目标与实测角](reports/getup-neck-target-handoff/README.md)可解释开始起身时关节目标为什么还在机械范围外。
+
 [自身碰撞约束的四组动力学复验](reports/getup-self-contact-physical/README.md)：候选在固定8例中共同新增0例，四组对照的每个场景均已逐项复核。
 
 [起身路径自身碰撞复查](reports/getup-support-path-physical/README.md)中，三组共用第175拍状态。候选在8个场景实际触发，固定8例共同新增0例；223和428规划时头部与躯干严重重叠，实际关节未能跟上。

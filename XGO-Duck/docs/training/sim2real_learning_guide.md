@@ -221,6 +221,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [自身碰撞约束的四组动力学复验](../../records/reports/getup-self-contact-physical/README.md)：候选在固定8例中共同新增0例，四组对照的每个场景均已逐项复核。
 
+[先移重心再抬头的动力学复验](../../records/reports/getup-head-release-balance-physical/README.md)：按同一第175拍复核，固定8例共同新增0例。[复查颈部目标与实测角](../../records/reports/getup-neck-target-handoff/README.md)可解释开始起身时关节目标为什么还在机械范围外。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？

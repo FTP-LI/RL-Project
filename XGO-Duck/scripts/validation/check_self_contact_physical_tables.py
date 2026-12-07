@@ -39,4 +39,9 @@ def main():
     print('Common new fixed scenes:',sorted(gains),'continue training:',decision['continue_training'])
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report',type=Path,default=OUT)
+    OUT=parser.parse_args().report
+    main()
