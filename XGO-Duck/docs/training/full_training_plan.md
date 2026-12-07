@@ -146,3 +146,5 @@
 交接时长和首次动作历史各做了一次单变量对照。用[25拍和12拍交接](../../records/reports/getup-training-standing-blend/README.md)及[第一次站立指令的历史输入](../../records/reports/getup-training-standing-history/README.md)检查策略请求、发送目标和实测关节角的差距。
 
 [支撑稳定后提前离开第一段等待](../../records/reports/getup-early-settled-dwell/README.md)中，428连续站稳3.16秒，固定8例新增1例。下一步用同快照核对机身转速对交接的影响。
+
+用于后续连续路线的[实测状态起身路径规划](../../records/reports/getup-measured-path-preflight/README.md)已在两个训练种子的同刻姿态与求解载荷上通过几何检查；动态执行仍需按控制拍边界验证。

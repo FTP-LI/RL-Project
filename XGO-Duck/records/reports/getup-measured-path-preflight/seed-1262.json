@@ -1,0 +1,19 @@
+{
+  "status": "planned",
+  "anchor": "both-fixed",
+  "base_controls": 110,
+  "total_controls": 316,
+  "max_joint_step_rad": 0.039423443772348465,
+  "static_and_supported_tail": 116,
+  "tail_controls": 116,
+  "minimum_head_floor_mm": 0.8382230879607975,
+  "seed": 1262,
+  "source_control": 175,
+  "physics_step": 1,
+  "loads_bw": [
+    0.7938356399536133,
+    0.1865413337945938,
+    0.21941713988780975
+  ],
+  "hardware_io": false
+}
