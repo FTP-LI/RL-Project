@@ -1,5 +1,7 @@
 # XGO-Duck 开发与部署报告
 
+两遍在线路线中，进入滚翻后失分的26例和23例均未达到330°有效转角。逐拍复算确认两遍都在落地计时之前失分。[按接触状态拆分转角](../../records/reports/online-roll-failure-stages/README.md)
+
 第553号在前两批仅候选失分，第三批三组均在第756步站稳满2秒。896例中连续三批共同新增和共同失分均为0例。已转入同一入口首拍只改变头部偏航输出的对照。[三批逐场评分与553号同步慢放](../../records/reports/roll-entry-repeated-loss/README.md)
 
 两个第600步快照的横向重力中位数候选，滚翻落地分别为877/896、865/896，最低指令组分别为123/128、121/128。[244号的两个入口、六组同步慢放和逐场复查](../../records/reports/roll-entry-lateral-median/README.md)
