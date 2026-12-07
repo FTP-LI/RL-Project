@@ -1,0 +1,12 @@
+{
+  "frames": 188,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Leg correction",
+  "sha256": "c025d113a2b7832d01eff01885ae492e1bc60f68b8cc2ca96456bd4deaaedba3"
+}

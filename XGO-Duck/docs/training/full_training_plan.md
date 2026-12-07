@@ -52,7 +52,7 @@
 
 [起身末段的躯干倾角](../../records/reports/getup-terminal-tilt/README.md)。在同一存档上，末段倾角规划收紧约5.5度，223和428实测均只减少约0.8度。固定8例共同新增0例。
 
-[末段双足承重时的腿关节跟踪](../../records/reports/getup-settled-leg-tracking/README.md)。先看第335拍的共同起点，再比较原目标、修正目标和实测关节角。
+[末段双足承重时的腿关节跟踪](../../records/reports/getup-settled-leg-tracking/README.md)。固定8例仍通过3例。428连续双脚承重且头部离地由20毫秒延至2020毫秒，第550拍倾角15.65°，仍超过15°。可沿逐拍数据复查。
 
 ## 阶段与剩余验收
 
