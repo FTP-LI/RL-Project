@@ -1,0 +1,671 @@
+{
+  "role_order": [
+    "selected-first",
+    "zero-height-first",
+    "zero-height-repeat",
+    "eight-mm-terminal-height"
+  ],
+  "roles": {
+    "selected-first": {
+      "complete": 885,
+      "entered": 885,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 332,
+            "terminal": 332,
+            "complete": 332
+          },
+          "supine": {
+            "total": 224,
+            "timely": 217,
+            "terminal": 217,
+            "complete": 217
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 151,
+            "timely": 149,
+            "terminal": 149,
+            "complete": 149
+          },
+          "supine": {
+            "total": 536,
+            "timely": 527,
+            "terminal": 527,
+            "complete": 527
+          }
+        }
+      }
+    },
+    "zero-height-first": {
+      "complete": 886,
+      "entered": 886,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 333,
+            "terminal": 333,
+            "complete": 333
+          },
+          "supine": {
+            "total": 224,
+            "timely": 217,
+            "terminal": 217,
+            "complete": 217
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 151,
+            "timely": 150,
+            "terminal": 150,
+            "complete": 150
+          },
+          "supine": {
+            "total": 536,
+            "timely": 527,
+            "terminal": 527,
+            "complete": 527
+          }
+        }
+      }
+    },
+    "zero-height-repeat": {
+      "complete": 886,
+      "entered": 886,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 333,
+            "terminal": 333,
+            "complete": 333
+          },
+          "supine": {
+            "total": 224,
+            "timely": 217,
+            "terminal": 217,
+            "complete": 217
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 151,
+            "timely": 150,
+            "terminal": 150,
+            "complete": 150
+          },
+          "supine": {
+            "total": 536,
+            "timely": 527,
+            "terminal": 527,
+            "complete": 527
+          }
+        }
+      }
+    },
+    "eight-mm-terminal-height": {
+      "complete": 884,
+      "entered": 885,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 331,
+            "terminal": 331,
+            "complete": 331
+          },
+          "supine": {
+            "total": 224,
+            "timely": 217,
+            "terminal": 217,
+            "complete": 217
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 151,
+            "timely": 148,
+            "terminal": 148,
+            "complete": 148
+          },
+          "supine": {
+            "total": 536,
+            "timely": 527,
+            "terminal": 527,
+            "complete": 527
+          }
+        }
+      }
+    }
+  },
+  "fixed_joint_gains": [],
+  "attributable_fixed_gains": [],
+  "common_losses": [
+    9,
+    873
+  ],
+  "exposed": [
+    145,
+    176,
+    218,
+    223,
+    283,
+    359,
+    404,
+    428,
+    618,
+    677
+  ],
+  "exposures_by_role": {
+    "selected-first": [],
+    "zero-height-first": [
+      145,
+      176,
+      218,
+      223,
+      283,
+      359,
+      404,
+      428,
+      618,
+      677
+    ],
+    "zero-height-repeat": [
+      145,
+      176,
+      218,
+      223,
+      283,
+      359,
+      404,
+      428,
+      618,
+      677
+    ],
+    "eight-mm-terminal-height": [
+      145,
+      176,
+      218,
+      223,
+      283,
+      359,
+      404,
+      428,
+      618,
+      677
+    ]
+  },
+  "both_pose_coverage": true,
+  "maintained_both_repeats": false,
+  "new_over_accepted_and_both": [],
+  "continue_training": false,
+  "actuator_readback_max_error": 1.1920928955078125e-07,
+  "selection": [
+    {
+      "role": "zero-height-first",
+      "world": 145,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 108,
+      "height_mm": 121.74775808076443,
+      "tilt_deg": 13.509624334273804,
+      "margin_mm": 8.617142527246102
+    },
+    {
+      "role": "zero-height-first",
+      "world": 176,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 111,
+      "height_mm": 121.70989012706035,
+      "tilt_deg": 13.512245720350146,
+      "margin_mm": 8.44594360489248
+    },
+    {
+      "role": "zero-height-first",
+      "world": 218,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 103,
+      "height_mm": 121.6634491025796,
+      "tilt_deg": 13.51341812982145,
+      "margin_mm": 8.35917053688462
+    },
+    {
+      "role": "zero-height-first",
+      "world": 223,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 101,
+      "height_mm": 121.66592081514453,
+      "tilt_deg": 13.513707472818329,
+      "margin_mm": 8.337948203455792
+    },
+    {
+      "role": "zero-height-first",
+      "world": 283,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 109,
+      "height_mm": 121.66933520390366,
+      "tilt_deg": 13.511745833671656,
+      "margin_mm": 8.483827499910612
+    },
+    {
+      "role": "zero-height-first",
+      "world": 359,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 111,
+      "height_mm": 121.64649997001699,
+      "tilt_deg": 13.511815395113828,
+      "margin_mm": 8.412950699948851
+    },
+    {
+      "role": "zero-height-first",
+      "world": 404,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 102,
+      "height_mm": 121.78493801137053,
+      "tilt_deg": 13.506607903547643,
+      "margin_mm": 8.773931779597177
+    },
+    {
+      "role": "zero-height-first",
+      "world": 428,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 124,
+      "height_mm": 119.23552857626781,
+      "tilt_deg": 6.727602685846067,
+      "margin_mm": 8.997458711907491
+    },
+    {
+      "role": "zero-height-first",
+      "world": 618,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 104,
+      "height_mm": 121.77712024446825,
+      "tilt_deg": 13.507174976272001,
+      "margin_mm": 8.734427044698734
+    },
+    {
+      "role": "zero-height-first",
+      "world": 677,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 112,
+      "height_mm": 121.75599460875516,
+      "tilt_deg": 13.50889122602379,
+      "margin_mm": 8.641540839821715
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 145,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 108,
+      "height_mm": 121.74775808076443,
+      "tilt_deg": 13.509624334273804,
+      "margin_mm": 8.617142527246102
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 176,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 111,
+      "height_mm": 121.70989012706035,
+      "tilt_deg": 13.512245720350146,
+      "margin_mm": 8.44594360489248
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 218,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 103,
+      "height_mm": 121.6634491025796,
+      "tilt_deg": 13.51341812982145,
+      "margin_mm": 8.35917053688462
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 223,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 101,
+      "height_mm": 121.66592081514453,
+      "tilt_deg": 13.513707472818329,
+      "margin_mm": 8.337948203455792
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 283,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 109,
+      "height_mm": 121.66933520390366,
+      "tilt_deg": 13.511745833671656,
+      "margin_mm": 8.483827499910612
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 359,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 111,
+      "height_mm": 121.64649997001699,
+      "tilt_deg": 13.511815395113828,
+      "margin_mm": 8.412950699948851
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 404,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 102,
+      "height_mm": 121.78493801137053,
+      "tilt_deg": 13.506607903547643,
+      "margin_mm": 8.773931779597177
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 428,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 124,
+      "height_mm": 119.23552857626781,
+      "tilt_deg": 6.727602685846067,
+      "margin_mm": 8.997458711907491
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 618,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 104,
+      "height_mm": 121.77712024446825,
+      "tilt_deg": 13.507174976272001,
+      "margin_mm": 8.734427044698734
+    },
+    {
+      "role": "zero-height-repeat",
+      "world": 677,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 112,
+      "height_mm": 121.75599460875516,
+      "tilt_deg": 13.50889122602379,
+      "margin_mm": 8.641540839821715
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 145,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 108,
+      "height_mm": 129.6724309523867,
+      "tilt_deg": 13.521040446296933,
+      "margin_mm": 8.221354013533855
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 176,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 111,
+      "height_mm": 129.63851189040489,
+      "tilt_deg": 13.523687055493651,
+      "margin_mm": 8.027293380227007
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 218,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 103,
+      "height_mm": 129.59590219291226,
+      "tilt_deg": 13.524771532636995,
+      "margin_mm": 7.955515508641042
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 223,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 101,
+      "height_mm": 129.59771441680135,
+      "tilt_deg": 13.52522065455416,
+      "margin_mm": 7.927205935615245
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 283,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 109,
+      "height_mm": 129.60174161466338,
+      "tilt_deg": 13.522211599368731,
+      "margin_mm": 8.086813959771177
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 359,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 111,
+      "height_mm": 129.58163260357423,
+      "tilt_deg": 13.522833955775079,
+      "margin_mm": 8.01458134095423
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 404,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 102,
+      "height_mm": 129.70535128315865,
+      "tilt_deg": 13.517939974176052,
+      "margin_mm": 8.402634412323806
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 428,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 134,
+      "height_mm": 127.1950778764353,
+      "tilt_deg": 6.670192792322589,
+      "margin_mm": 8.98454688842154
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 618,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 104,
+      "height_mm": 129.70131939226485,
+      "tilt_deg": 13.518226782478285,
+      "margin_mm": 8.359237341442949
+    },
+    {
+      "role": "eight-mm-terminal-height",
+      "world": 677,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 112,
+      "height_mm": 129.6795371345165,
+      "tilt_deg": 13.520387988534612,
+      "margin_mm": 8.231291655092399
+    }
+  ],
+  "snapshot": {
+    "physical": {
+      "state_sha256": "a78f926fb9ac7a0460c4fcb99aae6b8e8ff778af3d64f0d4e3af7c562918cd5b",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        175,
+        875
+      ]
+    },
+    "controller_sha256": "ce257496d4de07b5f7c548c4ad6bf3b7340fadccaa22f047093b7f5f8de576d0"
+  },
+  "receipt_count": 11250,
+  "reserved_seed_used": false,
+  "learning_updates": 0
+}

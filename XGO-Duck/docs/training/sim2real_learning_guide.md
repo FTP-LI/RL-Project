@@ -227,6 +227,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [428站稳3秒后为什么没能滚翻](../../records/reports/getup-stand-handoff/README.md)：在交接慢放中暂停第550、555和560拍，找出最早越界的读数。
 
+[把起身终点抬高8毫米后，脚和头怎样接地](../../records/reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
