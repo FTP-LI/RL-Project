@@ -166,5 +166,7 @@ if __name__=="__main__":
     parser.add_argument('--compare-actors',action='store_true')
     parser.add_argument('--compare-blend',action='store_true')
     parser.add_argument('--compare-history',action='store_true')
+    parser.add_argument('--record-motor',action='store_true')
     args=parser.parse_args()
-    main(args.seed,args.from_entry or args.compare_actors or args.compare_blend or args.compare_history,args.compare_stand or args.compare_actors or args.compare_blend or args.compare_history,('history' if args.compare_history else 'blend' if args.compare_blend else args.compare_actors))
+    variant="motor" if args.record_motor else "history" if args.compare_history else "blend" if args.compare_blend else args.compare_actors
+    main(args.seed,args.from_entry or variant,args.compare_stand or variant,variant)
