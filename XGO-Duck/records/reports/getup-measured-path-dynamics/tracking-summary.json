@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 1262,
+    "entry": 178,
+    "first_five_tick_tilt_gap": 201,
+    "max_bilateral_ms": 296,
+    "end_tilt_deg": 73.19680786132812,
+    "planned_end_tilt_deg": 5.528073886464032,
+    "final_head_bw": 0.49832966923713684
+  },
+  {
+    "seed": 1263,
+    "entry": 177,
+    "first_five_tick_tilt_gap": 203,
+    "max_bilateral_ms": 448,
+    "end_tilt_deg": 71.75067138671875,
+    "planned_end_tilt_deg": 6.84370271359009,
+    "final_head_bw": 0.3347293436527252
+  }
+]

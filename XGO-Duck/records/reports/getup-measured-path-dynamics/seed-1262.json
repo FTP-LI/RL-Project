@@ -1,0 +1,64 @@
+{
+  "seed": 1262,
+  "training_world": 150,
+  "entry_control": 178,
+  "attempts": [
+    {
+      "status": "outside-entry",
+      "tilt_deg": 34.51472459358843,
+      "floor_load_bw": [
+        0.9529322981834412,
+        0.0,
+        0.0
+      ],
+      "control": 176,
+      "last_solve_control": 175,
+      "head_left_right_bw": [
+        0.9529322981834412,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "status": "path-check-incomplete",
+      "anchor": "both-fixed",
+      "base_controls": 113,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.03900000000000001,
+      "static_and_supported_tail": 39,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 1.0033613654655618,
+      "control": 177,
+      "last_solve_control": 176,
+      "head_left_right_bw": [
+        0.307949960231781,
+        0.494331955909729,
+        0.3644474744796753
+      ]
+    },
+    {
+      "status": "planned",
+      "anchor": "both-fixed",
+      "base_controls": 114,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.03976155586588055,
+      "static_and_supported_tail": 116,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 0.8661109236319936,
+      "control": 178,
+      "last_solve_control": 177,
+      "head_left_right_bw": [
+        0.3897930979728699,
+        0.2707167863845825,
+        0.3404276371002197
+      ]
+    }
+  ],
+  "physics_dt": 0.004,
+  "physics_samples": 1880,
+  "end_tilt_deg": 73.19680786132812,
+  "source_collection_sha256": "86e4eb05f5cdf04d1c0f4a5182256b62dca953bd7e2f0d119561ee26147b3c25",
+  "source_protocol_sha256": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "learning_updates": 0,
+  "hardware_io": false
+}

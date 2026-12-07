@@ -380,3 +380,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 只想先弄懂权重文件怎样变成关节指令，可以用CPU完成[在电脑上复算一次站立策略输出](../../records/reports/standing-onnx-example/README.md)。示例随工程附上25拍观测。
 
 [支撑稳定后提前离开第一段等待](../../records/reports/getup-early-settled-dwell/README.md)中，428连续站稳3.16秒，固定8例新增1例。下一步用同快照核对机身转速对交接的影响。
+
+跟着[控制拍边界的规划与实测姿态](../../records/reports/getup-measured-path-dynamics/README.md)复查为什么规划路径能够转正，实际机器人却重新靠头部支撑。
