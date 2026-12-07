@@ -9,23 +9,34 @@ import measure_self_contact_physical as tracking
 import render_getup_self_contact_physical as video
 from review_roll_landing_net_progress import read_window
 
-def main(action):
+def main(action,stage=stage,display=None):
     route=stage.route;n=route.read(route.PROJECT)['goal_execution'][stage.KEY]
     file=route.ROOT/n['collection'];raw=route.read(file,n['collection_sha256']);root=file.parent
     cfg=base.run_protocol(root,n,raw);ref=cfg['disk_entry_source'];assert raw['disk_entry_source']==ref
     src=route.ROOT/ref['collection'];old=route.read(src,ref['sha256']);source=src.parent
     role='selected-first';record=dict(prefix=old['prefix'],role=role,branch=old['branches'][role])
     assert all(proof==old['disk_entry']['loaded'] for proof in raw['support_fork'].values())
+    late=raw.get('late_control')
+    if late:
+        assert set(raw['late_fork'])==set(stage.ROLES[1:])
+        proof=raw['late_fork'][stage.ROLES[1]]
+        assert proof['physical']['counters']==[late,late*5] and all(p==proof for p in raw['late_fork'].values())
     def linked(folder,run,worlds,start,end,keys):
         result=[]
         if start<=175:result.append(read_window(source,record,worlds,start,min(175,end),keys))
-        if end>175:result.append(read_window(folder,run,worlds,max(176,start),end,keys))
+        lo=max(176,start)
+        if late and run['role'] in stage.ROLES[2:] and lo<=min(end,late):
+            common=stage.ROLES[1]
+            first=dict(role=common,prefix=raw['prefix'],branch=raw['branches'][common])
+            result.append(read_window(folder,first,worlds,lo,min(end,late),keys))
+            lo=late+1
+        if end>=lo:result.append(read_window(folder,run,worlds,lo,end,keys))
         return {k:np.concatenate([block[k] for block in result]) for k in keys}
     roles=stage.ROLES;out=stage.REPORT
     if action!='score':
         module={'tracking':tracking,'video':video}[action]
         args=dict(KEY=stage.KEY,REPORT=out,ROLES=roles,read_window=linked)
-        if action=='video':args['NAMES']=('Current route','Original tilt 1','Original tilt 2','Tilt limit 8 deg')
+        if action=='video':args['NAMES']=display or ('Current route','Original tilt 1','Original tilt 2','Tilt limit 8 deg')
         with patch.multiple(module,**args):module.main()
         return
     def array(folder,name,key,h):
@@ -41,10 +52,11 @@ def main(action):
     for r in roles:
         br=raw['branches'][r];run=dict(prefix=raw['prefix'],role=r,branch=br)
         sent=array(root/r,'pre-roll-standing.npz','actual_target',br['standing_sha256'])
+        if late and r==roles[1]:late_previous=sent[late-101].copy()
         for receipt in (v for v in receipts if v['role']==r):
             k=receipt['control'];w=receipt['world'];target=sent[k-100,w]
             max_error=max(max_error,float(np.abs(target-receipt['target_rad']).max()))
-            assert np.max(np.abs(target-(prior[w] if k==175 else sent[k-101,w])))<=.04001
+            assert np.max(np.abs(target-(prior[w] if k==175 else late_previous[w] if late and k==late and r in roles[2:] else sent[k-101,w])))<=.04001
         tr=linked(root,run,list(range(896)),1,550,('active','quaternion','height','original_feet','angular_velocity','joint_envelope_ok'))
         tr['foot_contact']=tr.pop('original_feet')
         timely,terminal=base.independent_holds(tr,cfg['environment']['criteria'])
