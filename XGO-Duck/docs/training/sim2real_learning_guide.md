@@ -561,3 +561,5 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 同一快照下，俯仰修正令176的总转速略降、404的总转速略升。执行器回读确认24个修正包，固定8例共同新增1例。四姿态限时覆盖门槛达到，与原路线和两遍原控制相比，各姿态通过数均保持。[对照慢放与读数步骤](../../records/reports/getup-first-pitch-packet/README.md)
 
 站立接管末端倾角复验完成。共延后0个控制包，0个场景的目标发生可回读的改变。固定8例共同新增0例。请求姿态与实际落地姿态的限时通过率均达到95%。各姿态限时通过数保持。[观察接管时刻与动作结果](../../records/reports/getup-blend-end-tilt/README.md)
+
+零基础练习：只安装Python也可以从GitHub发布的3,584行评分独立复算一次续训判定。[下载后复查站立接管评分](../../records/reports/getup-blend-end-tilt/README.md#刚下载工程怎样验算)

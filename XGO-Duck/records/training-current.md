@@ -501,3 +501,5 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 正在复验站立接管末端倾角，在VS Code打开本地`records/experiments/getup-blend-end-tilt/run.log`查看进度。[启动命令与采样入口](experiments/getup-blend-end-tilt/run.sh) · [单变量方案](experiments/getup-blend-end-tilt/protocol.md)
 
 站立接管末端倾角复验完成。共延后0个控制包，0个场景的目标发生可回读的改变。固定8例共同新增0例。请求姿态与实际落地姿态的限时通过率均达到95%。各姿态限时通过数保持。[观察接管时刻与动作结果](reports/getup-blend-end-tilt/README.md)
+
+低摩擦在线连续路线已开始。VS Code中打开本地`records/experiments/live-first-support-full-route/run.log`，LIVE_RISE_PLAN_START显示本遍需要规划的场景数，PRE_ROLL_STAND显示物理推进拍数。[路线配置与门槛](experiments/live-first-support-full-route/protocol.md)
