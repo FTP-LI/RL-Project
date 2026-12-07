@@ -75,3 +75,7 @@ python scripts/validation/check_self_contact_physical_tables.py --report records
 176也通过了物理状态计算的限时起身和末段站稳，但控制器读取的最后25次观测中有9次倾角超过15°，最高17.00°。它在第550拍仍处于起身模式。两个场景的交接故障发生在不同环节。[观测复算](observed-handoff.csv) · [逐拍观测](observed-handoff-traces.csv) · [交接汇总](stand-handoff.csv)
 
 223的最长连续站稳为1.80秒，第550拍倾角15.05°。下一轮应保留三例不同的失败位置，逐项核验同一修改能改善哪些场景。
+
+### 176号的姿态读数能否通过滤波修正
+
+在第500至550步，用前一拍测到的角速度推算本拍重力方向，再按0.10秒时间常数与本拍重力观测融合。原有的15°倾角、角速度上限和连续25拍准入条件均保留。在[固定8例的逐组结果](../full-motion-training-plan/standing-observation-filter-fixed.csv)中选本实验的8°末段目标与176号，原始观测的最高倾角为17.00°，融合后为15.08°，仍未满足准入。将同一算法用于这一组全部896例，会让另外3个未通过末段3秒物理站稳的场景满足观测准入。两种指标要同时看。[八组回放筛查](../full-motion-training-plan/standing-observation-filter-screen.csv) · [复算脚本](../../../scripts/validation/screen_standing_observation_filter.py)

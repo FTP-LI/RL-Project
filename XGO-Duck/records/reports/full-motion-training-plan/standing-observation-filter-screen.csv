@@ -1,0 +1,9 @@
+stage,role,scene_count,newly_admitted_and_physical,newly_admitted_without_terminal,removed_and_physical,removed_without_terminal
+getup_settled_target,selected-first,896,0,0,0,0
+getup_settled_target,original-target-first,896,0,2,0,0
+getup_settled_target,original-target-repeat,896,0,2,0,0
+getup_settled_target,eight-degree-with-tracking,896,0,3,0,0
+getup_reversal_yaw_damping,selected-first,896,0,0,0,0
+getup_reversal_yaw_damping,first-support-a,896,0,0,0,0
+getup_reversal_yaw_damping,first-support-b,896,0,0,0,0
+getup_reversal_yaw_damping,reversal-yaw-damping,896,0,0,0,0

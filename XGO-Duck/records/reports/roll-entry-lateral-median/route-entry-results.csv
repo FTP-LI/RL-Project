@@ -1,0 +1,7 @@
+snapshot,arm,entered,landed,admitted,world244_landed,world244_admitted,changed_targets,minimum_group,entry_gate,stand,forward,backward,turn-left,turn-right,strafe-left,strafe-right
+selected-first,original-a,888,875,875,0,0,0,122,True,122,127,127,123,127,124,125
+selected-first,original-b,888,865,865,0,0,0,118,False,125,123,126,118,126,123,124
+selected-first,lateral-median,888,877,877,1,1,888,123,True,124,127,127,123,127,125,124
+selected-repeat,original-a,887,871,871,1,1,0,122,True,126,122,125,125,125,124,124
+selected-repeat,original-b,887,858,858,0,0,0,121,False,125,122,123,122,122,121,123
+selected-repeat,lateral-median,887,865,865,1,1,887,121,False,124,121,125,123,124,124,124

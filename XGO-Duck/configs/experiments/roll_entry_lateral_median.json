@@ -1,0 +1,61 @@
+{
+  "stage": "roll-entry-lateral-median",
+  "simulation_only": true,
+  "development_seed": 1257,
+  "rows_per_arm": 896,
+  "source_stage": "online-route-with-entry-receipts",
+  "snapshots": {
+    "selected-first": {
+      "physical": {
+        "state_sha256": "d3d96e8ebd89fc703d98fba6ed63e252f4707648fab866a9921066a0d25d43ac",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          600,
+          3000
+        ]
+      },
+      "controller_sha256": "04e6e16e6b0e2d0c4af146211bbe13b654d6073fef698a597adbce37c04dccb8",
+      "file_sha256": "e17c2054cf001b31cf05c24fd542d0c0f76f2a055ce30b97b3582fe93f679019"
+    },
+    "selected-repeat": {
+      "physical": {
+        "state_sha256": "69ecbc2468b6dc297822972e090a058614179da50dc528484c55a902a236cce0",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          600,
+          3000
+        ]
+      },
+      "controller_sha256": "ac1557c4e8ef213dd0980e7ce7ff625b4a367b4538e4125677079931d8ab0a16",
+      "file_sha256": "d052d22aed09ae6609a2d0e87c6f9bdb1fc1bcd8de843c02d7f58491dba5a44e"
+    }
+  },
+  "role_order": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "arms": [
+    "original-a",
+    "original-b",
+    "lateral-median"
+  ],
+  "intervention": {
+    "control": 600,
+    "input_channel": 4,
+    "semantic": "body-frame projected gravity y",
+    "history_controls": [
+      580,
+      599
+    ],
+    "statistic": "median of the 20 archived observations; midpoint of two central values"
+  },
+  "scores": {
+    "roll_landed_minimum": 812,
+    "each_command_admitted_minimum": 122,
+    "total_admitted_minimum": 852
+  },
+  "note": "This is a disk-entry development screen. Passing both entries is followed by online whole-route evaluation.",
+  "source_sha256": "7d23b2d22d25e7158e4e212b2d43239b3fee1e7ecba66e346ac4f74f36dd0807"
+}

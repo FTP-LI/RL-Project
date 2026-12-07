@@ -1,0 +1,15 @@
+snapshot,command,admitted,before_roll,during_or_after_roll,new_vs_both,lost_vs_both,lost_ids
+selected-first,stand,124,2,2,0,2,388 480
+selected-first,forward,127,1,0,0,0,
+selected-first,backward,127,0,1,0,1,691
+selected-first,turn-left,123,3,2,2,2,845 865
+selected-first,turn-right,127,0,1,0,1,123
+selected-first,strafe-left,125,2,1,0,1,830
+selected-first,strafe-right,124,0,4,0,4,95 236 789 859
+selected-repeat,stand,124,1,3,0,3,415 593 682
+selected-repeat,forward,121,2,5,0,5,27 82 312 448 766
+selected-repeat,backward,125,0,3,1,3,79 463 691
+selected-repeat,turn-left,123,3,2,0,2,213 458
+selected-repeat,turn-right,124,0,4,1,4,28 123 198 231
+selected-repeat,strafe-left,124,3,1,0,1,413
+selected-repeat,strafe-right,124,0,4,0,3,236 553 640
