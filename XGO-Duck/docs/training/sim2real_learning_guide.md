@@ -198,6 +198,9 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 **在电脑上核对当前路线使用哪份权重。** 打开[低摩擦开发路线模型清单](../../artifacts/delivery/low-friction-development.json)，找到`supine_slot`（仰卧起身）和`roll_slot`（滚翻）。在已部署的训练环境中，从工程根目录运行`python scripts/validation/check_low_friction_delivery.py`。预期末行是`10 route slots, 9 distinct ONNX files verified`。其中两个名字指向同一份仰卧起身权重。脚本先核对文件指纹，再给每个网络输入61个零值，检查能否输出14个有限关节指令。判断机器人能否完成动作，还要看对应路线的仿真结果。[两遍连续路线](../../records/reports/getup-guidance-full-route/README.md)
 
+**用一条前进指令顺着清单找文件。** 在同一清单中搜索`seven_command_routes`，前进对应`official`。往下查看`models`中的`forward-official`，它的`onnx`指向官方行走模型。再找右转，指令映射到`ppo-candidate`，模型条目`turn-right`指向自训练权重。要看某份训练权重导出后动作是否一致，打开[四份开发权重的导出对照](../../records/reports/roll-entry-knee-pulse/development-export-check.json)，从该文件名下读`count`（验证观测数）和`maximum_abs_error`（同批观测上的最大动作差）。
+
+
 **一个场景看起来更好，能否续训？** 在[滚翻左膝三路对照](../../records/reports/roll-entry-knee-pulse/README.md)先看103的慢放和转角，再查两遍原控制的落地列。三路都已落地，转角增加不能算新增成功。接着找出候选中准入少于122例的指令，核对19个原控制两遍都能落地而候选失分的场景。
 
 **从CSV复算一次晋级结果。** 下载[滚翻中段颈部俯仰对照](../../records/reports/roll-midpoint-neck-contact/README.md)，用标准Python从每组896行逐场景结果重新数七项指令。再从头部曲线读出指令、角度和接触之间的区别。
@@ -215,6 +218,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 [起身路径自身碰撞复查](../../records/reports/getup-support-path-physical/README.md)中，三组共用第175拍状态。候选在8个场景实际触发，固定8例共同新增0例；223和428规划时头部与躯干严重重叠，实际关节未能跟上。
 
 [自己复查428的三帧](../../records/reports/getup-self-contact-path/README.md)：在表格中查第21、22和72拍，判断起身时双脚何时能独立承担体重，再对照头部高度。
+
+[自身碰撞约束的四组动力学复验](../../records/reports/getup-self-contact-physical/README.md)：候选在固定8例中共同新增0例，四组对照的每个场景均已逐项复核。
 
 ## 第5课　决定晋级、继续查还是归档
 
