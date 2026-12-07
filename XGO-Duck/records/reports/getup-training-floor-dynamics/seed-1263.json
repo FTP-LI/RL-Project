@@ -1,0 +1,34 @@
+{
+  "original": {
+    "steps": 585,
+    "physics_dt": 0.004,
+    "head_loaded_ms": 1584.0,
+    "bilateral_head_free_ms": 748.0,
+    "end_tilt_deg": 67.94898223876953
+  },
+  "repeat_max_abs_by_column": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "original-repeat": {
+    "steps": 585,
+    "physics_dt": 0.004,
+    "head_loaded_ms": 1584.0,
+    "bilateral_head_free_ms": 748.0,
+    "end_tilt_deg": 67.94898223876953
+  },
+  "floor-zero": {
+    "steps": 585,
+    "physics_dt": 0.004,
+    "head_loaded_ms": 1580.0,
+    "bilateral_head_free_ms": 708.0,
+    "end_tilt_deg": 68.16970825195312
+  }
+}

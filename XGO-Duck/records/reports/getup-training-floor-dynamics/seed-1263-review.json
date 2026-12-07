@@ -1,0 +1,29 @@
+{
+  "first_target_difference_control_over_1e-5_rad": 386,
+  "peak_joint_target_difference_rad": 0.06734064290253786,
+  "exact_original_repeat": true,
+  "original": {
+    "last_control": 491,
+    "first_30deg_after_375": 456,
+    "first_head_load_after_375": 379,
+    "longest_head_free_bilateral_ms": 272.0,
+    "tilt_at_375_deg": 1.273800015449524,
+    "end_tilt_deg": 67.94898223876953
+  },
+  "original-repeat": {
+    "last_control": 491,
+    "first_30deg_after_375": 456,
+    "first_head_load_after_375": 379,
+    "longest_head_free_bilateral_ms": 272.0,
+    "tilt_at_375_deg": 1.273800015449524,
+    "end_tilt_deg": 67.94898223876953
+  },
+  "floor-zero": {
+    "last_control": 491,
+    "first_30deg_after_375": 456,
+    "first_head_load_after_375": 379,
+    "longest_head_free_bilateral_ms": 264.0,
+    "tilt_at_375_deg": 1.273800015449524,
+    "end_tilt_deg": 68.16970825195312
+  }
+}

@@ -368,3 +368,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 完成后把日期、套件与应用构建、原厂及候选哈希、标定读回、成对录像和回退结果放入`records/hardware/<日期>/`。到这里，你能从任一段实机录像追溯到当时的模型、训练改动、仿真验收条件和这一台机器的标定状态。
 
 从训练种子的第175拍开始，练习区分几何可行和真实承重。打开[从训练轨迹筛选起身示例](../../records/reports/getup-training-entry-screen/README.md)，按步骤检查场景150和852。
+
+用[头部离地后能否靠双脚站稳](../../records/reports/getup-training-floor-entry-dynamics/README.md)练习把关节目标、同步慢放和实际受力对在同一拍。
