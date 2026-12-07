@@ -1,0 +1,12 @@
+{
+  "frames": 181,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Knee change",
+  "sha256": "a432145a53ce2f41f38ac99c99199737f849291d5220827b6be09e22bee26956"
+}

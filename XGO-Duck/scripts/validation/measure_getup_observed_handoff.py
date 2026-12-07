@@ -5,13 +5,12 @@ from check_getup_neck_target_handoff import ROOT,checked,write_rows
 from check_getup_rebound import FIXED
 
 
-def main():
-    key='getup_settled_target'
+def main(key='getup_settled_target'):
     n=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][key]
     colfile=checked(ROOT/n['collection'],n['collection_sha256'])
     col=json.loads(colfile.read_bytes())
     cfg=json.loads(checked(ROOT/n['protocol'],n['protocol_sha256']).read_bytes())
-    gate=cfg['sequence']['controller'];out=ROOT/'records/reports/getup-settled-target'
+    gate=cfg['sequence']['controller'];out=ROOT/'records/reports'/key.replace('_','-')
     controls=range(550-gate['standing_dwell_controls']+1,551)
     roles=cfg['standing_pair']['roles'];rows=[];detail=[]
     for role in roles:
@@ -35,4 +34,6 @@ def main():
             for i,k in enumerate(controls):
                 detail.append(dict(role=role,world=w,control=k,observed_tilt_deg=float(tilt[i,j]),observed_speed_rad_s=float(speed[i,j]),ready=int(ok[i])))
     write_rows(out/'observed-handoff.csv',rows);write_rows(out/'observed-handoff-traces.csv',detail)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('stage',nargs='?',default='getup_settled_target');main(parser.parse_args().stage)

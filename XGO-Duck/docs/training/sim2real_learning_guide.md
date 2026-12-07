@@ -271,7 +271,7 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 </details>
 
-[双膝跟踪余量对起身和交接的影响](../../records/reports/getup-knee-reserve/README.md)。从第400拍共同快照比较双膝修正上限，核对实际目标、连续站稳和滚翻准入。
+[双膝跟踪余量对起身和交接的影响](../../records/reports/getup-knee-reserve/README.md)。9例实际收到修改，固定8例共同新增0例。223连续站稳由两遍2.24秒缩短至1.10秒，请求与实际仰卧的限时通过数均比两遍原控制少1例。
 
 ## 第5课　决定晋级、继续查还是归档
 
