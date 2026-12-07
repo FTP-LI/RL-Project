@@ -1,0 +1,5 @@
+world,original,first_delivered_control,first_affected_state,first_joint_difference_over_0p01,first_contact_difference,original_complete,candidate_complete
+176,first-support-a,489,490,375,372,0,0
+176,first-support-b,489,490,394,381,0,0
+677,first-support-a,393,394,397,372,0,0
+677,first-support-b,393,394,385,372,0,0

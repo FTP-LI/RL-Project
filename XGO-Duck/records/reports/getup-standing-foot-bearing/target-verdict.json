@@ -1,0 +1,14 @@
+{
+  "verified_transfer_packets": 4804,
+  "changed_worlds": [
+    176,
+    419,
+    677
+  ],
+  "verified_common_fixed_gains": [],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "independent_seed_used": false
+}

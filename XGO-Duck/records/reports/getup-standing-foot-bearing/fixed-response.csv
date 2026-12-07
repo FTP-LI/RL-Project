@@ -1,0 +1,10 @@
+role,world,handoff_control,changed_controls,first_changed_step,peak_change_rad,first_1s_pitch_rms_rad_s,longest_stable_ms,terminal_stable_steps,complete
+first-support-a,176,372,0,,0.0,0.8532786540606253,80,4,0
+first-support-b,176,374,0,,0.0,0.7133160060993087,100,5,0
+standing-foot-bearing,176,374,1,489,0.006441075857728712,1.5019001470932187,0,0,0
+first-support-a,223,369,0,,0.0,0.5782495899166804,3000,150,1
+first-support-b,223,369,0,,0.0,0.5797040156864296,3000,150,1
+standing-foot-bearing,223,369,0,,0.0,0.5862829030228041,3000,150,1
+first-support-a,677,392,0,,0.0,1.7822149482717606,0,0,0
+first-support-b,677,383,0,,0.0,1.087573280203961,0,0,0
+standing-foot-bearing,677,392,10,393,0.04000002980232237,1.5444167749262385,20,1,0

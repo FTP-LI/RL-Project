@@ -10,8 +10,8 @@ from compare_world216_entry import ROOT,verified
 from roll_metrics import rotation
 
 
-def main():
-    stage="getup-supported-pitch-damping";out=ROOT/"records/reports"/stage
+def main(stage="getup-supported-pitch-damping"):
+    out=ROOT/"records/reports"/stage
     n=json.loads((ROOT/"project.json").read_bytes())["goal_execution"][stage.replace("-","_")]
     path=verified(ROOT/n["collection"],n["collection_sha256"]);col=json.loads(path.read_bytes())
     cfg=json.loads(verified(ROOT/n["protocol"],n["protocol_sha256"]).read_bytes())
@@ -78,4 +78,8 @@ def main():
     (out/"clip.json").write_text(json.dumps(dict(frames=len(offsets),fps=15,full_length_ms=20*max(offsets),slow_detail_ms=800)))
 
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--stage",choices=("getup-supported-pitch-damping","getup-standing-foot-bearing"),default="getup-supported-pitch-damping")
+    main(parser.parse_args().stage)

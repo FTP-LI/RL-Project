@@ -1,5 +1,7 @@
 # 当前训练记录
 
+在开发种子1257的896个场景中，右髋位置补偿实际改变3例，完整起身并进入滚翻892/896。固定8例通过6例，相对现用路线和两遍原控制共同新增且收到修正的有0例。[质心前移、右髋补偿与站稳时长](reports/getup-standing-foot-bearing/README.md)
+
 右髋俯仰反馈实际改变9个场景的目标。候选完整起身并进入滚翻892/896，固定8例通过5例，相对现用路线与两遍原控制共同新增1例。[右髋俯仰反馈与三组慢放](reports/getup-supported-pitch-damping/README.md)
 
 两个入口仅改变头部偏航后的准入分别为872/896和868/896，最低指令组均为121/128。保留原权重。已按1ms接触力复算转角，下一步检查双脚落地后短暂卸载的时间与实际承重。[单关节慢放与七组计数](./reports/roll-entry-head-yaw-only/README.md)·[接触力与评分边界](./reports/roll-midturn-solved-loads/README.md)

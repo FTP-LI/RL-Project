@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|如何判断一条指令确实送到了电机，最后又站了多久？|跟着176号，对照实际目标、前倾角和站稳时长。[质心前移与右髋补偿](../../records/reports/getup-standing-foot-bearing/README.md)|
 |右脚压地时，为什么还会向前倒？|用176号比较竖直力的作用位置，再看电机有没有收到修正。[接触位置与角冲量](../../records/reports/getup-standing-rotation-axes/README.md)·[俯仰反馈与三组慢放](../../records/reports/getup-supported-pitch-damping/README.md)|
 |一拍显示腾空，这20ms里脚一直没有用力吗？|看21号从821至840ms的20次力读数，再自己数有载荷的次数。[1ms接触力与20ms评分曲线](../../records/reports/roll-midturn-solved-loads/README.md)；[只换首拍头部偏航的对照](../../records/reports/roll-entry-head-yaw-only/README.md)|
 |机器人看着已翻过一圈，为何没有开始计时？|从244号的几何转角扣去腾空折减，再与330°门槛比较。[两遍完整路线的逐场角度复查](../../records/reports/online-roll-failure-stages/README.md)|
