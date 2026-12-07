@@ -34,6 +34,10 @@ def main(key):
         target_file=f.parent/role/'pre-roll-standing.npz'
         assert route.sha(target_file)==br['standing_sha256']
         with np.load(target_file) as z:targets=z['actual_target'][:,worlds]
+        if col.get('late_control') and role in decision['role_order'][2:]:
+            anchor=decision['role_order'][1];limit=col['late_control']
+            common=read_window(f.parent,dict(role=anchor,prefix=col['prefix'],branch=col['branches'][anchor]),worlds,176,limit,tuple(tr))
+            for name,arr in common.items():tr[name][:limit-175]=arr
         for i,w in enumerate(worlds):
             with np.load(f.parent/role/'pivot-journal'/f'supported-rise-{w}.npz') as z:path=z['planned_qpos']
             for state in sorted({240,260,278,175+len(path),400,500,550}):

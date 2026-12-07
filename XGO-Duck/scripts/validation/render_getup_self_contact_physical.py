@@ -21,6 +21,13 @@ def main():
     receipts=route.read(src.parent/'supported-receipts.json',col['support_receipts_sha256'])
     dose={(r['role'],r['control'],r['world']):True for r in receipts if abs(r['peak_difference_rad'])>1e-5}
     steps=np.unique(np.r_[np.arange(100,175,5),np.arange(175,326),np.arange(326,601,5),600])
+    indicator='Path active'
+    if col.get('adjustment_sha256') and col.get('late_control') is not None:
+        late=col['late_control']
+        samples=route.read(src.parent/'settled-leg-adjustment.json',col['adjustment_sha256'])
+        dose={(ROLES[-1],r['control'],r['world']):True for r in samples if r['peak_delivered_rad']>3e-5}
+        indicator='Leg correction'
+        steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
     states=[]
     for role in ROLES:
         run=dict(prefix=col['prefix'],role=role,branch=col['branches'][role])
@@ -47,11 +54,11 @@ def main():
                         draw.text((x,y+6),f'{label}  Scene {w}  Step {k}',fill='white')
                         draw.text((x,y+173),f'Height {1000*q[2]:.1f} mm   Tilt {tilt:.1f} deg',fill='white')
                         touched=int(dose.get((ROLES[j],k-1,w),False))
-                        draw.text((x,y+188),f'Feet {int(tr["original_feet"][ix,i].sum())}   Head {int(tr["head_contact"][ix,i])}   Path active {touched}',fill='white')
+                        draw.text((x,y+188),f'Feet {int(tr["original_feet"][ix,i].sum())}   Head {int(tr["head_contact"][ix,i])}   {indicator} {touched}',fill='white')
                 writer.send(canvas.tobytes())
     finally:writer.close()
     dec=imageio_ffmpeg.read_frames(str(path));meta=next(dec);assert sum(1 for _ in dec)==len(steps) and meta['fps']==18
-    route.write(REPORT/'video-check.json',dict(frames=len(steps),fps=18,worlds=[428,223],sha256=route.sha(path)))
+    route.write(REPORT/'video-check.json',dict(frames=len(steps),fps=18,worlds=[428,223],first_state=int(steps[0]),last_state=int(steps[-1]),indicator=indicator,sha256=route.sha(path)))
     apply_figure_style(sizes=(10,9,8));fig,axes=plt.subplots(2,1,figsize=(7,4.6),layout='constrained',sharex=True)
     for role,tr,label in zip(ROLES,states,NAMES):
         q=tr['qpos'][:,0];axes[0].plot(range(100,601),1000*q[:,2],label=label)

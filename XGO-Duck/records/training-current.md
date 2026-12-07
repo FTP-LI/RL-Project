@@ -1,5 +1,7 @@
 # 当前训练与评估记录
 
+[末段双足承重时的腿关节跟踪](reports/getup-settled-leg-tracking/README.md)。先看第335拍的共同起点，再比较原目标、修正目标和实测关节角。
+
 [起身末段的躯干倾角](reports/getup-terminal-tilt/README.md)。在同一存档上，末段倾角规划收紧约5.5度，223和428实测均只减少约0.8度。固定8例共同新增0例。
 
 [用同一个存档复查起身](reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。

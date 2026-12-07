@@ -28,13 +28,18 @@ def main():
     for role,b in col['branches'].items():
         get=('quaternion','height','angular_velocity','original_feet','active','joint_envelope_ok','head_contact')
         buf={k:[] for k in get};last=begin-1
-        for part in b['chunks']:
-            a=max(part['first'],begin);z=min(part['last'],end)
-            if a>z:continue
-            assert a==last+1;last=z
-            with np.load(checked(f.parent/role/part['file'],part['sha256'])) as file:
-                sl=slice(a-part['first'],z-part['first']+1)
-                for k in get:buf[k].append(file[k][sl][:,list(FIXED)])
+        spans=[(role,begin,end)]
+        order=cfg.get('standing_pair',{}).get('roles',[])
+        if col.get('late_control') and role in order[2:]:
+            spans=[(order[1],begin,col['late_control']),(role,col['late_control']+1,end)]
+        for owner,lo,hi in spans:
+            for part in col['branches'][owner]['chunks']:
+                a=max(part['first'],lo);z=min(part['last'],hi)
+                if a>z:continue
+                assert a==last+1;last=z
+                with np.load(checked(f.parent/owner/part['file'],part['sha256'])) as file:
+                    sl=slice(a-part['first'],z-part['first']+1)
+                    for k in get:buf[k].append(file[k][sl][:,list(FIXED)])
         assert last==end
         tr={k:np.concatenate(v) for k,v in buf.items()}
         q=tr['quaternion'].astype(float);up=1-2*(q[:,:,1]**2+q[:,:,2]**2)

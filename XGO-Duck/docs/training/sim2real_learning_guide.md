@@ -250,6 +250,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [起身末段的躯干倾角](../../records/reports/getup-terminal-tilt/README.md)。在同一存档上，末段倾角规划收紧约5.5度，223和428实测均只减少约0.8度。固定8例共同新增0例。
 
+[末段双足承重时的腿关节跟踪](../../records/reports/getup-settled-leg-tracking/README.md)。先看第335拍的共同起点，再比较原目标、修正目标和实测关节角。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
