@@ -3771,3 +3771,5 @@ CPU admission 通过了课程形状、有限值、官方 ONNX 回放和梯度接
 同一仿真行走网络的零速请求把133头部承重延后124ms，但左脚仍晚76ms落地。六例三组各持稳2/6，共同新增0例。现追查承重脚前缘在脚掌上的后移。[落脚几何与同快照评分](../../records/reports/getup-walk-zero-request/README.md)
 
 两遍原控制都测到133和174越过脚底几何前缘时，双脚压力中心在质心后方；原本持稳的109与121未触发移载条件。当前按实际接触力比较两遍原控制和一组移载候选。[同步画面与压力读数](../../records/reports/getup-loaded-contact-motion/README.md)
+
+纵向移载在4个触发场景实际改变30个控制包，首100ms前脚冲量占比在其中3例增加，六例三组均持稳2/6。下一项同状态检验同时考虑前后与左右的移载量。[同状态评分与开发场景支撑图](../../records/reports/getup-pressure-share/README.md)

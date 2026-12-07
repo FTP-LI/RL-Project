@@ -516,3 +516,15 @@ Import-Csv records/reports/getup-loaded-contact-motion/crossing-summary.csv |
 ```
 
 第一遍应读到408ms和−8.26mm，第二遍是380ms和−8.02mm。两遍时刻不同，但越界时实际压力都在质心后约8mm。可以在[同步慢放与复查说明](../../records/reports/getup-loaded-contact-motion/README.md)对照相应帧。
+
+### 看懂“前脚承担了61.3%”
+
+在XGO-Duck文件夹的VS Code终端运行：
+
+```powershell
+Import-Csv records/reports/getup-pressure-share/front-impulse-windows.csv |
+    Where-Object { $_.world -eq '133' -and $_.window_ms -eq '100' } |
+    Format-Table role,foot,front_impulse_fraction
+```
+
+两遍原控制各约0.477，候选约0.613。这里把100ms里左脚每帧的竖向力累加，再除以同期两脚力的总和。打开[移载慢放和六例评分](../../records/reports/getup-pressure-share/README.md)，检查同一例的结尾持稳时间。练习读脚底几何时，用[176与677站立前的支撑图](../../records/reports/getup-first-supported-handoff/prestand-footprint.png)对比外接长方形、真实几何轮廓和预测位置。

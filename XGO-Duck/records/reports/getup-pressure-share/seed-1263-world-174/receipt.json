@@ -1,0 +1,61 @@
+{
+  "seed": 1263,
+  "world": 174,
+  "entry": 178,
+  "compare_horizon": false,
+  "source": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+  "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "entry_proof": {
+    "binding": {
+      "seed": 1263,
+      "world": 174,
+      "source": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+      "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5"
+    },
+    "control": 178,
+    "sha256": "f1283c0a5caac7627955e0ead6f46917011e8f5da18e19118844a904e5f615ed",
+    "physical": {
+      "state_sha256": "d856a36c021ebb2fea5af1c0eea63ce67fcdb1c69e674583da74dde5b602f95d",
+      "fields": 330,
+      "warp_bytes": 235228,
+      "counters": [
+        3,
+        15
+      ]
+    },
+    "controller": "e12812431e428fe5824f8d47b214af2ca88b15f51e3730ff4ec1849897548f8a"
+  },
+  "entry_source": "disk",
+  "fork_control": 397,
+  "fork": {
+    "state_sha256": "a262fb824c5f5962bb0276ad7aaee6a5298f645932089f5bb4b352b2c5c5015a",
+    "fields": 331,
+    "warp_bytes": 235228,
+    "counters": [
+      222,
+      1110
+    ]
+  },
+  "arms": {
+    "original-a": {
+      "physics_steps": 1255,
+      "changed_controls": 0
+    },
+    "original-b": {
+      "physics_steps": 1255,
+      "changed_controls": 0
+    },
+    "pressure-share": {
+      "physics_steps": 1255,
+      "changed_controls": 6
+    }
+  },
+  "standing_controls": {
+    "original-a": 391,
+    "original-b": 391,
+    "pressure-share": 391
+  },
+  "common_prefix_physics_samples": 485,
+  "pre_branch_hip_updates": [],
+  "triggered": true
+}

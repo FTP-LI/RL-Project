@@ -26,7 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False):
+    pressure_share=pressure_share or pressure_planar
     official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
@@ -58,6 +59,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         np.testing.assert_array_equal(cfg["policy_home"]["stand-and-base"],cfg["policy_home"]["forward-official"])
         official_actor=guarded_actor(cfg["models"]["forward-official"],"cpu")
     if pressure_share:out=OUT.with_name("getup-pressure-share")
+    if pressure_planar:out=OUT.with_name("getup-pressure-planar")
     if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
@@ -138,7 +140,15 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if pressure_share:
                 before_pressure=copy(pressure)
                 probe=duplicate(state);preview=probe.step(k-start,pose,v,x,prev,load[1:],head)
-                branch=pressure.adjust(k,pose,v,prev,preview,point_recorder.points[-1] if point_recorder.points else np.empty((0,5)),state.replay.entry is not None) is not None
+                last_points=point_recorder.points[-1] if point_recorder.points else np.empty((0,5))
+                if pressure_planar:
+                    alternate_preview=preview.copy()
+                    alternate_pressure=copy(before_pressure);alternate_pressure.planar=True
+                    alternate_pressure.adjust(k,pose,v,prev,alternate_preview,last_points,state.replay.entry is not None)
+                branch=pressure.adjust(k,pose,v,prev,preview,last_points,state.replay.entry is not None) is not None
+                if pressure_planar:
+                    branch=bool(np.max(abs(alternate_preview-preview))>3e-5)
+                    shared_pressure_target=preview.copy()
             elif capture_step:
                 if moving_edge:
                     # Preserve both event histories before consuming the fork packet so each branch consumes it once.
@@ -162,6 +172,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if capture_step:comparison_role="forward-capture-step"
             if official_step:comparison_role="official-forward-capture"
             if pressure_share:comparison_role="pressure-share"
+            if pressure_planar:comparison_role="planar-pressure-share"
             if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
@@ -172,6 +183,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 request=None
                 if pressure_share:
                     branch_pressure=copy(before_pressure)
+                    branch_pressure.planar=pressure_planar and candidate
                     branch_points=PointRecorder()
                     starting_points=point_recorder.points[-1].copy() if point_recorder.points else np.empty((0,5))
                 if capture_step and (candidate or official_step):
@@ -248,7 +260,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                             request.record_inputs=official_step
                         pressure_standing=law.replay.entry is not None
                         cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
-                        if pressure_share and candidate:
+                        if pressure_share and (candidate or pressure_planar):
                             ch=branch_pressure.adjust(step,p,speed,prior,cmd,branch_points.points[-1] if branch_points.points else starting_points,pressure_standing)
                             if ch:changed.append([step,*ch])
                         if request is not None:request.record_inputs=False
@@ -282,7 +294,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     np.savez_compressed(folder/(role+"-inference.npz"),observations=np.asarray(request.inputs,np.float32).reshape(-1,61),
                         outputs=np.asarray(request.outputs,np.float32).reshape(-1,14))
                     assert len(request.inputs)==len(changed)
-                if capture_step or exact_neck:
+                if capture_step or exact_neck or pressure_share:
                     assert len(prefix_rows)==(k-300)*5 and len(prefix_commands)==k-300
                     receipt["common_prefix_physics_samples"]=len(prefix_rows)
                 if pressure_share:
@@ -293,6 +305,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
             assert snap.restore()==proof
         command=state.step(k-start,pose,v,x,prev,load[1:],head)
+        if pressure_planar and k>=300 and not forked:command=shared_pressure_target
         if allocation and trig:
             j=trig[0];old=float(command[j]);command[j]=corrected(command,prev,trig)
             if abs(command[j]-old)>3e-5:warmup_changes.append(k)
@@ -321,4 +334,5 @@ if __name__=="__main__":
     parser.add_argument("--moving-edge",action="store_true")
     parser.add_argument("--zero-speed",action="store_true")
     parser.add_argument("--pressure-share",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share)
+    parser.add_argument("--pressure-planar",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar)

@@ -1,0 +1,16 @@
+{
+  "frames": 129,
+  "fps": 15,
+  "sha256": "1873b5fe65e2fef5ff5b9bc1bf05d3e53aafb611d872ebc9f8b1f11729aacd00",
+  "first_ms": -96,
+  "elapsed_max_ms": 3240,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Pressure transfer"
+  ]
+}

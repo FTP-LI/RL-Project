@@ -5,7 +5,7 @@ import numpy as np
 from review_native_stand_transfer import CASES, OUT
 
 
-def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False):
+def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False):
     folder = OUT.with_name("getup-stand-forward-speed-training" if com_wait else "getup-stand-history-training")
     candidate = "wait-forward-speed" if com_wait else "first-stand-history"
     if neck_slew:
@@ -20,6 +20,7 @@ def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,offi
     if moving_edge:folder=folder.with_name("getup-moving-edge-capture");candidate="moving-front-preview"
     if zero_speed:folder=folder.with_name("getup-walk-zero-request");candidate="zero-speed-walk"
     if pressure_share:folder=folder.with_name("getup-pressure-share");candidate="pressure-share"
+    if pressure_planar:folder=folder.with_name("getup-pressure-planar");candidate="planar-pressure-share"
     results = []
     for seed, world in (((1262,133),(1262,109)) if exact_neck else CASES):
         case = folder / f"seed-{seed}-world-{world}"
@@ -58,4 +59,5 @@ if __name__ == "__main__":
     parser.add_argument("--moving-edge",action="store_true")
     parser.add_argument("--zero-speed",action="store_true")
     parser.add_argument("--pressure-share",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share)
+    parser.add_argument("--pressure-planar",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar)

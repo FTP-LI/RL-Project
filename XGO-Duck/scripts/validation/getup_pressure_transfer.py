@@ -15,6 +15,7 @@ class PressureTransfer:
         pars=json.loads(xgoduck_constants._HLS1910_JSON.read_bytes())
         self.slope=pars["kt"]/pars["R"]*7.4*xgoduck_constants.actuators.kp_fw*.166*pars["error_gain_ratio"]
         self.weight=self.model.body_subtreemass[self.root]*abs(self.model.opt.gravity[2])
+        self.planar=False
         self.samples=0;self.anchor=None;self.closed=False;self.streak=0;self.last=None
 
     def observe(self,k,forces,height,tilt):
@@ -41,6 +42,12 @@ class PressureTransfer:
         self.streak=(self.streak+1 if self.last==front else 1) if possible else 0;self.last=front
         if self.streak<2:return None
         shift=sum(loads)*missing/(x[front]-x[rear]);assert 0<shift<=loads[rear]+1e-6
+        if self.planar:
+            # Feet lie on a diagonal. The achievable pressure shift follows that line in both horizontal dimensions.
+            span=centers[front][:2]-centers[rear][:2]
+            capture=c[:2]+d.subtree_linvel[self.root,:2]*np.sqrt(c[2]/abs(m.opt.gravity[2]))
+            error=capture-np.average(np.asarray(centers)[:,:2],weights=loads,axis=0)
+            shift=float(np.clip(sum(loads)*(error@span)/(span@span),0.,shift))
         torque=np.zeros(m.nv);jac=np.zeros((3,m.nv))
         for side in (0,1):
             mujoco.mj_jac(m,d,jac,None,centers[side],self.bodies[side])
