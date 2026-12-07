@@ -1,0 +1,13 @@
+{
+  "world": 428,
+  "roles": [
+    "aware-path-first",
+    "aware-path-repeat",
+    "support-before-lift"
+  ],
+  "frames": 68,
+  "fps": 8,
+  "focus_first": 541,
+  "focus_last": 600,
+  "sha256": "63282fce4368a045ba67e174b054b28c41a2c96f2fec3c6d5777ec227c8883dc"
+}
