@@ -3,7 +3,7 @@
 
 ## 当前开发评估
 
-当前复查起身到站立的交接。延后600ms的六入口对照已完成，两遍原控制各3/6持稳，候选0/6。保留原接管时机，正在检验双足承重期间的向内水平反力。[反力与速度](reports/getup-ground-reaction/README.md)·[接管对照与慢放](reports/getup-path-window/README.md)·[水平反力修正日志](experiments/getup-outward-force/run.log)
+当前复查起身到站立的交接。延后600ms的六入口对照已完成，两遍原控制各3/6持稳，候选0/6。保留原接管时机后，水平制动三组均有3/6持稳。133短时减速同时外倾加快，现单独检验竖向载荷能否抵消转动。[水平制动实测](reports/getup-outward-force/README.md)[反力与速度](reports/getup-ground-reaction/README.md)·[接管对照与慢放](reports/getup-path-window/README.md)·[力矩补偿运行日志](experiments/getup-braking-moment/run.log)
 
 | 最近完成的阶段 | 实测结果 | 读哪份记录 |
 |---|---|---|

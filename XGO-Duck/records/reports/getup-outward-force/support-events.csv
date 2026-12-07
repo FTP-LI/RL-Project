@@ -1,0 +1,10 @@
+world,role,left_bw_first20ms,right_bw_first20ms,head_bw_first20ms,first_1mms_slower,first_1mms_faster,first_extra_1deg_lean
+133,original-a,336,,,,,
+133,original-b,336,,,,,
+133,outward-force,324,,,40,428,208
+174,original-a,412,376,408,,,
+174,original-b,412,376,408,,,
+174,outward-force,400,380,396,124,316,212
+47,original-a,324,168,320,,,
+47,original-b,324,168,320,,,
+47,outward-force,328,196,328,40,184,464

@@ -20,7 +20,7 @@
 |低摩擦起身与连续路线|髋偏航对照按共同新增口径恢复1例。两批训练种子的25个可规划场景中，7例在终点连续站稳至少0.5秒。|固定8例达到2例共同新增，且四姿态双口径保持后续训。两遍完整路线同时达标后再开启独立验收。[当前起身证据](../../records/reports/getup-standing-yaw-hold/README.md)·[复算25个场景](../../records/reports/getup-portable-entry-bank/README.md)|
 |权重和软件交付|官方、自训练权重、训练恢复点已有索引。|准入新权重后更新导出、动作路由、运行参数、视频与哈希；学习手册和关键证据上传main后远端回读。|
 
-起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/measured-rise-live-planning-route/README.md)。两项评估使用的策略组合和分母各自独立。
+起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/measured-rise-live-planning-route/README.md)。两项评估使用的策略组合和分母各自独立。
 
 <details>
 <summary>查阅低摩擦起身的历次单项对照</summary>

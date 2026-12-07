@@ -1,0 +1,16 @@
+{
+  "frames": 126,
+  "fps": 15,
+  "sha256": "98a18e823b00f51c2ddac48b0c1d464802c128f4305eaa96d1b7692c4b9c57fb",
+  "first_ms": -96,
+  "elapsed_max_ms": 3160,
+  "worlds": [
+    133,
+    47
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Horizontal braking"
+  ]
+}

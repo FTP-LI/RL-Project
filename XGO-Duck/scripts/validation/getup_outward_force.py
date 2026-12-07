@@ -8,6 +8,7 @@ from check_development_support_polygon import nearest_hull
 class OutwardForce(PressureTransfer):
     def __init__(self,config):
         super().__init__(config)
+        self.counter_moment=False
         self.geoms=[self.model.geom("robot/"+side+"_foot_collision").id for side in ("left","right")]
         self.meshes=[]
         for g in self.geoms:
@@ -43,6 +44,14 @@ class OutwardForce(PressureTransfer):
         for side in range(2):
             mujoco.mj_jac(m,d,jac,None,centers[side],self.bodies[side])
             torque-=self.weight*loads[side]/sum(loads)*(delta_bw@jac[:2])
+        if self.counter_moment:
+            from getup_braking_moment import balance
+            foot=points[(points[:,0]==2)|(points[:,0]==3)]
+            delta,desired,feasible=balance(foot,c[2],delta_bw)
+            for point,change in zip(foot,delta):
+                if abs(change)<1e-10:continue
+                mujoco.mj_jac(m,d,jac,None,point[1:4].astype(float),self.bodies[int(point[0])-2])
+                torque-=self.weight*change*jac[2]
         adjusted=np.clip(command+torque[self.dofs]/self.slope,np.maximum(self.limits[:,0],prior-.04),
                          np.minimum(self.limits[:,1],prior+.04)).astype(np.float32)
         change=adjusted-command;j=int(np.argmax(abs(change)))

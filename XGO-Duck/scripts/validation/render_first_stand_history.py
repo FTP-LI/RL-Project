@@ -7,7 +7,7 @@ from screen_getup_terminal_height_reserve import geometry
 from archive_front_edge_response import ROOT, OUT as ORIGINAL, read, sha
 OUT=ORIGINAL.with_name('getup-stand-history-training')
 
-def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False):
+def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False,counter_moment=False):
     pressure_planar=pressure_planar or pressure_patch
     capture_step=capture_step or official or runtime or moving_edge or zero_speed or pressure_share or pressure_planar
     output=OUT.with_name('getup-stand-forward-speed-training') if com_wait else OUT
@@ -41,7 +41,13 @@ def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtim
     if path_window:
         output=OUT.with_name("getup-path-window");candidate="path-window";candidate_label="Later handoff"
         cases=((1262,133),(1262,109))
-    align_event=neck_slew or capture_step
+    brake=outward_force or counter_moment
+    if brake:
+        output=OUT.with_name("getup-braking-moment" if counter_moment else "getup-outward-force")
+        candidate="braking-moment" if counter_moment else "outward-force"
+        candidate_label="Moment compensation" if counter_moment else "Horizontal braking"
+        cases=((1262,133),(1262,47))
+    align_event=neck_slew or capture_step or brake
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/node["protocol"],node["protocol_sha256"])
     model=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile()
@@ -52,8 +58,8 @@ def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtim
         trim=0
         if align_event:
             with np.load(folder/(candidate+".npz")) as z:
-                begin=int(z["measurements"][0,0]);trigger=None if pressure_planar else int(z["changes"][0,0])
-                if moving_edge or pressure_planar:
+                begin=int(z["measurements"][0,0]);trigger=None if pressure_planar or brake else int(z["changes"][0,0])
+                if moving_edge or pressure_planar or brake:
                     import json
                     trigger=json.loads((folder/"receipt.json").read_bytes())["fork_control"]
                 trim=(trigger-begin)*5-25
@@ -94,4 +100,5 @@ if __name__=="__main__":
     parser.add_argument("--pressure-planar",action="store_true")
     parser.add_argument("--pressure-patch",action="store_true")
     parser.add_argument("--path-window",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window)
+    parser.add_argument("--outward-force",action="store_true");parser.add_argument("--counter-moment",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force,args.counter_moment)

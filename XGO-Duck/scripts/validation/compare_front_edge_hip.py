@@ -26,8 +26,10 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False,counter_moment=False):
+    outward_force=outward_force or counter_moment
     pressure_planar=pressure_planar or pressure_patch
+    paired_pressure=pressure_planar or counter_moment
     pressure_share=pressure_share or pressure_planar or outward_force
     official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
@@ -64,6 +66,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if pressure_planar:out=OUT.with_name("getup-pressure-planar")
     if pressure_patch:out=OUT.with_name("getup-pressure-patch")
     if outward_force:out=OUT.with_name("getup-outward-force")
+    if counter_moment:out=OUT.with_name("getup-braking-moment")
     if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
@@ -151,12 +154,13 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 before_pressure=copy(pressure)
                 probe=duplicate(state);preview=probe.step(k-start,pose,v,x,prev,load[1:],head)
                 last_points=point_recorder.points[-1] if point_recorder.points else np.empty((0,5))
-                if pressure_planar:
+                if paired_pressure:
                     alternate_preview=preview.copy()
                     alternate_pressure=copy(before_pressure);alternate_pressure.planar=True;alternate_pressure.patches=pressure_patch
+                    if counter_moment:alternate_pressure.counter_moment=True
                     alternate_pressure.adjust(k,pose,v,prev,alternate_preview,last_points,state.replay.entry is not None)
                 branch=pressure.adjust(k,pose,v,prev,preview,last_points,state.replay.entry is not None) is not None
-                if pressure_planar:
+                if paired_pressure:
                     branch=bool(np.max(abs(alternate_preview-preview))>3e-5)
                     shared_pressure_target=preview.copy()
             elif capture_step:
@@ -186,6 +190,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if pressure_planar:comparison_role="planar-pressure-share"
             if pressure_patch:comparison_role="contact-patch-pressure"
             if outward_force:comparison_role="outward-force"
+            if counter_moment:comparison_role="braking-moment"
             if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
@@ -198,6 +203,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     branch_pressure=copy(before_pressure)
                     branch_pressure.planar=pressure_patch or (pressure_planar and candidate)
                     branch_pressure.patches=pressure_patch and candidate
+                    if counter_moment:branch_pressure.counter_moment=candidate
                     branch_points=PointRecorder()
                     starting_points=point_recorder.points[-1].copy() if point_recorder.points else np.empty((0,5))
                 if path_window or outward_force:
@@ -283,7 +289,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                             request.record_inputs=official_step
                         pressure_standing=law.replay.entry is not None
                         cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
-                        if pressure_share and (candidate or pressure_planar):
+                        if pressure_share and (candidate or paired_pressure):
                             ch=branch_pressure.adjust(step,p,speed,prior,cmd,branch_points.points[-1] if branch_points.points else starting_points,pressure_standing)
                             if ch:changed.append([step,*ch])
                         if request is not None:request.record_inputs=False
@@ -329,7 +335,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
             assert snap.restore()==proof
         command=state.step(k-start,pose,v,x,prev,load[1:],head)
-        if pressure_planar and k>=300 and not forked:command=shared_pressure_target
+        if paired_pressure and k>=300 and not forked:command=shared_pressure_target
         if allocation and trig:
             j=trig[0];old=float(command[j]);command[j]=corrected(command,prev,trig)
             if abs(command[j]-old)>3e-5:warmup_changes.append(k)
@@ -362,4 +368,5 @@ if __name__=="__main__":
     parser.add_argument("--pressure-patch",action="store_true")
     parser.add_argument("--path-window",action="store_true")
     parser.add_argument("--outward-force",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force)
+    parser.add_argument("--counter-moment",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force,args.counter_moment)
