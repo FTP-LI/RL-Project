@@ -493,3 +493,5 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 ### 双脚着地后的转速检查
 
 有24个控制包通过执行器目标回读，固定8例共同新增0例。本阶段保留现有权重，继续分析首次失稳时刻。[逐例复查、曲线和慢放](reports/getup-pitch-hold-development/README.md)
+
+第383拍，677两次原控制恰好落在15°交接门槛的两侧，交接相差180毫秒。176在首包修正前已出现俯仰方向差异。[自己核对时间、载荷和关节指令](reports/getup-pitch-hold-development/handoff-clock.md)
