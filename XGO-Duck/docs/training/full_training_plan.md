@@ -1,5 +1,9 @@
 # XGO-Duck九类动作训练总计划
 
+## 当前阶段进展
+
+同一快照的两遍原控制和外倾速度候选均通过892/896，固定8例通过5例。候选延后0拍，固定场景共同新增0例。下一项比较接管过程中倾角超限的持续时间与左右脚载荷，再筛选能实际改变至少两例下发指令的单项改动。[接管速度与逐脚载荷](../../records/reports/getup-outward-rate/README.md) · [同场景慢放、曲线与复查练习](../../records/reports/standing-handoff-motion/README.md)
+
 
 最终仿真交付包含原厂参照、自训练ONNX、对应恢复点、动作路由与控制参数。用同一套权重和接口逐项验收九类动作，再验收跌倒、起身、站稳、滚翻、落地站稳和指令接续。实机试装沿现场验收表独立推进。[工程开发路线](../development_roadmap.md) · [原课程与条件](../../configs/experiments/motion_curriculum.json) · [本轮权重与阶段证据复核](../../records/reports/full-motion-training-plan/evidence-audit.json) · [自训练策略换模与回退](../runbooks/xgo_duck_self_trained_policy_replacement.md)
 

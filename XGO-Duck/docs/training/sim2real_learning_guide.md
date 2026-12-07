@@ -1,5 +1,9 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 动手练习：看懂机器人为什么没站稳
+
+先看第404号，两遍切到站立时双脚都踩着地，为什么只有一遍站稳？打开曲线，把零点处机身实际转动和传感器估计各读一次。再看第244号的三画面慢放，停在第654步，核对每一栏的有效前滚角。两个例子都附有PowerShell命令和预期读数。[接管速度与逐脚载荷](../../records/reports/getup-outward-rate/README.md) · [同场景慢放、曲线与复查练习](../../records/reports/standing-handoff-motion/README.md)
+
 
 ## 第一次打开工程
 
