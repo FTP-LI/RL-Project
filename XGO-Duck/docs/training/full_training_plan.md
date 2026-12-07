@@ -1,5 +1,9 @@
 # XGO-Duck九类动作训练总计划
 
+## 足底压力位置对照
+
+在六个训练初态中，两遍原控制与候选均有2例持稳；三个实际触发例的首100ms前脚冲量占比变化均小于0.15个百分点。下一步核对头部卸载后左右脚分别产生的水平冲量。[初态133的慢放、曲线与逐步复查](../../records/reports/getup-pressure-patch/README.md)
+
 最终仿真交付包含原厂参照、自训练ONNX、对应恢复点、动作路由与控制参数。用同一套权重和接口逐项验收九类动作，再验收跌倒、起身、站稳、滚翻、落地站稳和指令接续。实机试装沿现场验收表独立推进。[工程开发路线](../development_roadmap.md) · [原课程与条件](../../configs/experiments/motion_curriculum.json) · [本轮权重与阶段证据复核](../../records/reports/full-motion-training-plan/evidence-audit.json) · [自训练策略换模与回退](../runbooks/xgo_duck_self_trained_policy_replacement.md)
 
 ## 全局任务与当前接续点

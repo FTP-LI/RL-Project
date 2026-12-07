@@ -1,10 +1,14 @@
 # 当前目标与验收条件
 
+## 足底压力位置对照
+
+在六个训练初态中，两遍原控制与候选均有2例持稳；三个实际触发例的首100ms前脚冲量占比变化均小于0.15个百分点。下一步核对头部卸载后左右脚分别产生的水平冲量。[初态133的慢放、曲线与逐步复查](../records/reports/getup-pressure-patch/README.md)
+
 ## 当前在验什么
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 最近一次固定8例验收共同新增0例。训练六入口的纵向与两轴移载对照均为三组各持稳2/6。 | 保持两脚目标总载荷，检验各脚接触点内的压力修正。[两轴对照](../records/reports/getup-pressure-planar/README.md) · [固定开发场景支撑图](../records/reports/getup-first-supported-handoff/prestand-footprint.png) |
+| 固定8例起身 | 最近一次固定8例验收共同新增0例。训练六入口的纵向与两轴移载对照均为三组各持稳2/6。 | 已完成脚内压力修正对照，继续核验头部卸载后的水平地面反力。[两轴对照](../records/reports/getup-pressure-planar/README.md) · [固定开发场景支撑图](../records/reports/getup-first-supported-handoff/prestand-footprint.png) |
 | 低摩擦连续路线 | 滚翻首拍重力取三拍均值后落地871/896，站立、左平移各有121/128例进入指令阶段。 | 保留原策略，按场景复查两遍原控制之间的差异，独立种子2247继续保留。[同快照评分与慢放](../records/reports/roll-entry-gravity-comparison/README.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 

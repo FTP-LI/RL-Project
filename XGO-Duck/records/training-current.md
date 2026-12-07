@@ -1,5 +1,9 @@
 # 当前训练记录
 
+## 足底压力位置对照
+
+在六个训练初态中，两遍原控制与候选均有2例持稳；三个实际触发例的首100ms前脚冲量占比变化均小于0.15个百分点。下一步核对头部卸载后左右脚分别产生的水平冲量。[初态133的慢放、曲线与逐步复查](reports/getup-pressure-patch/README.md)
+
 ## 当前开发评估
 
 当前在六个已保存的入口记录站立交接过程。支撑腿膝关节对照已完成，47和133的膝关节实际改变，终点持稳均为0毫秒。[逐场结果与同步慢放](reports/getup-knee-capacity-training/README.md)·[查看交接记录进度](experiments/getup-native-stand-transfer/run.log)

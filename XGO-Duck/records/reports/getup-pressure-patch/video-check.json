@@ -1,0 +1,16 @@
+{
+  "frames": 129,
+  "fps": 15,
+  "sha256": "46b889f96a279be526b467c0e86b9dd561831e3ae10350eb638e5342f0f5020e",
+  "first_ms": -96,
+  "elapsed_max_ms": 3240,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Within-foot pressure"
+  ]
+}

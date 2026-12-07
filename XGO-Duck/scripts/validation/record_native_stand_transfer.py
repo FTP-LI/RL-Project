@@ -7,7 +7,8 @@ from compare_front_edge_hip import ROOT,checked,geometry,guarded_actor,rollout
 
 OUT=ROOT/"records/reports/getup-native-stand-transfer"
 
-def main(seed,world,contact_repeat=None):
+def main(seed,world,contact_repeat=None,ground_reaction=False):
+    if ground_reaction and contact_repeat is None:raise ValueError("Choose a repeated native release for ground forces")
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     node=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"];cf=nodes["getup_dwell_timing"]
     src=checked(ROOT/node["collection"],node["collection_sha256"]);raw=json.loads(src.read_bytes())
@@ -53,9 +54,13 @@ def main(seed,world,contact_repeat=None):
     if contact_repeat is not None:
         from record_loaded_contact_points import PointRecorder
         recorder=PointRecorder()
+        if ground_reaction:
+            from record_ground_reaction import GroundReactionRecorder
+            recorder=GroundReactionRecorder()
     a,qtrace,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,v,175,target_provider=controller,contact_recorder=recorder)
     assert dt==.004 and len(a)==1880
     parent=OUT if recorder is None else OUT.with_name("getup-loaded-contact-motion")/contact_repeat
+    if ground_reaction:parent=OUT.with_name("getup-ground-reaction")/contact_repeat
     out=parent/f"seed-{seed}-world-{world}";out.mkdir(parents=True,exist_ok=True)
     if recorder is not None:recorder.save(out/"solved-points.npz")
     np.savez_compressed(out/"transfer.npz",**{key:np.asarray([row[key] for row in rows]) for key in rows[0]},
@@ -66,4 +71,5 @@ def main(seed,world,contact_repeat=None):
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("seed",type=int);parser.add_argument("world",type=int)
     parser.add_argument("--contact-repeat",choices=("original-a","original-b"))
-    a=parser.parse_args();main(a.seed,a.world,a.contact_repeat)
+    parser.add_argument("--ground-reaction",action="store_true")
+    a=parser.parse_args();main(a.seed,a.world,a.contact_repeat,a.ground_reaction)

@@ -1,0 +1,7 @@
+seed,world,fork,prefix_samples,actual_packets,original_a_ms,original_b_ms,candidate_ms,first_front,first_between_arm_delta_rad
+1262,109,550,1250,0,2628,2628,2628,,
+1262,133,396,480,8,0,0,0,left,0.0052778497
+1262,47,389,445,8,0,0,0,left,0.004176885
+1263,121,550,1250,0,2972,2972,2972,,
+1263,174,398,490,9,0,0,0,right,0.004577879
+1263,406,550,1250,0,0,0,0,,
