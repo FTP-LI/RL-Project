@@ -1,0 +1,110 @@
+"""Branch two originals and one support-side hip correction from the first live edge event."""
+import argparse, csv, json
+from copy import copy
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import numpy as np
+import torch
+import warp as wp
+from getup_release_scene_state import SceneReleaseSnapshot
+from getup_front_edge_hip import FrontEdgeHip
+from getup_forward_support_feedback import ForwardSupportFeedback
+from getup_measured_route_control import MeasuredRise
+from check_getup_early_settled_dwell import Replay
+from replay_training_head_floor import rollout
+from evaluate_getup_dual_pose_route import guarded_actor
+from screen_getup_terminal_height_reserve import ROOT, checked, geometry
+
+OUT=ROOT/"records/reports/getup-front-edge-hip-training"
+
+def duplicate(state):
+    clone=copy(state)
+    prev=state.replay;law=Replay(state.config)
+    law.count=prev.count;law.entry=prev.entry
+    law.integral=prev.integral.copy();law.history=prev.history.copy()
+    law.law.reference=dict(prev.law.reference);clone.replay=law
+    return clone
+
+def main(seed,world,compare_horizon=False):
+    nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
+    source=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
+    f=checked(ROOT/source["collection"],source["collection_sha256"]);col=json.loads(f.read_bytes())
+    cfgref=nodes["getup_dwell_timing"];cfg=json.loads(checked(ROOT/cfgref["protocol"],cfgref["protocol_sha256"]).read_bytes())
+    model=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile()
+    names=cfg["walking"]["joint_names"];addr=np.array(col["qpos_joint_addresses"])
+    config=dict(model=model,addr=addr,names=names,home=np.asarray(cfg["environment"]["model_home"],np.float32),
+        stand=np.asarray(cfg["policy_home"]["stand-and-base"],np.float32),limits=np.asarray(cfg["environment"]["joint_limits"],np.float32),
+        gate=cfg["upright_transfer"],actor=guarded_actor(cfg["models"]["stand-and-base"],"cpu"),
+        legs=[j for j,n in enumerate(names) if n.startswith(("left_","right_"))])
+    def edge(scale=1.):return FrontEdgeHip(ForwardSupportFeedback(model,addr,names),names,addr,horizon_scale=scale)
+    part=next(c for c in col["chunks"] if c["first"]<=175<=c["last"])
+    with np.load(checked(f.parent/part["file"],part["sha256"])) as z:
+        q=z["qpos"][175-part["first"],world];velocity=z["qvel"][175-part["first"],world]
+    out=OUT.with_name("getup-front-edge-horizon-training") if compare_horizon else OUT
+    folder=out/f"seed-{seed}-world-{world}";folder.mkdir(parents=True,exist_ok=True)
+    state=None;start=None;forked=False;detect=edge(1.5 if compare_horizon else 1.);base_detect=edge();receipt=dict(seed=seed,world=world,entry=None,compare_horizon=compare_horizon,source=source["collection_sha256"],protocol=cfgref["protocol_sha256"])
+    def controller(env,protocol,k,original,addresses,last,previous,native,meter):
+        nonlocal state,start,forked
+        def sensed():
+            return (env.sim.data.qpos[0].cpu().numpy().copy(),env.sim.data.qvel[0].cpu().numpy().copy(),
+                env.obs_buf["actor"][0].cpu().numpy().copy(),bool(env.scene["head_ground_contact"].data.found[0].any()))
+        pose,v,x,head=sensed();prev=previous[0].cpu().numpy().copy();load=np.array(last[3:6])
+        if state is None and k<=190:
+            state,_=MeasuredRise.from_sensors(model,protocol,config,pose,load,0,prev)
+            if state is not None:start=k;receipt["entry"]=k
+        if state is None:return prev
+        prior_armed,prior_count=detect.armed,detect.count
+        trig=detect.read(pose,v,load) if k>=300 and not forked else None
+        base_prior=(base_detect.armed,base_detect.count)
+        base_trig=base_detect.read(pose,v,load) if compare_horizon and k>=300 and not forked else None
+        if (trig or base_trig) and not forked:
+            forked=True
+            term=env.action_manager.get_term("joint_pos");mem=SimpleNamespace(previous=previous.clone())
+            snap=SceneReleaseSnapshot(env,mem,2*1024**3);proof=snap.verify()
+            receipt.update(fork_control=k,fork=proof,arms={})
+            for role in ("original-a","original-b","front-hip"):
+                assert snap.restore()==proof;law=duplicate(state);candidate=role=="front-hip"
+                policy=edge(1.5 if compare_horizon and candidate else 1.)
+                policy.armed,policy.count=(prior_armed,prior_count) if candidate or not compare_horizon else base_prior
+                loads=load.copy();rows=[];poses=[];commands=[];changed=[]
+                def capture(*args,**kwargs):
+                    nonlocal loads
+                    result=native(*args,**kwargs)
+                    with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):meter.capture()
+                    forces=(wp.to_torch(meter.normal)[0]/meter.weight).cpu().numpy().copy();loads=forces[1:4]
+                    p=env.sim.data.qpos[0].cpu().numpy().copy();tilt=np.degrees(np.arccos(np.clip(1-2*(p[4]**2+p[5]**2),-1,1)))
+                    rows.append([step,*forces,p[2],tilt]);poses.append(p);return result
+                with patch.object(env.sim,"step",capture):
+                    for step in range(k,551):
+                        p,speed,obs,hd=sensed();prior=mem.previous[0].cpu().numpy().copy()
+                        event=policy.read(p,speed,loads)
+                        if step==k:
+                            expected=trig if candidate or not compare_horizon else base_trig
+                            assert (event is None)==(expected is None)
+                            if expected:np.testing.assert_allclose(event,expected,rtol=0,atol=1e-6)
+                        cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
+                        if (candidate or compare_horizon) and event:
+                            j,offset,gap,derivative=event
+                            old=float(cmd[j]);lo,hi=config["limits"][j]
+                            cmd[j]=np.clip(old+offset,max(lo,prior[j]-.04),min(hi,prior[j]+.04))
+                            changed.append([step,j,gap,derivative,offset,float(cmd[j])-old])
+                        sent=torch.as_tensor(cmd,device=env.device)[None]
+                        _,_,done,timeout,_=env.step((sent-term._offset)/term._scale)
+                        assert not (done|timeout).any()
+                        torch.testing.assert_close(term._processed_actions,sent,atol=1e-5,rtol=0)
+                        mem.previous=sent.clone();commands.append(cmd.copy())
+                output=folder/(role+".npz")
+                np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
+                receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=sum(abs(r[-1])>3e-5 for r in changed))
+            assert snap.restore()==proof
+        return state.step(k-start,pose,v,x,prev,load[1:],head)
+    a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller)
+    assert dt==.004 and a[-1,0]==550
+    if not forked:np.savez_compressed(folder/"unmodified.npz",measurements=a,qpos=poses)
+    receipt["triggered"]=forked
+    (folder/"receipt.json").write_text(json.dumps(receipt,indent=2));print(seed,world,receipt.get("fork_control"),receipt.get("arms"))
+if __name__=="__main__":
+    parser=argparse.ArgumentParser();parser.add_argument("seed",type=int,choices=[1262,1263]);parser.add_argument("world",type=int)
+    parser.add_argument("--compare-horizon",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon)

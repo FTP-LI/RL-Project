@@ -1,0 +1,32 @@
+{
+  "seed": 1263,
+  "world": 174,
+  "entry": 177,
+  "source": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+  "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "fork_control": 422,
+  "fork": {
+    "state_sha256": "a0a872d996a303f0c8d15096c289a060591004de3992a3b9e515fb3a7840a8fd",
+    "fields": 331,
+    "warp_bytes": 235228,
+    "counters": [
+      247,
+      1235
+    ]
+  },
+  "arms": {
+    "original-a": {
+      "physics_steps": 645,
+      "changed_controls": 0
+    },
+    "original-b": {
+      "physics_steps": 645,
+      "changed_controls": 0
+    },
+    "front-hip": {
+      "physics_steps": 645,
+      "changed_controls": 0
+    }
+  },
+  "triggered": true
+}

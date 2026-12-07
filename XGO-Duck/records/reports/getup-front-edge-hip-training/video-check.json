@@ -1,0 +1,16 @@
+{
+  "frames": 91,
+  "fps": 15,
+  "sha256": "f6540599e551bb19adf73709b111744602698906bb99e5dcf6fa09bc2d1c4309",
+  "first_ms": 4,
+  "elapsed_max_ms": 2900,
+  "worlds": [
+    47,
+    174
+  ],
+  "roles": [
+    "original-a",
+    "original-b",
+    "front-hip"
+  ]
+}
