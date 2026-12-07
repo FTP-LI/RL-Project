@@ -15,6 +15,8 @@
 
 ## 当前执行目标
 
+[双膝跟踪余量对起身和交接的影响](../records/reports/getup-knee-reserve/README.md)。从第400拍共同快照比较双膝修正上限，核对实际目标、连续站稳和滚翻准入。
+
 [相同腿部跟踪下的末段目标姿态对照](../records/reports/getup-settled-target/README.md)。428连续站稳3.68秒，切换到站立控制后左脚在第557拍离地；176的切换观测有9/25拍倾角超限。固定8例仍通过3例，沿用原权重。
 
 [末段双足承重时的腿关节跟踪](../records/reports/getup-settled-leg-tracking/README.md)。固定8例仍通过3例。428连续双脚承重且头部离地由20毫秒延至2020毫秒，第550拍倾角15.65°，仍超过15°。可沿逐拍数据复查。

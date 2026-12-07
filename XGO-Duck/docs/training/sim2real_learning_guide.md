@@ -271,6 +271,8 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 </details>
 
+[双膝跟踪余量对起身和交接的影响](../../records/reports/getup-knee-reserve/README.md)。从第400拍共同快照比较双膝修正上限，核对实际目标、连续站稳和滚翻准入。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
