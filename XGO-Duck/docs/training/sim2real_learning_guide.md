@@ -390,3 +390,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 打开[三组同拍慢放](../../records/reports/getup-measured-path-integral/matched-feedback.mp4)。同一行是同一个训练场景，前两列重复原控制，右列启用腿部关节误差补偿。先看同一行的头部何时抬起，再查看画面下方的Head、L、R。它们分别表示头、左脚和右脚受到的地面支撑力，1.00代表整机体重。
 
 在[逐拍数据](../../records/reports/getup-measured-path-integral/control-signals.csv)筛选seed等于1262，对比第369拍和第550拍。看看哪组的头部载荷最终降为零。拍内平均值适合画曲线；要复算连续站稳多久，请按[复查步骤](../../records/reports/getup-measured-path-integral/README.md)读取每4毫秒的记录。也可复查[单独减小第一拍指令跳变的效果](../../records/reports/getup-measured-entry-continuity/README.md)。
+
+练习区分“信号看起来有差异”和“真的换了动作”：在[头部载荷交接](../../records/reports/getup-settled-head-load/README.md)里查428的第369拍与第372拍，确认关节指令是否改变。

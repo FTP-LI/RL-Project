@@ -1,0 +1,12 @@
+{
+  "frames": 185,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Head load gate",
+  "sha256": "bee0242a512de1342f900459223650b84faf3c86c835c1a0be51e4e020556065"
+}

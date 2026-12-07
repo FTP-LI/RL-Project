@@ -150,3 +150,5 @@
 用于后续连续路线的[实测状态起身路径规划](../../records/reports/getup-measured-path-preflight/README.md)已在两个训练种子的同刻姿态与求解载荷上通过几何检查；动态执行仍需按控制拍边界验证。
 
 [交接时机身转速的同快照复验](../../records/reports/getup-settled-transfer-speed/README.md)共同新增0例。两次独立释放分别通过404和428，需在相同试验内达到固定8例门槛。
+
+开发种子1257的头部卸载对照已完成。用头部载荷判定交接，在相同观测下改变关节指令的场景为0。当前从第175拍的同一物理快照复核按实测支撑规划的起身路径。两遍原控制、固定8例共同恢复与四姿态双口径继续使用同一组验收条件。[头部卸载对照](../../records/reports/getup-settled-head-load/README.md)
