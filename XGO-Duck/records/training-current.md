@@ -458,3 +458,7 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 ## 为什么提前触发仍可能在同一拍动作
 
 场景47的候选在第398拍首次发出修正，原控制到406拍才发出；三组真正给左髋的额外目标却都出现在406拍。在逐拍表中比较请求和实际增量，再看同一拍膝关节是否仍有额度。[复查数据与同步慢放](../records/reports/getup-front-edge-horizon-training/README.md)
+
+## 起身结束，站立策略接手时发生了什么
+
+在六个训练场景里，右膝达到单拍限幅的次数与最后能否站稳没有一一对应关系。打开[站立交接第一拍的逐列示例](../records/reports/getup-native-stand-transfer/README.md)，从目标、实际下发和关节读数追到双脚载荷。

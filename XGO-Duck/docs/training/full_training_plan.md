@@ -4,7 +4,7 @@
 
 ## 全局任务与当前接续点
 
-先读[当前阶段验收表](../current_goal.md)。固定8例的首拍交接共同新增0例，滚翻首拍均值在站立和左平移各差1例。站立前缘缺口已在独立于开发种子1257的训练种子中复核，支撑髋和膝的同状态实测已完成，接续工作为站立策略交接时的目标与限幅读回。[阶段结果](../../records/reports/getup-knee-capacity-training/README.md)
+先读[当前阶段验收表](../current_goal.md)。固定8例的首拍交接共同新增0例，滚翻首拍均值在站立和左平移各差1例。站立前缘缺口已在独立于开发种子1257的训练种子中复核，支撑髋和膝的同状态实测已完成，已逐拍核实六例的目标与限幅。右膝在成功与失败例均会限幅，正在检查首次站立输入对实际下发目标的影响。[接手时间和右膝实测](../../records/reports/getup-native-stand-transfer/README.md)。[阶段结果](../../records/reports/getup-knee-capacity-training/README.md)
 
 [滚翻起步前400毫秒的角动量](../../records/reports/roll-supported-momentum/README.md)。103与同姿态成功例874在两遍完整开发路线中到220毫秒均保持接地，头颈分组对当时整机角动量差的贡献最大。
 
