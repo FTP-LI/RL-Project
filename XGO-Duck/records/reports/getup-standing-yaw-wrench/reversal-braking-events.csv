@@ -1,0 +1,16 @@
+role,world,terminal_pass,stop_exclusive,reversal,braking_confirmed,renewed_confirmed,both_feet_assist_confirmed,earliest_command
+first-support-a,176,0,401,387,391,398,398,399
+first-support-a,223,0,403,387,390,399,399,400
+first-support-a,677,0,401,,,,,
+first-support-a,404,1,421,384,390,398,,
+first-support-a,428,1,421,388,390,,,
+first-support-b,176,0,401,387,391,398,398,399
+first-support-b,223,0,403,387,390,399,399,400
+first-support-b,677,0,401,,,,,
+first-support-b,404,0,401,383,391,,,
+first-support-b,428,1,421,394,396,,,
+blend-one-packet,176,0,401,387,391,398,398,399
+blend-one-packet,223,0,403,387,390,399,399,400
+blend-one-packet,677,0,401,,,,,
+blend-one-packet,404,0,401,383,392,,,
+blend-one-packet,428,1,421,388,398,,,

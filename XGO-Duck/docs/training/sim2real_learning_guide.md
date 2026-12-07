@@ -598,3 +598,5 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 **怎样读提前量。**[用223号比较力矩和转速的符号](../../records/reports/getup-standing-yaw-wrench/README.md#力矩先出现能预测转向吗)。在两列步号旁写下各自方向，再用步号差乘以20ms。最后换成一个成功站稳的场景，用同样的方法检查一次。
 
 [跟着223号读一次角动量收支](../../records/reports/getup-standing-yaw-wrench/README.md#第369步之后究竟是谁带着机身转)。先在表里加总两只脚的角冲量，再加总躯干、头颈和双腿的角动量变化。两次求和可用来核对地面怎样改变整机运动。
+
+[用176号和404号练习判断双脚在推动还是制动](../../records/reports/getup-standing-yaw-wrench/README.md#换向后两只脚什么时候又一起推动机身)。下拉到第398步，先把速度方向对齐，再检查左右脚角冲量的符号。控制器最早能在下一步使用这一行数据。
