@@ -15,7 +15,7 @@ from getup_support_credit_device import SolvedFloorLoad
 from screen_getup_terminal_height_reserve import ROOT, checked, geometry
 
 
-def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False):
+def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, compare_actors=False):
     setup = geometry.configured(cfg)
     # Compare precomputed joint targets through the native motors, with the policy router bypassed.
     source_action = setup.actions['joint_pos']
@@ -80,6 +80,9 @@ def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False):
                     count = count+1 if ready else 0
                     if first_ready is None and count>=gate["consecutive"]:
                         first_ready=control
+                        if compare_actors:
+                            from compare_training_standing_actors import compare
+                            compare(env,cfg,seed,control,path,first,addresses,previous,native,meter,compare_actors=='blend')
                     if first_ready is not None:
                         x=model_input(sensed,action._offset,home,history)
                         x[:,48:]=0.
@@ -99,7 +102,7 @@ def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False):
         env.close()
 
 
-def main(seed, entry=False, compare_stand=False):
+def main(seed, entry=False, compare_stand=False, compare_actors=False):
     root = ROOT / "records/reports"
     registry = json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     trial = registry["getup_dwell_timing"]
@@ -131,11 +134,16 @@ def main(seed, entry=False, compare_stand=False):
     if compare_stand:
         assert entry
         paths=[np.vstack((v,np.repeat(v[-1:],551-first-len(v),axis=0))) for v in paths]
-    out = root/("getup-training-standing-transfer" if compare_stand else "getup-training-floor-entry-dynamics" if entry else "getup-training-floor-dynamics")
+    out = root/("getup-training-standing-actors" if compare_actors else "getup-training-standing-transfer" if compare_stand else "getup-training-floor-entry-dynamics" if entry else "getup-training-floor-dynamics")
     out.mkdir(exist_ok=True)
     result = {}
     for name, path in zip(("original","original-repeat","stand-transfer" if compare_stand else "floor-zero"),(paths[0],paths[0],paths[0] if compare_stand else paths[1])):
-        data, poses, dt, entered = rollout(cfg, seed, paths[0][0], path, addresses, velocity, first, name=='stand-transfer')
+        if compare_actors and name!="stand-transfer":
+            continue
+        data, poses, dt, entered = rollout(cfg, seed, paths[0][0], path, addresses, velocity, first, name=='stand-transfer',compare_actors)
+        if compare_actors:
+            assert entered is not None
+            return
         np.savez_compressed(out/f'seed-{seed}-{name}.npz',qpos=poses)
         assert np.isfinite(data).all() and dt>0
         np.savetxt(out/f"seed-{seed}-{name}.csv",data,delimiter=",",header="control,physics_step,body_bw,head_bw,left_bw,right_bw,height_m,tilt_deg,max_joint_error_rad",comments="")
@@ -155,5 +163,7 @@ if __name__=="__main__":
     parser.add_argument("seed",type=int,choices=(1262,1263))
     parser.add_argument("--from-entry",action="store_true")
     parser.add_argument('--compare-stand',action='store_true')
+    parser.add_argument('--compare-actors',action='store_true')
+    parser.add_argument('--compare-blend',action='store_true')
     args=parser.parse_args()
-    main(args.seed,args.from_entry,args.compare_stand)
+    main(args.seed,args.from_entry or args.compare_actors or args.compare_blend,args.compare_stand or args.compare_actors or args.compare_blend,('blend' if args.compare_blend else args.compare_actors))

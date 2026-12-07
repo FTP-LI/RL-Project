@@ -370,3 +370,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 从训练种子的第175拍开始，练习区分几何可行和真实承重。打开[从训练轨迹筛选起身示例](../../records/reports/getup-training-entry-screen/README.md)，按步骤检查场景150和852。
 
 用[头部离地后能否靠双脚站稳](../../records/reports/getup-training-floor-entry-dynamics/README.md)练习把关节目标、同步慢放和实际受力对在同一拍。
+
+[同一交接姿态下比较官方和自训练策略](../../records/reports/getup-training-standing-actors/README.md)记录了两例的左脚减载、头部重新受力和右脚减载顺序，可按4毫秒载荷表复查。

@@ -140,3 +140,5 @@
 开发筛选后按冻结方案使用独立评估。待同方案三个训练种子均完成评估，再按具体指令和动作报告模型学习收益。整个训练通过时，交付原厂及自训练ONNX、关键优化器恢复点、真实视频、过程曲线、逐场景分数和换模索引。在VS Code从同一个运行编号查阅配置、训练日志、停止时点和媒体。[VS Code训练记录与视频](../../records/training-current.md)
 
 训练种子1262和1263已完成头部离地约束的逐拍几何检查和原生电机回放。固定起身门槛维持，继续检验站立策略交接。[原始载荷、慢放和复算](../../records/reports/getup-training-floor-entry-dynamics/README.md)
+
+[同一交接姿态下比较官方和自训练策略](../../records/reports/getup-training-standing-actors/README.md)记录了两例的左脚减载、头部重新受力和右脚减载顺序，可按4毫秒载荷表复查。

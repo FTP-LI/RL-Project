@@ -1,0 +1,37 @@
+{
+  "original": {
+    "steps": 1880,
+    "physics_dt": 0.004,
+    "first_stand_command": null,
+    "head_loaded_ms": 6868.0,
+    "bilateral_head_free_ms": 544.0,
+    "end_tilt_deg": 73.27184295654297
+  },
+  "repeat_max_abs_by_column": [
+    0.0,
+    0.0,
+    1.7871723175048828,
+    1.463096261024475,
+    0.8792991638183594,
+    0.8436179161071777,
+    0.00035727769136428833,
+    0.4010467529296875,
+    0.007501840591430664
+  ],
+  "original-repeat": {
+    "steps": 1880,
+    "physics_dt": 0.004,
+    "first_stand_command": null,
+    "head_loaded_ms": 6856.0,
+    "bilateral_head_free_ms": 556.0,
+    "end_tilt_deg": 73.31291198730469
+  },
+  "stand-transfer": {
+    "steps": 1880,
+    "physics_dt": 0.004,
+    "first_stand_command": 419,
+    "head_loaded_ms": 6548.0,
+    "bilateral_head_free_ms": 348.00000000000006,
+    "end_tilt_deg": 87.53150939941406
+  }
+}
