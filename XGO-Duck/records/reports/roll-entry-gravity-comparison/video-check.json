@@ -1,0 +1,19 @@
+{
+  "world": 94,
+  "frames": 189,
+  "fps": 18,
+  "columns": [
+    "selected-first",
+    "selected-repeat",
+    "three-sample-gravity"
+  ],
+  "slow_segment_ms": [
+    0,
+    200
+  ],
+  "elapsed_ms": [
+    0,
+    10500
+  ],
+  "sha256": "ba5a80c4252b687ce4f4fcd6b82328b40585d47cc5e3246e253e9940553f34f2"
+}

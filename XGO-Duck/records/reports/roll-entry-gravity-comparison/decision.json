@@ -1,0 +1,72 @@
+{
+  "roles": {
+    "selected-first": {
+      "rolls": 888,
+      "landed": 866,
+      "admission": {
+        "stand": 121,
+        "forward": 126,
+        "backward": 125,
+        "turn-left": 123,
+        "turn-right": 127,
+        "strafe-left": 121,
+        "strafe-right": 123
+      },
+      "changed_targets": 0,
+      "largest_target_change_rad": 0.0
+    },
+    "selected-repeat": {
+      "rolls": 888,
+      "landed": 868,
+      "admission": {
+        "stand": 120,
+        "forward": 125,
+        "backward": 126,
+        "turn-left": 125,
+        "turn-right": 126,
+        "strafe-left": 122,
+        "strafe-right": 124
+      },
+      "changed_targets": 0,
+      "largest_target_change_rad": 0.0
+    },
+    "three-sample-gravity": {
+      "rolls": 888,
+      "landed": 871,
+      "admission": {
+        "stand": 121,
+        "forward": 124,
+        "backward": 127,
+        "turn-left": 123,
+        "turn-right": 128,
+        "strafe-left": 121,
+        "strafe-right": 127
+      },
+      "changed_targets": 888,
+      "largest_target_change_rad": 0.221236914396286
+    }
+  },
+  "new_vs_both": [],
+  "lost_vs_both": [
+    7,
+    36,
+    70,
+    148,
+    175,
+    217,
+    324,
+    430,
+    536,
+    596,
+    638,
+    689,
+    752,
+    758,
+    794
+  ],
+  "original_route_reachable": false,
+  "collection_sha256": "07388d64f1898917a8203a1a131a141b9faf7e8fb718e98014e858485a7375dc",
+  "protocol_sha256": "354fe3ec718d2cfd3bda3a31f1d5813e3c7b4c4682bf178dc78790b6c29fb9c7",
+  "learning_updates": 0,
+  "reserved_seed_used": false
+}

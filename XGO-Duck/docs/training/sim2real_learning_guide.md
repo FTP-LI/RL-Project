@@ -417,3 +417,17 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 起身候选在896例中通过893例，固定8例通过6例，共同新增0例。四姿态双口径保持，本轮保留原权重。[按场景复查](../../records/reports/getup-first-supported-handoff/README.md)
 
 滚翻实例从场景94的第60毫秒开始读图：左脚接触点由2变为0，机身继续转动，支撑转角曲线出现平台。再看两遍历史释放同一拍的左脚接触点。基于重力观测的单项离线重放，下一组物理对照只修改首拍重力输入的取样方式。[图与复查步骤](../../records/reports/measured-rise-live-planning-route/README.md)
+
+### 用两张表复算场景94
+
+在VS Code打开下载的XGO-Duck目录，选择“终端→新建终端”。在当前目录执行下面一行即可复查，Python只读取工程内的两张CSV表。
+
+```powershell
+python scripts/validation/check_roll_case94_example.py
+```
+
+前3行分别对应本次和历史两遍；观察40到60毫秒的左脚接触点数以及这段时间增加的支撑转角。预期本次由2点变成0点，增加0.00°；历史两遍由3点变成2点，各增加约6.35°。末行应显示前进组119/128，差3例。[复算脚本](../../scripts/validation/check_roll_case94_example.py)·[逐拍数据](../../records/reports/measured-rise-live-planning-route/scene94-contact.csv)
+
+## 同一滚翻入口的三组复验
+
+首拍重力取三拍均值后，滚翻落地871/896，原控制两遍为866/896和868/896。站立和左平移各121/128，距离准入标准各差1例。录像中的场景94三组均成功。按场景编号对照，还可看到候选中有15例在原控制两遍均成功、本次未成功。[三组录像、逐场配对和指令结果](../../records/reports/roll-entry-gravity-comparison/README.md)
