@@ -1,0 +1,86 @@
+{
+  "roles": {
+    "selected-first": {
+      "entered": 882,
+      "official_entry": 0,
+      "landed": 858,
+      "admission": {
+        "stand": 123,
+        "forward": 123,
+        "backward": 123,
+        "turn-left": 122,
+        "turn-right": 123,
+        "strafe-left": 120,
+        "strafe-right": 124
+      },
+      "total_admission": 858,
+      "first_raw_readback_error": 1.0132789611816406e-06
+    },
+    "selected-repeat": {
+      "entered": 882,
+      "official_entry": 0,
+      "landed": 862,
+      "admission": {
+        "stand": 121,
+        "forward": 121,
+        "backward": 125,
+        "turn-left": 123,
+        "turn-right": 125,
+        "strafe-left": 120,
+        "strafe-right": 127
+      },
+      "total_admission": 862,
+      "first_raw_readback_error": 1.0132789611816406e-06
+    },
+    "official-roll-after-supine": {
+      "entered": 882,
+      "official_entry": 524,
+      "landed": 865,
+      "admission": {
+        "stand": 124,
+        "forward": 122,
+        "backward": 122,
+        "turn-left": 122,
+        "turn-right": 124,
+        "strafe-left": 124,
+        "strafe-right": 127
+      },
+      "total_admission": 865,
+      "first_raw_readback_error": 9.5367431640625e-07
+    }
+  },
+  "gains": [],
+  "losses": [
+    36,
+    135,
+    182,
+    239,
+    395,
+    431,
+    451,
+    458,
+    497,
+    648,
+    731,
+    762,
+    768,
+    826
+  ],
+  "supine_gains": [],
+  "supine_losses": [
+    36,
+    135,
+    239,
+    395,
+    451,
+    648,
+    731,
+    762,
+    768,
+    826
+  ],
+  "route_reachable": true,
+  "confirm_full_route": false,
+  "learning_updates": 0,
+  "reserved_seed_used": false
+}

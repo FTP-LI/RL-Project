@@ -1,5 +1,7 @@
 # 当前训练与评估记录
 
+[按跌倒姿态选择滚翻模型](reports/supine-release-roll-actor/README.md)：在相同入口比较两遍自训练滚翻和按姿态切换官方模型，候选完成滚翻落地865/896。
+
 [先移重心再抬头的动力学复验](reports/getup-head-release-balance-physical/README.md)：按同一第175拍复核，固定8例共同新增0例。[复查颈部目标与实测角](reports/getup-neck-target-handoff/README.md)可解释开始起身时关节目标为什么还在机械范围外。
 
 [自身碰撞约束的四组动力学复验](reports/getup-self-contact-physical/README.md)：候选在固定8例中共同新增0例，四组对照的每个场景均已逐项复核。

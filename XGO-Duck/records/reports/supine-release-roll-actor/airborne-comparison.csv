@@ -1,0 +1,13 @@
+cohort,first_ms,last_ms,scenes,more_airborne_than_both,median_excess_deg
+both_controls_only,0,300,10,3,0.0
+both_controls_only,300,600,10,10,14.344813120116214
+both_controls_only,600,900,10,7,8.228679862199982
+both_controls_only,900,1200,10,2,0.0
+both_controls_only,1200,1500,10,0,0.0
+both_controls_only,1500,1800,10,0,0.0
+all_three_landed,0,300,489,51,0.0
+all_three_landed,300,600,489,136,-6.078193592509586
+all_three_landed,600,900,489,144,-0.03755011496003391
+all_three_landed,900,1200,489,19,0.0
+all_three_landed,1200,1500,489,0,0.0
+all_three_landed,1500,1800,489,0,0.0
