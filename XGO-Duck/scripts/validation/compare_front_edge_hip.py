@@ -26,7 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False):
+    standing_fork=stand_history or com_wait
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     source=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
     f=checked(ROOT/source["collection"],source["collection_sha256"]);col=json.loads(f.read_bytes())
@@ -43,12 +44,16 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False):
         q=z["qpos"][175-part["first"],world];velocity=z["qvel"][175-part["first"],world]
     out=OUT.with_name("getup-front-edge-horizon-training") if compare_horizon else OUT
     if allocation:out=OUT.with_name("getup-knee-capacity-training")
+    if stand_history:out=OUT.with_name("getup-stand-history-training")
+    if com_wait:out=OUT.with_name("getup-stand-forward-speed-training")
     folder=out/f"seed-{seed}-world-{world}";folder.mkdir(parents=True,exist_ok=True)
     state=None;start=None;forked=False;detect=edge(1.5 if compare_horizon or allocation else 1.);base_detect=edge(1.5 if allocation else 1.);receipt=dict(seed=seed,world=world,entry=None,compare_horizon=compare_horizon,source=source["collection_sha256"],protocol=cfgref["protocol_sha256"])
     cache=None
-    if allocation:
+    if allocation or standing_fork:
         from getup_native_training_entry import TrainingEntry
         cache=TrainingEntry(seed,world,source["collection_sha256"],cfgref["protocol_sha256"])
+        if standing_fork and not cache.saved:
+            raise FileNotFoundError(f"Missing same-release entry for seed {seed}, world {world}. Restore the saved native entry first.")
     class EntryReady(Exception):pass
     def corrected(command,prior,event):
         j,offset,_,_=event;lo,hi=config["limits"][j]
@@ -87,13 +92,19 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False):
         if allocation and trig:
             nominal=duplicate(state).step(k-start,pose,v,x,prev,load[1:],head)
             branch=knee_request(detect,pose,nominal,prev,trig) is not None
+        if standing_fork and not forked:
+            probe=duplicate(state)
+            probe.step(k-start,pose,v,x,prev,load[1:],head)
+            branch=state.replay.entry is None and probe.replay.entry is not None
         if branch and not forked:
             forked=True
             term=env.action_manager.get_term("joint_pos");mem=SimpleNamespace(previous=previous.clone())
             snap=SceneReleaseSnapshot(env,mem,2*1024**3);proof=snap.verify()
             receipt.update(fork_control=k,fork=proof,arms={})
-            for role in ("original-a","original-b","front-hip"):
-                assert snap.restore()==proof;law=duplicate(state);candidate=role=="front-hip"
+            comparison_role="first-stand-history" if stand_history else "front-hip"
+            if com_wait:comparison_role="wait-forward-speed"
+            for role in ("original-a","original-b",comparison_role):
+                assert snap.restore()==proof;law=duplicate(state);candidate=role==comparison_role
                 policy=edge(1.5 if allocation or (compare_horizon and candidate) else 1.)
                 policy.armed,policy.count=(prior_armed,prior_count) if candidate or not compare_horizon else base_prior
                 loads=load.copy();rows=[];poses=[];commands=[];changed=[]
@@ -107,8 +118,22 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False):
                 with patch.object(env.sim,"step",capture):
                     for step in range(k,551):
                         p,speed,obs,hd=sensed();prior=mem.previous[0].cpu().numpy().copy()
-                        event=policy.read(p,speed,loads)
-                        if step==k:
+                        event=None if standing_fork else policy.read(p,speed,loads)
+                        if stand_history and candidate and step==k:
+                            # Only the first standing observation gets the preceding physical target in standing coordinates.
+                            law.replay.history[:]=prior-config["stand"]
+                        if com_wait and candidate and law.replay.entry is None and step-k<5:
+                            # Give the existing trajectory up to five control packets while COM moves forward.
+                            import mujoco
+                            d=policy.kin.data;d.qpos[:]=p;d.qvel[:]=speed
+                            mujoco.mj_forward(model,d);mujoco.mj_subtreeVel(model,d)
+                            axis=d.xmat[policy.kin.root].reshape(3,3)[:2,0]
+                            forward=float(d.subtree_linvel[policy.kin.root,:2]@axis/np.linalg.norm(axis))
+                            if forward>0:
+                                limit=config["gate"]["consecutive"]-2
+                                law.replay.count=min(law.replay.count,limit)
+                                receipt.setdefault("forward_wait",[]).append([step,forward])
+                        if step==k and not standing_fork:
                             expected=trig if candidate or not compare_horizon else base_trig
                             assert (event is None)==(expected is None)
                             if expected:np.testing.assert_allclose(event,expected,rtol=0,atol=1e-6)
@@ -121,14 +146,18 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False):
                             old=float(cmd[j]);lo,hi=config["limits"][j]
                             cmd[j]=np.clip(old+offset,max(lo,prior[j]-.04),min(hi,prior[j]+.04))
                             changed.append([step,j,gap,derivative,offset,float(cmd[j])-old])
+                        if standing_fork and step==k and candidate:
+                            with np.load(folder/"original-a.npz") as original:
+                                changed.extend([step,j,0.,0.,0.,float(delta)] for j,delta in enumerate(cmd-original["targets"][0]) if abs(delta)>3e-5)
                         sent=torch.as_tensor(cmd,device=env.device)[None]
                         _,_,done,timeout,_=env.step((sent-term._offset)/term._scale)
                         assert not (done|timeout).any()
                         torch.testing.assert_close(term._processed_actions,sent,atol=1e-5,rtol=0)
                         mem.previous=sent.clone();commands.append(cmd.copy())
+                if standing_fork:receipt.setdefault("standing_controls",{})[role]=None if law.replay.entry is None else start+law.replay.entry-175
                 output=folder/(role+".npz")
                 np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
-                receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=sum(abs(r[-1])>3e-5 for r in changed))
+                receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
             assert snap.restore()==proof
         command=state.step(k-start,pose,v,x,prev,load[1:],head)
         if allocation and trig:
@@ -148,4 +177,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("seed",type=int,choices=[1262,1263]);parser.add_argument("world",type=int)
     parser.add_argument("--compare-horizon",action="store_true")
     parser.add_argument("--allocation",action="store_true");parser.add_argument("--entry-only",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only)
+    parser.add_argument("--stand-history",action="store_true")
+    parser.add_argument("--com-wait",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait)

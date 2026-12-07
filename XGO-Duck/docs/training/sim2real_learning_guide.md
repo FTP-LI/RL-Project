@@ -457,3 +457,7 @@ python scripts/validation/check_roll_case94_example.py
 ## 起身结束，站立策略接手时发生了什么
 
 在六个训练场景里，右膝达到单拍限幅的次数与最后能否站稳没有一一对应关系。打开[站立交接第一拍的逐列示例](../../records/reports/getup-native-stand-transfer/README.md)，从目标、实际下发和关节读数追到双脚载荷。
+
+## 首次站立动作的历史输入
+
+两遍原控制均有3/6例在终点持续站稳至少500毫秒。仅改变第一拍历史输入后，候选为2/6。场景406从3096毫秒变为0毫秒，可按画面时间逐项核对哪只脚先卸载、头部何时开始承重。下一项保持原历史输入，测试质心前移时的交接时机。[三路同步慢放、快照包和复查例子](../../records/reports/getup-stand-history-training/README.md)

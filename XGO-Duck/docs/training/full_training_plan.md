@@ -4,7 +4,7 @@
 
 ## 全局任务与当前接续点
 
-先读[当前阶段验收表](../current_goal.md)。固定8例的首拍交接共同新增0例，滚翻首拍均值在站立和左平移各差1例。站立前缘缺口已在独立于开发种子1257的训练种子中复核，支撑髋和膝的同状态实测已完成，已逐拍核实六例的目标与限幅。右膝在成功与失败例均会限幅，正在检查首次站立输入对实际下发目标的影响。[接手时间和右膝实测](../../records/reports/getup-native-stand-transfer/README.md)。[阶段结果](../../records/reports/getup-knee-capacity-training/README.md)
+先读[当前阶段验收表](../current_goal.md)。固定8例的首拍交接共同新增0例，滚翻首拍均值在站立和左平移各差1例。站立前缘缺口已在独立于开发种子1257的训练种子中复核，支撑髋和膝的同状态实测已完成，已逐拍核实六例的目标与限幅。右膝在成功与失败例均会限幅，首次站立历史对照已完成，正在复核质心仍前移时延后交接的效果。[接手时间和右膝实测](../../records/reports/getup-native-stand-transfer/README.md)。[阶段结果](../../records/reports/getup-knee-capacity-training/README.md)
 
 [滚翻起步前400毫秒的角动量](../../records/reports/roll-supported-momentum/README.md)。103与同姿态成功例874在两遍完整开发路线中到220毫秒均保持接地，头颈分组对当时整机角动量差的贡献最大。
 
@@ -168,3 +168,7 @@
 起身候选在896例中通过893例，固定8例通过6例，共同新增0例。四姿态双口径保持，本轮保留原权重。[按场景复查](../../records/reports/getup-first-supported-handoff/README.md)
 
 滚翻实例从场景94的第60毫秒开始读图：左脚接触点由2变为0，机身继续转动，支撑转角曲线出现平台。再看两遍历史释放同一拍的左脚接触点。基于重力观测的单项离线重放，下一组物理对照只修改首拍重力输入的取样方式。[图与复查步骤](../../records/reports/measured-rise-live-planning-route/README.md)
+
+## 首次站立动作的历史输入
+
+两遍原控制均有3/6例在终点持续站稳至少500毫秒。仅改变第一拍历史输入后，候选为2/6。场景406从3096毫秒变为0毫秒，可按画面时间逐项核对哪只脚先卸载、头部何时开始承重。下一项保持原历史输入，测试质心前移时的交接时机。[三路同步慢放、快照包和复查例子](../../records/reports/getup-stand-history-training/README.md)

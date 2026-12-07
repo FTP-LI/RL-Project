@@ -1,0 +1,16 @@
+{
+  "frames": 133,
+  "fps": 15,
+  "sha256": "db25293bd2de59bfa4c04effe28f47221b353b170c136de19bfa8afdd5d49a45",
+  "first_ms": 4,
+  "elapsed_max_ms": 3480,
+  "worlds": [
+    47,
+    406
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Carry previous target"
+  ]
+}
