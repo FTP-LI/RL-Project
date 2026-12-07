@@ -35,13 +35,14 @@ def main():
             dose={(r['role'],r['control'],r['world']):True for r in samples
                   if r['role']==ROLES[-1] and np.max(abs(np.asarray(r['nominal_rad'])-nominal[r['control'],r['world']]))>3e-5}
             indicator='New target'
-        if 'knee_cap_rad' in cfg.get('support_path',{}):
+        if {'knee_cap_rad','braking_cap_rad'}.intersection(cfg.get('support_path',{})):
             import csv
-            trace=REPORT/'delivered-knee-change.csv'
+            braking='braking_cap_rad' in cfg['support_path']
+            trace=REPORT/('delivered-braking.csv' if braking else 'delivered-knee-change.csv')
             assert route.sha(trace)==route.read(REPORT/'target-verdict.json')['trace_sha256']
             with trace.open() as f:
                 dose={(r['role'],int(r['control']),int(r['world'])):True for r in csv.DictReader(f)}
-            indicator='Knee change'
+            indicator='Ankle braking' if braking else 'Knee change'
         steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
     states=[]
     for role in ROLES:

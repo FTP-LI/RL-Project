@@ -1,0 +1,12 @@
+{
+  "frames": 181,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Ankle braking",
+  "sha256": "8674db6282b8b268529af4e1918ebb5211ab779094a4ab2a2a1079ed6c2db730"
+}
