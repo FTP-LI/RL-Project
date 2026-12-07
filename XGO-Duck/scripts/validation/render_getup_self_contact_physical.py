@@ -9,7 +9,10 @@ from preflight_nominal_timestep_low_friction import configured
 from review_roll_landing_net_progress import read_window
 from test_getup_self_contact_physical import route,KEY,REPORT,ROLES
 from render_getup_recovery_stages import plt
-from kernel import apply_figure_style
+try:
+    from kernel import apply_figure_style
+except ImportError:
+    apply_figure_style=None
 
 
 NAMES=('Current route','Raw path 1','Raw path 2','Collision-aware')
@@ -71,7 +74,8 @@ def main():
     finally:writer.close()
     dec=imageio_ffmpeg.read_frames(str(path));meta=next(dec);assert sum(1 for _ in dec)==len(steps) and meta['fps']==18
     route.write(REPORT/'video-check.json',dict(frames=len(steps),fps=18,worlds=[428,223],first_state=int(steps[0]),last_state=int(steps[-1]),indicator=indicator,sha256=route.sha(path)))
-    apply_figure_style(sizes=(10,9,8));fig,axes=plt.subplots(2,1,figsize=(7,4.6),layout='constrained',sharex=True)
+    if apply_figure_style:apply_figure_style(sizes=(10,9,8))
+    fig,axes=plt.subplots(2,1,figsize=(7,4.6),layout='constrained',sharex=True)
     for role,tr,label in zip(ROLES,states,NAMES):
         q=tr['qpos'][:,0];axes[0].plot(range(100,601),1000*q[:,2],label=label)
         axes[1].plot(range(100,601),np.rad2deg(np.arccos(np.clip(1-2*(q[:,4]**2+q[:,5]**2),-1,1))))

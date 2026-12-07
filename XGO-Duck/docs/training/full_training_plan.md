@@ -58,7 +58,7 @@
 
 [双膝跟踪余量对起身和交接的影响](../../records/reports/getup-knee-reserve/README.md)。9例实际收到修改，固定8例共同新增0例。223连续站稳由两遍2.24秒缩短至1.10秒，请求与实际仰卧的限时通过数均比两遍原控制少1例。
 
-[在双脚支撑下把颈部转回站立姿态](../../records/reports/getup-supported-neck-return/README.md)。从223与同姿态成功场景196的颈部角度出发，比较单独抬头和双脚支撑下回正的路径。
+[在双脚支撑下把颈部转回站立姿态](../../records/reports/getup-supported-neck-return/README.md)。第400拍后颈部成功回正，但5例在260至360毫秒时质心已越过双脚前缘。固定8例仍通过3例，保留原权重。
 
 ## 阶段与剩余验收
 
