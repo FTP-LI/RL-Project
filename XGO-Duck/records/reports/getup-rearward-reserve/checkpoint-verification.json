@@ -1,0 +1,26 @@
+{
+  "physical_fields": 346,
+  "controls": 375,
+  "physics_steps": 1875,
+  "roles": [
+    "unshifted-first",
+    "unshifted-repeat",
+    "rearward-reserve"
+  ],
+  "archive": {
+    "physical": "rearward-control-375.pt.gz",
+    "physical_sha256": "6adc5df182e87d8fa764cd0880de2d0408e68224a1f5ef0f4005b8573e64df19",
+    "auxiliary": "rearward-control-375-pivot.pt",
+    "auxiliary_sha256": "d3ed4a81485918a6756bc55da8b983373a6d46da9a6fb835a2b796daf4f8f68e",
+    "pivot_fields": [
+      "paths",
+      "stopped",
+      "stand_history",
+      "entries",
+      "integral"
+    ]
+  },
+  "state_sha256": "a28faa1e579741b1656533db7ab653a3be2d7379e86e4ef64f1a81d4df3631c5",
+  "controller_sha256": "157346b0757177c8db7dc9a0cfa986b8f414bef109bee5e7082f0d2711812422",
+  "auxiliary_state_sha256": "61d0dd9b8230d751bf86656e3fe95ad541cab3497bd312f0fe117a9aa6a8799d"
+}

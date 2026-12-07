@@ -11,6 +11,7 @@ def main():
     cfg=json.loads(checked(ROOT/node['protocol'],node['protocol_sha256']).read_bytes())
     model=geometry.Scene(geometry.configured(cfg).scene,device='cpu').compile();data=mujoco.MjData(model)
     root=model.body('robot/trunk_base').id
+    feet=[model.geom('robot/'+side+'_foot_collision').id for side in ('left','right')]
     rows=[];roles=cfg['standing_pair']['roles'][1:];worlds=sorted(map(int,cfg['rearward_paths']))
     records=json.loads(checked(file.parent/'settled-leg-adjustment.json',col['adjustment_sha256']).read_bytes())
     logs={(r['role'],r['world'],r['control']):r for r in records}
@@ -35,12 +36,18 @@ def main():
                 start[w]=position(common[0][i]);unit=data.xmat[root].reshape(3,3)[:2,0].copy();facing[w]=unit/np.linalg.norm(unit)
             for k in range(375,550):
                 q,h=states[k];q=q[i];p=path[min(k-175,len(path)-1)];unit=facing[w]
-                measured=1000*(position(q)-start[w])@unit;planned=1000*position(p)@unit
-                if role==roles[0]:ref[w,k]=(measured,planned,p[neck])
-                m0,p0,neck0=ref[w,k];np.testing.assert_allclose(p[neck],neck0,atol=1e-8,rtol=0)
+                measured=1000*(position(q)-start[w])@unit
+                # Use the same collision-frame origins as the planner. This measures foot motion,
+                # including rotation about a contact, rather than assuming every movement is slip.
+                foot_x=1000*data.geom_xpos[feet,:2]@unit
+                planned=1000*position(p)@unit
+                if role==roles[0]:ref[w,k]=(measured,planned,p[neck],foot_x.copy())
+                m0,p0,neck0,feet0=ref[w,k];np.testing.assert_allclose(p[neck],neck0,atol=1e-8,rtol=0)
                 load=logs[role,w,k]['foot_load_bw']
                 rows.append(dict(role=role,world=w,control=k,elapsed_ms=(k-375)*20,actual_forward_mm=measured,
                     actual_rearward_vs_first_mm=m0-measured,planned_rearward_vs_first_mm=p0-planned,
+                    left_foot_rearward_vs_first_mm=feet0[0]-foot_x[0],right_foot_rearward_vs_first_mm=feet0[1]-foot_x[1],
+                    com_relative_to_foot_midpoint_rearward_mm=(m0-measured)-(feet0-foot_x).mean(),
                     actual_neck_rad=q[neck],nominal_neck_rad=p[neck],head=int(h[i]),left_load_bw=load[0],right_load_bw=load[1]))
     write_rows(ROOT/'records/reports/getup-rearward-reserve'/'rearward-traces.csv',rows)
 if __name__=='__main__':main()
