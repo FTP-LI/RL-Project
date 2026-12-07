@@ -20,6 +20,7 @@ class CaptureStepRequest:
         self.start=None
         self.stopped=False
         self.active=False
+        self.forward_speed=.20
 
     def observe(self,k,loads,height,tilt):
         stable=loads[0]<=.01 and min(loads[1:])>=.10 and abs(height-.139158)<=.02 and tilt<=15
@@ -64,7 +65,7 @@ class CaptureStepRequest:
         if not self.active:return self.base_actor(batch)
         x=batch["actor"].clone()
         assert x.shape[-1]==61 and not x[:,48:].count_nonzero()
-        x[:,48]=.20
+        x[:,48]=self.forward_speed
         action=self.forward_actor(td("actor",x))
         if self.record_inputs:
             self.inputs.append(x[0].detach().cpu().numpy().copy())

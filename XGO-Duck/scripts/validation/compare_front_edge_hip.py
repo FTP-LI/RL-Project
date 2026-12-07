@@ -26,8 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False):
-    official_step=official_step or runtime_step or moving_edge
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False):
+    official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
     pre_stand_fork=neck_slew or capture_step
@@ -57,6 +57,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         out=OUT.with_name("getup-official-capture-step")
         np.testing.assert_array_equal(cfg["policy_home"]["stand-and-base"],cfg["policy_home"]["forward-official"])
         official_actor=guarded_actor(cfg["models"]["forward-official"],"cpu")
+    if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
         from getup_runtime_forward_reference import RuntimeForwardReference
@@ -83,7 +84,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     watch=None;limiter=None
     if capture_step:
         from getup_capture_step_request import CaptureStepRequest
-        watch=CaptureStepRequest(config)
+        watch=CaptureStepRequest(config,moving_edge=zero_speed)
         if moving_edge: alternate_watch=CaptureStepRequest(config,moving_edge=True)
     if exact_neck:
         from getup_supported_neck_slew import SupportedNeckSlew
@@ -150,6 +151,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if neck_slew:comparison_role="supported-neck-slew"
             if capture_step:comparison_role="forward-capture-step"
             if official_step:comparison_role="official-forward-capture"
+            if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
             for role in ("original-a","original-b",comparison_role):
@@ -169,6 +171,12 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                         request.moving_edge=candidate
                         for attr,value in saved_rules[int(candidate)].items():
                             setattr(request,attr,copy(value))
+                    if zero_speed:
+                        # Both branches switch to the same walk actor at the same moving-edge event.
+                        request.forward_actor=official_actor
+                        request.moving_edge=True
+                        request.edge_history=watch.edge_history.copy()
+                        request.forward_speed=0. if candidate else .20
                     law.config=dict(config,actor=request.actor)
                     law.replay.r=law.config
                 if neck_slew and candidate:
@@ -209,19 +217,22 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                         if request is not None and request.request(step,p,speed,loads,law.replay.entry is not None):
                             # Replay a neutral packet on a copy to separate motor authority from subsequent physical drift.
                             forward_actor=request.forward_actor
-                            if official_step:
+                            desired_speed=request.forward_speed
+                            if zero_speed:request.forward_speed=.20
+                            elif official_step:
                                 request.forward_actor=official_actor if runtime_step else request.base_actor
                             else:
                                 request.active=False
                             neutral=duplicate(law).step(step-start,p,speed,obs,prior,loads[1:],hd)
                             request.active=True
                             request.forward_actor=forward_actor
+                            request.forward_speed=desired_speed
                             request.record_inputs=official_step
                         cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
                         if request is not None:request.record_inputs=False
                         if neutral is not None:
                             j=int(np.argmax(abs(cmd-neutral)))
-                            changed.append([step,j,.20,0.,float(neutral[j]),float(cmd[j]-neutral[j])])
+                            changed.append([step,j,request.forward_speed,0.,float(neutral[j]),float(cmd[j]-neutral[j])])
                         if neck_slew and candidate:
                             change=neck_limiter.apply(p,speed,loads,cmd,prior,law.replay.entry is not None)
                             if change:changed.append([step,*change])
@@ -283,4 +294,5 @@ if __name__=="__main__":
     parser.add_argument("--official-step",action="store_true")
     parser.add_argument("--runtime-step",action="store_true")
     parser.add_argument("--moving-edge",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge)
+    parser.add_argument("--zero-speed",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed)

@@ -184,3 +184,5 @@
 仿真路由的官方前进权重使133左脚提前36毫秒着地，着地时质心仍超出有载脚前缘14.70毫米。三组终点均持稳2/6，保留原权重。接续按各自零位比较套机运行时模型。[权重与支撑复查](../../records/reports/getup-official-capture-step/README.md)
 
 套机前进权重在4例共86拍实际改变关节目标，三个分组各有2/6例结尾持稳，共同新增0例。接续检验支撑前缘移动能否提供更早的补步时机。[同快照对照与逐脚事件](../../records/reports/getup-runtime-capture-step/README.md)
+
+移动支撑前缘使133提前240ms请求补步，但左脚比头部承重晚184ms落地；三组各2/6例持稳。接续固定触发时刻与网络，比较零速和0.20m/s输入。[逐帧动作与同快照评分](../../records/reports/getup-moving-edge-capture/README.md)

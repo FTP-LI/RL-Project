@@ -1,0 +1,83 @@
+{
+  "seed": 1263,
+  "world": 174,
+  "entry": 178,
+  "compare_horizon": false,
+  "source": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+  "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "entry_proof": {
+    "binding": {
+      "seed": 1263,
+      "world": 174,
+      "source": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+      "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5"
+    },
+    "control": 178,
+    "sha256": "f1283c0a5caac7627955e0ead6f46917011e8f5da18e19118844a904e5f615ed",
+    "physical": {
+      "state_sha256": "d856a36c021ebb2fea5af1c0eea63ce67fcdb1c69e674583da74dde5b602f95d",
+      "fields": 330,
+      "warp_bytes": 235228,
+      "counters": [
+        3,
+        15
+      ]
+    },
+    "controller": "e12812431e428fe5824f8d47b214af2ca88b15f51e3730ff4ec1849897548f8a"
+  },
+  "entry_source": "disk",
+  "fork_control": 401,
+  "fork": {
+    "state_sha256": "95bb6c3010ef0775d2c174c5990f2d1b4c47b2416fcb15a4f452acfcfa3873fe",
+    "fields": 331,
+    "warp_bytes": 235228,
+    "counters": [
+      226,
+      1130
+    ]
+  },
+  "arms": {
+    "original-a": {
+      "physics_steps": 1255,
+      "changed_controls": 20
+    },
+    "original-b": {
+      "physics_steps": 1255,
+      "changed_controls": 20
+    },
+    "moving-front-preview": {
+      "physics_steps": 1255,
+      "changed_controls": 21
+    }
+  },
+  "standing_controls": {
+    "original-a": 387,
+    "original-b": 387,
+    "moving-front-preview": 387
+  },
+  "capture_request": {
+    "armed_at": 390,
+    "start": 401,
+    "requested_packets": 23
+  },
+  "capture_request_by_role": {
+    "original-a": {
+      "armed_at": 390,
+      "start": 405,
+      "requested_packets": 21
+    },
+    "original-b": {
+      "armed_at": 390,
+      "start": 405,
+      "requested_packets": 21
+    },
+    "moving-front-preview": {
+      "armed_at": 390,
+      "start": 401,
+      "requested_packets": 23
+    }
+  },
+  "common_prefix_physics_samples": 505,
+  "pre_branch_hip_updates": [],
+  "triggered": true
+}

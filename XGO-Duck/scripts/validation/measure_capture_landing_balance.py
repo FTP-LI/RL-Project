@@ -6,8 +6,9 @@ from review_native_stand_transfer import OUT,ROOT
 from screen_training_support_edge import geometry,read,ForwardSupportFeedback
 
 
-def main(runtime=False):
+def main(runtime=False,moving_edge=False):
     folder=OUT.with_name("getup-runtime-capture-step" if runtime else "getup-official-capture-step")
+    if moving_edge:folder=folder.with_name("getup-moving-edge-capture")
     case=folder/"seed-1262-world-133"
     info=read(case/"receipt.json")
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
@@ -19,7 +20,7 @@ def main(runtime=False):
     rows=[]
     for role in info["arms"]:
         with np.load(case/(role+".npz")) as z:q=z["qpos"];a=z["measurements"]
-        k=info["capture_request"]["start"]
+        k=info["fork_control"] if moving_edge else info["capture_request"]["start"]
         first=int(np.flatnonzero(a[:,0]==k)[0])
         d.qpos[:]=q[first-1];mujoco.mj_forward(m,d)
         forward=d.xmat[kin.root].reshape(3,3)[:,0].copy();forward[2]=0;forward/=np.linalg.norm(forward)
@@ -43,4 +44,4 @@ def main(runtime=False):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--runtime",action="store_true");main(p.parse_args().runtime)
+    p=argparse.ArgumentParser();p.add_argument("--runtime",action="store_true");p.add_argument("--moving-edge",action="store_true");main(**vars(p.parse_args()))

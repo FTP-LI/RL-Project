@@ -1,0 +1,16 @@
+{
+  "frames": 128,
+  "fps": 15,
+  "sha256": "5512dfb3c4c706c2af99f4c0c6aeffc621f57a59e43139e269a476f773edd220",
+  "first_ms": -96,
+  "elapsed_max_ms": 3200,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Moving front"
+  ]
+}

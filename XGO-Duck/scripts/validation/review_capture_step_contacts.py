@@ -14,7 +14,7 @@ def sustained(mask,start):
     return int(valid[0]) if len(valid) else None
 
 
-def main(available=False,official=False,runtime=False):
+def main(available=False,official=False,runtime=False,moving_edge=False):
     ref=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/ref["protocol"],ref["protocol_sha256"])
     m=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile();d=mujoco.MjData(m)
@@ -27,10 +27,12 @@ def main(available=False,official=False,runtime=False):
     candidate="official-forward-capture" if official else "forward-capture-step"
     if runtime:folder=folder.with_name("getup-runtime-capture-step")
     if runtime:candidate="runtime-forward-capture"
+    if moving_edge:folder=folder.with_name("getup-moving-edge-capture");candidate="moving-front-preview"
     for seed,w in CASES:
         case=folder/f"seed-{seed}-world-{w}"
         if available and not (case/"receipt.json").exists():continue
         rec=json.loads((case/"receipt.json").read_bytes());control=rec["capture_request"]["start"]
+        if moving_edge:control=rec["fork_control"] if any(r["start"] is not None for r in rec["capture_request_by_role"].values()) else None
         if control is None:continue
         for role in ("original-a","original-b",candidate):
             with np.load(case/(role+".npz")) as z:
@@ -56,9 +58,16 @@ def main(available=False,official=False,runtime=False):
                     landing_forward_mm=1000*forward[land,side] if land is not None else "",
                     head_ms=(head+1)*4 if head is not None else "",
                     forward_landing_before_head=int(land is not None and forward[land,side]>0 and (head is None or land+4<head))))
+    if moving_edge:
+        for row in rows:
+            case=folder/f"seed-{row['seed']}-world-{row['world']}"
+            receipt=json.loads((case/"receipt.json").read_bytes())
+            row["common_fork_control"]=row["request_control"]
+            row["request_control"]=receipt["capture_request_by_role"][row["role"]]["start"]
     if not available:
         with (folder/"foot-events.csv").open("w",newline="") as stream:
             fields=("seed","world","role","foot","request_control","lift_ms","land_ms","landing_forward_mm","head_ms","forward_landing_before_head")
+            if moving_edge:fields+=("common_fork_control",)
             writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
     for r in rows: print(r)
 
@@ -66,4 +75,4 @@ def main(available=False,official=False,runtime=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");p.add_argument("--official",action="store_true")
     p.add_argument("--runtime",action="store_true")
-    args=p.parse_args();main(args.available,args.official,args.runtime)
+    p.add_argument("--moving-edge",action="store_true");args=p.parse_args();main(args.available,args.official,args.runtime,args.moving_edge)

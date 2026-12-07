@@ -479,3 +479,15 @@ Import-Csv records/reports/getup-runtime-capture-step/foot-events.csv | Where-Ob
 ```
 
 在候选的右脚行可以找到296、564、356。按时间排成“抬右脚→头部受力→右脚着地”，再对着慢放找这三个动作。最后看结尾持稳时间，判断这步是否救回了机器人。[慢放、曲线与六例结果](../../records/reports/getup-runtime-capture-step/README.md)
+
+### 自己量出“落脚晚了多少”
+
+打开133的[三列同步慢放](../../records/reports/getup-moving-edge-capture/first-standing-forks.mp4)。从第二行右侧找到左脚抬起，再找到头部载荷从零开始持续上升的时刻。在XGO-Duck目录的VS Code终端运行：
+
+```powershell
+Import-Csv records/reports/getup-moving-edge-capture/foot-events.csv |
+    Where-Object { $_.world -eq '133' -and $_.role -eq 'moving-front-preview' -and $_.foot -eq 'left' } |
+    Format-Table lift_ms,head_ms,land_ms,landing_forward_mm
+```
+
+这一行应读到336、380、564和约62.75。564减380得到184ms，说明左脚确实向前落下，头部却已先撑地。再看原控制列，三列横轴均从同一快照算起，可以直接比较。[六例结果与质心曲线](../../records/reports/getup-moving-edge-capture/README.md)
