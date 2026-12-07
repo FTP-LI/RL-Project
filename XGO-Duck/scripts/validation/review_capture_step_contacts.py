@@ -14,7 +14,7 @@ def sustained(mask,start):
     return int(valid[0]) if len(valid) else None
 
 
-def main(available=False):
+def main(available=False,official=False):
     ref=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/ref["protocol"],ref["protocol_sha256"])
     m=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile();d=mujoco.MjData(m)
@@ -23,13 +23,14 @@ def main(available=False):
     for side in ("left","right"):
         g=m.geom("robot/"+side+"_foot_collision").id;mesh=m.geom_dataid[g];start=m.mesh_vertadr[mesh]
         feet.append((g,m.mesh_vert[start:start+m.mesh_vertnum[mesh]].copy()))
-    folder=OUT.with_name("getup-capture-step-training");rows=[]
+    folder=OUT.with_name("getup-official-capture-step" if official else "getup-capture-step-training");rows=[]
+    candidate="official-forward-capture" if official else "forward-capture-step"
     for seed,w in CASES:
         case=folder/f"seed-{seed}-world-{w}"
         if available and not (case/"receipt.json").exists():continue
         rec=json.loads((case/"receipt.json").read_bytes());control=rec["capture_request"]["start"]
         if control is None:continue
-        for role in ("original-a","original-b","forward-capture-step"):
+        for role in ("original-a","original-b",candidate):
             with np.load(case/(role+".npz")) as z:
                 a=z["measurements"];q=z["qpos"]
             first=int(np.flatnonzero(a[:,0]==control)[0])
@@ -61,4 +62,5 @@ def main(available=False):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");main(p.parse_args().available)
+    p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");p.add_argument("--official",action="store_true")
+    args=p.parse_args();main(args.available,args.official)

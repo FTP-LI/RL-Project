@@ -467,3 +467,4 @@ python scripts/validation/check_roll_case94_example.py
 |原始目标、混合目标、实际下发分别是多少|[站立接手第一拍的逐列说明](../../records/reports/getup-native-stand-transfer/README.md)|
 |仅改变上一拍动作后，哪个部位先重新承重|[场景406的三路载荷和慢放](../../records/reports/getup-stand-history-training/README.md)|
 |双脚多撑了112毫秒，最后能否站稳|[场景47延后交接的完整回合](../../records/reports/getup-stand-forward-speed-training/README.md)|
+|脚向前挪了，怎样确认它真的接住身体|[场景133右脚的离地、落地与头部承重顺序](../../records/reports/getup-capture-step-training/README.md)|

@@ -9,6 +9,9 @@ class CaptureStepRequest:
     def __init__(self, config):
         self.kin=ForwardSupportFeedback(config["model"],config["addr"],config["names"])
         self.base_actor=config["actor"]
+        self.forward_actor=self.base_actor
+        self.record_inputs=False
+        self.inputs=[];self.outputs=[]
         self.support_samples=0
         self.armed_at=None
         self.crossings=0
@@ -48,4 +51,8 @@ class CaptureStepRequest:
         x=batch["actor"].clone()
         assert x.shape[-1]==61 and not x[:,48:].count_nonzero()
         x[:,48]=.20
-        return self.base_actor(td("actor",x))
+        action=self.forward_actor(td("actor",x))
+        if self.record_inputs:
+            self.inputs.append(x[0].detach().cpu().numpy().copy())
+            self.outputs.append(action[0].detach().cpu().numpy().copy())
+        return action

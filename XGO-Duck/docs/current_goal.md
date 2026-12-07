@@ -4,7 +4,7 @@
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 最近一次开发复验共同新增0例。训练入口中，颈部限速实际改变47、133和109的指令，新增恢复0例。 | 首次改动前重新分支后，133仍未站稳，109保持站稳。接续检验同一站立控制器能否向前补步。[颈部限速实测](../records/reports/getup-supported-neck-slew-training/README.md) |
+| 固定8例起身 | 最近一次开发复验共同新增0例。训练入口的短时前进请求实际改变4/6例，三组均持稳2/6，新增恢复0例。 | 从同一快照发出相同前进请求，比较站立基础权重与路由选定的官方前进权重。[补步载荷与落脚时序](../records/reports/getup-capture-step-training/README.md) |
 | 低摩擦连续路线 | 滚翻首拍重力取三拍均值后落地871/896，站立、左平移各有121/128例进入指令阶段。 | 保留原策略，按场景复查两遍原控制之间的差异，独立种子2247继续保留。[同快照评分与慢放](../records/reports/roll-entry-gravity-comparison/README.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 
