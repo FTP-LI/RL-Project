@@ -15,6 +15,8 @@
 
 ## 当前执行目标
 
+[用同一个存档复查起身](../records/reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。
+
 [沿前后方向找出428离地前的偏差](../records/reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
 
 [把起身终点抬高8毫米后，脚和头怎样接地](../records/reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。

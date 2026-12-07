@@ -1,0 +1,16 @@
+{
+  "proof": {
+    "physical": {
+      "state_sha256": "3ddc68142b5283a4aeca5dad68c94eeb717664e1df21c37e35b99b332d4f9927",
+      "fields": 336,
+      "warp_bytes": 249227808,
+      "counters": [
+        0,
+        0
+      ]
+    },
+    "controller_sha256": "84513830993d3405b75721b55e4babe4cb5028cb7bae5978a6c04e83eca393c2"
+  },
+  "archive_sha256": "206360461060005f6cd529a3afc7426bec18beb9a696607f79900f290d3593f7",
+  "scope": "new process; reset state, prior to trajectory integration"
+}

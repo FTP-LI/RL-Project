@@ -1,0 +1,18 @@
+{
+  "sha256": "d417c3b1ad57e1b99fbaf88fe5d616f2dbe5ca6fb093b8f4a835b7a8cce11029",
+  "proof": {
+    "physical": {
+      "state_sha256": "c5ec5990befc9961fdf0f1a09fb90c236f248640e05ab159376b89ab57aa1bc3",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        175,
+        875
+      ]
+    },
+    "controller_sha256": "8adb1309b28cedc9b338a1da0e736a6318d6a2fd5568dbdcc43fb31727567384"
+  },
+  "bytes": 19074727,
+  "protocol": "configs/experiments/getup_disk_entry_native_save.json",
+  "protocol_sha256": "1afc1733e657ec3103810c2b8b23780158ca6feacb823e3c754630bb7703a793"
+}

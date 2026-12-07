@@ -1,0 +1,26 @@
+{
+  "before_load": {
+    "physical": {
+      "state_sha256": "ad9d9b72d0b4c114e73ff028d7d6ca51847f0d21cbe959fba639d1200e8b6eb7",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        175,
+        875
+      ]
+    },
+    "controller_sha256": "070306d05fe77859c1e2cc282f5bf291b861c3d31b777681ee9be28aa5662d77"
+  },
+  "loaded": {
+    "physical": {
+      "state_sha256": "c5ec5990befc9961fdf0f1a09fb90c236f248640e05ab159376b89ab57aa1bc3",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        175,
+        875
+      ]
+    },
+    "controller_sha256": "8adb1309b28cedc9b338a1da0e736a6318d6a2fd5568dbdcc43fb31727567384"
+  }
+}
