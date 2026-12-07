@@ -1,0 +1,7 @@
+world,batch,arm,entered,landed,admitted,largest_joint,delta_rad
+553,roll-entry-lateral-median,original-a,1,1,1,,0.0
+553,roll-entry-lateral-median,original-b,1,1,1,,0.0
+553,roll-entry-lateral-median,lateral-median,1,0,0,head_yaw,-0.007879883050918579
+553,roll-entry-lateral-response,original-a,1,1,1,,0.0
+553,roll-entry-lateral-response,original-b,1,1,1,,0.0
+553,roll-entry-lateral-response,lateral-median,1,0,0,head_yaw,-0.007879883050918579

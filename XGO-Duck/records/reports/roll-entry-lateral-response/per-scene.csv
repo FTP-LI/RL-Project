@@ -1,0 +1,7 @@
+world,first_joint_state,earliest_joints,first_contact_state,prior_results,current_results,first_head_steps
+27,603,head_yaw,644,110,111,615 615 615
+82,601,head_yaw,643,110,111,614 614 614
+244,602,head_yaw,603,101,111,614 614 614
+312,601,head_yaw,634,110,111,614 614 614
+448,601,head_yaw,609,110,111,614 614 614
+766,602,head_yaw,603,110,111,615 615 615

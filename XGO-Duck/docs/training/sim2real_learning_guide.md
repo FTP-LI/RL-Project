@@ -1,13 +1,6 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
-两个第600步快照的横向重力中位数候选，滚翻落地分别为877/896、865/896，最低指令组分别为123/128、121/128。[244号的两个入口、六组同步慢放和逐场复查](../../records/reports/roll-entry-lateral-median/README.md)
-
-换向后二次加速的右髋对照中，候选完整起身并进入滚翻892/896，固定8例通过6例，相对现用路线和两遍原控制共同新增0例。[换向反馈、同步慢放和逐场复查](../../records/reports/getup-reversal-yaw-damping/README.md)
-
-## 动手练习：看懂机器人为什么没站稳
-
-先看第404号，两遍切到站立时双脚都踩着地，为什么只有一遍站稳？打开曲线，把零点处机身实际转动和传感器估计各读一次。再看第244号的三画面慢放，停在第654步，核对每一栏的有效前滚角。两个例子都附有PowerShell命令和预期读数。再用同一列的三个读数核对右髋反馈是否从指令变成动作、最终能否站稳。[右髋指令、机身转速与三场景慢放](../../records/reports/getup-supported-yaw-damping/README.md)。想看脚怎样把机身推着转，打开接触点示意图，在176号失分前比较两只脚的水平力箭头。[接触点示意、同步慢放与逐步复查](../../records/reports/getup-standing-yaw-wrench/README.md)再跟着第176、677号做一个练习：先找改动在哪一拍真正送到了电机，再数最后3秒有多少拍满足站立要求。[左右脚载荷曲线、同步慢放和逐项评分](../../records/reports/getup-blend-one-packet/README.md)[接管速度与逐脚载荷](../../records/reports/getup-outward-rate/README.md) · [同场景慢放、曲线与复查练习](../../records/reports/standing-handoff-motion/README.md)
-
+刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
 ## 第一次打开工程
 
@@ -411,6 +404,17 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 跟着[控制拍边界的规划与实测姿态](../../records/reports/getup-measured-path-dynamics/README.md)复查为什么规划路径能够转正，实际机器人却重新靠头部支撑。
 
 练习区分不同起始条件下的通过编号，可查看[交接转速与固定场景复验](../../records/reports/getup-settled-transfer-speed/README.md)。
+
+## 按问题选择实测案例
+
+|我想弄懂什么|可以自己做的检查|
+|---|---|
+|怎么判断一次改动的效果能否重复？|看82号三列慢放，再用PowerShell筛出两批都失分的553号。[同一滚翻入口复跑与逐场核验](../../records/reports/roll-entry-lateral-response/README.md)|
+|双脚都踩地，为什么一遍站稳、一遍失稳？|在第404号交接慢放中暂停于0ms，分别读取仿真机身和传感器估计的倾倒方向。[站立交接曲线与慢放](../../records/reports/standing-handoff-motion/README.md)|
+|程序请求了修正，电机实际收到多少？|比较176号的首次触发步号、请求值和限幅后目标差。再查223号原控制是否也站稳。[换向后右髋反馈](../../records/reports/getup-reversal-yaw-damping/README.md) · [首秒偏航与髋角](../../records/reports/getup-supported-yaw-damping/README.md)|
+|一拍的改动怎样对应到最后3秒？|在慢放中找出第一个改动，再核对逐拍站稳判据。[起身接管首拍](../../records/reports/getup-blend-one-packet/README.md) · [接管速度与双脚载荷](../../records/reports/getup-outward-rate/README.md)|
+|脚底的力怎样让机身旋转？|先看两脚的水平力箭头，再比较转速的先后和方向。[接触点示意与逐拍复算](../../records/reports/getup-standing-yaw-wrench/README.md)|
+|一个场景改好了，整组是否通过？|在244号六栏慢放中读40ms的头部角度，再到第二个入口的七指令表找到前进组。对照每组122/128的要求，写出还差几例。[滚翻首拍与整组准入](../../records/reports/roll-entry-lateral-median/README.md)|
 
 ## 自己看懂一次起身对照
 

@@ -1,0 +1,8 @@
+command,initial_admitted,repeat_admitted,repeatable_gain,repeatable_loss,gained_ids,lost_ids
+stand,124,126,0,0,,
+forward,121,123,0,0,,
+backward,125,126,0,0,,
+turn-left,123,124,0,0,,
+turn-right,124,126,0,0,,
+strafe-left,124,122,0,0,,
+strafe-right,124,124,0,1,,553
