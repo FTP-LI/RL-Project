@@ -1,0 +1,82 @@
+{
+  "seed": 1262,
+  "world": 47,
+  "entry": 177,
+  "compare_horizon": false,
+  "source": "86e4eb05f5cdf04d1c0f4a5182256b62dca953bd7e2f0d119561ee26147b3c25",
+  "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "entry_proof": {
+    "binding": {
+      "seed": 1262,
+      "world": 47,
+      "source": "86e4eb05f5cdf04d1c0f4a5182256b62dca953bd7e2f0d119561ee26147b3c25",
+      "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5"
+    },
+    "control": 177,
+    "sha256": "721e2666bd52a56dc6a759b09df193cc650fea28abd59ae3c259914951cd3232",
+    "physical": {
+      "state_sha256": "a3f5d3fda119a5d7bd79b3de5a5cfe37677b52abf22506bd6781fe6b983fc9b1",
+      "fields": 330,
+      "warp_bytes": 235228,
+      "counters": [
+        2,
+        10
+      ]
+    },
+    "controller": "5fc0ac61fa95cf8450370e249bb5a2d85b268ec3b0bb3ad42970d31e486e4c9c"
+  },
+  "entry_source": "disk",
+  "fork_control": 387,
+  "fork": {
+    "state_sha256": "5d44b8209b0bb7a199910a6936a3e8a9528517fb9d6a69bf1eba41ff1e5a5d61",
+    "fields": 331,
+    "warp_bytes": 235228,
+    "counters": [
+      212,
+      1060
+    ]
+  },
+  "arms": {
+    "original-a": {
+      "physics_steps": 820,
+      "changed_controls": 0
+    },
+    "original-b": {
+      "physics_steps": 820,
+      "changed_controls": 0
+    },
+    "wait-forward-speed": {
+      "physics_steps": 820,
+      "changed_controls": 1
+    }
+  },
+  "standing_controls": {
+    "original-a": 387,
+    "original-b": 387,
+    "wait-forward-speed": 395
+  },
+  "forward_wait": [
+    [
+      387,
+      0.05782788303547215
+    ],
+    [
+      388,
+      0.06687293114442856
+    ],
+    [
+      389,
+      0.07060864280369411
+    ],
+    [
+      390,
+      0.07153616530792772
+    ],
+    [
+      391,
+      0.07286471174636877
+    ]
+  ],
+  "pre_branch_hip_updates": [],
+  "triggered": true
+}

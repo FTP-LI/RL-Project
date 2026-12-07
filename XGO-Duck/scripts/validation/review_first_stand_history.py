@@ -5,9 +5,11 @@ import numpy as np
 from review_native_stand_transfer import CASES, OUT
 
 
-def main(com_wait=False):
+def main(com_wait=False,neck_slew=False):
     folder = OUT.with_name("getup-stand-forward-speed-training" if com_wait else "getup-stand-history-training")
     candidate = "wait-forward-speed" if com_wait else "first-stand-history"
+    if neck_slew:
+        folder=OUT.with_name("getup-supported-neck-slew-training");candidate="supported-neck-slew"
     results = []
     for seed, world in CASES:
         case = folder / f"seed-{seed}-world-{world}"
@@ -37,4 +39,5 @@ def main(com_wait=False):
 if __name__ == "__main__":
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument("--com-wait",action="store_true")
-    main(parser.parse_args().com_wait)
+    parser.add_argument("--neck-slew",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew)

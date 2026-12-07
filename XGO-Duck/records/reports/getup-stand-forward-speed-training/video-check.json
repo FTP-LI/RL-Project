@@ -1,0 +1,16 @@
+{
+  "frames": 127,
+  "fps": 15,
+  "sha256": "8931f38db3640a71490a313a6a85c9ef7eaff1fa9fcbff389b7ef04944f5338f",
+  "first_ms": 4,
+  "elapsed_max_ms": 3280,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Wait on forward speed"
+  ]
+}

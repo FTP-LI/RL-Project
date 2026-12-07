@@ -10,12 +10,13 @@ def first_run(mask, duration):
     return "" if len(hits) == 0 else int((hits[0] + 1) * 4)
 
 
-def main():
-    root = OUT.with_name("getup-stand-history-training")
+def main(com_wait=False):
+    root = OUT.with_name("getup-stand-forward-speed-training" if com_wait else "getup-stand-history-training")
+    candidate="wait-forward-speed" if com_wait else "first-stand-history"
     rows = []
     for seed, world in CASES:
         folder = root / f"seed-{seed}-world-{world}"
-        for role in ("original-a", "original-b", "first-stand-history"):
+        for role in ("original-a", "original-b", candidate):
             with np.load(folder / (role + ".npz")) as data:
                 samples = data["measurements"]
                 targets = data["targets"]
@@ -34,4 +35,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument("--com-wait",action="store_true")
+    main(parser.parse_args().com_wait)
