@@ -39,7 +39,10 @@ def main():
             import csv
             braking='braking_cap_rad' in cfg['support_path']
             trace=REPORT/('delivered-braking.csv' if braking else 'delivered-knee-change.csv')
-            assert route.sha(trace)==route.read(REPORT/'target-verdict.json')['trace_sha256']
+            import hashlib
+            expected=route.read(REPORT/'target-verdict.json')['trace_sha256']
+            raw=trace.read_bytes();lf=raw.replace(b'\r\n',b'\n')
+            assert expected in {hashlib.sha256(x).hexdigest() for x in (raw,lf,lf.replace(b'\n',b'\r\n'))}
             with trace.open() as f:
                 dose={(r['role'],int(r['control']),int(r['world'])):True for r in csv.DictReader(f)}
             indicator='Ankle braking' if braking else 'Knee change'

@@ -15,6 +15,8 @@
 
 ## 当前执行目标
 
+[双踝修正方向的同状态对照](../records/reports/getup-ankle-polarity/README.md)。读第414拍的实际踝角和前向速度，再检查滚翻准入。
+
 [抬头时用双踝抑制机身前倾](../records/reports/getup-forward-support/README.md)。5例踝角均发生变化，第414拍的质心前向速度均高于两遍原控制，223前向越界提前40毫秒。固定8例仍通过3例。
 
 [在双脚支撑下把颈部转回站立姿态](../records/reports/getup-supported-neck-return/README.md)。第400拍后颈部成功回正，但5例在260至360毫秒时质心已越过双脚前缘。固定8例仍通过3例，保留原权重。
