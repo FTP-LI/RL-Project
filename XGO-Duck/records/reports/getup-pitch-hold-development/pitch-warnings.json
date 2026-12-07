@@ -1,0 +1,632 @@
+[
+  {
+    "role": "first-support-a",
+    "world": 404,
+    "control": 397,
+    "joint": 2,
+    "predicted_pitch": 1.0383845658757809,
+    "torque_Nm": -0.006976549228913706,
+    "feasible_shift_m": 0.0009238144754550895,
+    "peak_target_delta_rad": 0.006757110357284546
+  },
+  {
+    "role": "first-support-a",
+    "world": 677,
+    "control": 397,
+    "joint": 1,
+    "predicted_pitch": 1.185062879949231,
+    "torque_Nm": -0.006988781861171858,
+    "feasible_shift_m": 0.0008047107604703288,
+    "peak_target_delta_rad": 0.06300511956214905
+  },
+  {
+    "role": "first-support-a",
+    "world": 677,
+    "control": 400,
+    "joint": 1,
+    "predicted_pitch": 1.5401201104565834,
+    "torque_Nm": -0.02237778657843649,
+    "feasible_shift_m": 0.001186289278165929,
+    "peak_target_delta_rad": 0.044759660959243774
+  },
+  {
+    "role": "first-support-a",
+    "world": 404,
+    "control": 401,
+    "joint": 11,
+    "predicted_pitch": -0.9391407376684355,
+    "torque_Nm": 0.020163268867722132,
+    "feasible_shift_m": 0.0007074779948563888,
+    "peak_target_delta_rad": 0.001996181905269623
+  },
+  {
+    "role": "first-support-a",
+    "world": 677,
+    "control": 401,
+    "joint": 1,
+    "predicted_pitch": 2.0023203512086774,
+    "torque_Nm": -0.04268216192825333,
+    "feasible_shift_m": 0.0015676327839555973,
+    "peak_target_delta_rad": 0.061558354645967484
+  },
+  {
+    "role": "first-support-a",
+    "world": 404,
+    "control": 402,
+    "joint": 11,
+    "predicted_pitch": -0.6344073997462485,
+    "torque_Nm": 0.01423990670853213,
+    "feasible_shift_m": 0.0007706007945775692,
+    "peak_target_delta_rad": 0.0026424527168273926
+  },
+  {
+    "role": "first-support-a",
+    "world": 419,
+    "control": 402,
+    "joint": 3,
+    "predicted_pitch": -1.2086594270151771,
+    "torque_Nm": 0.04921862462692118,
+    "feasible_shift_m": 0.0061839137614649155,
+    "peak_target_delta_rad": 0.047795847058296204
+  },
+  {
+    "role": "first-support-a",
+    "world": 223,
+    "control": 403,
+    "joint": 2,
+    "predicted_pitch": 0.7731408432295048,
+    "torque_Nm": -0.03093934066963271,
+    "feasible_shift_m": 0.0004493651531500634,
+    "peak_target_delta_rad": 0.0008081123232841492
+  },
+  {
+    "role": "first-support-a",
+    "world": 419,
+    "control": 403,
+    "joint": 3,
+    "predicted_pitch": -1.7906706462634052,
+    "torque_Nm": 0.07346137119456968,
+    "feasible_shift_m": 0.0024825427042636868,
+    "peak_target_delta_rad": 0.016116738319396973
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 404,
+    "joint": 4,
+    "predicted_pitch": 0.9756072020693355,
+    "torque_Nm": -0.00976940251719744,
+    "feasible_shift_m": 0.0012540049897586,
+    "peak_target_delta_rad": 0.009440958499908447
+  },
+  {
+    "role": "first-support-a",
+    "world": 223,
+    "control": 404,
+    "joint": 2,
+    "predicted_pitch": 0.8304490695953841,
+    "torque_Nm": -0.033085910569693185,
+    "feasible_shift_m": 0.0005912966181975234,
+    "peak_target_delta_rad": 0.001157522201538086
+  },
+  {
+    "role": "first-support-a",
+    "world": 419,
+    "control": 404,
+    "joint": 3,
+    "predicted_pitch": -1.0562873402333164,
+    "torque_Nm": 0.032038952296699924,
+    "feasible_shift_m": 0.001322435307518592,
+    "peak_target_delta_rad": 0.00849616527557373
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 405,
+    "joint": 4,
+    "predicted_pitch": 1.2066424658621355,
+    "torque_Nm": -0.05107329540770316,
+    "feasible_shift_m": 0.0037649651450885548,
+    "peak_target_delta_rad": 0.015877604484558105
+  },
+  {
+    "role": "first-support-a",
+    "world": 223,
+    "control": 405,
+    "joint": 10,
+    "predicted_pitch": 0.46622800878508663,
+    "torque_Nm": -0.01855374994217599,
+    "feasible_shift_m": 0.0006108624359916782,
+    "peak_target_delta_rad": 0.0017967689782381058
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 406,
+    "joint": 4,
+    "predicted_pitch": 1.0263908899351946,
+    "torque_Nm": -0.043847443067364975,
+    "feasible_shift_m": 0.0030168418124026197,
+    "peak_target_delta_rad": 0.013825654983520508
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 412,
+    "joint": 3,
+    "predicted_pitch": 1.7498233215607923,
+    "torque_Nm": -0.07317061859920455,
+    "feasible_shift_m": 0.0006102392694451708,
+    "peak_target_delta_rad": 0.003997206687927246
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 413,
+    "joint": 2,
+    "predicted_pitch": 1.8566350583717286,
+    "torque_Nm": -0.07730521493053828,
+    "feasible_shift_m": 0.0006966130833024486,
+    "peak_target_delta_rad": 0.001482844352722168
+  },
+  {
+    "role": "first-support-a",
+    "world": 419,
+    "control": 413,
+    "joint": 4,
+    "predicted_pitch": 1.3707016492527886,
+    "torque_Nm": -0.02266009123265977,
+    "feasible_shift_m": 0.0030892207056652903,
+    "peak_target_delta_rad": 0.01757514476776123
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 414,
+    "joint": 4,
+    "predicted_pitch": 1.3915658721694357,
+    "torque_Nm": -0.05784509796444458,
+    "feasible_shift_m": 0.0011869406598580298,
+    "peak_target_delta_rad": 0.0024373531341552734
+  },
+  {
+    "role": "first-support-a",
+    "world": 176,
+    "control": 415,
+    "joint": 4,
+    "predicted_pitch": 1.387409673745029,
+    "torque_Nm": -0.057621233484264796,
+    "feasible_shift_m": 0.0017344853230625494,
+    "peak_target_delta_rad": 0.0035607516765594482
+  },
+  {
+    "role": "first-support-a",
+    "world": 428,
+    "control": 424,
+    "joint": 12,
+    "predicted_pitch": 1.2840889999180978,
+    "torque_Nm": -0.013356196296775017,
+    "feasible_shift_m": 0.0017208177692698134,
+    "peak_target_delta_rad": 0.012927785515785217
+  },
+  {
+    "role": "first-support-b",
+    "world": 223,
+    "control": 397,
+    "joint": 4,
+    "predicted_pitch": 0.7372991743644077,
+    "torque_Nm": -0.02918572329585851,
+    "feasible_shift_m": 0.0018585360615646746,
+    "peak_target_delta_rad": 0.008657336235046387
+  },
+  {
+    "role": "first-support-b",
+    "world": 223,
+    "control": 402,
+    "joint": 2,
+    "predicted_pitch": 0.38405908816550355,
+    "torque_Nm": -0.015449661918911757,
+    "feasible_shift_m": 0.0007444990068259818,
+    "peak_target_delta_rad": 0.0019151866436004639
+  },
+  {
+    "role": "first-support-b",
+    "world": 419,
+    "control": 402,
+    "joint": 3,
+    "predicted_pitch": -1.4546154096747488,
+    "torque_Nm": 0.05922300841059772,
+    "feasible_shift_m": 0.0018816802938642892,
+    "peak_target_delta_rad": 0.012965038418769836
+  },
+  {
+    "role": "first-support-b",
+    "world": 223,
+    "control": 403,
+    "joint": 2,
+    "predicted_pitch": 0.48478003655530916,
+    "torque_Nm": -0.019389273027233304,
+    "feasible_shift_m": 0.0006102131072897998,
+    "peak_target_delta_rad": 0.0013055503368377686
+  },
+  {
+    "role": "first-support-b",
+    "world": 404,
+    "control": 403,
+    "joint": 3,
+    "predicted_pitch": -1.3013938363287292,
+    "torque_Nm": 0.026884685266206985,
+    "feasible_shift_m": 0.0010337273496116204,
+    "peak_target_delta_rad": 0.005615308880805969
+  },
+  {
+    "role": "first-support-b",
+    "world": 419,
+    "control": 403,
+    "joint": 3,
+    "predicted_pitch": -1.7801014435766402,
+    "torque_Nm": 0.07304666508864797,
+    "feasible_shift_m": 0.0024683213901083756,
+    "peak_target_delta_rad": 0.016002826392650604
+  },
+  {
+    "role": "first-support-b",
+    "world": 223,
+    "control": 404,
+    "joint": 2,
+    "predicted_pitch": 0.430731223007803,
+    "torque_Nm": -0.01715336491523777,
+    "feasible_shift_m": 0.0005758361543967991,
+    "peak_target_delta_rad": 0.0013772249221801758
+  },
+  {
+    "role": "first-support-b",
+    "world": 419,
+    "control": 404,
+    "joint": 3,
+    "predicted_pitch": -1.2745579376585816,
+    "torque_Nm": 0.04070582920346246,
+    "feasible_shift_m": 0.001584863331841742,
+    "peak_target_delta_rad": 0.00977008044719696
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 405,
+    "joint": 4,
+    "predicted_pitch": 1.2914372522952644,
+    "torque_Nm": -0.05467173343617472,
+    "feasible_shift_m": 0.004081271958129149,
+    "peak_target_delta_rad": 0.016826927661895752
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 406,
+    "joint": 4,
+    "predicted_pitch": 1.0802294236666414,
+    "torque_Nm": -0.04617319814961187,
+    "feasible_shift_m": 0.0032051098359035255,
+    "peak_target_delta_rad": 0.014658629894256592
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 412,
+    "joint": 3,
+    "predicted_pitch": 1.5308068569844062,
+    "torque_Nm": -0.06436155370312092,
+    "feasible_shift_m": 0.0006282714196193471,
+    "peak_target_delta_rad": 0.003120720386505127
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 413,
+    "joint": 1,
+    "predicted_pitch": 1.555574021252832,
+    "torque_Nm": -0.0652064335686948,
+    "feasible_shift_m": 0.000424769656842837,
+    "peak_target_delta_rad": 0.00043245404958724976
+  },
+  {
+    "role": "first-support-b",
+    "world": 223,
+    "control": 413,
+    "joint": 13,
+    "predicted_pitch": 2.234377369399149,
+    "torque_Nm": -0.08816862074516503,
+    "feasible_shift_m": 0.0045257270801463256,
+    "peak_target_delta_rad": 0.013609230518341064
+  },
+  {
+    "role": "first-support-b",
+    "world": 419,
+    "control": 413,
+    "joint": 4,
+    "predicted_pitch": 1.448125551218202,
+    "torque_Nm": -0.026198474353697175,
+    "feasible_shift_m": 0.00356504373265241,
+    "peak_target_delta_rad": 0.017332255840301514
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 414,
+    "joint": 4,
+    "predicted_pitch": 1.2494533451294645,
+    "torque_Nm": -0.05235256455897571,
+    "feasible_shift_m": 0.000929814170177054,
+    "peak_target_delta_rad": 0.0018716007471084595
+  },
+  {
+    "role": "first-support-b",
+    "world": 223,
+    "control": 414,
+    "joint": 13,
+    "predicted_pitch": 2.4957301924959365,
+    "torque_Nm": -0.0977083005626863,
+    "feasible_shift_m": 0.005366478586258785,
+    "peak_target_delta_rad": 0.017228007316589355
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 415,
+    "joint": 4,
+    "predicted_pitch": 1.0775885337224032,
+    "torque_Nm": -0.04517802629357607,
+    "feasible_shift_m": 0.0012517556267299765,
+    "peak_target_delta_rad": 0.0025286972522735596
+  },
+  {
+    "role": "first-support-b",
+    "world": 176,
+    "control": 416,
+    "joint": 4,
+    "predicted_pitch": 1.1845853720516901,
+    "torque_Nm": -0.0496653418756415,
+    "feasible_shift_m": 0.0018757647890839835,
+    "peak_target_delta_rad": 0.0038075149059295654
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 397,
+    "joint": 3,
+    "predicted_pitch": -1.0281099557466105,
+    "torque_Nm": 0.019771710600063372,
+    "feasible_shift_m": 0.0025141221830761616,
+    "peak_target_delta_rad": 0.020522013306617737
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 404,
+    "control": 397,
+    "joint": 2,
+    "predicted_pitch": 1.2247266033167508,
+    "torque_Nm": -0.013226551547931073,
+    "feasible_shift_m": 0.0006335913834896813,
+    "peak_target_delta_rad": 0.004504650831222534
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 398,
+    "joint": 3,
+    "predicted_pitch": -0.7775141291953797,
+    "torque_Nm": 0.00023545598071625165,
+    "feasible_shift_m": 3.03061884658783e-05,
+    "peak_target_delta_rad": 0.00024245679378509521
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 399,
+    "joint": 4,
+    "predicted_pitch": 1.1133096938837075,
+    "torque_Nm": -0.008252076127558907,
+    "feasible_shift_m": 0.0011035604132044743,
+    "peak_target_delta_rad": 0.007985413074493408
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 400,
+    "joint": 4,
+    "predicted_pitch": 1.3267858977423008,
+    "torque_Nm": -0.017640173438805182,
+    "feasible_shift_m": 0.002338587359607719,
+    "peak_target_delta_rad": 0.01708543300628662
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 401,
+    "joint": 4,
+    "predicted_pitch": 1.24940147929739,
+    "torque_Nm": -0.015109094318138366,
+    "feasible_shift_m": 0.001286819052390931,
+    "peak_target_delta_rad": 0.006669402122497559
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 404,
+    "control": 401,
+    "joint": 11,
+    "predicted_pitch": -0.7979387754560925,
+    "torque_Nm": 0.01533492695563846,
+    "feasible_shift_m": 0.0006687555258441763,
+    "peak_target_delta_rad": 0.0019997283816337585
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 402,
+    "joint": 4,
+    "predicted_pitch": 1.102111089443165,
+    "torque_Nm": -0.017913858312696006,
+    "feasible_shift_m": 0.001397594891887071,
+    "peak_target_delta_rad": 0.007398843765258789
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 404,
+    "control": 402,
+    "joint": 11,
+    "predicted_pitch": -0.5161827552271248,
+    "torque_Nm": 0.013542070958489999,
+    "feasible_shift_m": 0.0007136864250030227,
+    "peak_target_delta_rad": 0.0025983378291130066
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 419,
+    "control": 402,
+    "joint": 3,
+    "predicted_pitch": -1.5038993403624479,
+    "torque_Nm": 0.061182282278218855,
+    "feasible_shift_m": 0.0018476898125244742,
+    "peak_target_delta_rad": 0.012986596673727036
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 403,
+    "joint": 4,
+    "predicted_pitch": 1.1609301184103273,
+    "torque_Nm": -0.04788172465143033,
+    "feasible_shift_m": 0.003312839556249904,
+    "peak_target_delta_rad": 0.015824317932128906
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 419,
+    "control": 403,
+    "joint": 3,
+    "predicted_pitch": -1.8999121944997013,
+    "torque_Nm": 0.07791092510916069,
+    "feasible_shift_m": 0.002513774487515083,
+    "peak_target_delta_rad": 0.01412712037563324
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 404,
+    "joint": 4,
+    "predicted_pitch": 0.8039737007943636,
+    "torque_Nm": -0.033431270342783745,
+    "feasible_shift_m": 0.002271821894814574,
+    "peak_target_delta_rad": 0.01216578483581543
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 419,
+    "control": 404,
+    "joint": 3,
+    "predicted_pitch": -1.5077367313947625,
+    "torque_Nm": 0.05433569529743073,
+    "feasible_shift_m": 0.0019511610676206704,
+    "peak_target_delta_rad": 0.010014988481998444
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 406,
+    "joint": 3,
+    "predicted_pitch": -0.4255089945507151,
+    "torque_Nm": 0.018585752302700202,
+    "feasible_shift_m": 0.0010791981611587315,
+    "peak_target_delta_rad": 0.0076754093170166016
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 407,
+    "joint": 4,
+    "predicted_pitch": -1.0442587152656415,
+    "torque_Nm": 0.04601213537067721,
+    "feasible_shift_m": 0.0017912270850978004,
+    "peak_target_delta_rad": 0.009769082069396973
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 408,
+    "joint": 10,
+    "predicted_pitch": -1.6884395684749431,
+    "torque_Nm": 0.07494877604055722,
+    "feasible_shift_m": 0.00296555968871347,
+    "peak_target_delta_rad": 0.07611774653196335
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 409,
+    "joint": 1,
+    "predicted_pitch": -1.5740455778112643,
+    "torque_Nm": 0.07028329765251834,
+    "feasible_shift_m": 0.0012603792146855272,
+    "peak_target_delta_rad": 0.004197927191853523
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 223,
+    "control": 410,
+    "joint": 1,
+    "predicted_pitch": -1.2576710277462557,
+    "torque_Nm": 0.056493908940067034,
+    "feasible_shift_m": 0.0008816918901577804,
+    "peak_target_delta_rad": 0.0029556024819612503
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 411,
+    "joint": 10,
+    "predicted_pitch": 2.4036191981207704,
+    "torque_Nm": -0.09696653611907,
+    "feasible_shift_m": 0.001854054862226075,
+    "peak_target_delta_rad": 0.0037590358406305313
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 176,
+    "control": 412,
+    "joint": 1,
+    "predicted_pitch": 2.048824765836988,
+    "torque_Nm": -0.08276262496375057,
+    "feasible_shift_m": 0.0024746332760058327,
+    "peak_target_delta_rad": 0.003774873912334442
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 419,
+    "control": 413,
+    "joint": 4,
+    "predicted_pitch": 1.2999358050674863,
+    "torque_Nm": -0.019025836700107396,
+    "feasible_shift_m": 0.002584897689246173,
+    "peak_target_delta_rad": 0.016998589038848877
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 404,
+    "control": 417,
+    "joint": 12,
+    "predicted_pitch": -0.9046869190769349,
+    "torque_Nm": 0.020718464670983584,
+    "feasible_shift_m": 0.0006087109704913116,
+    "peak_target_delta_rad": 0.0035616904497146606
+  },
+  {
+    "role": "predictive-pitch",
+    "world": 428,
+    "control": 424,
+    "joint": 12,
+    "predicted_pitch": 1.3509066609861315,
+    "torque_Nm": -0.0165045454922747,
+    "feasible_shift_m": 0.0021270512923345576,
+    "peak_target_delta_rad": 0.015973590314388275
+  }
+]

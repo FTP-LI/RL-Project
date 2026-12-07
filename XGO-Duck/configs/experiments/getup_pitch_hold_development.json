@@ -2690,7 +2690,7 @@
     "records/reports/getup-standing-yaw-hold/target-verdict.json": "a471b61c171b5b65c318895c9f0ee8d42d9fa5e0f210efe51f6f0d88f2b4cbba",
     "records/reports/getup-standing-yaw-hold/before-standing-entry.csv": "117c62e4c54d361ac7dd8ec71cde2bf6b0a0f95314630b628757303ed3165c55",
     "records/evaluations/getup-standing-yaw-hold/collection.json": "19b2b9735a9c52b6a14f3489ae1ec8592a37d3cd671ba2d540d49aba56907d78",
-    "scripts/validation/evaluate_pitch_hold_development.py": "5b37adc22eeb749fe8f89e54a7ab2ee2025b325c900f109fdf0ea81d2f7e0255",
+    "scripts/validation/evaluate_pitch_hold_development.py": "7a0ab60a902c47af175eb5e2add4d50e5be51fdc98cd4cef511a6de5ca5c76d3",
     "scripts/validation/getup_pitch_rate_hold.py": "d0294c591713a5326e67f6c4e669b0b97e5a0f27dc99b60e7fa3bb0699ae40b1",
     "scripts/validation/getup_braking_moment.py": "e193da693bb9760d86d6ac715f53f468930ff29963eee0c28b6d943ac5e1b1fb"
   },

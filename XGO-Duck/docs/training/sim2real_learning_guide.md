@@ -549,3 +549,7 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 ### 下载权重后先试一次推理
 
 用CPU核对文件并让模型计算一帧，然后在VS Code里查看14个关节的输出形状和对应保存点的优化器状态。[操作示例及逐文件结果](../../records/reports/delivery-file-check/README.md)
+
+### 双脚着地后的转速检查
+
+有24个控制包通过执行器目标回读，固定8例共同新增0例。本阶段保留现有权重，继续分析首次失稳时刻。[逐例复查、曲线和慢放](../../records/reports/getup-pitch-hold-development/README.md)

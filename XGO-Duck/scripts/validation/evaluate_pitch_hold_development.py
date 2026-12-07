@@ -15,7 +15,7 @@ KEY="getup_pitch_hold_development";STAGE=KEY.replace("_","-")
 PLAN=route.ROOT/"configs/experiments"/(KEY+".json")
 REPORT=route.ROOT/"records/reports"/STAGE
 ROLES=(source.ROLES[0],"first-support-a","first-support-b","predictive-pitch")
-LABELS=dict(zip(ROLES,("现用路线","首拍接管原控制第一遍","首拍接管原控制第二遍","预测俯仰转速修正")))
+LABELS=dict(source.LABELS,**dict(zip(ROLES,("现用路线","首拍接管原控制第一遍","首拍接管原控制第二遍","预测俯仰转速修正"))))
 
 
 class ContactHistory:

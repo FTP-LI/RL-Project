@@ -489,3 +489,7 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 纵向移载在4个触发场景实际改变30个控制包，首100ms前脚冲量占比在其中3例增加，六例三组均持稳2/6。下一项同状态检验同时考虑前后与左右的移载量。[同状态评分与开发场景支撑图](../records/reports/getup-pressure-share/README.md)
 
 两轴移载复验的三组均持稳2/6。133在120ms时侧向速度绝对值减小，前向速度增加。接续检验在实测接触点范围内移动各脚压力位置。[两轴实测曲线与几何复核](../records/reports/getup-pressure-planar/README.md)
+
+### 双脚着地后的转速检查
+
+有24个控制包通过执行器目标回读，固定8例共同新增0例。本阶段保留现有权重，继续分析首次失稳时刻。[逐例复查、曲线和慢放](reports/getup-pitch-hold-development/README.md)

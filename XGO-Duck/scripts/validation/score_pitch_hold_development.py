@@ -7,6 +7,10 @@ from review_getup_terminal_tilt import main as review
 
 
 def main(action):
+    if action=="video":
+        from render_pitch_hold_development import main as render
+        render()
+        return
     review(action,stage,tuple(stage.LABELS[r] for r in stage.ROLES))
     if action!="score":return
     route=stage.route;node=route.read(route.PROJECT)["goal_execution"][stage.KEY]
