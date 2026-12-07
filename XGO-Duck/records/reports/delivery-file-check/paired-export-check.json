@@ -1,0 +1,69 @@
+{
+  "sample_sha256": "1af88fbc0312c7d657502a1c5cf2f88a784571beee3c2ff9e7a44686c473d601",
+  "pairs": [
+    {
+      "checkpoint": "trained/getup-pose-routing/fallback.pt",
+      "checkpoint_sha256": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+      "onnx_sha256": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+      "observations": 64,
+      "max_abs_difference": 7.152557373046875e-07,
+      "mean_abs_difference": 8.964603637195978e-08
+    },
+    {
+      "checkpoint": "trained/getup-pose-routing/right-side.pt",
+      "checkpoint_sha256": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48",
+      "onnx_sha256": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+      "observations": 64,
+      "max_abs_difference": 8.344650268554688e-07,
+      "mean_abs_difference": 9.581396653857155e-08
+    },
+    {
+      "checkpoint": "trained/getup-pose-routing/supine.pt",
+      "checkpoint_sha256": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5",
+      "onnx_sha256": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db",
+      "observations": 64,
+      "max_abs_difference": 7.152557373046875e-07,
+      "mean_abs_difference": 9.148997293095817e-08
+    },
+    {
+      "checkpoint": "trained/getup-supine-weighted.pt",
+      "checkpoint_sha256": "2dea7ca4ca8026422bd51febceeaeed269e7917599ecbbd43f0fe8c0d2d1c811",
+      "onnx_sha256": "7bf26eb03cd78bc6d8a95bd8ac35b4bae7409b3ede05ef99b4e6adf41b871065",
+      "observations": 64,
+      "max_abs_difference": 1.1920928955078125e-06,
+      "mean_abs_difference": 9.414855384193288e-08
+    },
+    {
+      "checkpoint": "trained/roll-angle-control.pt",
+      "checkpoint_sha256": "9450911e6891d519f8614ef0597270ab967aad0b4803306b31bcc4dd01933772",
+      "onnx_sha256": "336e5f531cf1906f8a440eff4a7882120e06f3cebab70019f0e1537175c4444a",
+      "observations": 64,
+      "max_abs_difference": 2.384185791015625e-06,
+      "mean_abs_difference": 1.660654191937283e-07
+    },
+    {
+      "checkpoint": "trained/walk-baseline-5000.pt",
+      "checkpoint_sha256": "350a1a7300213e94ba6f9e98a3662ffa40bf2b8995153e51f2f60460ce80ceb7",
+      "onnx_sha256": "611e8d9b67912f6eebff008c71d80649f4de8afbff871ee57361e8fcc6937e38",
+      "observations": 64,
+      "max_abs_difference": 1.1920928955078125e-06,
+      "mean_abs_difference": 1.4818839133567963e-07
+    },
+    {
+      "checkpoint": "trained/walk-common-base.pt",
+      "checkpoint_sha256": "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea",
+      "onnx_sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+      "observations": 64,
+      "max_abs_difference": 8.344650268554688e-07,
+      "mean_abs_difference": 8.165391562897639e-08
+    },
+    {
+      "checkpoint": "trained/walk-right-support.pt",
+      "checkpoint_sha256": "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68",
+      "onnx_sha256": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481",
+      "observations": 64,
+      "max_abs_difference": 9.5367431640625e-07,
+      "mean_abs_difference": 8.570350473746657e-08
+    }
+  ]
+}

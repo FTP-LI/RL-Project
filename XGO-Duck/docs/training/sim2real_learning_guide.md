@@ -555,3 +555,5 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 有24个控制包通过执行器目标回读，固定8例共同新增0例。本阶段保留现有权重，继续分析首次失稳时刻。[逐例复查、曲线和慢放](../../records/reports/getup-pitch-hold-development/README.md)
 
 第383拍，677两次原控制恰好落在15°交接门槛的两侧，交接相差180毫秒。176在首包修正前已出现俯仰方向差异。[自己核对时间、载荷和关节指令](../../records/reports/getup-pitch-hold-development/handoff-clock.md)
+
+想知道导出后动作是否变了，可以把同一帧输入同时送给训练保存点和ONNX，逐关节比较。[用64条真实观测核对8对模型](../../records/reports/delivery-file-check/README.md#导出前后的动作相同吗)
