@@ -1,0 +1,22 @@
+{
+  "status": "planned",
+  "anchor": "right-mobile",
+  "base_controls": 133,
+  "total_controls": 316,
+  "max_joint_step_rad": 0.03999999987250735,
+  "static_and_supported_tail": 116,
+  "tail_controls": 116,
+  "minimum_head_floor_mm": 3.5644968893494973,
+  "path_sha256": "9d7335b63f3030a0ed35d1bcb7b0b480e7a5816be91185834cedfa3e03d1622d",
+  "source": {
+    "protocol": "5dc1add174413e3fb59bc7c6da49008c63bf9b4166a9022f4e22050b72b3e5c7",
+    "entry": "380112f6d663931e0312c00e8e867b5841eb90fa4cacb2f027c1a624cba138a0",
+    "solver": "89f35834724ffe1a6b19ddaa82a3450303de7da22e0b18967e81dd31b08ae6a1"
+  },
+  "world": 235,
+  "load_head_left_right_bw": [
+    0.24158239466931647,
+    0.3986923716427229,
+    0.3597301009507743
+  ]
+}

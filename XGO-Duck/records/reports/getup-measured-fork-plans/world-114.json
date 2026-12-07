@@ -1,0 +1,14 @@
+{
+  "status": "no-supported-endpoint",
+  "source": {
+    "protocol": "5dc1add174413e3fb59bc7c6da49008c63bf9b4166a9022f4e22050b72b3e5c7",
+    "entry": "380112f6d663931e0312c00e8e867b5841eb90fa4cacb2f027c1a624cba138a0",
+    "solver": "89f35834724ffe1a6b19ddaa82a3450303de7da22e0b18967e81dd31b08ae6a1"
+  },
+  "world": 114,
+  "load_head_left_right_bw": [
+    0.24363388385980478,
+    0.34518933127555324,
+    0.40926630539178444
+  ]
+}

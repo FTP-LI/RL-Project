@@ -1,4 +1,5 @@
 """Show both repeated originals and their matched feedback candidate at the same native control."""
+import argparse
 import json
 import imageio_ffmpeg
 import mujoco
@@ -6,7 +7,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 from screen_getup_terminal_height_reserve import ROOT, checked, geometry
 
-folder = ROOT / "records/reports/getup-measured-path-integral"
+parser=argparse.ArgumentParser()
+parser.add_argument("--standing-ankle",action="store_true")
+ankle=parser.parse_args().standing_ankle
+folder=ROOT/"records/reports"/("getup-training-standing-ankle" if ankle else "getup-measured-path-integral")
+arms=("existing-first","existing-repeat","standing-ankle") if ankle else ("no-integral-first","no-integral-repeat","leg-integral")
 node = json.loads((ROOT / "project.json").read_bytes())["goal_execution"]["getup_dwell_timing"]
 cfg = json.loads(checked(ROOT / node["protocol"], node["protocol_sha256"]).read_bytes())
 model = geometry.Scene(geometry.configured(cfg).scene, device="cpu").compile()
@@ -15,7 +20,7 @@ camera = mujoco.MjvCamera()
 camera.distance, camera.elevation = .53, -15
 panels = []
 for row, seed in enumerate((1262, 1263)):
-    for col, arm in enumerate(("no-integral-first", "no-integral-repeat", "leg-integral")):
+    for col, arm in enumerate(arms):
         with np.load(folder / f"seed-{seed}-{arm}.npz") as z:
             panels.append((row, col, seed, arm, z["qpos"][4::5], z["measurements"][4::5]))
 writer = imageio_ffmpeg.write_frames(str(folder / "matched-feedback.mp4"), (960, 448), fps=18, codec="libx264")

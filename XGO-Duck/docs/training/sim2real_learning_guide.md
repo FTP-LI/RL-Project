@@ -392,3 +392,5 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 在[逐拍数据](../../records/reports/getup-measured-path-integral/control-signals.csv)筛选seed等于1262，对比第369拍和第550拍。看看哪组的头部载荷最终降为零。拍内平均值适合画曲线；要复算连续站稳多久，请按[复查步骤](../../records/reports/getup-measured-path-integral/README.md)读取每4毫秒的记录。也可复查[单独减小第一拍指令跳变的效果](../../records/reports/getup-measured-entry-continuity/README.md)。
 
 练习区分“信号看起来有差异”和“真的换了动作”：在[头部载荷交接](../../records/reports/getup-settled-head-load/README.md)里查428的第369拍与第372拍，确认关节指令是否改变。
+
+用[一张逐场表和一张指令表](../../records/reports/getup-measured-fork-paths/README.md)判断404和428能否都算作新恢复。然后在[两个新场景](../../records/reports/getup-portable-unseen-entry/README.md)中自己用数组运算核对支撑时间。

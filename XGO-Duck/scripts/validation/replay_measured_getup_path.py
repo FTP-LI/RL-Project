@@ -9,9 +9,9 @@ from replay_training_head_floor import rollout
 from screen_getup_terminal_height_reserve import ROOT, checked, geometry
 
 
-def main(seed, integral=False, continuity=False):
+def main(seed, integral=False, continuity=False, standing_ankle=False):
     reports=ROOT/"records/reports"
-    folder=reports/("getup-measured-entry-continuity" if continuity else "getup-measured-path-integral" if integral else "getup-measured-path-dynamics")
+    folder=reports/("getup-training-standing-ankle" if standing_ankle else "getup-measured-entry-continuity" if continuity else "getup-measured-path-integral" if integral else "getup-measured-path-dynamics")
     folder.mkdir(exist_ok=True)
     node=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     bank=node[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
@@ -53,7 +53,7 @@ def main(seed, integral=False, continuity=False):
         if continuity and comparison is None:
             from compare_measured_entry_continuity import compare
             comparison=compare(env,seed,k,selected,addr,previous,native,meter,folder)
-        if integral and comparison is None:
+        if (integral or standing_ankle) and comparison is None:
             local=175+k-begin
             if 300<=local<=335:
                 joint=selected[:,addr]
@@ -62,7 +62,7 @@ def main(seed, integral=False, continuity=False):
                          and float(env.sim.data.qvel[0,np.asarray(addr)-1].abs().max())<=.10)
                 if settled or local==335:
                     from compare_measured_getup_integral import compare
-                    comparison=compare(env,config,model,seed,k,begin,selected,335-local,addr,last,previous,native,meter,folder)
+                    comparison=compare(env,config,model,seed,k,begin,selected,335-local,addr,last,previous,native,meter,folder,standing_ankle=standing_ankle)
         return selected[min(k-begin,len(selected)-1),addr]
     rows,poses,dt,_=rollout(cfg,seed,start,nominal,collection["qpos_joint_addresses"],velocity,175,target_provider=choose)
     np.savez_compressed(folder/f"seed-{seed}-native.npz",measurements=rows,qpos=poses)
@@ -79,6 +79,7 @@ if __name__=="__main__":
     p.add_argument("seed",type=int,choices=(1262,1263))
     p.add_argument("--integral",action="store_true")
     p.add_argument("--continuity",action="store_true")
+    p.add_argument("--standing-ankle",action="store_true")
     args=p.parse_args()
-    if args.integral and args.continuity:p.error("choose one comparison")
-    main(args.seed,args.integral,args.continuity)
+    if sum((args.integral,args.continuity,args.standing_ankle))>1:p.error("choose one comparison")
+    main(args.seed,args.integral,args.continuity,args.standing_ankle)

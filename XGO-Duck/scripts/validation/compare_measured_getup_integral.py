@@ -13,7 +13,7 @@ from getup_release_scene_state import SceneReleaseSnapshot
 from screen_getup_terminal_height_reserve import ROOT
 
 
-def compare(env,cfg,model,seed,k,begin,path,advance,addresses,last,previous,native,meter,folder):
+def compare(env,cfg,model,seed,k,begin,path,advance,addresses,last,previous,native,meter,folder,standing_ankle=False):
     mem=SimpleNamespace(previous=previous.clone())
     fork=SceneReleaseSnapshot(env,mem,2*1024**3)
     proof=fork.verify()
@@ -28,9 +28,12 @@ def compare(env,cfg,model,seed,k,begin,path,advance,addresses,last,previous,nati
         gate=cfg["upright_transfer"],actor=guarded_actor(cfg["models"]["stand-and-base"],"cpu"))
     assert k-begin+175+advance==335
     result={}
-    for arm,use in (("no-integral-first",False),("no-integral-repeat",False),("leg-integral",True)):
+    from getup_standing_ankle_replay import StandingAnkleReplay
+    arms=(("existing-first",True,Replay),("existing-repeat",True,Replay),("standing-ankle",True,StandingAnkleReplay)) if standing_ankle else (
+        ("no-integral-first",False,Replay),("no-integral-repeat",False,Replay),("leg-integral",True,Replay))
+    for arm,use,controller in arms:
         assert fork.restore()==proof
-        replay=Replay(dict(common,legs=leg if use else []))
+        replay=controller(dict(common,legs=leg if use else []))
         loads=np.array(last[4:6])
         rows=[];qpos=[];targets=[];offsets=[]
         def capture(*args,**kwargs):
