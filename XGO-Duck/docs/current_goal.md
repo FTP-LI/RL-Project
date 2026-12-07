@@ -590,3 +590,5 @@ CUDA固定策略核验完成46,080条转移，128次自动重置全部通过。�
 ### 站立交接结束时的倾角
 
 同快照单包试验完成后，开始开发种子1257的896场景复验。只调整首次交接的倾角预报条件；评分前先核对实际下发目标。[执行方案](../records/experiments/getup-blend-end-tilt/protocol.md) · [历史观测和预测逐行比较](../records/reports/getup-first-pitch-packet/blend-end-forecast.csv)
+
+站立接管末端倾角复验完成。共延后0个控制包，0个场景的目标发生可回读的改变。固定8例共同新增0例。请求姿态与实际落地姿态的限时通过率均达到95%。各姿态限时通过数保持。[观察接管时刻与动作结果](../records/reports/getup-blend-end-tilt/README.md)

@@ -13,3 +13,5 @@ if raw["status"]!="collected":
     raise SystemExit("Sampling did not finish: "+str(raw.get("reason",raw["status"])))
 PY
 "$py" -u scripts/validation/score_blend_end_tilt.py
+"$py" -u scripts/validation/review_blend_entry_timing.py
+"$py" -u scripts/validation/render_blend_entry_timing.py

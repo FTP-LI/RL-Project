@@ -1,0 +1,85 @@
+stage,role,command,assigned,entered_roll,qualified_getup_and_entry,room_above_122,missing_qualified
+getup-pitch-hold-development,first-support-a,stand,128,128,127,5,419
+getup-pitch-hold-development,first-support-a,forward,128,128,128,6,
+getup-pitch-hold-development,first-support-a,backward,128,127,127,5,114
+getup-pitch-hold-development,first-support-a,turn-left,128,127,127,5,677
+getup-pitch-hold-development,first-support-a,turn-right,128,128,128,6,
+getup-pitch-hold-development,first-support-a,strafe-left,128,126,126,4,176 223
+getup-pitch-hold-development,first-support-a,strafe-right,128,128,128,6,
+getup-pitch-hold-development,first-support-b,stand,128,128,127,5,419
+getup-pitch-hold-development,first-support-b,forward,128,128,128,6,
+getup-pitch-hold-development,first-support-b,backward,128,127,127,5,114
+getup-pitch-hold-development,first-support-b,turn-left,128,127,127,5,677
+getup-pitch-hold-development,first-support-b,turn-right,128,128,128,6,
+getup-pitch-hold-development,first-support-b,strafe-left,128,126,126,4,176 223
+getup-pitch-hold-development,first-support-b,strafe-right,128,128,128,6,
+getup-pitch-hold-development,predictive-pitch,stand,128,128,127,5,419
+getup-pitch-hold-development,predictive-pitch,forward,128,128,128,6,
+getup-pitch-hold-development,predictive-pitch,backward,128,127,127,5,114
+getup-pitch-hold-development,predictive-pitch,turn-left,128,127,126,4,404 677
+getup-pitch-hold-development,predictive-pitch,turn-right,128,128,128,6,
+getup-pitch-hold-development,predictive-pitch,strafe-left,128,127,126,4,176 223
+getup-pitch-hold-development,predictive-pitch,strafe-right,128,128,128,6,
+getup-pitch-hold-development,selected-first,stand,128,125,125,3,145 218 419
+getup-pitch-hold-development,selected-first,forward,128,128,128,6,
+getup-pitch-hold-development,selected-first,backward,128,127,127,5,114
+getup-pitch-hold-development,selected-first,turn-left,128,126,126,4,404 677
+getup-pitch-hold-development,selected-first,turn-right,128,128,128,6,
+getup-pitch-hold-development,selected-first,strafe-left,128,125,125,3,176 223 428
+getup-pitch-hold-development,selected-first,strafe-right,128,127,127,5,235
+getup-first-pitch-packet,first-support-a,stand,128,128,126,4,145 218
+getup-first-pitch-packet,first-support-a,forward,128,128,128,6,
+getup-first-pitch-packet,first-support-a,backward,128,127,127,5,114
+getup-first-pitch-packet,first-support-a,turn-left,128,126,126,4,404 677
+getup-first-pitch-packet,first-support-a,turn-right,128,128,128,6,
+getup-first-pitch-packet,first-support-a,strafe-left,128,126,126,4,176 223
+getup-first-pitch-packet,first-support-a,strafe-right,128,128,128,6,
+getup-first-pitch-packet,first-support-b,stand,128,128,127,5,145
+getup-first-pitch-packet,first-support-b,forward,128,128,128,6,
+getup-first-pitch-packet,first-support-b,backward,128,127,127,5,114
+getup-first-pitch-packet,first-support-b,turn-left,128,126,126,4,404 677
+getup-first-pitch-packet,first-support-b,turn-right,128,128,128,6,
+getup-first-pitch-packet,first-support-b,strafe-left,128,126,126,4,176 223
+getup-first-pitch-packet,first-support-b,strafe-right,128,128,128,6,
+getup-first-pitch-packet,predictive-pitch,stand,128,128,126,4,145 218
+getup-first-pitch-packet,predictive-pitch,forward,128,128,128,6,
+getup-first-pitch-packet,predictive-pitch,backward,128,127,127,5,114
+getup-first-pitch-packet,predictive-pitch,turn-left,128,127,127,5,677
+getup-first-pitch-packet,predictive-pitch,turn-right,128,128,128,6,
+getup-first-pitch-packet,predictive-pitch,strafe-left,128,127,127,5,176
+getup-first-pitch-packet,predictive-pitch,strafe-right,128,128,128,6,
+getup-first-pitch-packet,selected-first,stand,128,124,124,2,145 218 419 873
+getup-first-pitch-packet,selected-first,forward,128,128,128,6,
+getup-first-pitch-packet,selected-first,backward,128,127,127,5,114
+getup-first-pitch-packet,selected-first,turn-left,128,126,126,4,404 677
+getup-first-pitch-packet,selected-first,turn-right,128,128,128,6,
+getup-first-pitch-packet,selected-first,strafe-left,128,125,125,3,176 223 428
+getup-first-pitch-packet,selected-first,strafe-right,128,127,127,5,235
+getup-blend-end-tilt,blend-end-tilt,stand,128,128,127,5,419
+getup-blend-end-tilt,blend-end-tilt,forward,128,128,128,6,
+getup-blend-end-tilt,blend-end-tilt,backward,128,127,127,5,114
+getup-blend-end-tilt,blend-end-tilt,turn-left,128,127,127,5,677
+getup-blend-end-tilt,blend-end-tilt,turn-right,128,128,128,6,
+getup-blend-end-tilt,blend-end-tilt,strafe-left,128,126,126,4,176 223
+getup-blend-end-tilt,blend-end-tilt,strafe-right,128,128,128,6,
+getup-blend-end-tilt,first-support-a,stand,128,128,127,5,419
+getup-blend-end-tilt,first-support-a,forward,128,128,128,6,
+getup-blend-end-tilt,first-support-a,backward,128,127,127,5,114
+getup-blend-end-tilt,first-support-a,turn-left,128,127,127,5,677
+getup-blend-end-tilt,first-support-a,turn-right,128,128,128,6,
+getup-blend-end-tilt,first-support-a,strafe-left,128,127,126,4,176 223
+getup-blend-end-tilt,first-support-a,strafe-right,128,128,128,6,
+getup-blend-end-tilt,first-support-b,stand,128,128,127,5,419
+getup-blend-end-tilt,first-support-b,forward,128,128,128,6,
+getup-blend-end-tilt,first-support-b,backward,128,127,127,5,114
+getup-blend-end-tilt,first-support-b,turn-left,128,127,127,5,677
+getup-blend-end-tilt,first-support-b,turn-right,128,128,128,6,
+getup-blend-end-tilt,first-support-b,strafe-left,128,127,126,4,176 223
+getup-blend-end-tilt,first-support-b,strafe-right,128,128,128,6,
+getup-blend-end-tilt,selected-first,stand,128,125,125,3,145 218 419
+getup-blend-end-tilt,selected-first,forward,128,128,128,6,
+getup-blend-end-tilt,selected-first,backward,128,127,127,5,114
+getup-blend-end-tilt,selected-first,turn-left,128,126,126,4,404 677
+getup-blend-end-tilt,selected-first,turn-right,128,128,128,6,
+getup-blend-end-tilt,selected-first,strafe-left,128,125,125,3,176 223 428
+getup-blend-end-tilt,selected-first,strafe-right,128,127,127,5,235

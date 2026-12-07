@@ -167,11 +167,11 @@ def collect(env,cfg,actors,folder,observer,watch,ledger):
                         if role==ROLES[-1] and exceeds:
                             from getup_value_bootstrap import td
                             # Compare both alternatives on this exact pre-handoff observation.
-                            ref=x.clone()
-                            ref[:,6:20]+=self.home-self.stand_home
-                            ref[:,34:48]=0.
-                            ref[:,48:]=0.
-                            raw_stand=actors["stand-and-base"](td("actor",ref))[0]
+                            standing_view=x.clone()
+                            standing_view[:,6:20]+=self.home-self.stand_home
+                            standing_view[:,34:48]=0.
+                            standing_view[:,48:]=0.
+                            raw_stand=actors["stand-and-base"](td("actor",standing_view))[0]
                             usual=deliver(torch.lerp(sent,self.stand_home+raw_stand,1/gate["blend_controls"]))
                             forecast_log[-1].update(no_handoff_target=sent.cpu().tolist(),usual_target=usual.cpu().tolist())
                             ready=False

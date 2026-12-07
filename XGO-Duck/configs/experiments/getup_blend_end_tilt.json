@@ -2694,7 +2694,7 @@
     "scripts/validation/getup_pitch_rate_hold.py": "d0294c591713a5326e67f6c4e669b0b97e5a0f27dc99b60e7fa3bb0699ae40b1",
     "scripts/validation/getup_braking_moment.py": "e193da693bb9760d86d6ac715f53f468930ff29963eee0c28b6d943ac5e1b1fb",
     "scripts/validation/probe_first_pitch_packet.py": "0f29ec6949f4abe328502015c3c1061d9bc659bf118391de2b0dc2b4985bc6c7",
-    "scripts/validation/test_getup_blend_end_tilt.py": "18ed70f078e3f320b5ac5c0a9a1b6d04f44e0b4a08e2313278e5ef9c49cff7a9",
+    "scripts/validation/test_getup_blend_end_tilt.py": "eba91848c3d1d78bf3dbd87a2aa77f55d2a29e88e8324fdd86f29207b4d2d151",
     "scripts/validation/screen_blend_end_tilt.py": "9ce4cefa0b7da091019f8a73e6fe72a58077a46db9bde24961a2e420ee8c6328"
   },
   "branches": [

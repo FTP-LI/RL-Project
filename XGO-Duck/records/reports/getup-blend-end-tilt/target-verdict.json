@@ -1,0 +1,11 @@
+{
+  "delayed_packets": 0,
+  "changed_worlds": [],
+  "verified_common_fixed_gains": [],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "independent_seed_used": false,
+  "collection_sha256": "4c68100192ed58a6076c5515b3ef2fed8ddf48ee97633b42c81de6879da62fb7"
+}
