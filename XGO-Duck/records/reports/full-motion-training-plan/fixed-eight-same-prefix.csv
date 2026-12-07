@@ -17,7 +17,9 @@ getup-settled-leg-tracking,bounded-leg-tracking,3,,,0,True,True,False,e7abca2654
 getup-settled-target,eight-degree-with-tracking,3,,,0,True,True,False,22d6b71f9af915de3da7cb6782005ee0c8ae82e216aaebc9f13e76d67b59b069,ebcdd777ee21c571b75071e21cf7f56e0731e57df38e7988dc24eaa90c0f649c
 getup-settled-transfer-speed,speed-gated,4,,,0,True,False,False,16c868407deaac32007ba85787320a5f57179e9c627e634f1a60f8d820c0ddfc,5bbc696abb1978beef4a29d8e0fd55f55cd8897d6134688725a5014711abb78c
 getup-standing-yaw-hold,path-hip-yaw,6,223,223,1,True,True,False,768271a5f2c6cd3d15fdc965e006510a5b426b21643fa0400d2c38c9fa25be3a,a471b61c171b5b65c318895c9f0ee8d42d9fa5e0f210efe51f6f0d88f2b4cbba
+getup-standing-yaw-wrench,blend-one-packet,4,,,0,True,False,False,684a85c6050f0aa21ece1558cb1ab5bd9b6e465a923ced31636ae8d87f255c62,
 getup-supported-neck-return,supported-neck-return,3,,,0,True,False,False,f40c262e0f406b2e42eaad21fb1b7807c79a811bc9ca3fb00c1e89aece188622,ac82f53abae8254869394437c06695c40457ce516be078cac6efbf8af38eee37
+getup-supported-yaw-damping,supported-yaw-damping,4,,,0,True,True,False,751467ed8b4b8dd3f51c01af10e48f0e80e7d4adc47e265c77846055f5cb745b,f77fc18333be1a30770c624a3a7df164788e2e0b75119f5bba38ecaa6895fd71
 getup-terminal-tilt,eight-degree-terminal-tilt,3,,,0,True,True,False,e57753f78678da818af12e20cc6b1ed615eb4d7e8f0bab2d408669699d1fcad9,
 getup-transfer-tilt,fifteen-tilt,3,,,0,True,True,False,85d94affdeffaf883383b688a6e445cb1ba5504a6110e49ecfd9a8d2f0797858,5145bd9786703cb6c3cc8e1e19c9296ddd121509d9e5212418fe572ed6d9571c
 getup-upright-transfer,standing-transfer,3,,,0,True,True,False,03eada83e94a3dd741782a7ff318555f427d47be1143ae8d3088cf1bc777f4eb,63943ec7e969e1a80eb17edcf85d99f5617edea5514cd4f72cb553934f251b11

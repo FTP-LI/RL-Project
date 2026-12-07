@@ -2,7 +2,7 @@
 
 ## 动手练习：看懂机器人为什么没站稳
 
-先看第404号，两遍切到站立时双脚都踩着地，为什么只有一遍站稳？打开曲线，把零点处机身实际转动和传感器估计各读一次。再看第244号的三画面慢放，停在第654步，核对每一栏的有效前滚角。两个例子都附有PowerShell命令和预期读数。想看脚怎样把机身推着转，打开接触点示意图，在176号失分前比较两只脚的水平力箭头。[接触点示意、同步慢放与逐步复查](../../records/reports/getup-standing-yaw-wrench/README.md)再跟着第176、677号做一个练习：先找改动在哪一拍真正送到了电机，再数最后3秒有多少拍满足站立要求。[左右脚载荷曲线、同步慢放和逐项评分](../../records/reports/getup-blend-one-packet/README.md)[接管速度与逐脚载荷](../../records/reports/getup-outward-rate/README.md) · [同场景慢放、曲线与复查练习](../../records/reports/standing-handoff-motion/README.md)
+先看第404号，两遍切到站立时双脚都踩着地，为什么只有一遍站稳？打开曲线，把零点处机身实际转动和传感器估计各读一次。再看第244号的三画面慢放，停在第654步，核对每一栏的有效前滚角。两个例子都附有PowerShell命令和预期读数。再用同一列的三个读数核对右髋反馈是否从指令变成动作、最终能否站稳。[右髋指令、机身转速与三场景慢放](../../records/reports/getup-supported-yaw-damping/README.md)。想看脚怎样把机身推着转，打开接触点示意图，在176号失分前比较两只脚的水平力箭头。[接触点示意、同步慢放与逐步复查](../../records/reports/getup-standing-yaw-wrench/README.md)再跟着第176、677号做一个练习：先找改动在哪一拍真正送到了电机，再数最后3秒有多少拍满足站立要求。[左右脚载荷曲线、同步慢放和逐项评分](../../records/reports/getup-blend-one-packet/README.md)[接管速度与逐脚载荷](../../records/reports/getup-outward-rate/README.md) · [同场景慢放、曲线与复查练习](../../records/reports/standing-handoff-motion/README.md)
 
 
 ## 第一次打开工程

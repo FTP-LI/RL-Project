@@ -1,0 +1,28 @@
+role,world,terminal,stable_samples,longest_stable_ms,first_failed_step,first_failed_terms,tilt_fails,height_fails,speed_fails,feet_fails,joint_fails,active_fails
+first-support-a,145,1,150,3000,,,0,0,0,0,0,0
+first-support-a,176,0,5,100,406,speed,123,117,117,104,0,0
+first-support-a,218,0,147,2900,403,speed,0,0,3,0,0,0
+first-support-a,223,0,0,0,401,speed,138,120,122,112,0,0
+first-support-a,235,1,150,3000,,,0,0,0,0,0,0
+first-support-a,404,0,9,180,410,speed,126,119,106,104,0,0
+first-support-a,419,0,7,140,401,speed,115,105,119,110,0,0
+first-support-a,428,1,150,3000,,,0,0,0,0,0,0
+first-support-a,677,0,0,0,401,speed feet,149,130,107,118,0,0
+first-support-b,145,1,150,3000,,,0,0,0,0,0,0
+first-support-b,176,0,0,0,401,speed,139,114,118,115,0,0
+first-support-b,218,0,138,2760,401,speed,0,0,12,0,0,0
+first-support-b,223,0,0,0,401,speed,140,104,118,119,0,0
+first-support-b,235,1,150,3000,,,0,0,0,0,0,0
+first-support-b,404,0,0,0,401,speed,136,127,114,106,0,0
+first-support-b,419,0,6,80,401,speed,118,111,118,109,0,0
+first-support-b,428,1,150,3000,,,0,0,0,0,0,0
+first-support-b,677,0,0,0,401,speed feet,149,133,110,137,0,0
+supported-yaw-damping,145,1,150,3000,,,0,0,0,0,0,0
+supported-yaw-damping,176,0,0,0,401,speed,136,109,112,116,0,0
+supported-yaw-damping,218,0,143,2840,402,speed,0,0,7,0,0,0
+supported-yaw-damping,223,0,139,2780,401,speed,0,0,11,0,0,0
+supported-yaw-damping,235,1,150,3000,,,0,0,0,0,0,0
+supported-yaw-damping,404,0,0,0,401,speed,144,127,86,114,0,0
+supported-yaw-damping,419,0,9,180,401,speed,114,110,123,103,0,0
+supported-yaw-damping,428,1,150,3000,,,0,0,0,0,0,0
+supported-yaw-damping,677,0,0,0,401,speed feet,149,131,100,136,0,0
