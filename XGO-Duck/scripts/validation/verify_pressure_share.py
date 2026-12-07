@@ -7,9 +7,10 @@ OUT=Path(__file__).resolve().parents[2]/"records/reports/getup-pressure-share"
 ROLES=("original-a","original-b","pressure-share")
 
 
-def main(partial=False,planar=False):
-    folder=OUT.with_name("getup-pressure-planar") if planar else OUT
-    roles=ROLES[:2]+(("planar-pressure-share" if planar else ROLES[-1]),)
+def main(partial=False,planar=False,patch=False):
+    planar=planar or patch
+    folder=OUT.with_name("getup-pressure-patch") if patch else OUT.with_name("getup-pressure-planar") if planar else OUT
+    roles=ROLES[:2]+(("contact-patch-pressure" if patch else "planar-pressure-share" if planar else ROLES[-1]),)
     cases=sorted(folder.glob("seed-*/receipt.json"))
     if not partial:assert len(cases)==6
     evidence=[];rows=[];impulses=[]
@@ -85,4 +86,4 @@ def main(partial=False,planar=False):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--partial",action="store_true");p.add_argument("--planar",action="store_true");main(**vars(p.parse_args()))
+    p=argparse.ArgumentParser();p.add_argument("--partial",action="store_true");p.add_argument("--planar",action="store_true");p.add_argument("--patch",action="store_true");main(**vars(p.parse_args()))

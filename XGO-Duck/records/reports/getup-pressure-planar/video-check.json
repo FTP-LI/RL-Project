@@ -1,0 +1,16 @@
+{
+  "frames": 129,
+  "fps": 15,
+  "sha256": "ef3d17b6124aaf210699d0776f0160c62ff506cd75307fef7a0e049d76b76bb2",
+  "first_ms": -96,
+  "elapsed_max_ms": 3240,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Two-axis transfer"
+  ]
+}

@@ -16,6 +16,7 @@ class PressureTransfer:
         self.slope=pars["kt"]/pars["R"]*7.4*xgoduck_constants.actuators.kp_fw*.166*pars["error_gain_ratio"]
         self.weight=self.model.body_subtreemass[self.root]*abs(self.model.opt.gravity[2])
         self.planar=False
+        self.patches=False
         self.samples=0;self.anchor=None;self.closed=False;self.streak=0;self.last=None
 
     def observe(self,k,forces,height,tilt):
@@ -49,9 +50,21 @@ class PressureTransfer:
             error=capture-np.average(np.asarray(centers)[:,:2],weights=loads,axis=0)
             shift=float(np.clip(sum(loads)*(error@span)/(span@span),0.,shift))
         torque=np.zeros(m.nv);jac=np.zeros((3,m.nv))
+        if self.patches:
+            from getup_contact_patch_geometry import within_foot_displacements
+            target_bw=np.asarray(loads).copy()
+            target_bw[front]+=shift;target_bw[rear]-=shift
+            displacements=within_foot_displacements(points,np.asarray(centers),target_bw,capture)
+
         for side in (0,1):
             mujoco.mj_jac(m,d,jac,None,centers[side],self.bodies[side])
             torque+=(-1 if side==front else 1)*self.weight*shift*jac[2]
+            if self.patches:
+                original_jac=jac[2].copy()
+                destination=centers[side].copy()
+                destination[:2]+=displacements[side]
+                mujoco.mj_jac(m,d,jac,None,destination,self.bodies[side])
+                torque-=self.weight*target_bw[side]*(jac[2]-original_jac)
         adjusted=np.clip(command+torque[self.dofs]/self.slope,np.maximum(self.limits[:,0],prior-.04),np.minimum(self.limits[:,1],prior+.04)).astype(np.float32)
         diff=adjusted-command;j=int(np.argmax(abs(diff)))
         if abs(diff[j])<=3e-5:return None

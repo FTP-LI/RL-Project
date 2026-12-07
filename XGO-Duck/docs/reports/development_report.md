@@ -3773,3 +3773,5 @@ CPU admission 通过了课程形状、有限值、官方 ONNX 回放和梯度接
 两遍原控制都测到133和174越过脚底几何前缘时，双脚压力中心在质心后方；原本持稳的109与121未触发移载条件。当前按实际接触力比较两遍原控制和一组移载候选。[同步画面与压力读数](../../records/reports/getup-loaded-contact-motion/README.md)
 
 纵向移载在4个触发场景实际改变30个控制包，首100ms前脚冲量占比在其中3例增加，六例三组均持稳2/6。下一项同状态检验同时考虑前后与左右的移载量。[同状态评分与开发场景支撑图](../../records/reports/getup-pressure-share/README.md)
+
+两轴移载复验的三组均持稳2/6。133在120ms时侧向速度绝对值减小，前向速度增加。接续检验在实测接触点范围内移动各脚压力位置。[两轴实测曲线与几何复核](../../records/reports/getup-pressure-planar/README.md)

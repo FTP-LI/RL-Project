@@ -7,9 +7,10 @@ from screen_training_support_edge import ROOT,geometry,read
 OUT=ROOT/"records/reports/getup-pressure-share"
 
 
-def main(partial=False,planar=False):
-    folder=OUT.with_name("getup-pressure-planar") if planar else OUT
-    candidate="planar-pressure-share" if planar else "pressure-share"
+def main(partial=False,planar=False,patch=False):
+    planar=planar or patch
+    folder=OUT.with_name("getup-pressure-patch") if patch else OUT.with_name("getup-pressure-planar") if planar else OUT
+    candidate="contact-patch-pressure" if patch else "planar-pressure-share" if planar else "pressure-share"
     ref=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/ref["protocol"],ref["protocol_sha256"])
     m=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile();d=mujoco.MjData(m);body=m.body("robot/trunk_base").id
@@ -45,4 +46,4 @@ def main(partial=False,planar=False):
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser();parser.add_argument("--partial",action="store_true");parser.add_argument("--planar",action="store_true");main(**vars(parser.parse_args()))
+    parser=argparse.ArgumentParser();parser.add_argument("--partial",action="store_true");parser.add_argument("--planar",action="store_true");parser.add_argument("--patch",action="store_true");main(**vars(parser.parse_args()))

@@ -26,7 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False):
+    pressure_planar=pressure_planar or pressure_patch
     pressure_share=pressure_share or pressure_planar
     official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
@@ -60,6 +61,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         official_actor=guarded_actor(cfg["models"]["forward-official"],"cpu")
     if pressure_share:out=OUT.with_name("getup-pressure-share")
     if pressure_planar:out=OUT.with_name("getup-pressure-planar")
+    if pressure_patch:out=OUT.with_name("getup-pressure-patch")
     if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
@@ -88,7 +90,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if pressure_share:
         from record_loaded_contact_points import PointRecorder
         from getup_pressure_transfer import PressureTransfer
-        point_recorder=PointRecorder();pressure=PressureTransfer(config)
+        point_recorder=PointRecorder();pressure=PressureTransfer(config);pressure.planar=pressure_patch
     if capture_step:
         from getup_capture_step_request import CaptureStepRequest
         watch=CaptureStepRequest(config,moving_edge=zero_speed)
@@ -143,7 +145,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 last_points=point_recorder.points[-1] if point_recorder.points else np.empty((0,5))
                 if pressure_planar:
                     alternate_preview=preview.copy()
-                    alternate_pressure=copy(before_pressure);alternate_pressure.planar=True
+                    alternate_pressure=copy(before_pressure);alternate_pressure.planar=True;alternate_pressure.patches=pressure_patch
                     alternate_pressure.adjust(k,pose,v,prev,alternate_preview,last_points,state.replay.entry is not None)
                 branch=pressure.adjust(k,pose,v,prev,preview,last_points,state.replay.entry is not None) is not None
                 if pressure_planar:
@@ -173,6 +175,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if official_step:comparison_role="official-forward-capture"
             if pressure_share:comparison_role="pressure-share"
             if pressure_planar:comparison_role="planar-pressure-share"
+            if pressure_patch:comparison_role="contact-patch-pressure"
             if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
@@ -183,7 +186,8 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 request=None
                 if pressure_share:
                     branch_pressure=copy(before_pressure)
-                    branch_pressure.planar=pressure_planar and candidate
+                    branch_pressure.planar=pressure_patch or (pressure_planar and candidate)
+                    branch_pressure.patches=pressure_patch and candidate
                     branch_points=PointRecorder()
                     starting_points=point_recorder.points[-1].copy() if point_recorder.points else np.empty((0,5))
                 if capture_step and (candidate or official_step):
@@ -335,4 +339,5 @@ if __name__=="__main__":
     parser.add_argument("--zero-speed",action="store_true")
     parser.add_argument("--pressure-share",action="store_true")
     parser.add_argument("--pressure-planar",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar)
+    parser.add_argument("--pressure-patch",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch)

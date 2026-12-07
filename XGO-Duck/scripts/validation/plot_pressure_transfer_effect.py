@@ -8,9 +8,10 @@ from figure_style import apply_figure_style
 from verify_pressure_share import OUT
 
 
-def main(planar=False):
-    folder=OUT.with_name("getup-pressure-planar") if planar else OUT
-    candidate="planar-pressure-share" if planar else "pressure-share"
+def main(planar=False,patch=False):
+    planar=planar or patch
+    folder=OUT.with_name("getup-pressure-patch") if patch else OUT.with_name("getup-pressure-planar") if planar else OUT
+    candidate="contact-patch-pressure" if patch else "planar-pressure-share" if planar else "pressure-share"
     with (folder/"front-load-response.csv").open() as f:shares=list(csv.DictReader(f))
     with (folder/"pressure-and-body.csv").open() as f:body=list(csv.DictReader(f))
     apply_figure_style(font="DejaVu Sans",sizes=(10,9,8))
@@ -29,4 +30,4 @@ def main(planar=False):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--planar",action="store_true");main(p.parse_args().planar)
+    p=argparse.ArgumentParser();p.add_argument("--planar",action="store_true");p.add_argument("--patch",action="store_true");main(**vars(p.parse_args()))

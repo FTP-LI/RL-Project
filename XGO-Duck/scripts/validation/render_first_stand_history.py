@@ -7,8 +7,9 @@ from screen_getup_terminal_height_reserve import geometry
 from archive_front_edge_response import ROOT, OUT as ORIGINAL, read, sha
 OUT=ORIGINAL.with_name('getup-stand-history-training')
 
-def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False):
-    capture_step=capture_step or official or runtime or moving_edge or zero_speed or pressure_share
+def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False):
+    pressure_planar=pressure_planar or pressure_patch
+    capture_step=capture_step or official or runtime or moving_edge or zero_speed or pressure_share or pressure_planar
     output=OUT.with_name('getup-stand-forward-speed-training') if com_wait else OUT
     cases=((1262,47),(1262,133)) if com_wait else ((1262,47),(1263,406))
     candidate='wait-forward-speed' if com_wait else 'first-stand-history'
@@ -33,6 +34,10 @@ def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtim
         output=OUT.with_name("getup-walk-zero-request");candidate="zero-speed-walk";candidate_label="Zero speed"
     if pressure_share:
         output=OUT.with_name("getup-pressure-share");candidate="pressure-share";candidate_label="Pressure transfer"
+    if pressure_planar:
+        output=OUT.with_name("getup-pressure-planar");candidate="planar-pressure-share";candidate_label="Two-axis transfer"
+    if pressure_patch:
+        output=OUT.with_name("getup-pressure-patch");candidate="contact-patch-pressure";candidate_label="Within-foot pressure"
     align_event=neck_slew or capture_step
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/node["protocol"],node["protocol_sha256"])
@@ -44,8 +49,8 @@ def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtim
         trim=0
         if align_event:
             with np.load(folder/(candidate+".npz")) as z:
-                trigger=int(z["changes"][0,0]);begin=int(z["measurements"][0,0])
-                if moving_edge:
+                begin=int(z["measurements"][0,0]);trigger=None if pressure_planar else int(z["changes"][0,0])
+                if moving_edge or pressure_planar:
                     import json
                     trigger=json.loads((folder/"receipt.json").read_bytes())["fork_control"]
                 trim=(trigger-begin)*5-25
@@ -83,4 +88,6 @@ if __name__=="__main__":
     parser.add_argument("--moving-edge",action="store_true")
     parser.add_argument("--zero-speed",action="store_true")
     parser.add_argument("--pressure-share",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share)
+    parser.add_argument("--pressure-planar",action="store_true")
+    parser.add_argument("--pressure-patch",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch)

@@ -528,3 +528,15 @@ Import-Csv records/reports/getup-pressure-share/front-impulse-windows.csv |
 ```
 
 两遍原控制各约0.477，候选约0.613。这里把100ms里左脚每帧的竖向力累加，再除以同期两脚力的总和。打开[移载慢放和六例评分](../../records/reports/getup-pressure-share/README.md)，检查同一例的结尾持稳时间。练习读脚底几何时，用[176与677站立前的支撑图](../../records/reports/getup-first-supported-handoff/prestand-footprint.png)对比外接长方形、真实几何轮廓和预测位置。
+
+### 比较两个方向的速度
+
+打开[两轴移载对照](../../records/reports/getup-pressure-planar/README.md)的曲线，读第二行133。左图看前脚承重，中图看前向速度，右图看侧向速度。三列的时间零点相同。在PowerShell里可以直接定位同一时刻：
+
+```powershell
+Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
+    Where-Object { $_.world -eq '133' -and $_.ms -eq '120' } |
+    Format-Table role,forward_speed,lateral_speed
+```
+
+先比侧向速度的绝对值，再比前向速度。候选侧向约0.005m/s，接近零，前向却增到约0.026m/s。两个方向都读完，再查结尾连续持稳时间。
