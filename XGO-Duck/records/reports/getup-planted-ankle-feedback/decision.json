@@ -1,0 +1,594 @@
+{
+  "role_order": [
+    "selected-first",
+    "open-loop-first",
+    "open-loop-repeat",
+    "planted-ankle-feedback"
+  ],
+  "roles": {
+    "selected-first": {
+      "complete": 887,
+      "entered": 887,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 332,
+            "terminal": 332,
+            "complete": 332
+          },
+          "supine": {
+            "total": 224,
+            "timely": 219,
+            "terminal": 219,
+            "complete": 219
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 152,
+            "timely": 149,
+            "terminal": 149,
+            "complete": 149
+          },
+          "supine": {
+            "total": 535,
+            "timely": 529,
+            "terminal": 529,
+            "complete": 529
+          }
+        }
+      }
+    },
+    "open-loop-first": {
+      "complete": 887,
+      "entered": 887,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 332,
+            "terminal": 332,
+            "complete": 332
+          },
+          "supine": {
+            "total": 224,
+            "timely": 219,
+            "terminal": 219,
+            "complete": 219
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 152,
+            "timely": 149,
+            "terminal": 149,
+            "complete": 149
+          },
+          "supine": {
+            "total": 535,
+            "timely": 529,
+            "terminal": 529,
+            "complete": 529
+          }
+        }
+      }
+    },
+    "open-loop-repeat": {
+      "complete": 886,
+      "entered": 886,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 331,
+            "terminal": 331,
+            "complete": 331
+          },
+          "supine": {
+            "total": 224,
+            "timely": 219,
+            "terminal": 219,
+            "complete": 219
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 152,
+            "timely": 148,
+            "terminal": 148,
+            "complete": 148
+          },
+          "supine": {
+            "total": 535,
+            "timely": 529,
+            "terminal": 529,
+            "complete": 529
+          }
+        }
+      }
+    },
+    "planted-ankle-feedback": {
+      "complete": 887,
+      "entered": 887,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "rates": {
+        "requested": {
+          "left-side": {
+            "total": 224,
+            "timely": 224,
+            "terminal": 224,
+            "complete": 224
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 336,
+            "timely": 332,
+            "terminal": 332,
+            "complete": 332
+          },
+          "supine": {
+            "total": 224,
+            "timely": 219,
+            "terminal": 219,
+            "complete": 219
+          }
+        },
+        "actual": {
+          "left-side": {
+            "total": 97,
+            "timely": 97,
+            "terminal": 97,
+            "complete": 97
+          },
+          "prone": {
+            "total": 112,
+            "timely": 112,
+            "terminal": 112,
+            "complete": 112
+          },
+          "right-side": {
+            "total": 152,
+            "timely": 149,
+            "terminal": 149,
+            "complete": 149
+          },
+          "supine": {
+            "total": 535,
+            "timely": 529,
+            "terminal": 529,
+            "complete": 529
+          }
+        }
+      }
+    }
+  },
+  "fixed_joint_gains": [],
+  "attributable_fixed_gains": [],
+  "common_losses": [],
+  "exposed": [
+    176,
+    218,
+    223,
+    242,
+    404,
+    419,
+    428,
+    677
+  ],
+  "exposures_by_role": {
+    "selected-first": [],
+    "open-loop-first": [
+      176,
+      218,
+      223,
+      242,
+      404,
+      419,
+      428,
+      677
+    ],
+    "open-loop-repeat": [
+      176,
+      218,
+      223,
+      242,
+      404,
+      419,
+      428,
+      677
+    ],
+    "planted-ankle-feedback": [
+      176,
+      218,
+      223,
+      242,
+      404,
+      419,
+      428,
+      677
+    ]
+  },
+  "both_pose_coverage": true,
+  "maintained_both_repeats": true,
+  "new_over_accepted_and_both": [],
+  "continue_training": false,
+  "actuator_readback_max_error": 5.960464477539063e-08,
+  "selection": [
+    {
+      "role": "open-loop-first",
+      "world": 176,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 112,
+      "height_mm": 121.71595914248,
+      "tilt_deg": 13.512100658769091,
+      "margin_mm": 8.450461864957681
+    },
+    {
+      "role": "open-loop-first",
+      "world": 218,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 105,
+      "height_mm": 121.65092997270071,
+      "tilt_deg": 13.514250563780726,
+      "margin_mm": 8.30455731445312
+    },
+    {
+      "role": "open-loop-first",
+      "world": 223,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 99,
+      "height_mm": 121.66251876297645,
+      "tilt_deg": 13.513891480054674,
+      "margin_mm": 8.329139168297583
+    },
+    {
+      "role": "open-loop-first",
+      "world": 242,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 108,
+      "height_mm": 121.73318408202648,
+      "tilt_deg": 13.510894976622156,
+      "margin_mm": 8.533339203895096
+    },
+    {
+      "role": "open-loop-first",
+      "world": 404,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 103,
+      "height_mm": 121.69059132026598,
+      "tilt_deg": 13.512106970710681,
+      "margin_mm": 8.450931883285051
+    },
+    {
+      "role": "open-loop-first",
+      "world": 419,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 97,
+      "height_mm": 121.89889617012412,
+      "tilt_deg": 13.506149157667044,
+      "margin_mm": 8.753260865523623
+    },
+    {
+      "role": "open-loop-first",
+      "world": 428,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 116,
+      "height_mm": 121.8019373550701,
+      "tilt_deg": 13.506160740270802,
+      "margin_mm": 8.73201356363218
+    },
+    {
+      "role": "open-loop-first",
+      "world": 677,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 113,
+      "height_mm": 121.7359366631284,
+      "tilt_deg": 13.510781661477376,
+      "margin_mm": 8.560958178739586
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 176,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 112,
+      "height_mm": 121.71595914248,
+      "tilt_deg": 13.512100658769091,
+      "margin_mm": 8.450461864957681
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 218,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 105,
+      "height_mm": 121.65092997270071,
+      "tilt_deg": 13.514250563780726,
+      "margin_mm": 8.30455731445312
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 223,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 99,
+      "height_mm": 121.66251876297645,
+      "tilt_deg": 13.513891480054674,
+      "margin_mm": 8.329139168297583
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 242,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 108,
+      "height_mm": 121.73318408202648,
+      "tilt_deg": 13.510894976622156,
+      "margin_mm": 8.533339203895096
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 404,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 103,
+      "height_mm": 121.69059132026598,
+      "tilt_deg": 13.512106970710681,
+      "margin_mm": 8.450931883285051
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 419,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 97,
+      "height_mm": 121.89889617012412,
+      "tilt_deg": 13.506149157667044,
+      "margin_mm": 8.753260865523623
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 428,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 116,
+      "height_mm": 121.8019373550701,
+      "tilt_deg": 13.506160740270802,
+      "margin_mm": 8.73201356363218
+    },
+    {
+      "role": "open-loop-repeat",
+      "world": 677,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 113,
+      "height_mm": 121.7359366631284,
+      "tilt_deg": 13.510781661477376,
+      "margin_mm": 8.560958178739586
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 176,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 112,
+      "height_mm": 121.71595914248,
+      "tilt_deg": 13.512100658769091,
+      "margin_mm": 8.450461864957681
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 218,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 105,
+      "height_mm": 121.65092997270071,
+      "tilt_deg": 13.514250563780726,
+      "margin_mm": 8.30455731445312
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 223,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 99,
+      "height_mm": 121.66251876297645,
+      "tilt_deg": 13.513891480054674,
+      "margin_mm": 8.329139168297583
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 242,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 108,
+      "height_mm": 121.73318408202648,
+      "tilt_deg": 13.510894976622156,
+      "margin_mm": 8.533339203895096
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 404,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 103,
+      "height_mm": 121.69059132026598,
+      "tilt_deg": 13.512106970710681,
+      "margin_mm": 8.450931883285051
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 419,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 97,
+      "height_mm": 121.89889617012412,
+      "tilt_deg": 13.506149157667044,
+      "margin_mm": 8.753260865523623
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 428,
+      "endpoint": 1,
+      "mobile_foot": null,
+      "activated": true,
+      "controls": 116,
+      "height_mm": 121.8019373550701,
+      "tilt_deg": 13.506160740270802,
+      "margin_mm": 8.73201356363218
+    },
+    {
+      "role": "planted-ankle-feedback",
+      "world": 677,
+      "endpoint": 1,
+      "mobile_foot": 1,
+      "activated": true,
+      "controls": 113,
+      "height_mm": 121.7359366631284,
+      "tilt_deg": 13.510781661477376,
+      "margin_mm": 8.560958178739586
+    }
+  ],
+  "snapshot": {
+    "physical": {
+      "state_sha256": "323ec174b7230f06c688b6b179fdf247517af69f270278c90e4f7a9dad711f4d",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        175,
+        875
+      ]
+    },
+    "controller_sha256": "1f502b318ea334df9565c69b2f8a8a28a6a6d40ec030571a48a48a78605e47c3"
+  },
+  "receipt_count": 9000,
+  "reserved_seed_used": false,
+  "learning_updates": 0
+}

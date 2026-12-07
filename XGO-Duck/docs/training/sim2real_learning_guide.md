@@ -158,7 +158,12 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 每对数字先读297，再读798。在14ms两者颈速约为1.610和1.489rad/s，左脚力矩均为0；到84ms，左脚力矩约为−1.140和0N·m，负号表示使机身向外倾倒。先有颈速差，随后才看见持续的左脚力矩差。把“出现先后”变成“改了会怎样”，还要从同一快照只改一条指令再跑。可以在[逐帧学习例子](getup_learning_path.md)中自己核对候选列。[修改依据及阈值](../../records/reports/getup-neck-order/README.md)
 
-### 动手复查一次起身
+### 用428复查一次前后倾角
+
+[沿前后方向找出428离地前的偏差](../../records/reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。打开表格，先看一组原控制，再切换第二遍确认时序。能解释为什么前后角和侧向角要分开读，就可以进入第5课。
+
+<details>
+<summary>起身接触、关节指令与两遍原控制（选读）</summary>
 
 先打开[按倾角对齐的起身慢放与曲线](../../records/reports/getup-turn-window/README.md)。画面中的“70°”表示机身距离直立还有70°。暂停在297首次经过70°的画面，再找798经过同一角度的画面。两者起身用时不同，用同一角度比较可以看出谁在这一段转得更快。
 
@@ -188,6 +193,11 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 **自己核对“策略接手”和“起身成功”。** 按[站立交接复查示例](../../records/reports/getup-pivot-stand-entry/README.md)运行两条PowerShell命令，找出428交接时双脚分别承担多少体重，再看机身最高点是否达到站稳下限。最后用固定8例表查看297和439走了哪条路径。
 
+</details>
+
+<details>
+<summary>模型、续训和整段路线评分（选读）</summary>
+
 **自己读一次真实的配对续训。** 按[仰卧释放动作的等预算续训](../../records/reports/getup-release-guidance/README.md)对照同一个8秒回合、17次更新曲线和同一批观测。先核对两组采了多少步，再找腿部目标角误差。判断机器人能否起身，还要读取动作复验的持稳计数。
 
 **同一条观测和真实起身有什么区别？** 先读[冻结权重的动作复查](../../records/reports/getup-release-guidance-evaluation/README.md)中297的三行第103拍误差，再播放同步慢放，查最终持稳标志。注意候选在第100拍就已改变右髋动作，两段录像的第103拍输入也随之不同。
@@ -209,6 +219,11 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 **自己比较动作时机。** 在[滚翻颈部动作提前40ms](../../records/reports/roll-neck-pulse-timing/README.md)中看同一个场景的三列慢放。先看540ms这一帧的脉冲状态和实测角，再用逐场景表检查两遍原控制之间的差异，以及提前40ms后七项指令分别能否准入。
 
+</details>
+
+<details>
+<summary>头部支撑、规划高度与滚翻交接（选读）</summary>
+
 [两例起身时的头部重新承重](../../records/reports/getup-223-428-load-response/README.md)记录了223和428的两遍2ms回放。先在慢放里找双脚同时承重，再看头部何时重新压地。428在晚段能够转正，但机身仍低于站立下限。
 
 [转正阶段双脚压力中心复查](../../records/reports/getup-pivot-pressure-response/README.md)显示428两遍都在第207拍由头部持续承担超过半个体重，第244拍双脚完全卸载。按第299拍的脚底受力位置复查它为什么转正后仍靠头支撑。
@@ -229,7 +244,7 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [把起身终点抬高8毫米后，脚和头怎样接地](../../records/reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。
 
-[沿前后方向找出428离地前的偏差](../../records/reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
+</details>
 
 ## 第5课　决定晋级、继续查还是归档
 
