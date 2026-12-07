@@ -1,0 +1,10 @@
+world,entered_roll,first_missed_gate,peak_geometric_deg,peak_supported_deg,getup-guidance-full-route_selected-first,getup-guidance-full-route_selected-repeat,neck-contact-full-route_selected-first,neck-contact-full-route_selected-repeat
+94,1,insufficient-ground-supported-rotation,362.0,325.39,1,1,1,1
+206,1,insufficient-ground-supported-rotation,365.96,310.63,1,1,1,1
+283,0,no-roll-entry,,,0,1,1,0
+304,1,insufficient-ground-supported-rotation,364.68,329.61,1,1,1,1
+439,0,no-roll-entry,,,0,1,1,1
+562,0,no-roll-entry,,,1,0,1,1
+779,1,insufficient-ground-supported-rotation,366.3,323.15,1,1,1,1
+836,0,no-roll-entry,,,1,1,1,1
+876,1,insufficient-ground-supported-rotation,365.92,327.99,1,1,1,1

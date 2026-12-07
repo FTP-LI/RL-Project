@@ -48,6 +48,8 @@ def main():
             with trace.open() as f:
                 dose={(r['role'],int(r['control']),int(r['world'])):True for r in csv.DictReader(f)}
             indicator='Support path hip yaw' if 'path-hip-yaw' in ROLES else 'Measured path' if 'measured_entry_paths' in cfg else 'Head load gate' if 'head_limit_bw' in cfg.get('upright_transfer',{}) else 'Speed gate' if 'speed_by_role' in cfg.get('upright_transfer',{}) else 'Earlier path' if 'early_settled_dwell' in cfg else 'Dwell change' if 'shortened_dwell' in cfg else 'Earlier entry' if transfer and 'tilt_by_role' in cfg['upright_transfer'] else 'Stand blend' if transfer else 'COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
+            if cfg.get('upright_transfer', {}).get('candidate_consecutive') == 1:
+                indicator = 'First supported sample'
         steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
     if 'shortened_dwell' in cfg:
         steps=np.unique(np.r_[np.arange(100,321,10),np.arange(321,456),np.arange(456,541,5),np.arange(541,577),np.arange(577,601,3),600])
