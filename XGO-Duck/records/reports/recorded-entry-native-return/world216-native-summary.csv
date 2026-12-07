@@ -1,0 +1,4 @@
+source,arm,last_control,peak_deg,peak_supported_deg,last_angle_deg,head_only_at_615,rollback_at_709
+live_first_support_full_route,selected-first,709,358.83999204249847,323.23832027391904,274.5315179346128,True,True
+recorded_entry_native_return,selected-first,709,359.81979415558396,339.8908043076563,354.0997175617355,False,False
+recorded_entry_native_return,selected-repeat,709,358.8782599194945,338.6568205175299,358.1600267820374,False,False

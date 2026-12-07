@@ -1,0 +1,19 @@
+{
+  "registered_collection_sha256": "969e3c25c2abd537083d065c1ae3d3230131b00dff5bbda9bbc7b43f52a99f3c",
+  "snapshot_sha256": "7826c1f2afec4f4dc559d7d13b34f866d2e968e5e7f65bb16666a0b32ef1b916",
+  "native_restore": {
+    "physical": {
+      "state_sha256": "965f76a135f5cf6f482d7ad1318f33724c280228d5dd83df5b4f9b658a8752b4",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        600,
+        3000
+      ]
+    },
+    "controller_sha256": "29c0884447f6e2a6c9d92b191a8a6b6b4aac8290eabb3aad4a07c9a0993ddb07"
+  },
+  "complete_controls": 1318,
+  "worlds": 896,
+  "learning_updates": 0
+}
