@@ -14,6 +14,16 @@
 
 第一次在电脑上安装并训练时，把[从下载工程到导出模型的实操记录](../../records/reports/pc-first-run/README.md)放在旁边。里面有真实输出、运行截图，以及判断模型是否站得住的方法。
 
+### 下载后先确认权重齐全
+
+在VS Code打开XGO-Duck文件夹，在终端运行下面的命令。它只用Python标准库，按标称路线和低摩擦开发路线的清单逐个核对文件内容。
+
+```powershell
+python scripts/validation/check_simulation_model_files.py
+```
+
+当前清单应显示22个不同路径，共49,287,831字节。官方参照有4项，标称路线登记7项，低摩擦开发路线登记10项；同一权重可能出现在不同清单中。若某个文件缺失或内容有误，终端会显示具体路径。随后再做第一个练习。[模型核对脚本](../../scripts/validation/check_simulation_model_files.py)
+
 ### 第一个练习　读懂“改到了几例，站起来几例”
 
 1. 已有项目时，在VS Code选择“文件→打开文件夹”，选能直接看到`project.json`的`XGO-Duck`。只有GitHub页面时，在仓库首页选“Code→Download ZIP”，完整解压后再打开其中的`XGO-Duck`。先展开左侧的`records`，那里存的是已经跑完的实验。
@@ -439,3 +449,7 @@ python scripts/validation/check_roll_case94_example.py
 ## 为什么提前触发仍可能在同一拍动作
 
 场景47的候选在第398拍首次发出修正，原控制到406拍才发出；三组真正给左髋的额外目标却都出现在406拍。在逐拍表中比较请求和实际增量，再看同一拍膝关节是否仍有额度。[复查数据与同步慢放](../../records/reports/getup-front-edge-horizon-training/README.md)
+
+## 从一帧看动作是否真正解决了问题
+
+场景47中，髋限幅后由同侧膝关节接手。80毫秒时前缘缺口从6.5毫米减到5.0毫米；到160毫秒，两组又都超过25毫米。观察膝角后，还要跟到头部接手与终点持稳，才能判断是否恢复。[六个入口、原始指令和慢放](../../records/reports/getup-knee-capacity-training/README.md)

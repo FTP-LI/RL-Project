@@ -1,0 +1,34 @@
+{
+  "source_commit": "853613cf891935d6d92a817e74db0194eabbcd62",
+  "verification": "fresh sparse checkout of both published manifests and every named model path",
+  "files": {
+    "artifacts/delivery/official/xgoduck_walk.onnx": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "artifacts/delivery/official/xgoduck_getup.onnx": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3",
+    "artifacts/delivery/official/xgoduck_roulade.onnx": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97",
+    "artifacts/delivery/official/walk-simulation-reference.onnx": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a",
+    "artifacts/delivery/trained/getup-pose-routing/fallback.onnx": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+    "artifacts/delivery/trained/getup-pose-routing/fallback.pt": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+    "artifacts/delivery/trained/getup-pose-routing/supine.onnx": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db",
+    "artifacts/delivery/trained/getup-pose-routing/supine.pt": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5",
+    "artifacts/delivery/trained/getup-pose-routing/right-side.onnx": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+    "artifacts/delivery/trained/getup-pose-routing/right-side.pt": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48",
+    "artifacts/delivery/trained/walk-common-base.onnx": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "artifacts/delivery/trained/walk-common-base.pt": "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea",
+    "artifacts/delivery/trained/walk-right-support.onnx": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481",
+    "artifacts/delivery/trained/walk-right-support.pt": "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68",
+    "artifacts/duck-getup-friction-exposure-candidate-s5617-20261122T143922/policy.onnx": "21d52e554c25fe3e7c5091c28a68934c59bbf94a65bbc5523dd915066759a5f6",
+    "records/experiments/duck-getup-friction-exposure-candidate-s5617-20261122T143922/model-final.pt": "fb0521a6c26f8d335b79942b45263f563bbe300350fe414e7a82a9f9918446d1",
+    "artifacts/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/policy.onnx": "ca87ec3cf277d91f25af52e9634637b8a0deca6f70659a1aad790572c9637489",
+    "records/experiments/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/model-final.pt": "0636c4e7b69e191238e8482f24f20f09327620de939d0bb80a3a981411350b4a",
+    "artifacts/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/policy.onnx": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+    "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+    "artifacts/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/policy.onnx": "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a",
+    "records/experiments/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/profile-final.pt": "507ebbb633f586bf491b07e0c29e4bf8edfc07049a0655a2e198c180190f3936"
+  },
+  "report": [
+    "Verified 22 distinct model and checkpoint paths (49,287,831 bytes).",
+    "official: 4 model entries",
+    "nominal: 7 model entries",
+    "development: 10 model entries"
+  ]
+}

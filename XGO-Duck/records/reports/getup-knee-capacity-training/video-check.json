@@ -1,0 +1,16 @@
+{
+  "frames": 94,
+  "fps": 15,
+  "sha256": "87839d9d575c96e9e6eb4dd96d0206ed2b6d98f50d03529d5f7f3e7038c5a70a",
+  "first_ms": 4,
+  "elapsed_max_ms": 3040,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Hip A",
+    "Hip B",
+    "Knee when hip clipped"
+  ]
+}

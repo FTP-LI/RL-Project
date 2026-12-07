@@ -2,10 +2,13 @@
 
 ## 当前开发评估
 
-固定8例中，髋偏航目标对照共同新增223，四姿态按请求姿态和实际落地姿态均保持。当前权重保持冻结。[固定8例逐场核验](reports/getup-standing-yaw-hold/README.md)
+当前在六个已保存的入口记录站立交接过程。支撑腿膝关节对照已完成，47和133的膝关节实际改变，终点持稳均为0毫秒。[逐场结果与同步慢放](reports/getup-knee-capacity-training/README.md)·[查看交接记录进度](experiments/getup-native-stand-transfer/run.log)
 
-在VS Code打开[在线规划连续路线日志](experiments/measured-rise-live-planning-route/run.log)。第175拍需要CPU根据当前场景计算路径，打开[观察器状态](evaluations/measured-rise-live-planning-route-native-state.json)可查看已处理场景数。两个训练种子的25个几何入口另行评估，阶段结果见[入口覆盖表](reports/getup-portable-entry-bank/README.md)。
-
+| 最近完成的阶段 | 实测结果 | 读哪份记录 |
+|---|---|---|
+| 起身预测时间 | 47提前8拍触发，两种策略都只在第406拍真正改变髋目标；本次174自然站稳。 | [4例同状态复验](reports/getup-front-edge-horizon-training/README.md) |
+| 固定8例 | 首拍交接在896例中完成893例，固定8例共同新增0例，四姿态双口径保持。 | [固定场景、实际目标和同步视频](reports/getup-first-supported-handoff/README.md) |
+| 滚翻后七指令准入 | 首拍均值组落地871/896，站立、左平移均为121/128。 | [7组指令结果](reports/roll-entry-gravity-comparison/README.md) |
 
 ## 低摩擦起身的近期复验
 

@@ -1,0 +1,13 @@
+reference,signal,threshold_duration_ms,control,ms_from_first_sample,physics_sample
+current_horizon,head_load_0.1BW,20,241,1332,334
+current_horizon,left_load_0.1BW,20,241,1332,334
+current_horizon,right_load_0.1BW,20,241,1332,334
+current_horizon,height_2mm,20,232,1144,287
+current_horizon,tilt_3deg,20,220,904,227
+current_horizon,joint_0.04rad,20,241,1324,332
+cached_entry,head_load_0.1BW,20,190,300,76
+cached_entry,left_load_0.1BW,20,225,1004,252
+cached_entry,right_load_0.1BW,20,200,500,126
+cached_entry,height_2mm,20,221,920,231
+cached_entry,tilt_3deg,20,215,812,204
+cached_entry,joint_0.04rad,20,186,220,56
