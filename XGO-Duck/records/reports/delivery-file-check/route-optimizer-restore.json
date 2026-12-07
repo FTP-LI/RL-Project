@@ -1,0 +1,968 @@
+{
+  "checkpoints": {
+    "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27": {
+      "slots": [
+        "getup-fallback"
+      ],
+      "checkpoint": "artifacts/delivery/trained/getup-pose-routing/fallback.pt",
+      "saved_iteration": 17,
+      "groups": {
+        "actor": [
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 1447
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 1447
+          }
+        ],
+        "critic": [
+          {
+            "parameter": "critic.mlp.0.weight",
+            "shape": [
+              512,
+              76
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 2090
+          },
+          {
+            "parameter": "critic.mlp.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 2090
+          }
+        ]
+      },
+      "has_saved_cpu_rng": true,
+      "has_saved_cuda_rng": true
+    },
+    "fb0521a6c26f8d335b79942b45263f563bbe300350fe414e7a82a9f9918446d1": {
+      "slots": [
+        "getup-supine"
+      ],
+      "checkpoint": "records/experiments/duck-getup-friction-exposure-candidate-s5617-20261122T143922/model-final.pt",
+      "saved_iteration": 17,
+      "groups": {
+        "actor": [
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 3011
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 3011
+          }
+        ],
+        "critic": [
+          {
+            "parameter": "critic.mlp.0.weight",
+            "shape": [
+              512,
+              76
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 6170
+          },
+          {
+            "parameter": "critic.mlp.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 6170
+          }
+        ]
+      },
+      "has_saved_cpu_rng": true,
+      "has_saved_cuda_rng": true
+    },
+    "0636c4e7b69e191238e8482f24f20f09327620de939d0bb80a3a981411350b4a": {
+      "slots": [
+        "getup-right-side"
+      ],
+      "checkpoint": "records/experiments/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/model-final.pt",
+      "saved_iteration": 17,
+      "groups": {
+        "actor": [
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 3850
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 3850
+          }
+        ],
+        "critic": [
+          {
+            "parameter": "critic.mlp.0.weight",
+            "shape": [
+              512,
+              75
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 5950
+          },
+          {
+            "parameter": "critic.mlp.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 5950
+          }
+        ]
+      },
+      "has_saved_cpu_rng": true,
+      "has_saved_cuda_rng": true
+    },
+    "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea": {
+      "slots": [
+        "stand-and-base"
+      ],
+      "checkpoint": "artifacts/delivery/trained/walk-common-base.pt",
+      "saved_iteration": 42,
+      "groups": {
+        "actor": [
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 840
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 840
+          }
+        ],
+        "critic": [
+          {
+            "parameter": "critic.network.0.weight",
+            "shape": [
+              512,
+              77
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 940
+          },
+          {
+            "parameter": "critic.network.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 940
+          }
+        ]
+      },
+      "has_saved_cpu_rng": true,
+      "has_saved_cuda_rng": true
+    },
+    "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68": {
+      "slots": [
+        "turn-right"
+      ],
+      "checkpoint": "artifacts/delivery/trained/walk-right-support.pt",
+      "saved_iteration": 14,
+      "groups": {
+        "actor": [
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 280
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 280
+          }
+        ],
+        "critic": [
+          {
+            "parameter": "critic.network.0.weight",
+            "shape": [
+              512,
+              77
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 380
+          },
+          {
+            "parameter": "critic.network.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 380
+          }
+        ]
+      },
+      "has_saved_cpu_rng": true,
+      "has_saved_cuda_rng": true
+    },
+    "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454": {
+      "slots": [
+        "getup-supine-transfer-duration-reward",
+        "guidance-supine-choice"
+      ],
+      "checkpoint": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt",
+      "saved_iteration": 17,
+      "groups": {
+        "actor": [
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": null,
+            "unchanged_since_initialization": true
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 4571
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 4571
+          }
+        ],
+        "critic": [
+          {
+            "parameter": "critic.mlp.0.weight",
+            "shape": [
+              512,
+              76
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 8210
+          },
+          {
+            "parameter": "critic.mlp.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 8210
+          }
+        ]
+      },
+      "has_saved_cpu_rng": true,
+      "has_saved_cuda_rng": true
+    },
+    "507ebbb633f586bf491b07e0c29e4bf8edfc07049a0655a2e198c180190f3936": {
+      "slots": [
+        "trained-solved-load-roll"
+      ],
+      "checkpoint": "records/experiments/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/profile-final.pt",
+      "saved_iteration": 29,
+      "groups": {
+        "joint": [
+          {
+            "parameter": "actor.distribution.std_param",
+            "shape": [
+              14
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.0.weight",
+            "shape": [
+              512,
+              61
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.6.weight",
+            "shape": [
+              14,
+              128
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "actor.mlp.6.bias",
+            "shape": [
+              14
+            ],
+            "adam_step": 300
+          },
+          {
+            "parameter": "critic.mlp.0.weight",
+            "shape": [
+              512,
+              74
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.0.bias",
+            "shape": [
+              512
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.2.weight",
+            "shape": [
+              256,
+              512
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.2.bias",
+            "shape": [
+              256
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.4.weight",
+            "shape": [
+              128,
+              256
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.4.bias",
+            "shape": [
+              128
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.6.weight",
+            "shape": [
+              1,
+              128
+            ],
+            "adam_step": 600
+          },
+          {
+            "parameter": "critic.mlp.6.bias",
+            "shape": [
+              1
+            ],
+            "adam_step": 600
+          }
+        ]
+      },
+      "has_saved_cpu_rng": false,
+      "has_saved_cuda_rng": false
+    }
+  },
+  "learning_updates": 0
+}

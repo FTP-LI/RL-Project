@@ -31,3 +31,15 @@
 本次把索引中全部10个槽位逐一与固定开发协议核对，实际对应9个不同的ONNX文件。2个官方槽位均完成CPU推理；8个自训练槽位对应7套不同的训练权重，使用64条样本核对导出前后的14个输出，最大绝对差为0.000001908。所涉及的16个不同模型或保存点文件也与远端main提交中的Git对象逐个匹配。[各槽位文件和数值结果](low-friction-slot-check.json) · [远端文件校验记录](remote-route-models.json)
 
 在工程目录运行`~/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python scripts/validation/verify_low_friction_route_models.py`可以重复这个检查。它核对模型与槽位的对应关系；动作完成率请看使用相同路线的整段仿真评分。
+
+## 怎样确认训练真的可以接着学
+
+ONNX负责输出动作；继续PPO训练还需要训练保存点里的策略网络、价值网络和优化器。运行下面的只读练习，按原参数顺序将优化器状态载入CPU内存。
+    
+```bash
+~/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python scripts/validation/verify_route_optimizer_restore.py
+```
+
+预期输出为`7 distinct checkpoints; 101 parameter states restored`。这7个不同的训练保存点共恢复101组Adam参数状态，每组的动量、二阶矩、步数与保存值一致。有两套仰卧起身参数只给策略输出层保存了动量，另外6个参数张量分别与该次训练的初始权重逐字节一致。滚翻保存点使用一个联合优化器，部分起身保存点则将策略和价值网络的优化器分开。选择训练入口时请按原来的保存格式恢复。[逐参数核验](route-optimizer-restore.json) · [初始层校验值](route-initial-layer-hashes.json)
+
+这次练习验证优化器能够载入。要判断后续更新能否改善动作，仍需按训练方案比较同初态的轨迹和评分。

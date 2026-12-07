@@ -1,0 +1,30 @@
+{
+  "fb0521a6c26f8d335b79942b45263f563bbe300350fe414e7a82a9f9918446d1": {
+    "file": "records/experiments/duck-getup-friction-exposure-candidate-s5617-20261122T143922/model-init.pt",
+    "sha256": "fe175aac47ad65283c31bf1c9a3ade7785ef85cc36d8746830f382dca2a601a5",
+    "tensors": {
+      "mlp.0.weight": "296b822b0b3fe079f910095504adc1faf8210fd4735c41dc17823783a50d0667",
+      "mlp.0.bias": "6773d174c7646c2b48ca0604194ed6a0748f05ef7620576a2aa04ab6ca2e7d06",
+      "mlp.2.weight": "585e1913609e4a676b513ed4eb6343c44ce4441ea0a076c6381b50a48fd56a19",
+      "mlp.2.bias": "67a771ad37f6f25a5d991ce9cef565fdbd3de38ec0021a0ca97a9b4b9c77ea0b",
+      "mlp.4.weight": "a3b1262329058cb25bae628578cbdef3c9d4730d54af85940ca794315b2fe94c",
+      "mlp.4.bias": "1223205c10f3382e1ed09d15756d35f93c93a879a3570424ef7983a5ae81c043",
+      "mlp.6.weight": "7d6271d94a3c1e23fb56391633da9bb55ef688d0dd8385e47ab46edf6902b2fe",
+      "mlp.6.bias": "aa2f59ef15a8c45f95a238bddabc3c9e848ea58ebac13aea2521646a947b0802"
+    }
+  },
+  "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454": {
+    "file": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-init.pt",
+    "sha256": "4ec318504d1503fe09c9ff15ad5d793c9e0ec0427eccee07a4200390b5dee11b",
+    "tensors": {
+      "mlp.0.weight": "296b822b0b3fe079f910095504adc1faf8210fd4735c41dc17823783a50d0667",
+      "mlp.0.bias": "6773d174c7646c2b48ca0604194ed6a0748f05ef7620576a2aa04ab6ca2e7d06",
+      "mlp.2.weight": "585e1913609e4a676b513ed4eb6343c44ce4441ea0a076c6381b50a48fd56a19",
+      "mlp.2.bias": "67a771ad37f6f25a5d991ce9cef565fdbd3de38ec0021a0ca97a9b4b9c77ea0b",
+      "mlp.4.weight": "a3b1262329058cb25bae628578cbdef3c9d4730d54af85940ca794315b2fe94c",
+      "mlp.4.bias": "1223205c10f3382e1ed09d15756d35f93c93a879a3570424ef7983a5ae81c043",
+      "mlp.6.weight": "ec790bfb269bc75c9a2d742c754d15b5c06dec0d16c39a8679118daafb11d039",
+      "mlp.6.bias": "a5b2f02b6da337387d917e0db5a414b2e4bc8cbfb22487a882c41ec943172f51"
+    }
+  }
+}
