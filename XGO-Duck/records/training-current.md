@@ -1,5 +1,11 @@
 # 当前训练与评估记录
 
+## 从同一快照复查站立交接
+
+两组训练场景均先出现左脚持续减载，然后头部受力，随后右脚持续减载。缩短站立策略混合时间、改变第一次输入的动作历史，都未使两例持续站稳。[官方与自训练对照](reports/getup-training-standing-actors/README.md) · [交接时长](reports/getup-training-standing-blend/README.md) · [动作历史](reports/getup-training-standing-history/README.md)。
+
+当前固定8例比较第335拍前的等待，保留后移重心前的完整稳定时间。[冻结方案和验收入口](reports/getup-early-settled-dwell/README.md)。
+
 [缩短起身路径中的等待](reports/getup-dwell-timing/README.md)。从第331拍共用快照移除32拍重复目标，核验404和428能否连续站稳满3秒。
 
 [放宽站立接手时的倾角](reports/getup-transfer-tilt/README.md)。从第400拍共用快照，只比较8°与15°接手条件，站立评分保持原值。候选886/896例通过，固定8例共同新增0例。404和428均获滚翻准入，末段分别连续站稳2.38秒和2.52秒。

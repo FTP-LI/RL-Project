@@ -1,5 +1,11 @@
 # 当前目标与验收条件
 
+## 从同一快照复查站立交接
+
+两组训练场景均先出现左脚持续减载，然后头部受力，随后右脚持续减载。缩短站立策略混合时间、改变第一次输入的动作历史，都未使两例持续站稳。[官方与自训练对照](../records/reports/getup-training-standing-actors/README.md) · [交接时长](../records/reports/getup-training-standing-blend/README.md) · [动作历史](../records/reports/getup-training-standing-history/README.md)。
+
+当前固定8例比较第335拍前的等待，保留后移重心前的完整稳定时间。[冻结方案和验收入口](../records/reports/getup-early-settled-dwell/README.md)。
+
 ## 全局任务
 
 完成XGO-Duck电脑端九个动作的训练与验收：摔倒后站起、站立、前进、后退、左转、右转、左平移、右平移、前滚翻。各阶段共用[全程训练计划](training/full_training_plan.md)和[学习手册](training/sim2real_learning_guide.md)。
