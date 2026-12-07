@@ -66,6 +66,8 @@
 
 [双踝修正方向的同状态对照](../../records/reports/getup-ankle-polarity/README.md)。223和428的前向越界分别延后80和40毫秒，固定8例仍通过3例。配合逐拍表和慢放复查。
 
+[抬头前预留后移距离](../../records/reports/getup-rearward-reserve/README.md)。在第375至400拍对照规划位移与实际质心位置。
+
 ## 阶段与剩余验收
 
 | 阶段 | 已有证据 | 完成条件与后续工作 |

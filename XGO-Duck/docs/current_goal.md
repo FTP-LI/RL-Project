@@ -15,6 +15,8 @@
 
 ## 当前执行目标
 
+[抬头前预留后移距离](../records/reports/getup-rearward-reserve/README.md)。在第375至400拍对照规划位移与实际质心位置。
+
 [双踝修正方向的同状态对照](../records/reports/getup-ankle-polarity/README.md)。223和428的前向越界分别延后80和40毫秒，固定8例仍通过3例。配合逐拍表和慢放复查。
 
 [抬头时用双踝抑制机身前倾](../records/reports/getup-forward-support/README.md)。5例踝角均发生变化，第414拍的质心前向速度均高于两遍原控制，223前向越界提前40毫秒。固定8例仍通过3例。

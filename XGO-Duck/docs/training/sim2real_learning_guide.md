@@ -279,6 +279,8 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 [双踝修正方向的同状态对照](../../records/reports/getup-ankle-polarity/README.md)。223和428的前向越界分别延后80和40毫秒，固定8例仍通过3例。配合逐拍表和慢放复查。
 
+[抬头前预留后移距离](../../records/reports/getup-rearward-reserve/README.md)。在第375至400拍对照规划位移与实际质心位置。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
