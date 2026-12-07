@@ -15,6 +15,10 @@
 
 第一次在电脑上安装并训练时，把[从下载工程到导出模型的实操记录](../../records/reports/pc-first-run/README.md)放在旁边。里面有真实输出、运行截图，以及判断模型是否站得住的方法。
 
+### 用一段回倒录像练习读数据
+
+打开[第216号的三栏慢放与复算练习](../../records/reports/recorded-entry-native-return/README.md)。先暂停在第615步看哪只脚贴地，再跳到第709步看机身转到几度。最后用练习里的两条PowerShell命令核对。完成后，你应能解释为什么相同的关节目标有时会产生不同步态，以及为什么还需要保存物理和控制器状态。
+
 ### 下载后先确认权重齐全
 
 在VS Code打开XGO-Duck文件夹，在终端运行下面的命令。它只用Python标准库，按标称路线和低摩擦开发路线的清单逐个核对文件内容。
@@ -567,18 +571,15 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 
 ### 前滚翻后回倒的同场景复查
 
-第216号场景几何转角达到358.84°，按支撑条件计入的角度最高323.24°。第710步触发头部保护，记录截至第709步。完整路线与续训仍待验收。[查看三栏慢放、逐步数据和复查方法](../../records/reports/live-first-support-full-route/README.md)
-
-
-第216号场景完成首拍头部偏航电机对照。两遍原控制和一遍候选从同一重建状态出发，右脚最后一次超过1%体重均在284ms。保持冻结权重，下一步核对改变接触时序的入口条件。[同步慢放、判读和逐毫秒复算](../../records/reports/live-first-support-full-route/README.md#同一入口只换头部偏航右脚会多撑多久)
-
-
-滚翻入口复核：第216号历史成功场景在第615步右脚仍贴地，单场景重建时脚底却高出4.88mm。入口姿态、速度的交换试验已完成，下一项从原并行场景的完整快照验证接触时序。[观看三栏慢放并复核入口状态](../../records/reports/live-first-support-full-route/README.md#怎样判断入口重建能否代表原来的成功动作)
-
-
-已核验两项原并行快照试验：六条分支记录中，第216号均在第615步保持右脚与头部接触，随后均获得下一段指令的准入。后续对照需同时复现回倒分支。
-
+|想弄清的问题|动手复查|
+|---|---|
+|画面转过一圈，为什么没有进入站立？|在[三栏录像和评分](../../records/reports/live-first-support-full-route/README.md)中，把几何转角与按支撑条件计入的角度放在一起看。|
+|换一个电机指令能否让右脚多撑一会儿？|用[首拍偏航练习](../../records/reports/live-first-support-full-route/README.md#同一入口只换头部偏航右脚会多撑多久)数出右脚载荷最后超过体重1%的毫秒。|
+|单场景仿真可以拿来判断修改效果吗？|在[成功入口重建练习](../../records/reports/live-first-support-full-route/README.md#怎样判断入口重建能否代表原来的成功动作)中核对第615步的脚底高度。|
 
 ### 从完整滚翻快照复查回倒
 
-回放相同的500步关节目标后，从新采集的同一完整入口跑两遍原控制。第216号在第709步分别为354.10°和358.16°，旧记录为274.53°。下一项在完整在线路线中逐遍保存真实入口与保护触发帧。[同步慢放、数据与复查方法](../../records/reports/recorded-entry-native-return/README.md)
+打开[完整快照复验](../../records/reports/recorded-entry-native-return/README.md)，对照第615步接触与第709步转角。分别写下历史录像里的现象，以及本次两遍原控制是否重现该现象。
+
+
+磁盘恢复练习：两条轨迹在第615步都是右脚离地、头部接触，到第709步却分别为274.53°和358.04°。用四行筛选结果复核这个差别。[双画面录像和PowerShell复查](../../records/reports/online-route-with-entry-snapshots/README.md)

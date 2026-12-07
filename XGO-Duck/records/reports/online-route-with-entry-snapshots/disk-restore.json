@@ -1,0 +1,41 @@
+{
+  "snapshot_sha256": "d78c64b6f2921bb53582a62cbaef076d01599c300820c1481e01cec81f965110",
+  "restored": {
+    "physical": {
+      "state_sha256": "b81d2932d6d8518b6541a4eeec5af9818cfcbd03719fdbb0399660316f230494",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        600,
+        3000
+      ]
+    },
+    "controller_sha256": "71e086b4fc6b7999c40eca65aa77cd84ed549476aa691db5fad9be018cb0acd4"
+  },
+  "worlds": 896,
+  "steps": 525,
+  "last": {
+    "step": 1125,
+    "right": 1,
+    "head": 0,
+    "trunk_height": 0.13645699620246887,
+    "angular_speed": 0.019144201651215553
+  },
+  "at615": {
+    "step": 615,
+    "right": 0,
+    "head": 1,
+    "trunk_height": 0.10987588763237,
+    "angular_speed": 5.748021125793457
+  },
+  "guard": null,
+  "command_admission": {
+    "stand": 122,
+    "forward": 124,
+    "backward": 125,
+    "turn-left": 123,
+    "turn-right": 125,
+    "strafe-left": 124,
+    "strafe-right": 127
+  }
+}

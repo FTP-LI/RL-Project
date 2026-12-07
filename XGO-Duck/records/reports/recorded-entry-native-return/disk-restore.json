@@ -1,0 +1,31 @@
+{
+  "snapshot_sha256": "7826c1f2afec4f4dc559d7d13b34f866d2e968e5e7f65bb16666a0b32ef1b916",
+  "restored": {
+    "physical": {
+      "state_sha256": "965f76a135f5cf6f482d7ad1318f33724c280228d5dd83df5b4f9b658a8752b4",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        600,
+        3000
+      ]
+    },
+    "controller_sha256": "29c0884447f6e2a6c9d92b191a8a6b6b4aac8290eabb3aad4a07c9a0993ddb07"
+  },
+  "worlds": 896,
+  "steps": 16,
+  "last": {
+    "step": 616,
+    "right": 0,
+    "head": 1,
+    "trunk_height": 0.1114172413945198,
+    "angular_speed": 4.638873100280762
+  },
+  "at615": {
+    "step": 615,
+    "right": 1,
+    "head": 1,
+    "trunk_height": 0.11089254915714264,
+    "angular_speed": 6.448428630828857
+  }
+}

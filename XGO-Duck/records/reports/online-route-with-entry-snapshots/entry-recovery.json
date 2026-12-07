@@ -1,0 +1,16 @@
+{
+  "snapshot": "records/evaluations/online-route-with-entry-snapshots/selected-first/roll-entry-state.pt",
+  "sha256": "d78c64b6f2921bb53582a62cbaef076d01599c300820c1481e01cec81f965110",
+  "restored": {
+    "physical": {
+      "state_sha256": "b81d2932d6d8518b6541a4eeec5af9818cfcbd03719fdbb0399660316f230494",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        600,
+        3000
+      ]
+    },
+    "controller_sha256": "71e086b4fc6b7999c40eca65aa77cd84ed549476aa691db5fad9be018cb0acd4"
+  }
+}

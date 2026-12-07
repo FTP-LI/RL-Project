@@ -3,7 +3,9 @@
 
 ## 当前开发评估
 
-当前复查起身到站立的交接。延后600ms的六入口对照已完成，两遍原控制各3/6持稳，候选0/6。保留原接管时机后，水平制动三组均有3/6持稳。133短时减速同时外倾加快，载荷补偿三组各2/6，固定8例下一项检验末段角速度。[验收时间轴与各轴转速](reports/getup-braking-moment/README.md)[水平制动实测](reports/getup-outward-force/README.md)[反力与速度](reports/getup-ground-reaction/README.md)·[接管对照与慢放](reports/getup-path-window/README.md)·[开发种子正式复验日志](experiments/getup-pitch-hold-development/run.log)
+当前执行低摩擦全路线开发验收，两遍分别保存在线滚翻入口。种子1257用于开发，种子2247保留给独立验收。原控制回放已经完成，两遍中第216号均未重现历史回倒。[回放结果与慢放](reports/recorded-entry-native-return/README.md) · [本轮在线路线协议](experiments/online-route-with-entry-receipts/protocol.md)
+
+起身续训仍以固定8例共同新增至少2例为条件。最近的站立交接对照共同新增0例。请求姿态和实际落地姿态各自的限时通过率均达到95%。[按两种姿态口径复算](reports/getup-blend-end-tilt/README.md)
 
 | 最近完成的阶段 | 实测结果 | 读哪份记录 |
 |---|---|---|
@@ -522,3 +524,8 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 ### 从完整滚翻快照复查回倒
 
 回放相同的500步关节目标后，从新采集的同一完整入口跑两遍原控制。第216号在第709步分别为354.10°和358.16°，旧记录为274.53°。下一项在完整在线路线中逐遍保存真实入口与保护触发帧。[同步慢放、数据与复查方法](reports/recorded-entry-native-return/README.md)
+
+
+磁盘恢复练习：两条轨迹在第615步都是右脚离地、头部接触，到第709步却分别为274.53°和358.04°。用四行筛选结果复核这个差别。[双画面录像和PowerShell复查](reports/online-route-with-entry-snapshots/README.md)
+
+固定8例的20项同前缀对照已逐项核对。3项对照各有1例可归因的共同新增，其余均为0例；每项分别判断，共同新增两例的续训条件仍待满足。[固定8例与双姿态口径汇总](reports/full-motion-training-plan/fixed-eight-same-prefix.csv)

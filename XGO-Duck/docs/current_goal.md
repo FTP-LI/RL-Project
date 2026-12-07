@@ -5,8 +5,8 @@
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 最近一次固定8例验收共同新增0例。训练六入口的纵向与两轴移载对照均为三组各持稳2/6。 | 已核验八条水平反力回放，延后接管后候选0/6，水平制动三组均为3/6，载荷补偿三组均为2/6。固定8例的下一项对照直接检验末段俯仰转速。[正式验收失分时刻](../records/reports/getup-braking-moment/README.md)[水平制动对照](../records/reports/getup-outward-force/README.md)[速度与反力对齐](../records/reports/getup-ground-reaction/README.md)[两轴对照](../records/reports/getup-pressure-planar/README.md) · [接管对照](../records/reports/getup-path-window/README.md) · [固定开发场景支撑图](../records/reports/getup-first-supported-handoff/prestand-footprint.png) |
-| 低摩擦连续路线 | 滚翻首拍重力取三拍均值后落地871/896，站立、左平移各有121/128例进入指令阶段。 | 保留原策略，按场景复查两遍原控制之间的差异，独立种子2247继续保留。[同快照评分与慢放](../records/reports/roll-entry-gravity-comparison/README.md) |
+| 固定8例起身 | 末端倾角对照实际改变0个场景的下发目标，固定8例共同新增0例。前一项俯仰修正共同新增1例。 | 续训要求固定8例至少共同新增2例，并同时保持请求姿态、实际落地姿态的四姿态通过率。当前保留权重。[验算末端倾角对照](../records/reports/getup-blend-end-tilt/README.md) · [首包俯仰对照](../records/reports/getup-first-pitch-packet/README.md) |
+| 低摩擦连续路线 | 原始在线评估在第710步触发保护。两遍原控制回放均未重现第216号回倒。另一在线入口从磁盘恢复后有870/896例进入七指令阶段。 | 用原在线流程逐遍保存滚翻入口与保护触发帧。按两遍完整路线的表现决定是否启用独立种子2247。[同快照复验](../records/reports/recorded-entry-native-return/README.md) · [在线全路线协议](../records/experiments/online-route-with-entry-receipts/protocol.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 
 ## 全局任务
@@ -613,3 +613,6 @@ CUDA固定策略核验完成46,080条转移，128次自动重置全部通过。�
 ### 从完整滚翻快照复查回倒
 
 回放相同的500步关节目标后，从新采集的同一完整入口跑两遍原控制。第216号在第709步分别为354.10°和358.16°，旧记录为274.53°。下一项在完整在线路线中逐遍保存真实入口与保护触发帧。[同步慢放、数据与复查方法](../records/reports/recorded-entry-native-return/README.md)
+
+
+磁盘恢复练习：两条轨迹在第615步都是右脚离地、头部接触，到第709步却分别为274.53°和358.04°。用四行筛选结果复核这个差别。[双画面录像和PowerShell复查](../records/reports/online-route-with-entry-snapshots/README.md)

@@ -213,3 +213,8 @@
 ### 从完整滚翻快照复查回倒
 
 回放相同的500步关节目标后，从新采集的同一完整入口跑两遍原控制。第216号在第709步分别为354.10°和358.16°，旧记录为274.53°。下一项在完整在线路线中逐遍保存真实入口与保护触发帧。[同步慢放、数据与复查方法](../../records/reports/recorded-entry-native-return/README.md)
+
+
+磁盘恢复练习：两条轨迹在第615步都是右脚离地、头部接触，到第709步却分别为274.53°和358.04°。用四行筛选结果复核这个差别。[双画面录像和PowerShell复查](../../records/reports/online-route-with-entry-snapshots/README.md)
+
+固定8例的20项同前缀对照已逐项核对。3项对照各有1例可归因的共同新增，其余均为0例；每项分别判断，共同新增两例的续训条件仍待满足。[固定8例与双姿态口径汇总](../../records/reports/full-motion-training-plan/fixed-eight-same-prefix.csv)
