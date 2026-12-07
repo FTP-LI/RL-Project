@@ -26,7 +26,7 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False):
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     source=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
     f=checked(ROOT/source["collection"],source["collection_sha256"]);col=json.loads(f.read_bytes())
@@ -42,30 +42,59 @@ def main(seed,world,compare_horizon=False):
     with np.load(checked(f.parent/part["file"],part["sha256"])) as z:
         q=z["qpos"][175-part["first"],world];velocity=z["qvel"][175-part["first"],world]
     out=OUT.with_name("getup-front-edge-horizon-training") if compare_horizon else OUT
+    if allocation:out=OUT.with_name("getup-knee-capacity-training")
     folder=out/f"seed-{seed}-world-{world}";folder.mkdir(parents=True,exist_ok=True)
-    state=None;start=None;forked=False;detect=edge(1.5 if compare_horizon else 1.);base_detect=edge();receipt=dict(seed=seed,world=world,entry=None,compare_horizon=compare_horizon,source=source["collection_sha256"],protocol=cfgref["protocol_sha256"])
+    state=None;start=None;forked=False;detect=edge(1.5 if compare_horizon or allocation else 1.);base_detect=edge(1.5 if allocation else 1.);receipt=dict(seed=seed,world=world,entry=None,compare_horizon=compare_horizon,source=source["collection_sha256"],protocol=cfgref["protocol_sha256"])
+    cache=None
+    if allocation:
+        from getup_native_training_entry import TrainingEntry
+        cache=TrainingEntry(seed,world,source["collection_sha256"],cfgref["protocol_sha256"])
+    class EntryReady(Exception):pass
+    def corrected(command,prior,event):
+        j,offset,_,_=event;lo,hi=config["limits"][j]
+        return float(np.clip(command[j]+offset,max(lo,prior[j]-.04),min(hi,prior[j]+.04)))
+    def knee_request(law,pose,command,prior,hip):
+        if hip is None or abs(corrected(command,prior,hip)-command[hip[0]])>3e-5:return None
+        knee=law.joint_request(pose,"knee")
+        if knee and abs(corrected(command,prior,knee)-command[knee[0]])>3e-5:return knee
+        return None
+    warmup_changes=[]
     def controller(env,protocol,k,original,addresses,last,previous,native,meter):
         nonlocal state,start,forked
         def sensed():
             return (env.sim.data.qpos[0].cpu().numpy().copy(),env.sim.data.qvel[0].cpu().numpy().copy(),
                 env.obs_buf["actor"][0].cpu().numpy().copy(),bool(env.scene["head_ground_contact"].data.found[0].any()))
         pose,v,x,head=sensed();prev=previous[0].cpu().numpy().copy();load=np.array(last[3:6])
-        if state is None and k<=190:
+        if state is None and cache and cache.saved:
+            if k!=cache.saved["control"]:return prev
+            state,load=cache.restore(k,env,config,previous)
+            prev=previous[0].cpu().numpy().copy();pose,v,x,head=sensed()
+            start=k;receipt.update(entry=k,entry_proof=cache.saved,entry_source="disk")
+            if entry_only:raise EntryReady
+        elif state is None and k<=190:
             state,_=MeasuredRise.from_sensors(model,protocol,config,pose,load,0,prev)
-            if state is not None:start=k;receipt["entry"]=k
+            if state is not None:
+                start=k;receipt["entry"]=k
+                if cache:
+                    receipt.update(entry_proof=cache.capture(k,env,state,previous,load),entry_source="captured")
+                    if entry_only:raise EntryReady
         if state is None:return prev
         prior_armed,prior_count=detect.armed,detect.count
         trig=detect.read(pose,v,load) if k>=300 and not forked else None
         base_prior=(base_detect.armed,base_detect.count)
-        base_trig=base_detect.read(pose,v,load) if compare_horizon and k>=300 and not forked else None
-        if (trig or base_trig) and not forked:
+        base_trig=base_detect.read(pose,v,load) if (compare_horizon or allocation) and k>=300 and not forked else None
+        branch=bool(trig or base_trig)
+        if allocation and trig:
+            nominal=duplicate(state).step(k-start,pose,v,x,prev,load[1:],head)
+            branch=knee_request(detect,pose,nominal,prev,trig) is not None
+        if branch and not forked:
             forked=True
             term=env.action_manager.get_term("joint_pos");mem=SimpleNamespace(previous=previous.clone())
             snap=SceneReleaseSnapshot(env,mem,2*1024**3);proof=snap.verify()
             receipt.update(fork_control=k,fork=proof,arms={})
             for role in ("original-a","original-b","front-hip"):
                 assert snap.restore()==proof;law=duplicate(state);candidate=role=="front-hip"
-                policy=edge(1.5 if compare_horizon and candidate else 1.)
+                policy=edge(1.5 if allocation or (compare_horizon and candidate) else 1.)
                 policy.armed,policy.count=(prior_armed,prior_count) if candidate or not compare_horizon else base_prior
                 loads=load.copy();rows=[];poses=[];commands=[];changed=[]
                 def capture(*args,**kwargs):
@@ -84,7 +113,10 @@ def main(seed,world,compare_horizon=False):
                             assert (event is None)==(expected is None)
                             if expected:np.testing.assert_allclose(event,expected,rtol=0,atol=1e-6)
                         cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
-                        if (candidate or compare_horizon) and event:
+                        if candidate and allocation and event:
+                            alternate=knee_request(policy,p,cmd,prior,event)
+                            if alternate:event=alternate
+                        if (candidate or compare_horizon or allocation) and event:
                             j,offset,gap,derivative=event
                             old=float(cmd[j]);lo,hi=config["limits"][j]
                             cmd[j]=np.clip(old+offset,max(lo,prior[j]-.04),min(hi,prior[j]+.04))
@@ -98,8 +130,16 @@ def main(seed,world,compare_horizon=False):
                 np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=sum(abs(r[-1])>3e-5 for r in changed))
             assert snap.restore()==proof
-        return state.step(k-start,pose,v,x,prev,load[1:],head)
-    a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller)
+        command=state.step(k-start,pose,v,x,prev,load[1:],head)
+        if allocation and trig:
+            j=trig[0];old=float(command[j]);command[j]=corrected(command,prev,trig)
+            if abs(command[j]-old)>3e-5:warmup_changes.append(k)
+        return command
+    try:
+        a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller)
+    except EntryReady:
+        (folder/"entry.json").write_text(json.dumps(receipt,indent=2));print(seed,world,receipt["entry_source"],flush=True);return
+    receipt["pre_branch_hip_updates"]=warmup_changes
     assert dt==.004 and a[-1,0]==550
     if not forked:np.savez_compressed(folder/"unmodified.npz",measurements=a,qpos=poses)
     receipt["triggered"]=forked
@@ -107,4 +147,5 @@ def main(seed,world,compare_horizon=False):
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("seed",type=int,choices=[1262,1263]);parser.add_argument("world",type=int)
     parser.add_argument("--compare-horizon",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon)
+    parser.add_argument("--allocation",action="store_true");parser.add_argument("--entry-only",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only)

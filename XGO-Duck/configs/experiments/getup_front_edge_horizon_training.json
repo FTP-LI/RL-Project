@@ -1,0 +1,38 @@
+{
+  "stage": "getup-front-edge-horizon-training",
+  "scope": "training-only physical comparison",
+  "case_order": [
+    [
+      1262,
+      47
+    ],
+    [
+      1263,
+      174
+    ],
+    [
+      1262,
+      109
+    ],
+    [
+      1263,
+      121
+    ]
+  ],
+  "controls": {
+    "original-a": 1.0,
+    "original-b": 1.0,
+    "front-hip": 1.5
+  },
+  "sole_change": "Multiplier of sqrt(COM height / gravity) for predicting anterior support demand",
+  "fork": "before the earliest live trigger in either law",
+  "model_updates": 0,
+  "hardware_io": false,
+  "source_sha256": {
+    "scripts/validation/compare_front_edge_hip.py": "d8804d74f04c1fe3d08ae30fc1b78ce76591ea12c656b307a26bcc5c70901e36",
+    "scripts/validation/getup_front_edge_hip.py": "e87a02cbebd62cc697f0b6018e498d62e3fe3956fbaa7e96c47a1bb7da239566",
+    "scripts/validation/review_front_edge_hip.py": "50705d534fa71739964d37926597cd9cefc1a21f69b40136584fac9e0a7bfa2c",
+    "records/experiments/getup-front-edge-horizon-training/run.sh": "2d405e17e25c41a4aac22a51ddcd6883781113e892ad8e1e9536913b45cc861e",
+    "records/reports/getup-first-supported-handoff/training-edge-horizon-screen.csv": "c3f66c1f7b0be996aed1ba4033bad602b94cffae4394a70d503a59f93791ffc4"
+  }
+}

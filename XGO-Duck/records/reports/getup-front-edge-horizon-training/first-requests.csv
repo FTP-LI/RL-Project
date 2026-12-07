@@ -1,0 +1,7 @@
+role,control,joint,estimated_front_gap_mm,requested_offset_rad,delivered_offset_rad
+original-a,406,left_hip_pitch,7.567,-0.04,-0.04
+original-b,406,left_hip_pitch,7.567,-0.04,-0.04
+front-hip,398,left_hip_pitch,5.832,-0.04,0.0
+front-hip,399,left_hip_pitch,5.323,-0.04,0.0
+front-hip,400,left_hip_pitch,2.771,-0.03395,0.0
+front-hip,406,left_hip_pitch,12.477,-0.04,-0.04

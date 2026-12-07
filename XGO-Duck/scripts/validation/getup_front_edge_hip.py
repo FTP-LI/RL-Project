@@ -36,7 +36,13 @@ class FrontEdgeHip:
         gap=projected-boundary
         self.count=self.count+1 if gap>.002 else 0
         if self.count<2:return None
-        j=self.names.index(("left","right")[side]+"_hip_pitch");jac=[]
+        self.contact_frame=(side,vertex,g,f,gap)
+        return self.joint_request(q,"hip_pitch")
+
+    def joint_request(self,q,joint):
+        side,vertex,g,f,gap=self.contact_frame
+        kin=self.kin;d=kin.data;m=kin.model
+        j=self.names.index(("left","right")[side]+"_"+joint);jac=[]
         for eps in (-.001,.001):
             d.qpos[:]=q;d.qpos[self.addr[j]]+=eps;mujoco.mj_forward(m,d)
             point=vertex@d.geom_xmat[g].reshape(3,3).T+d.geom_xpos[g]

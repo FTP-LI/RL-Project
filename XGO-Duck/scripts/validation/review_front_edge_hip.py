@@ -25,13 +25,18 @@ def summarize(p,unchanged):
 
 def main(out=OUT):
     rows=[]
-    for seed,world in ((1262,47),(1263,174),(1262,109),(1263,121)):
+    allocation=out.name=="getup-knee-capacity-training"
+    cases=[(1262,47),(1263,174),(1262,109),(1263,121)]
+    if allocation:cases.extend([(1262,133),(1263,406)])
+    for seed,world in cases:
         folder=out/f"seed-{seed}-world-{world}"
         rec=json.loads((folder/"receipt.json").read_bytes())
         assert rec["seed"]==seed and rec["world"]==world and rec["entry"] is not None
+        if allocation:
+            captured=json.loads((folder/"entry.json").read_bytes());assert rec["entry_source"]=="disk" and rec["entry_proof"]==captured["entry_proof"]
         if not rec["triggered"]:
             stats,_=summarize(folder/"unmodified.npz",True)
-            rows.append(dict(seed=seed,world=world,role="unmodified",fork_control=None,**stats))
+            rows.append(dict(seed=seed,world=world,role="hip-only-no-knee-event" if allocation else "unmodified",fork_control=None,**stats))
             continue
         first={}
         for role in ("original-a","original-b","front-hip"):
@@ -41,11 +46,12 @@ def main(out=OUT):
             rows.append(dict(seed=seed,world=world,role=role,fork_control=rec["fork_control"],**stats))
         np.testing.assert_allclose(first["original-a"],first["original-b"],atol=2e-5,rtol=0)
         changed=np.flatnonzero(abs(first["front-hip"]-first["original-a"])>3e-5)
-        assert len(changed)<=1 and set(changed).issubset({2,11})
+        assert len(changed)<=1 and set(changed).issubset({3,12} if allocation else {2,11})
     with (out/"results.csv").open("w",newline="") as f:
         out=csv.DictWriter(f,fieldnames=rows[0]);out.writeheader();out.writerows(rows)
     for r in rows: print(r["seed"],r["world"],r["role"],r["ending_slow_ms"],r["changed_controls"])
 if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument("--compare-horizon",action="store_true")
-    args=parser.parse_args();main(OUT.with_name("getup-front-edge-horizon-training") if args.compare_horizon else OUT)
+    parser.add_argument("--allocation",action="store_true")
+    args=parser.parse_args();main(OUT.with_name("getup-knee-capacity-training") if args.allocation else OUT.with_name("getup-front-edge-horizon-training") if args.compare_horizon else OUT)

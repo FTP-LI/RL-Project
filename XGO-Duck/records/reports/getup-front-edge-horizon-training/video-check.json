@@ -1,0 +1,19 @@
+{
+  "frames": 95,
+  "fps": 15,
+  "sha256": "70eeaec3e1a1ddc9057bd164c6071dfa00f2ba65b54f85370b032ddb0e27d8ea",
+  "first_ms": 4,
+  "elapsed_max_ms": 3060,
+  "worlds": [
+    47,
+    174,
+    109,
+    121
+  ],
+  "origin_control": 398,
+  "columns_for_47": [
+    "original-a",
+    "original-b",
+    "front-hip"
+  ]
+}

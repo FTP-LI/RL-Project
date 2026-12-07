@@ -1,0 +1,45 @@
+{
+  "seeds": [
+    1262,
+    1263
+  ],
+  "worlds": [
+    [
+      1262,
+      47
+    ],
+    [
+      1263,
+      174
+    ],
+    [
+      1262,
+      133
+    ],
+    [
+      1263,
+      406
+    ],
+    [
+      1262,
+      109
+    ],
+    [
+      1263,
+      121
+    ]
+  ],
+  "scope": "Training-only native state forks",
+  "compare": "Two 1.5x-horizon hip references versus same stance knee only if actual hip correction is fully clipped and knee target fits the same slew limit.",
+  "restore": "Load each locally saved native state and reference path in a fresh process. Branch before the first usable alternative.",
+  "model_updates": 0,
+  "hardware_io": false,
+  "source_sha256": {
+    "scripts/validation/getup_front_edge_hip.py": "c4d1199d54891a1188be6f1e8da6a183fcf9b47a7e517458a75e13b3c2fa0522",
+    "scripts/validation/compare_front_edge_hip.py": "1a9cfc0a53eeeb36d01fcec7728b95e5a9934b2b61044a68cca2142723fdc028",
+    "scripts/validation/getup_native_training_entry.py": "e0c53d80ace4a0a6f68d5f7db7cb9343045282458542cb491266511b17139bb1",
+    "scripts/validation/review_front_edge_hip.py": "3ecb4ebd179d27f899924c03489ead01f254cd7c8f9bfdccf918ae62e12f3005",
+    "records/experiments/getup-knee-capacity-training/run.sh": "4fdea577db1030fdd60fc935ec1f63a2c6635bf63f1bb1aba1dbadcd2d2246b2",
+    "records/reports/getup-first-supported-handoff/training-knee-availability.csv": "43e92be8b904f9b50b973e4e4b60a750f5b489d9a9226a2d5d019568e83c3240"
+  }
+}

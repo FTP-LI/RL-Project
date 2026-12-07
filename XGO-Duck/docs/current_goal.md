@@ -4,7 +4,7 @@
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 首拍交接在896例中完成893例，固定8例共同新增0例。场景176和677分别在交接后580和100毫秒出现前缘支撑缺口。 | 训练种子复验中，47实际改动1拍，174实际改动0拍，两例均未恢复。接下来对比两种前向预测时间。[指令和实测响应](../records/reports/getup-front-edge-hip-training/README.md)[起身对照与复查](../records/reports/getup-first-supported-handoff/README.md) |
+| 固定8例起身 | 首拍交接在896例中完成893例，固定8例共同新增0例。场景176和677分别在交接后580和100毫秒出现前缘支撑缺口。 | 训练种子复验中，47实际改动1拍，174实际改动0拍，两例均未恢复。预测时间延长后，47的实际动作仍在第406拍。当前复验髋已限幅时能否用同侧膝接手，先从磁盘恢复同一仿真入口。[预测时间实测](../records/reports/getup-front-edge-horizon-training/README.md)[指令和实测响应](../records/reports/getup-front-edge-hip-training/README.md)[起身对照与复查](../records/reports/getup-first-supported-handoff/README.md) |
 | 低摩擦连续路线 | 滚翻首拍重力取三拍均值后落地871/896，站立、左平移各有121/128例进入指令阶段。 | 保留原策略，按场景复查两遍原控制之间的差异，独立种子2247继续保留。[同快照评分与慢放](../records/reports/roll-entry-gravity-comparison/README.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 
