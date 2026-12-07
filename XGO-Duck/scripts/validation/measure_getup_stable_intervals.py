@@ -53,6 +53,11 @@ def main():
             head_ms,_,_=longest(unloaded,begin,dt)
             row=dict(role=role,world=w,first_state=begin,last_state=end,longest_hold_ms=ms,hold_first=a,hold_last=z,
                 terminal_3s=int(ok[tail-begin:].all()),longest_head_free_both_feet_ms=head_ms)
+            failures=np.flatnonzero(~ok)
+            ending_samples=len(ok)-(int(failures[-1])+1 if len(failures) else 0)
+            row.update(ending_samples=ending_samples,ending_start=end-ending_samples+1 if ending_samples else '',
+                       final_unstable_state=begin+int(failures[-1]) if len(failures) else '',
+                       final_unstable_checks=','.join(name for name,mask in good.items() if len(failures) and not mask[failures[-1],i]))
             for k,v in good.items():
                 row[k+'_failed_terminal_samples']=int(np.sum(~v[tail-begin:,i]))
                 other=np.logical_and.reduce([m[:,i] for name,m in good.items() if name!=k])

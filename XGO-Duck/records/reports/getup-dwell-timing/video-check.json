@@ -1,0 +1,12 @@
+{
+  "frames": 220,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "Dwell change",
+  "sha256": "9ef76dd38b8d73692cb2c8e050cf801e2dcbfbae46702645dad95a3a8691779f"
+}

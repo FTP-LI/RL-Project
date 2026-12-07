@@ -1,0 +1,16 @@
+{
+  "trace_sha256": "61a0e9cf8e75ee612929d9910f9260e164a939d9626e6fb11714fc63a281aef2",
+  "changed_worlds": [
+    145,
+    176,
+    218,
+    223,
+    235,
+    404,
+    419,
+    428,
+    677
+  ],
+  "verified_fixed_gains": [],
+  "eligible": false
+}

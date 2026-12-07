@@ -30,7 +30,7 @@ def main():
         samples=route.read(src.parent/'settled-leg-adjustment.json',col['adjustment_sha256'])
         dose={(ROLES[-1],r['control'],r['world']):True for r in samples if r['peak_delivered_rad']>3e-5}
         indicator='Leg correction'
-        if samples and 'nominal_rad' in samples[0]:
+        if samples and 'nominal_rad' in samples[0] and 'upright_transfer' not in cfg:
             nominal={(r['control'],r['world']):r['nominal_rad'] for r in samples if r['role']==ROLES[1]}
             dose={(r['role'],r['control'],r['world']):True for r in samples
                   if r['role']==ROLES[-1] and np.max(abs(np.asarray(r['nominal_rad'])-nominal[r['control'],r['world']]))>3e-5}
@@ -58,6 +58,11 @@ def main():
     # The immutable comparison snapshot is restored at 175. Use its source trajectory up to that frame.
     for branch in states[1:]:
         for field in branch:branch[field][:76]=states[0][field][:76]
+    if 'shortened_dwell' in cfg:
+        # Repeated and shortened branches restore the first full-dwell state at control 331.
+        for branch in states[2:]:
+            for field in branch:
+                branch[field][:232] = states[1][field][:232]
     model=Scene(configured(cfg).scene,device='cpu').compile();sim=mujoco.MjData(model)
     cam=mujoco.MjvCamera();cam.distance=.51;cam.elevation=-13
     path=REPORT/'same-start.mp4';writer=imageio_ffmpeg.write_frames(str(path),(1280,416),fps=18,codec='libx264');writer.send(None)

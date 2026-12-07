@@ -1,0 +1,16 @@
+role,world,stable_from,stable_through,ending_stable_ms,samples_missing,roll_entry
+selected-first,152,176,550,7500,0,1
+selected-first,297,176,550,7500,0,1
+selected-first,439,176,550,7500,0,1
+full-dwell-first,152,176,550,7500,0,1
+full-dwell-first,297,176,550,7500,0,1
+full-dwell-first,428,427,550,2480,26,1
+full-dwell-first,439,176,550,7500,0,1
+full-dwell-repeat,152,176,550,7500,0,1
+full-dwell-repeat,297,176,550,7500,0,1
+full-dwell-repeat,428,424,550,2540,23,1
+full-dwell-repeat,439,176,550,7500,0,1
+shortened-dwell,152,176,550,7500,0,1
+shortened-dwell,297,176,550,7500,0,1
+shortened-dwell,404,405,550,2920,4,1
+shortened-dwell,439,176,550,7500,0,1

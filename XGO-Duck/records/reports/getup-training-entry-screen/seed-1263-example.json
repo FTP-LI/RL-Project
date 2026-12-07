@@ -1,0 +1,14 @@
+{
+  "seed": 1263,
+  "world": 852,
+  "anchor": "both-fixed",
+  "base_controls": 105,
+  "final_control": 346,
+  "fits_terminal_transition": true,
+  "maximum_joint_step_rad": 0.03960790908689338,
+  "extra_self_peak_mm": 0.4491125558904888,
+  "endpoint_height_mm": 121.82945907769154,
+  "endpoint_tilt_deg": 1.215869312703504,
+  "endpoint_static_feasible": true,
+  "peak_motor_fraction": 0.14148365078469372
+}
