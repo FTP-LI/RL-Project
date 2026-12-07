@@ -5,15 +5,15 @@ import numpy as np
 from check_getup_neck_target_handoff import ROOT, checked, write_rows
 
 
-def main():
-    key="getup_upright_transfer"
+def main(key="getup_upright_transfer"):
     node=json.loads((ROOT/"project.json").read_bytes())["goal_execution"][key]
     file=checked(ROOT/node["collection"],node["collection_sha256"])
     meta=json.loads(file.read_bytes())
     cfg=json.loads(checked(ROOT/node["protocol"],node["protocol_sha256"]).read_bytes())
-    report=ROOT/"records/reports/getup-upright-transfer"
+    report=ROOT/"records/reports"/key.replace("_","-")
     roles=cfg["standing_pair"]["roles"][1:]
     rows=json.loads(checked(file.parent/"standing-transfer.json", meta["standing_transfer_sha256"]).read_bytes())
+    rows=[r for r in rows if r.get("role",roles[-1])==roles[-1]]
     names=cfg["walking"]["joint_names"]
     events={(r["world"],r["control"]):r for r in rows}
     with (report/"two-scene-stability.csv").open() as f:
@@ -23,9 +23,10 @@ def main():
     # Loads describe the current control sample; the k+1 posture follows its command.
     angles={}
     addresses=meta["qpos_joint_addresses"]
+    first_needed=min((r["first"] for r in rows),default=400)-5
     for role in roles:
         for part in meta["branches"][role]["chunks"]:
-            lo,hi=max(395,part["first"]),min(550,part["last"])
+            lo,hi=max(first_needed,part["first"]),min(550,part["last"])
             if lo>hi:continue
             with np.load(checked(file.parent/role/part["file"],part["sha256"])) as z:
                 q=z["qpos"][lo-part["first"]:hi-part["first"]+1,[223,428]][:,:,addresses]
@@ -62,4 +63,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument("stage",nargs="?",default="getup_upright_transfer")
+    main(parser.parse_args().stage)

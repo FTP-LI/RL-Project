@@ -283,7 +283,7 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 [双脚接住后让站立策略接手](../../records/reports/getup-upright-transfer/README.md)。从第400拍共用状态比较两遍后移路径与一次有条件的站立接手。候选886/896例通过，固定8例共同新增0例。
 
-[放宽站立接手时的倾角](../../records/reports/getup-transfer-tilt/README.md)。从第400拍共用快照，只比较8°与15°接手条件，站立评分保持原值。
+[放宽站立接手时的倾角](../../records/reports/getup-transfer-tilt/README.md)。从第400拍共用快照，只比较8°与15°接手条件，站立评分保持原值。候选886/896例通过，固定8例共同新增0例。404和428均获滚翻准入，末段分别连续站稳2.38秒和2.52秒。
 
 ## 第5课　决定晋级、继续查还是归档
 

@@ -47,8 +47,10 @@ def main():
             assert expected in {hashlib.sha256(x).hexdigest() for x in (raw,lf,lf.replace(b'\n',b'\r\n'))}
             with trace.open() as f:
                 dose={(r['role'],int(r['control']),int(r['world'])):True for r in csv.DictReader(f)}
-            indicator='Earlier entry' if transfer and 'tilt_by_role' in cfg['upright_transfer'] else 'Stand blend' if transfer else 'COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
+            indicator='Dwell change' if 'shortened_dwell' in cfg else 'Earlier entry' if transfer and 'tilt_by_role' in cfg['upright_transfer'] else 'Stand blend' if transfer else 'COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
         steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
+    if 'shortened_dwell' in cfg:
+        steps=np.unique(np.r_[np.arange(100,321,10),np.arange(321,456),np.arange(456,541,5),np.arange(541,577),np.arange(577,601,3),600])
     states=[]
     for role in ROLES:
         run=dict(prefix=col['prefix'],role=role,branch=col['branches'][role])

@@ -1,0 +1,15 @@
+role,world,stable_from,stable_through,ending_stable_ms,samples_missing,roll_entry
+selected-first,152,176,550,7500,0,1
+selected-first,297,176,550,7500,0,1
+selected-first,439,176,550,7500,0,1
+eight-first,152,176,550,7500,0,1
+eight-first,297,176,550,7500,0,1
+eight-first,439,176,550,7500,0,1
+eight-repeat,152,176,550,7500,0,1
+eight-repeat,297,176,550,7500,0,1
+eight-repeat,439,176,550,7500,0,1
+fifteen-tilt,152,176,550,7500,0,1
+fifteen-tilt,297,176,550,7500,0,1
+fifteen-tilt,404,432,550,2380,31,1
+fifteen-tilt,428,425,550,2520,24,1
+fifteen-tilt,439,176,550,7500,0,1

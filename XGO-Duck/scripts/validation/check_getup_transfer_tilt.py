@@ -40,6 +40,12 @@ def audit_role(role):
             sl = slice(lo-part["first"], hi-part["first"]+1)
             states.update(zip(range(lo,hi+1),zip(z["height"][sl,worlds],z["head_contact"][sl,worlds])))
     refrole=decision["role_order"][1]
+    # State 400 recorded by later roles predates the in-place rewind. The actor's
+    # input and the solved loads were read after rewind; pair them with the shared frame.
+    common_part=next(v for v in raw["branches"][refrole]["chunks"] if v["first"]<=400<=v["last"])
+    with np.load(checked(file.parent/refrole/common_part["file"],common_part["sha256"])) as z:
+        index=400-common_part["first"]
+        states[400]=(z["height"][index,worlds],z["head_contact"][index,worlds])
     with np.load(checked(file.parent/refrole/"pre-roll-standing.npz",raw["branches"][refrole]["standing_sha256"])) as z:
         common_previous = z["actual_target"][299,worlds]
     model = cfg["models"]["stand-and-base"]
@@ -71,7 +77,7 @@ def audit_role(role):
             count = count+1 if ready else 0
             if count == gate["consecutive"] and first is None: first=k
             if first is None:
-                assert (w,k) not in events
+                assert (w,k) not in events,(role,w,k,count,ready,head,states[k][0][j],loads[w,k],x[:6])
                 continue
             event = events[w,k]
             seen.add((w,k))
