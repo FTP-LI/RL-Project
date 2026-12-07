@@ -1,0 +1,14 @@
+{
+  "paused_packets": 3,
+  "changed_worlds": [
+    176,
+    419
+  ],
+  "verified_common_fixed_gains": [],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "independent_seed_used": false,
+  "collection_sha256": "a00b0eb0957d90640a87fe3a4c7995c91a1950f6eb1470b191bca4a8ba4b01db"
+}

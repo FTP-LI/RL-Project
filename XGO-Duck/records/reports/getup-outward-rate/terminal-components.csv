@@ -1,0 +1,28 @@
+role,world,terminal,stable_samples,longest_stable_ms,first_failed_step,first_failed_terms,tilt_fails,height_fails,speed_fails,feet_fails,joint_fails,active_fails
+first-support-a,145,1,150,3000,,,0,0,0,0,0,0
+first-support-a,176,0,4,80,405,speed,130,115,121,113,0,0
+first-support-a,218,1,150,3000,,,0,0,0,0,0,0
+first-support-a,223,0,26,320,402,speed,94,86,97,86,0,0
+first-support-a,235,1,150,3000,,,0,0,0,0,0,0
+first-support-a,404,1,150,3000,,,0,0,0,0,0,0
+first-support-a,419,1,150,3000,,,0,0,0,0,0,0
+first-support-a,428,1,150,3000,,,0,0,0,0,0,0
+first-support-a,677,0,0,0,401,speed feet,149,133,60,120,0,0
+first-support-b,145,1,150,3000,,,0,0,0,0,0,0
+first-support-b,176,0,4,80,405,speed,129,115,94,111,0,0
+first-support-b,218,1,150,3000,,,0,0,0,0,0,0
+first-support-b,223,0,143,2820,403,speed,0,0,7,0,0,0
+first-support-b,235,1,150,3000,,,0,0,0,0,0,0
+first-support-b,404,1,150,3000,,,0,0,0,0,0,0
+first-support-b,419,1,150,3000,,,0,0,0,0,0,0
+first-support-b,428,1,150,3000,,,0,0,0,0,0,0
+first-support-b,677,0,0,0,401,tilt speed feet,150,134,65,101,0,0
+outward-rate,145,1,150,3000,,,0,0,0,0,0,0
+outward-rate,176,0,4,80,405,speed,130,115,112,114,0,0
+outward-rate,218,1,150,3000,,,0,0,0,0,0,0
+outward-rate,223,0,29,360,403,speed,92,84,100,81,0,0
+outward-rate,235,1,150,3000,,,0,0,0,0,0,0
+outward-rate,404,1,150,3000,,,0,0,0,0,0,0
+outward-rate,419,1,150,3000,,,0,0,0,0,0,0
+outward-rate,428,1,150,3000,,,0,0,0,0,0,0
+outward-rate,677,0,0,0,401,speed feet,148,101,86,104,0,0

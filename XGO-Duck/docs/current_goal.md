@@ -2,14 +2,15 @@
 
 ## 当前阶段进展
 
-同一快照的两遍原控制和外倾速度候选均通过892/896，固定8例通过5例。候选延后0拍，固定场景共同新增0例。下一项比较接管过程中倾角超限的持续时间与左右脚载荷，再筛选能实际改变至少两例下发指令的单项改动。[接管速度与逐脚载荷](../records/reports/getup-outward-rate/README.md) · [同场景慢放、曲线与复查练习](../records/reports/standing-handoff-motion/README.md)
+候选实际改变2个场景的关节目标，完整起身并进入滚翻891/896，固定8例通过5例，较现用路线和两遍原控制共同新增0例。继续保留当前权重。下一项核对转速上升前的偏航指令、实测动作和双脚载荷，先区分传感器延迟及支撑变化。[左右脚载荷曲线、同步慢放和逐项评分](../records/reports/getup-blend-one-packet/README.md)
+
 
 
 ## 当前在验什么
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 外倾速度候选在9个可检查入口中延后0拍，固定8例共同新增0例。前一项俯仰修正共同新增1例。 | 续训要求固定8例至少共同新增2例，并同时保持请求姿态、实际落地姿态的四姿态通过率。当前保留权重。[验算末端倾角对照](../records/reports/getup-blend-end-tilt/README.md) · [首包俯仰对照](../records/reports/getup-first-pitch-packet/README.md) |
+| 固定8例起身 | 候选实际改变2个场景的关节目标，完整起身并进入滚翻891/896，固定8例通过5例，较现用路线和两遍原控制共同新增0例。前一项俯仰修正共同新增1例。 | 续训要求固定8例至少共同新增2例，并同时保持请求姿态、实际落地姿态的四姿态通过率。当前保留权重。[验算末端倾角对照](../records/reports/getup-blend-end-tilt/README.md) · [首包俯仰对照](../records/reports/getup-first-pitch-packet/README.md) |
 | 低摩擦连续路线 | 两遍滚翻落地862/896、864/896；左转组准入120/128、121/128，门槛为122/128。 | 第404号一遍站稳、一遍未站稳。已完成404、672、677的交接对齐，以及244号的六次滚翻与入口权重回读。独立种子2247继续保留。[两遍评分与同步慢放](../records/reports/online-route-with-entry-receipts/README.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 
