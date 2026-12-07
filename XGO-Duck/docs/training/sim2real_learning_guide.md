@@ -229,6 +229,8 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 [把起身终点抬高8毫米后，脚和头怎样接地](../../records/reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。
 
+[沿前后方向找出428离地前的偏差](../../records/reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？

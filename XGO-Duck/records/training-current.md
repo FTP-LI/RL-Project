@@ -1,5 +1,7 @@
 # 当前训练与评估记录
 
+[沿前后方向找出428离地前的偏差](reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
+
 [把起身终点抬高8毫米后，脚和头怎样接地](reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。
 
 [按跌倒姿态选择滚翻模型](reports/supine-release-roll-actor/README.md)：在相同入口比较两遍自训练滚翻和按姿态切换官方模型，候选完成滚翻落地865/896。

@@ -46,6 +46,8 @@
 
 [把起身终点抬高8毫米后，脚和头怎样接地](../../records/reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。
 
+[沿前后方向找出428离地前的偏差](../../records/reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
+
 ## 阶段与剩余验收
 
 | 阶段 | 已有证据 | 完成条件与后续工作 |
