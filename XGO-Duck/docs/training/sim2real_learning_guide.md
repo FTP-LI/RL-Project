@@ -568,3 +568,6 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 ### 前滚翻后回倒的同场景复查
 
 第216号场景几何转角达到358.84°，按支撑条件计入的角度最高323.24°。第710步触发头部保护，记录截至第709步。完整路线与续训仍待验收。[查看三栏慢放、逐步数据和复查方法](../../records/reports/live-first-support-full-route/README.md)
+
+
+第216号场景完成首拍头部偏航电机对照。两遍原控制和一遍候选从同一重建状态出发，右脚最后一次超过1%体重均在284ms。保持冻结权重，下一步核对改变接触时序的入口条件。[同步慢放、判读和逐毫秒复算](../../records/reports/live-first-support-full-route/README.md#同一入口只换头部偏航右脚会多撑多久)

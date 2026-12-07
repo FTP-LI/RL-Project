@@ -1,0 +1,13 @@
+{
+  "original_vs_recorded_head_yaw_rad": 0.001152221755602409,
+  "original_vs_recorded_peak_joint_angle_error_rad": 0.002832659636762991,
+  "original_vs_recorded_height_error_mm": 0.03351174027946269,
+  "original_vs_recorded_peak_joint_velocity_error_rad_s": 0.405814835051002,
+  "end_yaw_difference_rad": 0.0029193443074294056,
+  "peak_right_load_difference_n": 0.04862942448877017,
+  "right_impulse_difference_ns": 0.00048730440826887035,
+  "peak_motor_difference": 0.049129217863082886,
+  "right_geometries": [
+    "robot/right_foot_collision"
+  ]
+}

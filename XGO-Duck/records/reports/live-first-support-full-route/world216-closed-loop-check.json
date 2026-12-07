@@ -1,0 +1,17 @@
+{
+  "repeat_peak_absolute_difference": {
+    "head_bw": 0.0,
+    "left_bw": 0.0,
+    "right_bw": 0.0,
+    "yaw_rad": 0.0,
+    "height_m": 0.0
+  },
+  "candidate_peak_absolute_difference": {
+    "head_bw": 0.037697792053222656,
+    "left_bw": 0.04934054613113403,
+    "right_bw": 0.47283726930618286,
+    "yaw_rad": 0.007129639387130737,
+    "height_m": 3.5531818866729736e-05
+  },
+  "max_original_height_error_mm": 2.4613267183303833
+}
