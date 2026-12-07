@@ -27,6 +27,11 @@ def main():
         samples=route.read(src.parent/'settled-leg-adjustment.json',col['adjustment_sha256'])
         dose={(ROLES[-1],r['control'],r['world']):True for r in samples if r['peak_delivered_rad']>3e-5}
         indicator='Leg correction'
+        if samples and 'nominal_rad' in samples[0]:
+            nominal={(r['control'],r['world']):r['nominal_rad'] for r in samples if r['role']==ROLES[1]}
+            dose={(r['role'],r['control'],r['world']):True for r in samples
+                  if r['role']==ROLES[-1] and np.max(abs(np.asarray(r['nominal_rad'])-nominal[r['control'],r['world']]))>3e-5}
+            indicator='New target'
         steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
     states=[]
     for role in ROLES:
