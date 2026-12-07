@@ -409,7 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
-|怎么判断一次改动的效果能否重复？|看82号三列慢放，再用PowerShell筛出两批都失分的553号。[同一滚翻入口复跑与逐场核验](../../records/reports/roll-entry-lateral-response/README.md)|
+|怎么判断一次改动的效果能否重复？|看82号三列慢放，再用PowerShell筛出两批都失分的553号。[同一滚翻入口复跑与逐场核验](../../records/reports/roll-entry-lateral-response/README.md)；再看第三批发生了什么。[553号连续站稳的100拍](../../records/reports/roll-entry-repeated-loss/README.md)|
 |双脚都踩地，为什么一遍站稳、一遍失稳？|在第404号交接慢放中暂停于0ms，分别读取仿真机身和传感器估计的倾倒方向。[站立交接曲线与慢放](../../records/reports/standing-handoff-motion/README.md)|
 |程序请求了修正，电机实际收到多少？|比较176号的首次触发步号、请求值和限幅后目标差。再查223号原控制是否也站稳。[换向后右髋反馈](../../records/reports/getup-reversal-yaw-damping/README.md) · [首秒偏航与髋角](../../records/reports/getup-supported-yaw-damping/README.md)|
 |一拍的改动怎样对应到最后3秒？|在慢放中找出第一个改动，再核对逐拍站稳判据。[起身接管首拍](../../records/reports/getup-blend-one-packet/README.md) · [接管速度与双脚载荷](../../records/reports/getup-outward-rate/README.md)|
