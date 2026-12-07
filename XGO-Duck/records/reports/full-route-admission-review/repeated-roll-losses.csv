@@ -1,0 +1,5 @@
+stage,world,command,fixed_getup
+getup_guidance_full_route,103,strafe-left,0
+getup_guidance_full_route,214,turn-right,0
+neck_contact_full_route,626,strafe-right,0
+neck_contact_full_route,777,strafe-left,0

@@ -1,0 +1,29 @@
+stage,role,command,admitted,needed,missing_before_roll,missing_after_roll_start,fixed_only_before_roll,fixed_ids,optimistic_admission,still_needed_if_all_fixed_rolls_pass
+getup_guidance_full_route,selected-first,stand,121,1,3,4,0,,121,1
+getup_guidance_full_route,selected-first,forward,126,0,2,0,1,439,127,0
+getup_guidance_full_route,selected-first,backward,126,0,0,2,0,,126,0
+getup_guidance_full_route,selected-first,turn-left,124,0,2,2,2,404 677,126,0
+getup_guidance_full_route,selected-first,turn-right,123,0,0,5,0,,123,0
+getup_guidance_full_route,selected-first,strafe-left,120,2,4,4,3,176 223 428,123,0
+getup_guidance_full_route,selected-first,strafe-right,125,0,0,3,0,,125,0
+getup_guidance_full_route,selected-repeat,stand,122,0,3,3,0,,122,0
+getup_guidance_full_route,selected-repeat,forward,124,0,0,4,0,,124,0
+getup_guidance_full_route,selected-repeat,backward,122,0,0,6,0,,122,0
+getup_guidance_full_route,selected-repeat,turn-left,124,0,2,2,2,404 677,126,0
+getup_guidance_full_route,selected-repeat,turn-right,123,0,0,5,0,,123,0
+getup_guidance_full_route,selected-repeat,strafe-left,122,0,3,3,3,176 223 428,125,0
+getup_guidance_full_route,selected-repeat,strafe-right,126,0,0,2,0,,126,0
+neck_contact_full_route,selected-first,stand,125,0,2,1,0,,125,0
+neck_contact_full_route,selected-first,forward,123,0,0,5,0,,123,0
+neck_contact_full_route,selected-first,backward,124,0,0,4,0,,124,0
+neck_contact_full_route,selected-first,turn-left,124,0,1,3,1,677,125,0
+neck_contact_full_route,selected-first,turn-right,126,0,0,2,0,,126,0
+neck_contact_full_route,selected-first,strafe-left,120,2,3,5,3,176 223 428,123,0
+neck_contact_full_route,selected-first,strafe-right,123,0,0,5,0,,123,0
+neck_contact_full_route,selected-repeat,stand,124,0,1,3,0,,124,0
+neck_contact_full_route,selected-repeat,forward,124,0,1,3,0,,124,0
+neck_contact_full_route,selected-repeat,backward,124,0,1,3,1,152,125,0
+neck_contact_full_route,selected-repeat,turn-left,125,0,2,1,2,404 677,127,0
+neck_contact_full_route,selected-repeat,turn-right,127,0,0,1,0,,127,0
+neck_contact_full_route,selected-repeat,strafe-left,120,2,5,3,3,176 223 428,123,0
+neck_contact_full_route,selected-repeat,strafe-right,124,0,0,4,0,,124,0
