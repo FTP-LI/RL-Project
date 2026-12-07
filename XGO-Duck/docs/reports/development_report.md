@@ -9,7 +9,7 @@
 
 在站立请求前的同一快照对照中，六入口两遍原控制各3例持稳，统一延后600ms的候选为0例。保留正常交接，转向双脚仍承重时的修正。[接管时机、速度曲线与同步慢放](../../records/reports/getup-path-window/README.md)
 
-水平制动在47和133的前100ms内同时带来额外外倾角动量。六入口三组均为3/6持稳，下一组保留原制动力，只增加竖向载荷补偿。[水平冲量、倾倒力矩和慢放](../../records/reports/getup-outward-force/README.md)
+水平制动在47和133的前100ms内同时带来额外外倾角动量。六入口三组均为3/6持稳，随后保留原制动力、只增加竖向载荷补偿的三组各2/6持稳。固定8例中的176与677在两遍提前交接原控制中均先因角速度超限失分。[末段逐项核验](../../records/reports/getup-braking-moment/README.md)[水平冲量、倾倒力矩和慢放](../../records/reports/getup-outward-force/README.md)
 
 若要自己复查，先打开[训练进度与续训起点](../training/README.md)。电脑端操作从[学习手册](../training/sim2real_learning_guide.md)开始，真机准备和策略槽位另见[自训练策略换模与回退](../runbooks/xgo_duck_self_trained_policy_replacement.md)。
 

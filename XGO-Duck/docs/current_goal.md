@@ -5,7 +5,7 @@
 
 | 项目 | 已核实 | 当前动作 |
 |---|---|---|
-| 固定8例起身 | 最近一次固定8例验收共同新增0例。训练六入口的纵向与两轴移载对照均为三组各持稳2/6。 | 已核验八条水平反力回放，延后接管后候选0/6，水平制动三组均为3/6，现单独检验足底竖向载荷能否抵消制动带来的外倾力矩。[水平制动对照](../records/reports/getup-outward-force/README.md)[速度与反力对齐](../records/reports/getup-ground-reaction/README.md)[两轴对照](../records/reports/getup-pressure-planar/README.md) · [接管对照](../records/reports/getup-path-window/README.md) · [固定开发场景支撑图](../records/reports/getup-first-supported-handoff/prestand-footprint.png) |
+| 固定8例起身 | 最近一次固定8例验收共同新增0例。训练六入口的纵向与两轴移载对照均为三组各持稳2/6。 | 已核验八条水平反力回放，延后接管后候选0/6，水平制动三组均为3/6，载荷补偿三组均为2/6。固定8例的下一项对照直接检验末段俯仰转速。[正式验收失分时刻](../records/reports/getup-braking-moment/README.md)[水平制动对照](../records/reports/getup-outward-force/README.md)[速度与反力对齐](../records/reports/getup-ground-reaction/README.md)[两轴对照](../records/reports/getup-pressure-planar/README.md) · [接管对照](../records/reports/getup-path-window/README.md) · [固定开发场景支撑图](../records/reports/getup-first-supported-handoff/prestand-footprint.png) |
 | 低摩擦连续路线 | 滚翻首拍重力取三拍均值后落地871/896，站立、左平移各有121/128例进入指令阶段。 | 保留原策略，按场景复查两遍原控制之间的差异，独立种子2247继续保留。[同快照评分与慢放](../records/reports/roll-entry-gravity-comparison/README.md) |
 | 交付 | 已核对4个官方参照和6个自训练归档文件的哈希。 | 以通过全程验收的策略组合确定最终权重、恢复点和动作路由。[已核对文件](../records/reports/measured-rise-live-planning-route/weight-readback.json) |
 

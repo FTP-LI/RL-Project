@@ -1,0 +1,7 @@
+world,seed,fork,actual_packets,common_prefix,first_target_delta_rad,axis_reference
+109,1262,550,0,1250,0.0,
+133,1262,406,4,530,0.005956046283245087,original-a at +4ms
+47,1262,394,9,470,0.04280528426170349,original-a at +4ms
+121,1263,397,1,485,0.02254122495651245,original-a at +4ms
+174,1263,412,2,560,0.00334051251411438,original-a at +4ms
+406,1263,417,13,585,0.0015412494540214539,original-a at +4ms

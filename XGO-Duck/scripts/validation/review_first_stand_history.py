@@ -5,7 +5,7 @@ import numpy as np
 from review_native_stand_transfer import CASES, OUT
 
 
-def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False,counter_moment=False):
+def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False,counter_moment=False,pitch_hold=False):
     folder = OUT.with_name("getup-stand-forward-speed-training" if com_wait else "getup-stand-history-training")
     candidate = "wait-forward-speed" if com_wait else "first-stand-history"
     if neck_slew:
@@ -25,6 +25,7 @@ def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,offi
     if path_window:folder=folder.with_name("getup-path-window");candidate="path-window"
     if outward_force:folder=OUT.with_name("getup-outward-force");candidate="outward-force"
     if counter_moment:folder=OUT.with_name("getup-braking-moment");candidate="braking-moment"
+    if pitch_hold:folder=OUT.with_name("getup-predictive-pitch");candidate="predictive-pitch"
     results = []
     for seed, world in (((1262,133),(1262,109)) if exact_neck else CASES):
         case = folder / f"seed-{seed}-world-{world}"
@@ -68,4 +69,5 @@ if __name__ == "__main__":
     parser.add_argument("--path-window",action="store_true")
     parser.add_argument("--outward-force",action="store_true")
     parser.add_argument("--counter-moment",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force,args.counter_moment)
+    parser.add_argument("--pitch-hold",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force,args.counter_moment,args.pitch_hold)

@@ -26,8 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False,counter_moment=False):
-    outward_force=outward_force or counter_moment
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False,counter_moment=False,pitch_hold=False):
+    outward_force=outward_force or counter_moment or pitch_hold
     pressure_planar=pressure_planar or pressure_patch
     paired_pressure=pressure_planar or counter_moment
     pressure_share=pressure_share or pressure_planar or outward_force
@@ -67,6 +67,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if pressure_patch:out=OUT.with_name("getup-pressure-patch")
     if outward_force:out=OUT.with_name("getup-outward-force")
     if counter_moment:out=OUT.with_name("getup-braking-moment")
+    if pitch_hold:out=OUT.with_name("getup-predictive-pitch")
     if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
@@ -96,7 +97,13 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         from record_loaded_contact_points import PointRecorder
         from getup_pressure_transfer import PressureTransfer
         point_recorder=PointRecorder()
-        if outward_force:
+        if pitch_hold:
+            from getup_pitch_rate_hold import PitchRateHold
+            crit=cfg["environment"]["criteria"]
+            config.update(control_dt=crit["step_dt"],angular_limit=crit["angular_speed_max_rad_s"],
+                          hold_first_state=550-round(crit["hold_seconds"]/crit["step_dt"])+1)
+            pressure=PitchRateHold(config)
+        elif outward_force:
             from getup_outward_force import OutwardForce
             pressure=OutwardForce(config)
         else:
@@ -191,6 +198,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if pressure_patch:comparison_role="contact-patch-pressure"
             if outward_force:comparison_role="outward-force"
             if counter_moment:comparison_role="braking-moment"
+            if pitch_hold:comparison_role="predictive-pitch"
             if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
@@ -369,4 +377,5 @@ if __name__=="__main__":
     parser.add_argument("--path-window",action="store_true")
     parser.add_argument("--outward-force",action="store_true")
     parser.add_argument("--counter-moment",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force,args.counter_moment)
+    parser.add_argument("--pitch-hold",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force,args.counter_moment,args.pitch_hold)

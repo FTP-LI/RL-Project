@@ -47,7 +47,7 @@ $v = Get-Content records/reports/getup-neck-order/verification.json -Raw | Conve
 
 ### 练习：观察头部离地后的400ms
 
-先看[109和133的同步慢放](../../records/reports/getup-ground-reaction/head-release-slow.mp4)，遮住速度数字，猜哪只小鸭随后会向后移动。再按[逐行复查示例](../../records/reports/getup-ground-reaction/README.md)读出200ms和400ms的质心速度。最后打开[足底压力练习](../../records/reports/getup-pressure-patch/README.md)，区分一只脚竖直方向承受多少重量，以及它在水平方向把机身推向哪里。然后完成[延后站立接管的对照练习](../../records/reports/getup-path-window/README.md)，用相同初态检验接管时机能否解释速度差。最后用[水平制动练习](../../records/reports/getup-outward-force/README.md)读出左脚减载时间，区分整机移得更慢与机身逐渐倾倒。
+先看[109和133的同步慢放](../../records/reports/getup-ground-reaction/head-release-slow.mp4)，遮住速度数字，猜哪只小鸭随后会向后移动。再按[逐行复查示例](../../records/reports/getup-ground-reaction/README.md)读出200ms和400ms的质心速度。最后打开[足底压力练习](../../records/reports/getup-pressure-patch/README.md)，区分一只脚竖直方向承受多少重量，以及它在水平方向把机身推向哪里。然后完成[延后站立接管的对照练习](../../records/reports/getup-path-window/README.md)，用相同初态检验接管时机能否解释速度差。最后用[水平制动练习](../../records/reports/getup-outward-force/README.md)读出左脚减载时间，区分整机移得更慢与机身逐渐倾倒。正式评分可用[固定8例的首次失分练习](../../records/reports/getup-braking-moment/README.md)复算第401至550状态的角速度。
 
 ## 第1课　在官方模型上认动作
 

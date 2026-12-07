@@ -9,11 +9,15 @@ def balance(points, com_height, horizontal_bw):
     xyz=foot[:,1:4]
     force=foot[:,4]
     total=force.sum()
-    left=foot[:,0]==2
-    xy=xyz[:,:2]
-    center=np.average(xy,axis=0,weights=force)
     height=np.average(xyz[:,2],weights=force)-com_height
     desired=height*horizontal_bw/total
+    return redistribute(foot,desired)
+
+
+def redistribute(foot,desired):
+    foot=np.asarray(foot,dtype=float)
+    force=foot[:,4];total=force.sum();left=foot[:,0]==2
+    xy=foot[:,1:3];center=np.average(xy,axis=0,weights=force)
     fraction=.10/total
     verts=np.concatenate([((1-t)*xy[left,None,:]+t*xy[~left][None,:,:]).reshape(-1,2)
                           for t in (fraction,1-fraction)])

@@ -1,0 +1,16 @@
+{
+  "frames": 126,
+  "fps": 15,
+  "sha256": "fc52c69e5dbba54a9ba8eee84cbb34c38eb3345cd26903ea260bd8ac62a80e5e",
+  "first_ms": -96,
+  "elapsed_max_ms": 3140,
+  "worlds": [
+    133,
+    47
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Moment compensation"
+  ]
+}
