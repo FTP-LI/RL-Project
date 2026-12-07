@@ -23,3 +23,11 @@
 ```
 
 终端应打印`8 pairs; 64 observations each`以及最大差值。打开[逐对结果](paired-export-check.json)，按checkpoint文件名查找想用的模型。下载的[观测样本](actor-input-example.npz)包含原始场景编号、步号和来源轨迹校验值。
+
+## 当前低摩擦路线实际加载哪些模型
+
+从[低摩擦路线模型索引](../../../artifacts/delivery/low-friction-development.json)查模型槽位。七条行走指令中，前进使用官方行走模型，右转使用自训练右转模型，站立、后退、左转、左右平移使用共同基础模型。起身和滚翻另有对应槽位。槽位是控制器选择模型的位置，多个槽位可以指向同一个权重。
+
+本次把索引中全部10个槽位逐一与固定开发协议核对，实际对应9个不同的ONNX文件。2个官方槽位均完成CPU推理；8个自训练槽位对应7套不同的训练权重，使用64条样本核对导出前后的14个输出，最大绝对差为0.000001908。所涉及的16个不同模型或保存点文件也与远端main提交中的Git对象逐个匹配。[各槽位文件和数值结果](low-friction-slot-check.json) · [远端文件校验记录](remote-route-models.json)
+
+在工程目录运行`~/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python scripts/validation/verify_low_friction_route_models.py`可以重复这个检查。它核对模型与槽位的对应关系；动作完成率请看使用相同路线的整段仿真评分。

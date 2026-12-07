@@ -557,3 +557,5 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 第383拍，677两次原控制恰好落在15°交接门槛的两侧，交接相差180毫秒。176在首包修正前已出现俯仰方向差异。[自己核对时间、载荷和关节指令](../../records/reports/getup-pitch-hold-development/handoff-clock.md)
 
 想知道导出后动作是否变了，可以把同一帧输入同时送给训练保存点和ONNX，逐关节比较。[用64条真实观测核对8对模型](../../records/reports/delivery-file-check/README.md#导出前后的动作相同吗)
+
+同一快照下，俯仰修正令176的总转速略降、404的总转速略升。执行器回读确认24个修正包，固定8例共同新增1例。四姿态限时覆盖门槛达到，与原路线和两遍原控制相比，各姿态通过数均保持。[对照慢放与读数步骤](../../records/reports/getup-first-pitch-packet/README.md)

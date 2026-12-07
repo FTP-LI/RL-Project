@@ -3788,3 +3788,5 @@ CPU admission 通过了课程形状、有限值、官方 ONNX 回放和梯度接
 有24个控制包通过执行器目标回读，固定8例共同新增0例。本阶段保留现有权重，继续分析首次失稳时刻。[逐例复查、曲线和慢放](../../records/reports/getup-pitch-hold-development/README.md)
 
 第383拍，677两次原控制恰好落在15°交接门槛的两侧，交接相差180毫秒。176在首包修正前已出现俯仰方向差异。[自己核对时间、载荷和关节指令](../../records/reports/getup-pitch-hold-development/handoff-clock.md)
+
+同一快照下，俯仰修正令176的总转速略降、404的总转速略升。执行器回读确认24个修正包，固定8例共同新增1例。四姿态限时覆盖门槛达到，与原路线和两遍原控制相比，各姿态通过数均保持。[对照慢放与读数步骤](../../records/reports/getup-first-pitch-packet/README.md)

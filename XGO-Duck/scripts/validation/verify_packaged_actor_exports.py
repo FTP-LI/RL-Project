@@ -13,6 +13,23 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def compare_pair(checkpoint,net,batch,options):
+    x=torch.from_numpy(batch)
+    actor=torch.load(checkpoint,weights_only=False,map_location="cpu")["actor_state_dict"]
+    # The trained RSL-RL normalizer uses std + 0.01; hidden layers use ELU.
+    t=(x-actor["obs_normalizer._mean"])/(actor["obs_normalizer._std"]+0.01)
+    for layer in (0,2,4,6):
+        t=F.linear(t,actor[f"mlp.{layer}.weight"],actor[f"mlp.{layer}.bias"])
+        if layer<6:
+            t=F.elu(t)
+    session=ort.InferenceSession(str(net),sess_options=options,providers=["CPUExecutionProvider"])
+    actual=np.concatenate([session.run(None,{session.get_inputs()[0].name:v[None,:]})[0] for v in batch])
+    assert actual.shape==t.shape==(len(batch),14) and np.isfinite(actual).all()
+    delta=np.abs(actual-t.numpy())
+    np.testing.assert_allclose(actual,t.numpy(),atol=1e-5,rtol=1e-5)
+    return delta
+
+
 def main(extract=False):
     root=Path.cwd()
     folder=root/"artifacts/delivery"
@@ -33,7 +50,6 @@ def main(extract=False):
     with np.load(samples) as z:
         batch=z["obs"].reshape(-1,61)
     torch.set_num_threads(1)
-    x=torch.from_numpy(batch)
     options=ort.SessionOptions()
     options.intra_op_num_threads=options.inter_op_num_threads=1
     index=json.loads((folder/"key-models.json").read_bytes())
@@ -45,18 +61,7 @@ def main(extract=False):
         checkpoint=folder/name
         net=checkpoint.with_suffix(".onnx")
         assert sha(checkpoint)==expected[name] and sha(net)==expected[net.relative_to(folder).as_posix()]
-        actor=torch.load(checkpoint,weights_only=False,map_location="cpu")["actor_state_dict"]
-        # The trained RSL-RL normalizer uses std + 0.01; hidden layers use ELU.
-        t=(x-actor["obs_normalizer._mean"])/(actor["obs_normalizer._std"]+0.01)
-        for layer in (0,2,4,6):
-            t=F.linear(t,actor[f"mlp.{layer}.weight"],actor[f"mlp.{layer}.bias"])
-            if layer<6:
-                t=F.elu(t)
-        session=ort.InferenceSession(str(net),sess_options=options,providers=["CPUExecutionProvider"])
-        actual=np.concatenate([session.run(None,{session.get_inputs()[0].name:v[None,:]})[0] for v in batch])
-        assert actual.shape==t.shape==(len(batch),14) and np.isfinite(actual).all()
-        delta=np.abs(actual-t.numpy())
-        np.testing.assert_allclose(actual,t.numpy(),atol=1e-5,rtol=1e-5)
+        delta=compare_pair(checkpoint,net,batch,options)
         rows.append(dict(checkpoint=name,checkpoint_sha256=sha(checkpoint),onnx_sha256=sha(net),
                          observations=len(batch),max_abs_difference=float(delta.max()),mean_abs_difference=float(delta.mean())))
     assert len(rows)==8

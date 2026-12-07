@@ -1,0 +1,21 @@
+{
+  "commit": "90b1a709ec3d9be8b1b945e7a1127e05355a773d",
+  "git_blobs": {
+    "artifacts/delivery/official/walk-simulation-reference.onnx": "b3a5ca66ec5d1c62aaba2b080562f6c6a3ee8154",
+    "artifacts/delivery/official/xgoduck_roulade.onnx": "c8f020be80495d353bc6ab4bd2f26c3cf726abd0",
+    "artifacts/delivery/trained/getup-pose-routing/fallback.onnx": "4e37841b55874132e36ba815bf262a7ec76334f2",
+    "artifacts/delivery/trained/getup-pose-routing/fallback.pt": "370ad6088dcf30d5b226bbb1f785a7723a3baffb",
+    "artifacts/delivery/trained/walk-common-base.onnx": "49f7906659d2c910b61d97e704bd852c66b1d8f5",
+    "artifacts/delivery/trained/walk-common-base.pt": "b2d6eab89b94e00090dc82d102588954074424f5",
+    "artifacts/delivery/trained/walk-right-support.onnx": "3f65a1d300b34fca24d04b63ca1382835b981314",
+    "artifacts/delivery/trained/walk-right-support.pt": "b9a5e219617ed82595c3aea90a7aec3a05eca6ed",
+    "artifacts/duck-getup-friction-exposure-candidate-s5617-20261122T143922/policy.onnx": "76de088a58f9753b9952bdc37d0fb355b99f92e1",
+    "artifacts/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/policy.onnx": "0d69b3e8069acad66c41176c993389cdde664ccd",
+    "artifacts/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/policy.onnx": "7b184e6594348853e6329cea38df9c7472fa52d5",
+    "artifacts/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/policy.onnx": "5783b251f151fb6a8b3b4fde62cdcc48612df90b",
+    "records/experiments/duck-getup-friction-exposure-candidate-s5617-20261122T143922/model-final.pt": "b39e6608413a36ce15274e901e20629f553b7576",
+    "records/experiments/duck-getup-right-reload32ms-original-reward-e3072-s5621-20261123T024456/model-final.pt": "7a0dd0d106c37eb120527fc9f1d192342377f240",
+    "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt": "af8113b2b1fb96399e6d5f5b1a0f127f7d673efd",
+    "records/experiments/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/profile-final.pt": "5dd52ac97eae9d5ca0083f2f9c0e4ff90c1ae1b2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "delivered_packets": 24,
+  "changed_packets_per_world": {
+    "677": 7,
+    "218": 5,
+    "223": 2,
+    "176": 10
+  },
+  "verified_common_fixed_gains": [
+    223
+  ],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "independent_seed_used": false,
+  "collection_sha256": "55c0c00454fb3e21c0c5d336576c747dccb276ee26447ce7f8ae05e7b38e14c8"
+}
