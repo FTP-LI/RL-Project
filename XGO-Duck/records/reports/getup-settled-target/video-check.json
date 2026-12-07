@@ -1,0 +1,12 @@
+{
+  "frames": 188,
+  "fps": 18,
+  "worlds": [
+    428,
+    223
+  ],
+  "first_state": 100,
+  "last_state": 600,
+  "indicator": "New target",
+  "sha256": "a63f628dfc07d854fdf3c0403aa5336297eb5d262728ef6c6c5500bd2c51313a"
+}

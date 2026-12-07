@@ -246,13 +246,30 @@ $t.'original-first'.'297' | Where-Object { $_.ms -in 2,14,84 } |
 
 </details>
 
+### 自己判断428有没有站稳
+
+打开[428的实测逐拍数据](../../records/reports/getup-settled-leg-tracking/two-scene-stability.csv)。一行代表一个场景在某一拍的状态。先用下面的PowerShell命令，只保留428在第550拍的四行数据。
+
+```powershell
+Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
+    Where-Object { $_.world -eq '428' -and $_.state -eq '550' } |
+    Select-Object role,height_mm,tilt_deg,head,stable
+```
+
+看最后一组`bounded-leg-tracking`。高度约120.59毫米，倾角约15.65°，头部离地（head为0）。倾角门槛是15°，因此这一拍的stable为0。然后看[下一轮慢放和逐拍对照](../../records/reports/getup-settled-target/README.md)，自己判断目标改为8°后，实际机身能否连续3秒站稳。
+
+<details>
+<summary>从同一存档到末段姿态的全部对照</summary>
+
 [用同一个存档复查起身](../../records/reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。
 
 [起身末段的躯干倾角](../../records/reports/getup-terminal-tilt/README.md)。在同一存档上，末段倾角规划收紧约5.5度，223和428实测均只减少约0.8度。固定8例共同新增0例。
 
 [末段双足承重时的腿关节跟踪](../../records/reports/getup-settled-leg-tracking/README.md)。固定8例仍通过3例。428连续双脚承重且头部离地由20毫秒延至2020毫秒，第550拍倾角15.65°，仍超过15°。可沿逐拍数据复查。
 
-[相同腿部跟踪下的末段目标姿态对照](../../records/reports/getup-settled-target/README.md)。第335拍恢复共同状态，比较12拍内改变目标后的机身高度、倾角和连续站稳时长。
+[相同腿部跟踪下的末段目标姿态对照](../../records/reports/getup-settled-target/README.md)。428连续站稳3.68秒，切换到站立控制后左脚在第557拍离地；176的切换观测有9/25拍倾角超限。固定8例仍通过3例，沿用原权重。
+
+</details>
 
 ## 第5课　决定晋级、继续查还是归档
 
