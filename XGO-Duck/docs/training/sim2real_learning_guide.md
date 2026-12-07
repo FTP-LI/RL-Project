@@ -594,3 +594,5 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 两遍正式评估分别有120/128、121/128例获准左转。用第404号的一遍站稳和一遍失稳观察交接，再按阶段复算缺口。[三栏慢放、速度曲线与PowerShell练习](../../records/reports/online-route-with-entry-receipts/README.md)
 
 复查双脚剪切力预测时，先筛选20ms，再比较同一行的两列误差。[用223号练习读取预测误差](../../records/reports/getup-standing-yaw-wrench/README.md#双脚相对速度能提前一拍预测剪切力吗)。
+
+**怎样读提前量。**[用223号比较力矩和转速的符号](../../records/reports/getup-standing-yaw-wrench/README.md#力矩先出现能预测转向吗)。在两列步号旁写下各自方向，再用步号差乘以20ms。最后换成一个成功站稳的场景，用同样的方法检查一次。
