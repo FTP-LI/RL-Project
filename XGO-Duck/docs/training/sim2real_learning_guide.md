@@ -273,6 +273,8 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 [双膝跟踪余量对起身和交接的影响](../../records/reports/getup-knee-reserve/README.md)。9例实际收到修改，固定8例共同新增0例。223连续站稳由两遍2.24秒缩短至1.10秒，请求与实际仰卧的限时通过数均比两遍原控制少1例。
 
+[在双脚支撑下把颈部转回站立姿态](../../records/reports/getup-supported-neck-return/README.md)。从223与同姿态成功场景196的颈部角度出发，比较单独抬头和双脚支撑下回正的路径。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
