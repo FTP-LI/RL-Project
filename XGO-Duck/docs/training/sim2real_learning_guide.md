@@ -592,3 +592,5 @@ Import-Csv records/reports/getup-pressure-planar/pressure-and-body.csv |
 ### 左转组为什么在指令发出前失分
 
 两遍正式评估分别有120/128、121/128例获准左转。用第404号的一遍站稳和一遍失稳观察交接，再按阶段复算缺口。[三栏慢放、速度曲线与PowerShell练习](../../records/reports/online-route-with-entry-receipts/README.md)
+
+复查双脚剪切力预测时，先筛选20ms，再比较同一行的两列误差。[用223号练习读取预测误差](../../records/reports/getup-standing-yaw-wrench/README.md#双脚相对速度能提前一拍预测剪切力吗)。
