@@ -7,7 +7,7 @@ from screen_getup_terminal_height_reserve import geometry
 from archive_front_edge_response import ROOT, OUT as ORIGINAL, read, sha
 OUT=ORIGINAL.with_name('getup-stand-history-training')
 
-def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False):
+def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False):
     pressure_planar=pressure_planar or pressure_patch
     capture_step=capture_step or official or runtime or moving_edge or zero_speed or pressure_share or pressure_planar
     output=OUT.with_name('getup-stand-forward-speed-training') if com_wait else OUT
@@ -38,6 +38,9 @@ def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtim
         output=OUT.with_name("getup-pressure-planar");candidate="planar-pressure-share";candidate_label="Two-axis transfer"
     if pressure_patch:
         output=OUT.with_name("getup-pressure-patch");candidate="contact-patch-pressure";candidate_label="Within-foot pressure"
+    if path_window:
+        output=OUT.with_name("getup-path-window");candidate="path-window";candidate_label="Later handoff"
+        cases=((1262,133),(1262,109))
     align_event=neck_slew or capture_step
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/node["protocol"],node["protocol_sha256"])
@@ -90,4 +93,5 @@ if __name__=="__main__":
     parser.add_argument("--pressure-share",action="store_true")
     parser.add_argument("--pressure-planar",action="store_true")
     parser.add_argument("--pressure-patch",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch)
+    parser.add_argument("--path-window",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window)

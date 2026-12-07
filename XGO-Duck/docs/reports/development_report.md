@@ -1,16 +1,13 @@
 # XGO-Duck 开发与部署报告
 
-## 起身时哪只脚在推
-
-头部卸载后，持稳的109和失稳的133在前200ms内都由左脚向前推。到400ms，109的两遍原控制均已后移，133仍在前移。当前用同一快照隔离站立接管时机。[同步慢放、反力曲线和PowerShell复查步骤](../../records/reports/getup-ground-reaction/README.md)
-
-## 足底压力位置对照
-
-在六个训练初态中，两遍原控制与候选均有2例持稳；三个实际触发例的首100ms前脚冲量占比变化均小于0.15个百分点。下一步核对头部卸载后左右脚分别产生的水平冲量。[初态133的慢放、曲线与逐步复查](../../records/reports/getup-pressure-patch/README.md)
 
 ## 当前结论与复查入口
 
-电脑端九动作先分别评估，再考察同一场景从跌倒到起身、滚翻、落地和执行方向指令的连续表现。当前工作集中在摩擦0.8的起身与站立交接。固定8例最新一次对照中，候选通过6例，较既有路线和两遍原控制共同新增1例。四姿态通过率保持，权重仍沿用已有保存点。[完整训练计划](../training/full_training_plan.md) · [髋偏航对照及同步慢放](../../records/reports/getup-standing-yaw-hold/README.md)
+电脑端九动作先分别评估，再考察同一场景从跌倒到起身、滚翻、落地和执行方向指令的连续表现。当前工作集中在摩擦0.8的起身与站立交接。此前的髋偏航对照共同新增1例。随后首拍交接候选在固定8例中通过6例，较既有路线和两遍原控制共同新增0例。四姿态通过率保持，权重仍沿用已有保存点。[完整训练计划](../training/full_training_plan.md) · [首拍交接计数](../../records/reports/getup-first-supported-handoff/README.md) · [髋偏航对照及同步慢放](../../records/reports/getup-standing-yaw-hold/README.md)
+
+六入口足底压力对照各组均持稳2例；头部卸载后的反力复查进一步发现，失稳的133和持稳的109前200ms均由左脚向前推。[压力位置与持稳](../../records/reports/getup-pressure-patch/README.md) · [地面反力与质心速度](../../records/reports/getup-ground-reaction/README.md)
+
+在站立请求前的同一快照对照中，六入口两遍原控制各3例持稳，统一延后600ms的候选为0例。保留正常交接，转向双脚仍承重时的修正。[接管时机、速度曲线与同步慢放](../../records/reports/getup-path-window/README.md)
 
 若要自己复查，先打开[训练进度与续训起点](../training/README.md)。电脑端操作从[学习手册](../training/sim2real_learning_guide.md)开始，真机准备和策略槽位另见[自训练策略换模与回退](../runbooks/xgo_duck_self_trained_policy_replacement.md)。
 

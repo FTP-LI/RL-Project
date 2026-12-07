@@ -1,0 +1,16 @@
+{
+  "frames": 124,
+  "fps": 15,
+  "sha256": "11fb79939631380b1af51f22d914371b1ee6998a3854821f81f16e7755174668",
+  "first_ms": 4,
+  "elapsed_max_ms": 3180,
+  "worlds": [
+    133,
+    109
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Later handoff"
+  ]
+}

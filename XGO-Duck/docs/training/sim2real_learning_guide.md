@@ -1,12 +1,5 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
-## 起身时哪只脚在推
-
-头部卸载后，持稳的109和失稳的133在前200ms内都由左脚向前推。到400ms，109的两遍原控制均已后移，133仍在前移。当前用同一快照隔离站立接管时机。[同步慢放、反力曲线和PowerShell复查步骤](../../records/reports/getup-ground-reaction/README.md)
-
-## 足底压力位置对照
-
-在六个训练初态中，两遍原控制与候选均有2例持稳；三个实际触发例的首100ms前脚冲量占比变化均小于0.15个百分点。下一步核对头部卸载后左右脚分别产生的水平冲量。[初态133的慢放、曲线与逐步复查](../../records/reports/getup-pressure-patch/README.md)
 
 ## 第一次打开工程
 
@@ -51,6 +44,10 @@ $v = Get-Content records/reports/getup-neck-order/verification.json -Raw | Conve
 3. 预期看到True，接着是8、7、0、False。打开慢放，观察上排第三列的候选机器人。用自己的话填一句：“8个困难场景中，____个实际收到了修改，____个在两遍原控制都失败后通过了候选测试，所以本轮____。”这句话就是第一条学习笔记。[起身慢放录像](../../records/reports/getup-neck-order/neck-order.mp4) · [原始评分](../../records/reports/getup-neck-order/verification.json)
 
 **先认三个词。** 策略是把传感器读数和运动指令变成关节动作的程序。PPO是用仿真采样来更新策略的方法。检查点`.pt`保存训练状态，导出的`.onnx`供运行时计算动作。一个项目可以做很多次仿真对照，却一次也不更新权重。
+
+### 练习：观察头部离地后的400ms
+
+先看[109和133的同步慢放](../../records/reports/getup-ground-reaction/head-release-slow.mp4)，遮住速度数字，猜哪只小鸭随后会向后移动。再按[逐行复查示例](../../records/reports/getup-ground-reaction/README.md)读出200ms和400ms的质心速度。最后打开[足底压力练习](../../records/reports/getup-pressure-patch/README.md)，区分一只脚竖直方向承受多少重量，以及它在水平方向把机身推向哪里。然后完成[延后站立接管的对照练习](../../records/reports/getup-path-window/README.md)，用相同初态检验接管时机能否解释速度差。
 
 ## 第1课　在官方模型上认动作
 

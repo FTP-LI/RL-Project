@@ -1,16 +1,9 @@
 # 当前训练记录
 
-## 起身时哪只脚在推
-
-头部卸载后，持稳的109和失稳的133在前200ms内都由左脚向前推。到400ms，109的两遍原控制均已后移，133仍在前移。当前用同一快照隔离站立接管时机。[同步慢放、反力曲线和PowerShell复查步骤](reports/getup-ground-reaction/README.md)
-
-## 足底压力位置对照
-
-在六个训练初态中，两遍原控制与候选均有2例持稳；三个实际触发例的首100ms前脚冲量占比变化均小于0.15个百分点。下一步核对头部卸载后左右脚分别产生的水平冲量。[初态133的慢放、曲线与逐步复查](reports/getup-pressure-patch/README.md)
 
 ## 当前开发评估
 
-当前在六个已保存的入口记录站立交接过程。支撑腿膝关节对照已完成，47和133的膝关节实际改变，终点持稳均为0毫秒。[逐场结果与同步慢放](reports/getup-knee-capacity-training/README.md)·[查看交接记录进度](experiments/getup-native-stand-transfer/run.log)
+当前复查起身到站立的交接。延后600ms的六入口对照已完成，两遍原控制各3/6持稳，候选0/6。保留原接管时机，正在检验双足承重期间的向内水平反力。[反力与速度](reports/getup-ground-reaction/README.md)·[接管对照与慢放](reports/getup-path-window/README.md)·[水平反力修正日志](experiments/getup-outward-force/run.log)
 
 | 最近完成的阶段 | 实测结果 | 读哪份记录 |
 |---|---|---|

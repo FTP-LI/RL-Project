@@ -1,0 +1,8 @@
+command,common_pre_roll_ids,common_post_roll_ids,overlap_fixed_getup_ids,common_pre_roll,common_post_roll,selected-first,selected-repeat,three-sample-gravity
+stand,145 218 419,,,3,0,121,120,121
+forward,779,,,1,0,126,125,124
+backward,,,,0,0,125,126,127
+turn-left,677,,677,1,0,123,125,123
+turn-right,,,,0,0,127,126,128
+strafe-left,176 223 428,,176 223 428,3,0,121,122,121
+strafe-right,,,,0,0,123,124,127

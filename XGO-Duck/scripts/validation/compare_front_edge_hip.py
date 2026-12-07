@@ -26,9 +26,9 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False,pressure_planar=False,pressure_patch=False,path_window=False,outward_force=False):
     pressure_planar=pressure_planar or pressure_patch
-    pressure_share=pressure_share or pressure_planar
+    pressure_share=pressure_share or pressure_planar or outward_force
     official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
@@ -63,6 +63,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if pressure_share:out=OUT.with_name("getup-pressure-share")
     if pressure_planar:out=OUT.with_name("getup-pressure-planar")
     if pressure_patch:out=OUT.with_name("getup-pressure-patch")
+    if outward_force:out=OUT.with_name("getup-outward-force")
     if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
@@ -91,7 +92,13 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if pressure_share:
         from record_loaded_contact_points import PointRecorder
         from getup_pressure_transfer import PressureTransfer
-        point_recorder=PointRecorder();pressure=PressureTransfer(config);pressure.planar=pressure_patch
+        point_recorder=PointRecorder()
+        if outward_force:
+            from getup_outward_force import OutwardForce
+            pressure=OutwardForce(config)
+        else:
+            pressure=PressureTransfer(config)
+        pressure.planar=pressure_patch
     if capture_step:
         from getup_capture_step_request import CaptureStepRequest
         watch=CaptureStepRequest(config,moving_edge=zero_speed)
@@ -178,6 +185,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if pressure_share:comparison_role="pressure-share"
             if pressure_planar:comparison_role="planar-pressure-share"
             if pressure_patch:comparison_role="contact-patch-pressure"
+            if outward_force:comparison_role="outward-force"
             if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
@@ -192,7 +200,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     branch_pressure.patches=pressure_patch and candidate
                     branch_points=PointRecorder()
                     starting_points=point_recorder.points[-1].copy() if point_recorder.points else np.empty((0,5))
-                if path_window:
+                if path_window or outward_force:
                     from record_ground_reaction import GroundReactionRecorder
                     ground_recorder=GroundReactionRecorder()
                 if capture_step and (candidate or official_step):
@@ -224,7 +232,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                     result=native(*args,**kwargs)
                     with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):
                         meter.capture()
-                        if path_window:ground_recorder.capture(step,meter)
+                        if path_window or outward_force:ground_recorder.capture(step,meter)
                         if pressure_share:branch_points.capture(step,meter)
                     forces=(wp.to_torch(meter.normal)[0]/meter.weight).cpu().numpy().copy();loads=forces[1:4]
                     p=env.sim.data.qpos[0].cpu().numpy().copy();tilt=np.degrees(np.arccos(np.clip(1-2*(p[4]**2+p[5]**2),-1,1)))
@@ -315,7 +323,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 if pressure_share:
                     branch_points.save(folder/(role+"-solved-points.npz"))
                     np.save(folder/"fork-points.npy",starting_points)
-                if path_window:ground_recorder.save(folder/(role+"-ground.npz"))
+                if path_window or outward_force:ground_recorder.save(folder/(role+"-ground.npz"))
                 output=folder/(role+".npz")
                 np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
@@ -353,4 +361,5 @@ if __name__=="__main__":
     parser.add_argument("--pressure-planar",action="store_true")
     parser.add_argument("--pressure-patch",action="store_true")
     parser.add_argument("--path-window",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window)
+    parser.add_argument("--outward-force",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share,args.pressure_planar,args.pressure_patch,args.path_window,args.outward_force)
