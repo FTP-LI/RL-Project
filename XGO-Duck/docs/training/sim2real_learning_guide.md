@@ -504,3 +504,15 @@ Import-Csv records/reports/getup-walk-zero-request/swing-touch-reach.csv |
 ```
 
 预期读到400ms、离地约2.34mm、余量约−1.47mm。最后一列比较的是假设竖直落脚时脚底最靠前的触地点与质心；负数表示触地点仍在质心后面。再读[六例结尾成绩和原轨迹复查](../../records/reports/getup-walk-zero-request/README.md)，区分脚在哪里、何时承重和最终是否站稳。
+
+### 用脚底压力复查一次向前失稳
+
+打开[双脚压力曲线](../../records/reports/getup-loaded-contact-motion/pressure-margin.png)，先看左上角133第一遍。横线0表示质心，黑线是双脚合成压力中心；黑线低于0表示重量压在质心后方。竖虚线表示质心持续越过脚底几何前缘的起点。
+
+```powershell
+Import-Csv records/reports/getup-loaded-contact-motion/crossing-summary.csv |
+    Where-Object world -eq '133' |
+    Format-Table role,first_mesh_cross_ms,pressure_at_cross_mm
+```
+
+第一遍应读到408ms和−8.26mm，第二遍是380ms和−8.02mm。两遍时刻不同，但越界时实际压力都在质心后约8mm。可以在[同步慢放与复查说明](../../records/reports/getup-loaded-contact-motion/README.md)对照相应帧。

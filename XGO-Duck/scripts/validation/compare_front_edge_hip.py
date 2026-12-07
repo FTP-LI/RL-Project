@@ -26,11 +26,11 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False,moving_edge=False,zero_speed=False,pressure_share=False):
     official_step=official_step or runtime_step or moving_edge or zero_speed
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
-    pre_stand_fork=neck_slew or capture_step
+    pre_stand_fork=neck_slew or capture_step or pressure_share
     standing_fork=stand_history or com_wait
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     source=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
@@ -57,6 +57,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         out=OUT.with_name("getup-official-capture-step")
         np.testing.assert_array_equal(cfg["policy_home"]["stand-and-base"],cfg["policy_home"]["forward-official"])
         official_actor=guarded_actor(cfg["models"]["forward-official"],"cpu")
+    if pressure_share:out=OUT.with_name("getup-pressure-share")
     if zero_speed:out=OUT.with_name("getup-walk-zero-request")
     if moving_edge:out=OUT.with_name("getup-moving-edge-capture")
     if runtime_step:
@@ -81,7 +82,11 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         if knee and abs(corrected(command,prior,knee)-command[knee[0]])>3e-5:return knee
         return None
     prefix_rows=[];prefix_poses=[];prefix_commands=[]
-    watch=None;limiter=None
+    watch=None;limiter=None;point_recorder=None
+    if pressure_share:
+        from record_loaded_contact_points import PointRecorder
+        from getup_pressure_transfer import PressureTransfer
+        point_recorder=PointRecorder();pressure=PressureTransfer(config)
     if capture_step:
         from getup_capture_step_request import CaptureStepRequest
         watch=CaptureStepRequest(config,moving_edge=zero_speed)
@@ -92,6 +97,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     def observe(control,forces,pose,tilt):
         if control<300 or forked:return
         prefix_rows.append([control,*forces,pose[2],tilt]);prefix_poses.append(pose.copy())
+        if pressure_share:pressure.observe(control,forces[1:4],pose[2],tilt)
         if watch is not None:watch.observe(control,forces[1:4],pose[2],tilt)
         if moving_edge:alternate_watch.observe(control,forces[1:4],pose[2],tilt)
     warmup_changes=[]
@@ -128,8 +134,12 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             probe.step(k-start,pose,v,x,prev,load[1:],head)
             branch=state.replay.entry is None and probe.replay.entry is not None
         if pre_stand_fork:branch=(k==300)
-        if (capture_step or exact_neck) and k>=300 and not forked:
-            if capture_step:
+        if (capture_step or exact_neck or pressure_share) and k>=300 and not forked:
+            if pressure_share:
+                before_pressure=copy(pressure)
+                probe=duplicate(state);preview=probe.step(k-start,pose,v,x,prev,load[1:],head)
+                branch=pressure.adjust(k,pose,v,prev,preview,point_recorder.points[-1] if point_recorder.points else np.empty((0,5)),state.replay.entry is not None) is not None
+            elif capture_step:
                 if moving_edge:
                     # Preserve both event histories before consuming the fork packet so each branch consumes it once.
                     saved_rules=[{a:copy(getattr(w,a)) for a in ("support_samples","armed_at","crossings","start","stopped","active","edge_history")} for w in (watch,alternate_watch)]
@@ -151,6 +161,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if neck_slew:comparison_role="supported-neck-slew"
             if capture_step:comparison_role="forward-capture-step"
             if official_step:comparison_role="official-forward-capture"
+            if pressure_share:comparison_role="pressure-share"
             if zero_speed:comparison_role="zero-speed-walk"
             if moving_edge:comparison_role="moving-front-preview"
             if runtime_step:comparison_role="runtime-forward-capture"
@@ -159,6 +170,10 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 policy=edge(1.5 if allocation or (compare_horizon and candidate) else 1.)
                 policy.armed,policy.count=(prior_armed,prior_count) if candidate or not compare_horizon else base_prior
                 request=None
+                if pressure_share:
+                    branch_pressure=copy(before_pressure)
+                    branch_points=PointRecorder()
+                    starting_points=point_recorder.points[-1].copy() if point_recorder.points else np.empty((0,5))
                 if capture_step and (candidate or official_step):
                     from getup_capture_step_request import CaptureStepRequest
                     request=CaptureStepRequest(config)
@@ -186,9 +201,12 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 def capture(*args,**kwargs):
                     nonlocal loads
                     result=native(*args,**kwargs)
-                    with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):meter.capture()
+                    with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):
+                        meter.capture()
+                        if pressure_share:branch_points.capture(step,meter)
                     forces=(wp.to_torch(meter.normal)[0]/meter.weight).cpu().numpy().copy();loads=forces[1:4]
                     p=env.sim.data.qpos[0].cpu().numpy().copy();tilt=np.degrees(np.arccos(np.clip(1-2*(p[4]**2+p[5]**2),-1,1)))
+                    if pressure_share:branch_pressure.observe(step,loads,p[2],tilt)
                     if request is not None:request.observe(step,loads,p[2],tilt)
                     rows.append([step,*forces,p[2],tilt]);poses.append(p);return result
                 with patch.object(env.sim,"step",capture):
@@ -228,7 +246,11 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                             request.forward_actor=forward_actor
                             request.forward_speed=desired_speed
                             request.record_inputs=official_step
+                        pressure_standing=law.replay.entry is not None
                         cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
+                        if pressure_share and candidate:
+                            ch=branch_pressure.adjust(step,p,speed,prior,cmd,branch_points.points[-1] if branch_points.points else starting_points,pressure_standing)
+                            if ch:changed.append([step,*ch])
                         if request is not None:request.record_inputs=False
                         if neutral is not None:
                             j=int(np.argmax(abs(cmd-neutral)))
@@ -263,6 +285,9 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 if capture_step or exact_neck:
                     assert len(prefix_rows)==(k-300)*5 and len(prefix_commands)==k-300
                     receipt["common_prefix_physics_samples"]=len(prefix_rows)
+                if pressure_share:
+                    branch_points.save(folder/(role+"-solved-points.npz"))
+                    np.save(folder/"fork-points.npy",starting_points)
                 output=folder/(role+".npz")
                 np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
@@ -271,10 +296,10 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         if allocation and trig:
             j=trig[0];old=float(command[j]);command[j]=corrected(command,prev,trig)
             if abs(command[j]-old)>3e-5:warmup_changes.append(k)
-        if (capture_step or exact_neck) and k>=300 and not forked:prefix_commands.append(command.copy())
+        if (capture_step or exact_neck or pressure_share) and k>=300 and not forked:prefix_commands.append(command.copy())
         return command
     try:
-        a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller,physics_observer=observe if (capture_step or exact_neck) else None)
+        a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller,physics_observer=observe if (capture_step or exact_neck or pressure_share) else None,contact_recorder=point_recorder)
     except EntryReady:
         (folder/"entry.json").write_text(json.dumps(receipt,indent=2));print(seed,world,receipt["entry_source"],flush=True);return
     receipt["pre_branch_hip_updates"]=warmup_changes
@@ -295,4 +320,5 @@ if __name__=="__main__":
     parser.add_argument("--runtime-step",action="store_true")
     parser.add_argument("--moving-edge",action="store_true")
     parser.add_argument("--zero-speed",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed)
+    parser.add_argument("--pressure-share",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step,args.moving_edge,args.zero_speed,args.pressure_share)

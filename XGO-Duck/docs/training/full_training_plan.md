@@ -188,3 +188,5 @@
 移动支撑前缘使133提前240ms请求补步，但左脚比头部承重晚184ms落地；三组各2/6例持稳。接续固定触发时刻与网络，比较零速和0.20m/s输入。[逐帧动作与同快照评分](../../records/reports/getup-moving-edge-capture/README.md)
 
 同一仿真行走网络的零速请求把133头部承重延后124ms，但左脚仍晚76ms落地。六例三组各持稳2/6，共同新增0例。现追查承重脚前缘在脚掌上的后移。[落脚几何与同快照评分](../../records/reports/getup-walk-zero-request/README.md)
+
+两遍原控制都测到133和174越过脚底几何前缘时，双脚压力中心在质心后方；原本持稳的109与121未触发移载条件。当前按实际接触力比较两遍原控制和一组移载候选。[同步画面与压力读数](../../records/reports/getup-loaded-contact-motion/README.md)
