@@ -26,7 +26,8 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False,official_step=False,runtime_step=False):
+    official_step=official_step or runtime_step
     capture_step=capture_step or official_step
     neck_slew=neck_slew or exact_neck
     pre_stand_fork=neck_slew or capture_step
@@ -56,6 +57,10 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         out=OUT.with_name("getup-official-capture-step")
         np.testing.assert_array_equal(cfg["policy_home"]["stand-and-base"],cfg["policy_home"]["forward-official"])
         official_actor=guarded_actor(cfg["models"]["forward-official"],"cpu")
+    if runtime_step:
+        from getup_runtime_forward_reference import RuntimeForwardReference
+        runtime_actor=RuntimeForwardReference(names,config["stand"])
+        out=OUT.with_name("getup-runtime-capture-step")
     folder=out/f"seed-{seed}-world-{world}";folder.mkdir(parents=True,exist_ok=True)
     state=None;start=None;forked=False;detect=edge(1.5 if compare_horizon or allocation else 1.);base_detect=edge(1.5 if allocation else 1.);receipt=dict(seed=seed,world=world,entry=None,compare_horizon=compare_horizon,source=source["collection_sha256"],protocol=cfgref["protocol_sha256"])
     cache=None
@@ -137,6 +142,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             if neck_slew:comparison_role="supported-neck-slew"
             if capture_step:comparison_role="forward-capture-step"
             if official_step:comparison_role="official-forward-capture"
+            if runtime_step:comparison_role="runtime-forward-capture"
             for role in ("original-a","original-b",comparison_role):
                 assert snap.restore()==proof;law=duplicate(state);candidate=role==comparison_role
                 policy=edge(1.5 if allocation or (compare_horizon and candidate) else 1.)
@@ -145,7 +151,8 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                 if capture_step and (candidate or official_step):
                     from getup_capture_step_request import CaptureStepRequest
                     request=CaptureStepRequest(config)
-                    if official_step and candidate:request.forward_actor=official_actor
+                    if runtime_step:request.forward_actor=runtime_actor if candidate else official_actor
+                    elif official_step and candidate:request.forward_actor=official_actor
                     for attr in ("support_samples","armed_at","crossings","start","stopped","active"):
                         setattr(request,attr,getattr(watch,attr))
                     law.config=dict(config,actor=request.actor)
@@ -189,7 +196,7 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                             # Replay a neutral packet on a copy to separate motor authority from subsequent physical drift.
                             forward_actor=request.forward_actor
                             if official_step:
-                                request.forward_actor=request.base_actor
+                                request.forward_actor=official_actor if runtime_step else request.base_actor
                             else:
                                 request.active=False
                             neutral=duplicate(law).step(step-start,p,speed,obs,prior,loads[1:],hd)
@@ -260,4 +267,5 @@ if __name__=="__main__":
     parser.add_argument("--capture-step",action="store_true")
     parser.add_argument("--exact-neck",action="store_true")
     parser.add_argument("--official-step",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step)
+    parser.add_argument("--runtime-step",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck,args.official_step,args.runtime_step)

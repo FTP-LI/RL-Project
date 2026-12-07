@@ -9,10 +9,12 @@ ROOT=Path(__file__).resolve().parents[2]
 CASES=((1262,47),(1262,133),(1262,109),(1263,174),(1263,406),(1263,121))
 
 
-def main(official=False, available=False):
+def main(official=False, available=False,runtime=False):
     out=ROOT/"records/reports"/("getup-official-capture-step" if official else "getup-capture-step-training")
     role="official-forward-capture" if official else "forward-capture-step"
     rows=[]
+    if runtime:out=out.with_name("getup-runtime-capture-step")
+    if runtime:role="runtime-forward-capture"
     for seed,w in CASES:
         case=out/f"seed-{seed}-world-{w}"
         if available and not (case/"receipt.json").exists():continue
@@ -51,4 +53,5 @@ def main(official=False, available=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--official",action="store_true");p.add_argument("--available",action="store_true")
-    args=p.parse_args();main(args.official,args.available)
+    p.add_argument("--runtime",action="store_true")
+    args=p.parse_args();main(args.official,args.available,args.runtime)

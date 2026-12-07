@@ -7,7 +7,8 @@ from screen_getup_terminal_height_reserve import geometry
 from archive_front_edge_response import ROOT, OUT as ORIGINAL, read, sha
 OUT=ORIGINAL.with_name('getup-stand-history-training')
 
-def main(com_wait=False,neck_slew=False,capture_step=False):
+def main(com_wait=False,neck_slew=False,capture_step=False,official=False,runtime=False):
+    capture_step=capture_step or official or runtime
     output=OUT.with_name('getup-stand-forward-speed-training') if com_wait else OUT
     cases=((1262,47),(1262,133)) if com_wait else ((1262,47),(1263,406))
     candidate='wait-forward-speed' if com_wait else 'first-stand-history'
@@ -22,6 +23,10 @@ def main(com_wait=False,neck_slew=False,capture_step=False):
         cases=((1262,47),(1262,133))
         candidate="forward-capture-step"
         candidate_label="Forward request"
+    if official or runtime:
+        output=OUT.with_name("getup-runtime-capture-step" if runtime else "getup-official-capture-step")
+        candidate="runtime-forward-capture" if runtime else "official-forward-capture"
+        candidate_label="Runtime walk" if runtime else "Official forward"
     align_event=neck_slew or capture_step
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/node["protocol"],node["protocol_sha256"])
@@ -65,4 +70,5 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--com-wait",action="store_true")
     parser.add_argument("--neck-slew",action="store_true")
     parser.add_argument("--capture-step",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step)
+    parser.add_argument("--official",action="store_true");parser.add_argument("--runtime",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.official,args.runtime)

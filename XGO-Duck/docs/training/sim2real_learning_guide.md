@@ -468,3 +468,4 @@ python scripts/validation/check_roll_case94_example.py
 |仅改变上一拍动作后，哪个部位先重新承重|[场景406的三路载荷和慢放](../../records/reports/getup-stand-history-training/README.md)|
 |双脚多撑了112毫秒，最后能否站稳|[场景47延后交接的完整回合](../../records/reports/getup-stand-forward-speed-training/README.md)|
 |脚向前挪了，怎样确认它真的接住身体|[场景133右脚的离地、落地与头部承重顺序](../../records/reports/getup-capture-step-training/README.md)|
+|怎样分清两份官方权重，怎样看脚尖是否接住质心|[600帧权重对照和落地后28毫秒](../../records/reports/getup-official-capture-step/README.md)|

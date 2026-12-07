@@ -6,7 +6,7 @@ from review_native_stand_transfer import CASES,OUT,ROOT
 from screen_training_support_edge import geometry,read
 
 
-def main(official=False,available=False):
+def main(official=False,available=False,runtime=False):
     node=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
     cfg=read(ROOT/node["protocol"],node["protocol_sha256"])
     model=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile();d=mujoco.MjData(model)
@@ -17,6 +17,7 @@ def main(official=False,available=False):
         feet.append((g,model.mesh_vert[a:a+model.mesh_vertnum[mesh]].copy()))
     out=OUT.with_name("getup-official-capture-step" if official else "getup-capture-step-training")
     rows=[]
+    if runtime:out=out.with_name("getup-runtime-capture-step")
     for seed,world in CASES:
         folder=out/f"seed-{seed}-world-{world}"
         if available and not (folder/"receipt.json").exists():continue
@@ -51,4 +52,5 @@ def main(official=False,available=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--official",action="store_true");p.add_argument("--available",action="store_true")
-    args=p.parse_args();main(args.official,args.available)
+    p.add_argument("--runtime",action="store_true")
+    args=p.parse_args();main(args.official,args.available,args.runtime)

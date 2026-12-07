@@ -1,0 +1,7 @@
+Completed source study: common new cases 0
+1262 47 391 {'original-a': {'physics_steps': 1255, 'changed_controls': 0}, 'original-b': {'physics_steps': 1255, 'changed_controls': 0}, 'official-forward-capture': {'physics_steps': 1255, 'changed_controls': 17}}
+1262 133 404 {'original-a': {'physics_steps': 1255, 'changed_controls': 0}, 'original-b': {'physics_steps': 1255, 'changed_controls': 0}, 'official-forward-capture': {'physics_steps': 1255, 'changed_controls': 19}}
+1262 109 550 {'original-a': {'physics_steps': 1255, 'changed_controls': 0}, 'original-b': {'physics_steps': 1255, 'changed_controls': 0}, 'official-forward-capture': {'physics_steps': 1255, 'changed_controls': 0}}
+1263 174 405 {'original-a': {'physics_steps': 1255, 'changed_controls': 0}, 'original-b': {'physics_steps': 1255, 'changed_controls': 0}, 'official-forward-capture': {'physics_steps': 1255, 'changed_controls': 17}}
+1263 406 411 {'original-a': {'physics_steps': 1255, 'changed_controls': 0}, 'original-b': {'physics_steps': 1255, 'changed_controls': 0}, 'official-forward-capture': {'physics_steps': 1255, 'changed_controls': 14}}
+1263 121 550 {'original-a': {'physics_steps': 1255, 'changed_controls': 0}, 'original-b': {'physics_steps': 1255, 'changed_controls': 0}, 'official-forward-capture': {'physics_steps': 1255, 'changed_controls': 0}}

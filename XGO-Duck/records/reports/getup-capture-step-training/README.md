@@ -1,6 +1,6 @@
 # 质心前移时能否向前补一步
 
-沿用原站立策略权重，向同一个模型输入0.20米/秒的前进指令。从第300拍开始使用共同的物理轨迹，在首个符合触发条件的控制拍、发送动作之前，保存场景和控制器状态。从该快照运行两遍原指令和一遍候选。每次发送前进指令时，也用该拍状态单独重算中性指令，核验实际目标有无改变。[试验方案](../../experiments/getup-capture-step-training/protocol.md)·[仿真日志](../../experiments/getup-capture-step-training/run.log)
+沿用原站立策略权重，向同一个模型输入0.20米/秒的前进指令。从第300拍开始使用共同的物理轨迹，在首个符合触发条件的控制拍、发送动作之前，保存场景和控制器状态。从该快照运行两遍原指令和一遍候选。每次发送前进指令时，也用该拍状态单独重算中性指令，核验实际目标有无改变。[试验方案](../../experiments/getup-capture-step-training/protocol.md)·[仿真日志](../../experiments/getup-capture-step-training/run-summary.log)
 
 ## 场景47
 
@@ -33,3 +33,5 @@
 3. 从原始轨迹重算。在项目Python环境运行`python scripts/validation/review_first_stand_history.py --capture-step`、`python scripts/validation/verify_capture_step_branches.py`和`python scripts/validation/review_capture_step_contacts.py`。依次核实终点持稳、指令是否落实、迈步先后顺序。
 
 本轮保留原站立控制。项目的九动作路由为前进单独配置了官方行走权重，两份权重的关节顺序、参考角与动作尺度已经核对。下一轮让三组都收到相同的0.20米/秒请求，只在请求期间比较两套权重，观察是否更早完成落脚。[同指令换权重方案](../../experiments/getup-official-capture-step/protocol.md)
+
+六站姿初态的官方起步参照与本轮仿真路由的前进模型来自两份文件。两者的输入、零位和600帧输出比较见[权重核验与场景133复查](../getup-official-capture-step/README.md)。

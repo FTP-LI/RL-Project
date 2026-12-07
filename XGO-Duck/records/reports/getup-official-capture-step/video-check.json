@@ -1,0 +1,16 @@
+{
+  "frames": 128,
+  "fps": 15,
+  "sha256": "cd1c78eacb8c173d422ac07a3be9c75ec1f39175f535463d86a6d10b04e7c82e",
+  "first_ms": -96,
+  "elapsed_max_ms": 3200,
+  "worlds": [
+    47,
+    133
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Official forward"
+  ]
+}

@@ -474,3 +474,5 @@ VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctr
 颈部限速在47、133、109分别实际触发2、1、8拍。以终点500毫秒持稳计，候选3/6、两遍原控制2/6和3/6，可归于修改的新增恢复为0。[控制包、首拍差异与复查慢放](../records/reports/getup-supported-neck-slew-training/README.md)
 
 基础行走策略收到短时前进指令，4/6例实际改变下发目标。四例均未在头部承重前向前落脚；三组终点持稳均为2/6。接续比较正式路由的官方前进权重。[3路慢放和逐脚时序](../records/reports/getup-capture-step-training/README.md)
+
+仿真路由的官方前进权重使133左脚提前36毫秒着地，着地时质心仍超出有载脚前缘14.70毫米。三组终点均持稳2/6，保留原权重。接续按各自零位比较套机运行时模型。[权重与支撑复查](../records/reports/getup-official-capture-step/README.md)
