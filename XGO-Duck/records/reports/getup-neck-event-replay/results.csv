@@ -1,0 +1,7 @@
+seed,world,role,fork_control,first_max_joint_change_rad,ending_slow_ms
+1262,133,original-a,391,0.0,0
+1262,133,original-b,391,0.0,0
+1262,133,supported-neck-slew,391,0.010057688,0
+1262,109,original-a,394,0.0,2632
+1262,109,original-b,394,0.0,2632
+1262,109,supported-neck-slew,394,0.010057688,2628

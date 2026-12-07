@@ -5,19 +5,24 @@ import numpy as np
 from review_native_stand_transfer import CASES, OUT
 
 
-def main(com_wait=False,neck_slew=False):
+def main(com_wait=False,neck_slew=False,capture_step=False,exact_neck=False):
     folder = OUT.with_name("getup-stand-forward-speed-training" if com_wait else "getup-stand-history-training")
     candidate = "wait-forward-speed" if com_wait else "first-stand-history"
     if neck_slew:
         folder=OUT.with_name("getup-supported-neck-slew-training");candidate="supported-neck-slew"
+    if capture_step:
+        folder=OUT.with_name("getup-capture-step-training");candidate="forward-capture-step"
+    if exact_neck:
+        folder=OUT.with_name("getup-neck-event-replay");candidate="supported-neck-slew"
     results = []
-    for seed, world in CASES:
+    for seed, world in (((1262,133),(1262,109)) if exact_neck else CASES):
         case = folder / f"seed-{seed}-world-{world}"
         receipt = json.loads((case/"receipt.json").read_bytes())
         assert receipt["triggered"]
         for role in ("original-a", "original-b", candidate):
             with np.load(case/(role+".npz")) as data:
-                poses, measurements, first = data["qpos"], data["measurements"], data["targets"][0]
+                poses, measurements = data["qpos"], data["measurements"]
+                first = data["targets"][receipt["fork_control"]-int(measurements[0,0])]
             if role == "original-a":
                 original = first.copy()
             if role == "original-b":
@@ -40,4 +45,6 @@ if __name__ == "__main__":
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument("--com-wait",action="store_true")
     parser.add_argument("--neck-slew",action="store_true")
-    args=parser.parse_args();main(args.com_wait,args.neck_slew)
+    parser.add_argument("--capture-step",action="store_true")
+    parser.add_argument("--exact-neck",action="store_true")
+    args=parser.parse_args();main(args.com_wait,args.neck_slew,args.capture_step,args.exact_neck)

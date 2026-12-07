@@ -15,7 +15,7 @@ from getup_support_credit_device import SolvedFloorLoad
 from screen_getup_terminal_height_reserve import ROOT, checked, geometry
 
 
-def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, compare_actors=False, target_provider=None):
+def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, compare_actors=False, target_provider=None, physics_observer=None):
     setup = geometry.configured(cfg)
     # Compare precomputed joint targets through the native motors, with the policy router bypassed.
     source_action = setup.actions['joint_pos']
@@ -53,6 +53,8 @@ def rollout(cfg, seed, start, path, addresses, velocity, first, handoff=False, c
             poses.append(q)
             rows.append([control, len(rows)+1, *loads, q[2], np.rad2deg(np.arccos(np.clip(1-2*(q[4]**2+q[5]**2),-1,1))),
                          np.max(np.abs(q[addresses] - target))])
+            if physics_observer is not None:
+                physics_observer(control,loads,q,rows[-1][7])
             return result
         first_ready = None
         count = 0

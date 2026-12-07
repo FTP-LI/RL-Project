@@ -1,50 +1,46 @@
-"""Measure the received neck goal, joint angle, head contact and solved foot loads on matching frames."""
+"""Track what a delivered neck-target reduction does to measured neck angle, COM velocity and support."""
+import argparse
 import csv
-import json
+import mujoco
 import numpy as np
-from check_getup_neck_target_handoff import ROOT,checked,write_rows
+from review_native_stand_transfer import CASES, OUT, ROOT
+from screen_training_support_edge import geometry,read
 
 
-def main():
-    key='getup_supported_neck_return'
-    n=json.loads((ROOT/'project.json').read_bytes())['goal_execution'][key]
-    file=checked(ROOT/n['collection'],n['collection_sha256'])
-    col=json.loads(file.read_bytes());cfg=json.loads(checked(ROOT/n['protocol'],n['protocol_sha256']).read_bytes())
-    roles=cfg['standing_pair']['roles'][1:]
-    adj=json.loads(checked(file.parent/'settled-leg-adjustment.json',col['adjustment_sha256']).read_bytes())
-    loads={(r['role'],r['world'],r['control']):r['foot_load_bw'] for r in adj}
-    ix=cfg['walking']['joint_names'].index('neck_pitch');addr=col['qpos_joint_addresses'][ix]
-    rows=[];summary=[]
-    for role in roles:
-        branch=col['branches'][role];folder=file.parent/role;frames={}
-        for part in branch['chunks']:
-            low=max(400,part['first']);high=min(550,part['last'])
-            if high<low:continue
-            with np.load(checked(folder/part['file'],part['sha256'])) as z:
-                for t in range(low,high+1):
-                    i=t-part['first']
-                    # Slice each array once below instead of decompressing once per scene.
-                    if t==low:
-                        s=slice(low-part['first'],high-part['first']+1)
-                        qq=z['qpos'][s];head=z['head_contact'][s];feet=z['original_feet'][s]
-                    frames[t]=(qq[t-low],head[t-low],feet[t-low])
-        if role==roles[0]:common=frames[400]
-        frames[400]=common
-        with np.load(checked(folder/'pre-roll-standing.npz',branch['standing_sha256'])) as z:
-            targets=z['actual_target'][300:450,:,ix]
-        for w in sorted({r['world'] for r in adj if r['role']==role}):
-            segment=[]
-            for k in range(400,550):
-                before,head,feet=frames[k];after=frames[k+1][0];load=loads[role,w,k]
-                row=dict(role=role,world=w,control=k,elapsed_ms=20*(k-400),before_rad=before[w,addr],
-                    sent_rad=targets[k-400,w],after_rad=after[w,addr],head_before=int(head[w]),
-                    left_contact=int(feet[w,0]),right_contact=int(feet[w,1]),left_load_bw=load[0],right_load_bw=load[1])
-                segment.append(row)
-            rows.extend(segment)
-            summary.append(dict(role=role,world=w,initial_rad=segment[0]['before_rad'],final_rad=segment[-1]['after_rad'],
-                final_sent_rad=segment[-1]['sent_rad'],both_load_and_head_free_samples=sum(
-                    r['head_before']==0 and min(r['left_load_bw'],r['right_load_bw'])>=.01 for r in segment),
-                samples=len(segment)))
-    out=ROOT/'records/reports/getup-supported-neck-return'
-    write_rows(out/'neck-response.csv',rows);write_rows(out/'neck-response-summary.csv',summary)
-if __name__=='__main__':main()
+def main(available,exact=False):
+    ref=read(ROOT/"project.json")["goal_execution"]["getup_dwell_timing"]
+    cfg=read(ROOT/ref["protocol"],ref["protocol_sha256"])
+    m=geometry.Scene(geometry.configured(cfg).scene,device="cpu").compile()
+    d=mujoco.MjData(m);body=m.body("robot/trunk_base").id
+    joint=m.joint("robot/neck_pitch").id;idx=cfg["walking"]["joint_names"].index("neck_pitch")
+    out=OUT.with_name("getup-neck-event-replay" if exact else "getup-supported-neck-slew-training")
+    rows=[]
+    for seed,world in (((1262,133),(1262,109)) if exact else CASES):
+        case=out/f"seed-{seed}-world-{world}"
+        if available and not (case/"receipt.json").exists():continue
+        with np.load(case/"supported-neck-slew.npz") as z:
+            changes=z["changes"]
+        if not len(changes):continue
+        control=int(changes[0,0])
+        for role in ("original-a","original-b","supported-neck-slew"):
+            with np.load(case/(role+".npz")) as z:
+                samples=z["measurements"];poses=z["qpos"];targets=z["targets"]
+            first=int(np.flatnonzero(samples[:,0]==control)[0])
+            for i in range(first-1,min(first+125,len(samples))):
+                d.qpos[:]=poses[i];mujoco.mj_differentiatePos(m,d.qvel,.004,poses[i-1],poses[i])
+                mujoco.mj_forward(m,d);mujoco.mj_subtreeVel(m,d)
+                f=d.xmat[body].reshape(3,3)[:,0].copy();f[2]=0;f/=np.linalg.norm(f)
+                jac=np.zeros((3,m.nv));mujoco.mj_jacSubtreeCom(m,d,jac,body);dof=m.jnt_dofadr[joint]
+                rows.append(dict(seed=seed,world=world,role=role,ms=(i-first+1)*4,
+                                 neck_target_rad=targets[i//5,idx],neck_angle_rad=poses[i,m.jnt_qposadr[joint]],
+                                 neck_speed_rad_s=d.qvel[dof],neck_forward_m_s=f@jac[:,dof]*d.qvel[dof],
+                                 com_forward_m_s=f@d.subtree_linvel[body],head_bw=samples[i,2],left_bw=samples[i,3],right_bw=samples[i,4]))
+    name="partial-response.csv" if available else "neck-response.csv"
+    with (out/name).open("w",newline="") as file:
+        writer=csv.DictWriter(file,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+    print(name, len(rows))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");p.add_argument("--exact",action="store_true")
+    args=p.parse_args();main(args.available,args.exact)

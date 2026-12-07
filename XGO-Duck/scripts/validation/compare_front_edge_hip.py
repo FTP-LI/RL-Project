@@ -26,7 +26,9 @@ def duplicate(state):
     law.law.reference=dict(prev.law.reference);clone.replay=law
     return clone
 
-def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False):
+def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stand_history=False,com_wait=False,neck_slew=False,capture_step=False,exact_neck=False):
+    neck_slew=neck_slew or exact_neck
+    pre_stand_fork=neck_slew or capture_step
     standing_fork=stand_history or com_wait
     nodes=json.loads((ROOT/"project.json").read_bytes())["goal_execution"]
     source=nodes[f"nominal_low_friction_roll_multi_entry_bank_s{seed}"]
@@ -47,13 +49,15 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
     if stand_history:out=OUT.with_name("getup-stand-history-training")
     if com_wait:out=OUT.with_name("getup-stand-forward-speed-training")
     if neck_slew:out=OUT.with_name("getup-supported-neck-slew-training")
+    if capture_step:out=OUT.with_name("getup-capture-step-training")
+    if exact_neck:out=OUT.with_name("getup-neck-event-replay")
     folder=out/f"seed-{seed}-world-{world}";folder.mkdir(parents=True,exist_ok=True)
     state=None;start=None;forked=False;detect=edge(1.5 if compare_horizon or allocation else 1.);base_detect=edge(1.5 if allocation else 1.);receipt=dict(seed=seed,world=world,entry=None,compare_horizon=compare_horizon,source=source["collection_sha256"],protocol=cfgref["protocol_sha256"])
     cache=None
-    if allocation or standing_fork or neck_slew:
+    if allocation or standing_fork or pre_stand_fork:
         from getup_native_training_entry import TrainingEntry
         cache=TrainingEntry(seed,world,source["collection_sha256"],cfgref["protocol_sha256"])
-        if (standing_fork or neck_slew) and not cache.saved:
+        if (standing_fork or pre_stand_fork) and not cache.saved:
             raise FileNotFoundError(f"Missing same-release entry for seed {seed}, world {world}. Restore the saved native entry first.")
     class EntryReady(Exception):pass
     def corrected(command,prior,event):
@@ -64,6 +68,18 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         knee=law.joint_request(pose,"knee")
         if knee and abs(corrected(command,prior,knee)-command[knee[0]])>3e-5:return knee
         return None
+    prefix_rows=[];prefix_poses=[];prefix_commands=[]
+    watch=None;limiter=None
+    if capture_step:
+        from getup_capture_step_request import CaptureStepRequest
+        watch=CaptureStepRequest(config)
+    if exact_neck:
+        from getup_supported_neck_slew import SupportedNeckSlew
+        limiter=SupportedNeckSlew(model,names)
+    def observe(control,forces,pose,tilt):
+        if control<300 or forked:return
+        prefix_rows.append([control,*forces,pose[2],tilt]);prefix_poses.append(pose.copy())
+        if watch is not None:watch.observe(control,forces[1:4],pose[2],tilt)
     warmup_changes=[]
     def controller(env,protocol,k,original,addresses,last,previous,native,meter):
         nonlocal state,start,forked
@@ -97,7 +113,15 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             probe=duplicate(state)
             probe.step(k-start,pose,v,x,prev,load[1:],head)
             branch=state.replay.entry is None and probe.replay.entry is not None
-        if neck_slew:branch=(k==300)
+        if pre_stand_fork:branch=(k==300)
+        if (capture_step or exact_neck) and k>=300 and not forked:
+            if capture_step:
+                branch=watch.request(k,pose,v,load,state.replay.entry is not None)
+            else:
+                probe=duplicate(state)
+                preview=probe.step(k-start,pose,v,x,prev,load[1:],head)
+                branch=limiter.apply(pose,v,load,preview,prev,probe.replay.entry is not None) is not None
+            if k==550:branch=True
         if branch and not forked:
             forked=True
             term=env.action_manager.get_term("joint_pos");mem=SimpleNamespace(previous=previous.clone())
@@ -106,25 +130,35 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
             comparison_role="first-stand-history" if stand_history else "front-hip"
             if com_wait:comparison_role="wait-forward-speed"
             if neck_slew:comparison_role="supported-neck-slew"
+            if capture_step:comparison_role="forward-capture-step"
             for role in ("original-a","original-b",comparison_role):
                 assert snap.restore()==proof;law=duplicate(state);candidate=role==comparison_role
                 policy=edge(1.5 if allocation or (compare_horizon and candidate) else 1.)
                 policy.armed,policy.count=(prior_armed,prior_count) if candidate or not compare_horizon else base_prior
+                request=None
+                if capture_step and candidate:
+                    from getup_capture_step_request import CaptureStepRequest
+                    request=CaptureStepRequest(config)
+                    for attr in ("support_samples","armed_at","crossings","start","stopped","active"):
+                        setattr(request,attr,getattr(watch,attr))
+                    law.config=dict(config,actor=request.actor)
+                    law.replay.r=law.config
                 if neck_slew and candidate:
                     from getup_supported_neck_slew import SupportedNeckSlew
                     neck_limiter=SupportedNeckSlew(model,names)
-                loads=load.copy();rows=[];poses=[];commands=[];changed=[]
+                loads=load.copy();rows=list(prefix_rows);poses=list(prefix_poses);commands=list(prefix_commands);changed=[]
                 def capture(*args,**kwargs):
                     nonlocal loads
                     result=native(*args,**kwargs)
                     with wp.ScopedStream(wp.stream_from_torch(torch.cuda.current_stream(env.device)),sync_enter=True,sync_exit=True):meter.capture()
                     forces=(wp.to_torch(meter.normal)[0]/meter.weight).cpu().numpy().copy();loads=forces[1:4]
                     p=env.sim.data.qpos[0].cpu().numpy().copy();tilt=np.degrees(np.arccos(np.clip(1-2*(p[4]**2+p[5]**2),-1,1)))
+                    if request is not None:request.observe(step,loads,p[2],tilt)
                     rows.append([step,*forces,p[2],tilt]);poses.append(p);return result
                 with patch.object(env.sim,"step",capture):
                     for step in range(k,551):
                         p,speed,obs,hd=sensed();prior=mem.previous[0].cpu().numpy().copy()
-                        event=None if standing_fork or neck_slew else policy.read(p,speed,loads)
+                        event=None if standing_fork or pre_stand_fork else policy.read(p,speed,loads)
                         if stand_history and candidate and step==k:
                             # Only the first standing observation gets the preceding physical target in standing coordinates.
                             law.replay.history[:]=prior-config["stand"]
@@ -139,11 +173,20 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                                 limit=config["gate"]["consecutive"]-2
                                 law.replay.count=min(law.replay.count,limit)
                                 receipt.setdefault("forward_wait",[]).append([step,forward])
-                        if step==k and not (standing_fork or neck_slew):
+                        if step==k and not (standing_fork or pre_stand_fork):
                             expected=trig if candidate or not compare_horizon else base_trig
                             assert (event is None)==(expected is None)
                             if expected:np.testing.assert_allclose(event,expected,rtol=0,atol=1e-6)
+                        neutral=None
+                        if request is not None and request.request(step,p,speed,loads,law.replay.entry is not None):
+                            # Replay a neutral packet on a copy to separate motor authority from subsequent physical drift.
+                            request.active=False
+                            neutral=duplicate(law).step(step-start,p,speed,obs,prior,loads[1:],hd)
+                            request.active=True
                         cmd=law.step(step-start,p,speed,obs,prior,loads[1:],hd)
+                        if neutral is not None:
+                            j=int(np.argmax(abs(cmd-neutral)))
+                            changed.append([step,j,.20,0.,float(neutral[j]),float(cmd[j]-neutral[j])])
                         if neck_slew and candidate:
                             change=neck_limiter.apply(p,speed,loads,cmd,prior,law.replay.entry is not None)
                             if change:changed.append([step,*change])
@@ -163,7 +206,11 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
                         assert not (done|timeout).any()
                         torch.testing.assert_close(term._processed_actions,sent,atol=1e-5,rtol=0)
                         mem.previous=sent.clone();commands.append(cmd.copy())
-                if standing_fork or neck_slew:receipt.setdefault("standing_controls",{})[role]=None if law.replay.entry is None else start+law.replay.entry-175
+                if standing_fork or pre_stand_fork:receipt.setdefault("standing_controls",{})[role]=None if law.replay.entry is None else start+law.replay.entry-175
+                if request is not None:receipt["capture_request"]=dict(armed_at=request.armed_at,start=request.start,requested_packets=len(changed))
+                if capture_step or exact_neck:
+                    assert len(prefix_rows)==(k-300)*5 and len(prefix_commands)==k-300
+                    receipt["common_prefix_physics_samples"]=len(prefix_rows)
                 output=folder/(role+".npz")
                 np.savez_compressed(output,measurements=rows,qpos=poses,targets=commands,changes=np.array(changed).reshape(-1,6))
                 receipt["arms"][role]=dict(physics_steps=len(rows),changed_controls=len({r[0] for r in changed if abs(r[-1])>3e-5}))
@@ -172,9 +219,10 @@ def main(seed,world,compare_horizon=False,allocation=False,entry_only=False,stan
         if allocation and trig:
             j=trig[0];old=float(command[j]);command[j]=corrected(command,prev,trig)
             if abs(command[j]-old)>3e-5:warmup_changes.append(k)
+        if (capture_step or exact_neck) and k>=300 and not forked:prefix_commands.append(command.copy())
         return command
     try:
-        a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller)
+        a,poses,dt,_=rollout(cfg,seed,q,np.repeat(q[None],376,axis=0),addr,velocity,175,target_provider=controller,physics_observer=observe if (capture_step or exact_neck) else None)
     except EntryReady:
         (folder/"entry.json").write_text(json.dumps(receipt,indent=2));print(seed,world,receipt["entry_source"],flush=True);return
     receipt["pre_branch_hip_updates"]=warmup_changes
@@ -189,4 +237,6 @@ if __name__=="__main__":
     parser.add_argument("--stand-history",action="store_true")
     parser.add_argument("--com-wait",action="store_true")
     parser.add_argument("--neck-slew",action="store_true")
-    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew)
+    parser.add_argument("--capture-step",action="store_true")
+    parser.add_argument("--exact-neck",action="store_true")
+    args=parser.parse_args();main(args.seed,args.world,args.compare_horizon,args.allocation,args.entry_only,args.stand_history,args.com_wait,args.neck_slew,args.capture_step,args.exact_neck)

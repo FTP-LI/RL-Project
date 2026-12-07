@@ -1,0 +1,16 @@
+{
+  "frames": 131,
+  "fps": 15,
+  "sha256": "21a56013b877d1e5563f05fd6e048fab2e57772733885f8ba792c2d17668e183",
+  "first_ms": -96,
+  "elapsed_max_ms": 3320,
+  "worlds": [
+    47,
+    109
+  ],
+  "roles": [
+    "Original A",
+    "Original B",
+    "Neck slew limit"
+  ]
+}
