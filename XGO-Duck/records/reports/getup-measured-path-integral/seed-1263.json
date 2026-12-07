@@ -1,0 +1,81 @@
+{
+  "seed": 1263,
+  "training_world": 852,
+  "entry_control": 177,
+  "attempts": [
+    {
+      "status": "outside-entry",
+      "tilt_deg": 33.75064517252503,
+      "floor_load_bw": [
+        0.9506880640983582,
+        0.0,
+        0.0
+      ],
+      "control": 176,
+      "last_solve_control": 175,
+      "head_left_right_bw": [
+        0.9506880640983582,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "status": "planned",
+      "anchor": "both-fixed",
+      "base_controls": 133,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.039999999270852626,
+      "static_and_supported_tail": 116,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 3.362203798289276,
+      "control": 177,
+      "last_solve_control": 176,
+      "head_left_right_bw": [
+        0.33939868211746216,
+        0.45272964239120483,
+        0.31652411818504333
+      ]
+    }
+  ],
+  "physics_dt": 0.004,
+  "physics_samples": 1880,
+  "comparison": {
+    "fork": {
+      "state_sha256": "e73e906eaa7d99dfda511434fd6aa1c7aa5126144a7b87f81d7708ffb2c07a8c",
+      "fields": 331,
+      "warp_bytes": 235228,
+      "counters": [
+        139,
+        695
+      ]
+    },
+    "fork_control": 314,
+    "path_start": 177,
+    "early_controls_saved": 23,
+    "arms": {
+      "no-integral-first": {
+        "physics_samples": 1185,
+        "end_tilt_deg": 71.73882293701172,
+        "entry": null,
+        "corrected_controls": 0
+      },
+      "no-integral-repeat": {
+        "physics_samples": 1185,
+        "end_tilt_deg": 71.73882293701172,
+        "entry": null,
+        "corrected_controls": 0
+      },
+      "leg-integral": {
+        "physics_samples": 1185,
+        "end_tilt_deg": 1.0973572731018066,
+        "entry": 382,
+        "corrected_controls": 237
+      }
+    }
+  },
+  "end_tilt_deg": 71.73815155029297,
+  "source_collection_sha256": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+  "source_protocol_sha256": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "learning_updates": 0,
+  "hardware_io": false
+}

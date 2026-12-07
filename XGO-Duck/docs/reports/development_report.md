@@ -3702,3 +3702,7 @@ CPU admission 通过了课程形状、有限值、官方 ONNX 回放和梯度接
 <video controls preload="none" src="../../records/training-archive/evaluations/duck_switch_roll-stand-walk_route-aware-teacher-anchor_candidate_s1232_20261114T073313/clip-step-0.mp4"></video>
 
 <video controls preload="none" src="../../records/training-archive/evaluations/duck_switch_roll-stand-walk_route-aware-teacher-anchor_parent_s1232_20261114T073803/clip-step-0.mp4"></video>
+
+## 从规划动作到双足站稳
+
+在两个独立训练种子中，从同一物理与电机快照分别执行两遍原控制和一次腿部关节跟踪误差补偿。场景150的末拍倾角从73.52°、73.55°降至1.31°；场景852从71.74°、71.74°降至1.10°。按每4毫秒的头脚载荷、机身高度、倾角和转速核算，两组候选在末段分别连续站稳3.248秒和2.932秒。单独限制第一拍指令跳变的另一组试验中，两例的末段连续站稳时间均为零。首次执行时快照恢复中断，修正张量恢复上下文后重新完成了三组对照。训练示例仅用于判断控制机制，固定8例与四姿态仍按独立验收流程计分。[实验记录与复算数据](../../records/reports/getup-measured-path-integral/README.md)
