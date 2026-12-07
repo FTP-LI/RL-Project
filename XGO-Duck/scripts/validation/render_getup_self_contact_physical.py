@@ -39,14 +39,15 @@ def main():
             import csv
             braking='braking_cap_rad' in cfg['support_path']
             rearward='rearward_m' in cfg['support_path']
-            trace=REPORT/('delivered-rearward.csv' if rearward else 'delivered-braking.csv' if braking else 'delivered-knee-change.csv')
+            transfer='upright_transfer' in cfg
+            trace=REPORT/('delivered-transfer.csv' if transfer else 'delivered-rearward.csv' if rearward else 'delivered-braking.csv' if braking else 'delivered-knee-change.csv')
             import hashlib
             expected=route.read(REPORT/'target-verdict.json')['trace_sha256']
             raw=trace.read_bytes();lf=raw.replace(b'\r\n',b'\n')
             assert expected in {hashlib.sha256(x).hexdigest() for x in (raw,lf,lf.replace(b'\n',b'\r\n'))}
             with trace.open() as f:
                 dose={(r['role'],int(r['control']),int(r['world'])):True for r in csv.DictReader(f)}
-            indicator='COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
+            indicator='Stand blend' if transfer else 'COM target' if rearward else 'Ankle braking' if braking else 'Knee change'
         steps=np.unique(np.r_[np.arange(100,late-10,10),np.arange(late-10,late+86),np.arange(late+86,540,5),np.arange(540,576),np.arange(576,601,3),600])
     states=[]
     for role in ROLES:

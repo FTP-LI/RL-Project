@@ -281,6 +281,8 @@ Import-Csv records/reports/getup-settled-leg-tracking/two-scene-stability.csv |
 
 [抬头前预留后移距离](../../records/reports/getup-rearward-reserve/README.md)。在第375至400拍对照规划位移与实际质心位置。场景428在开始抬头时规划后移6.74毫米，实际后移6.27毫米。候选886/896例完成起身并进入滚翻，固定8例共同新增0例。打开[质心和足底载荷图](../../records/reports/getup-rearward-reserve/rearward-transfer.png)，在500毫秒虚线处比较蓝线和橙色虚线，再对到同一时刻两脚的载荷。
 
+[双脚接住后让站立策略接手](../../records/reports/getup-upright-transfer/README.md)。从第400拍共用状态比较两遍后移路径与一次有条件的站立接手。
+
 ## 第5课　决定晋级、继续查还是归档
 
 在上例中，候选只在60ms把颈部目标提高0.10rad、持续20ms。三组各896例。请先预测：颈部确实动了，是否足以恢复起身？
