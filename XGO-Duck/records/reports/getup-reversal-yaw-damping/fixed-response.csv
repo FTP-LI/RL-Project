@@ -1,0 +1,10 @@
+role,world,handoff_control,changed_controls,first_changed_step,peak_change_rad,first_1s_yaw_rms_rad_s,longest_stable_ms,terminal_stable_steps,complete
+first-support-a,176,370,0,,0.0,2.06713918551812,20,1,0
+first-support-a,223,369,0,,0.0,0.5892005511260956,3000,150,1
+first-support-a,677,392,0,,0.0,1.486163853861191,0,0,0
+first-support-b,176,374,0,,0.0,1.5744019783897172,120,6,0
+first-support-b,223,369,0,,0.0,0.5959152820734255,3000,150,1
+first-support-b,677,392,0,,0.0,1.455517801685354,0,0,0
+reversal-yaw-damping,176,376,0,,0.0,1.9857028641322787,0,0,0
+reversal-yaw-damping,223,369,1,400,0.0066629573702812195,0.5922625501030105,3000,150,1
+reversal-yaw-damping,677,392,0,,0.0,1.4722924678910685,0,0,0

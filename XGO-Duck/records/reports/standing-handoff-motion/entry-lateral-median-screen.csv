@@ -1,0 +1,17 @@
+role,earlier_success_source,group,metric,worlds,closer,original_mean_distance,filtered_mean_distance
+selected-first,getup_guidance_full_route,current-missed,head_yaw,24,16,0.11840534210205078,0.09551740437746048
+selected-first,getup_guidance_full_route,current-missed,all_joints,24,16,0.05913199484348297,0.04909278079867363
+selected-first,getup_guidance_full_route,both-passed,head_yaw,838,508,0.10840749740600586,0.08642219752073288
+selected-first,getup_guidance_full_route,both-passed,all_joints,838,518,0.054915353655815125,0.04684855788946152
+selected-first,neck_contact_full_route,current-missed,head_yaw,26,15,0.11642365902662277,0.09660366922616959
+selected-first,neck_contact_full_route,current-missed,all_joints,26,15,0.05822844058275223,0.04934273287653923
+selected-first,neck_contact_full_route,both-passed,head_yaw,834,501,0.10767628252506256,0.0866788700222969
+selected-first,neck_contact_full_route,both-passed,all_joints,834,506,0.054764050990343094,0.047030944377183914
+selected-repeat,getup_guidance_full_route,current-missed,head_yaw,23,13,0.10534312576055527,0.10022278130054474
+selected-repeat,getup_guidance_full_route,current-missed,all_joints,23,15,0.05423619598150253,0.05038635805249214
+selected-repeat,getup_guidance_full_route,both-passed,head_yaw,835,513,0.1090162992477417,0.08704955875873566
+selected-repeat,getup_guidance_full_route,both-passed,all_joints,835,512,0.054922256618738174,0.046913668513298035
+selected-repeat,neck_contact_full_route,current-missed,head_yaw,23,13,0.10548081248998642,0.10033350437879562
+selected-repeat,neck_contact_full_route,current-missed,all_joints,23,14,0.054252903908491135,0.05035456269979477
+selected-repeat,neck_contact_full_route,both-passed,head_yaw,839,510,0.10722965002059937,0.08633410185575485
+selected-repeat,neck_contact_full_route,both-passed,all_joints,839,509,0.05446600541472435,0.046692319214344025
