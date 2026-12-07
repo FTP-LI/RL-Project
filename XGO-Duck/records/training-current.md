@@ -1,56 +1,11 @@
-# 当前训练与评估记录
+# 当前训练记录
 
-## 从同一快照复查站立交接
+## 当前开发评估
 
-两组训练场景均先出现左脚持续减载，然后头部受力，随后右脚持续减载。缩短站立策略混合时间、改变第一次输入的动作历史，都未使两例持续站稳。[官方与自训练对照](reports/getup-training-standing-actors/README.md) · [交接时长](reports/getup-training-standing-blend/README.md) · [动作历史](reports/getup-training-standing-history/README.md)。
+固定8例中，髋偏航目标对照共同新增223，四姿态按请求姿态和实际落地姿态均保持。当前权重保持冻结。[固定8例逐场核验](reports/getup-standing-yaw-hold/README.md)
 
-当前固定8例比较第335拍前的等待，保留后移重心前的完整稳定时间。[冻结方案和验收入口](reports/getup-early-settled-dwell/README.md)。
+在VS Code打开[在线规划连续路线日志](experiments/measured-rise-live-planning-route/run.log)。第175拍需要CPU根据当前场景计算路径，打开[观察器状态](evaluations/measured-rise-live-planning-route-native-state.json)可查看已处理场景数。两个训练种子的25个几何入口另行评估，阶段结果见[入口覆盖表](reports/getup-portable-entry-bank/README.md)。
 
-[缩短起身路径中的等待](reports/getup-dwell-timing/README.md)。从第331拍共用快照移除32拍重复目标，核验404和428能否连续站稳满3秒。
-
-[放宽站立接手时的倾角](reports/getup-transfer-tilt/README.md)。从第400拍共用快照，只比较8°与15°接手条件，站立评分保持原值。候选886/896例通过，固定8例共同新增0例。404和428均获滚翻准入，末段分别连续站稳2.38秒和2.52秒。
-
-[双脚接住后让站立策略接手](reports/getup-upright-transfer/README.md)。从第400拍共用状态比较两遍后移路径与一次有条件的站立接手。候选886/896例通过，固定8例共同新增0例。
-
-[抬头前预留后移距离](reports/getup-rearward-reserve/README.md)。在第375至400拍对照规划位移与实际质心位置。场景428在开始抬头时规划后移6.74毫米，实际后移6.27毫米。候选886/896例完成起身并进入滚翻，固定8例共同新增0例。
-
-[双踝修正方向的同状态对照](reports/getup-ankle-polarity/README.md)。223和428的前向越界分别延后80和40毫秒，固定8例仍通过3例。配合逐拍表和慢放复查。
-
-[抬头时用双踝抑制机身前倾](reports/getup-forward-support/README.md)。5例踝角均发生变化，第414拍的质心前向速度均高于两遍原控制，223前向越界提前40毫秒。固定8例仍通过3例。
-
-[在双脚支撑下把颈部转回站立姿态](reports/getup-supported-neck-return/README.md)。第400拍后颈部成功回正，但5例在260至360毫秒时质心已越过双脚前缘。固定8例仍通过3例，保留原权重。
-
-[双膝跟踪余量对起身和交接的影响](reports/getup-knee-reserve/README.md)。9例实际收到修改，固定8例共同新增0例。223连续站稳由两遍2.24秒缩短至1.10秒，请求与实际仰卧的限时通过数均比两遍原控制少1例。
-
-[相同腿部跟踪下的末段目标姿态对照](reports/getup-settled-target/README.md)。428连续站稳3.68秒，切换到站立控制后左脚在第557拍离地；176的切换观测有9/25拍倾角超限。固定8例仍通过3例，沿用原权重。
-
-[末段双足承重时的腿关节跟踪](reports/getup-settled-leg-tracking/README.md)。固定8例仍通过3例。428连续双脚承重且头部离地由20毫秒延至2020毫秒，第550拍倾角15.65°，仍超过15°。可沿逐拍数据复查。
-
-[起身末段的躯干倾角](reports/getup-terminal-tilt/README.md)。在同一存档上，末段倾角规划收紧约5.5度，223和428实测均只减少约0.8度。固定8例共同新增0例。
-
-[用同一个存档复查起身](reports/getup-disk-fork/README.md)。第175拍保存物理状态和控制器历史，用新的进程恢复，比较随后26拍。
-
-[沿前后方向找出428离地前的偏差](reports/getup-planted-ankle-feedback/README.md)。按同一阈值测量，前后方向的偏差比侧向早360毫秒。练习用实测与计划的同方向夹角复算。
-
-[把起身终点抬高8毫米后，脚和头怎样接地](reports/getup-terminal-height-reserve/README.md)。从223的第265拍开始，分别读规划高度、实测倾角和双脚接触，再自己复算固定8例的成绩。
-
-[按跌倒姿态选择滚翻模型](reports/supine-release-roll-actor/README.md)：在相同入口比较两遍自训练滚翻和按姿态切换官方模型，候选完成滚翻落地865/896。
-
-[先移重心再抬头的动力学复验](reports/getup-head-release-balance-physical/README.md)：按同一第175拍复核，固定8例共同新增0例。[复查颈部目标与实测角](reports/getup-neck-target-handoff/README.md)可解释开始起身时关节目标为什么还在机械范围外。
-
-[自身碰撞约束的四组动力学复验](reports/getup-self-contact-physical/README.md)：候选在固定8例中共同新增0例，四组对照的每个场景均已逐项复核。
-
-[起身路径自身碰撞复查](reports/getup-support-path-physical/README.md)中，三组共用第175拍状态。候选在8个场景实际触发，固定8例共同新增0例；223和428规划时头部与躯干严重重叠，实际关节未能跟上。
-
-[双踝调平的同快照复验](reports/getup-pivot-ankle-level/README.md)中，两遍原控制和候选分别有888、888和886例完成起身并进入滚翻。候选实际只触发428，固定8例共同新增0例，保留原权重。
-
-[转正阶段双脚压力中心复查](reports/getup-pivot-pressure-response/README.md)显示428两遍都在第207拍由头部持续承担超过半个体重，第244拍双脚完全卸载。按第299拍的脚底受力位置复查它为什么转正后仍靠头支撑。
-
-[两例起身时的头部重新承重](reports/getup-223-428-load-response/README.md)记录了223和428的两遍2ms回放。先在慢放里找双脚同时承重，再看头部何时重新压地。428在晚段能够转正，但机身仍低于站立下限。
-
-[滚翻颈部动作提前40ms](reports/roll-neck-pulse-timing/README.md)完成三路短程对照。两遍参照和候选分别有860、864、851例完成滚翻落地（各896例）。候选停在短程门槛，继续复查起身与滚翻阶段的失分。
-
-[颈部候选的完整路线复验](reports/neck-contact-full-route/README.md)已归档。两遍左平移准入均为120/128，下一组把颈部脉冲提前40ms，保持幅度和时长。
 
 ## 低摩擦起身的近期复验
 
@@ -59,15 +14,13 @@
 |仰卧转正时限制颈部目标|1/8（404）|否|[指令与实测](reports/getup-neck-limit/README.md)|
 |回倒600ms后释放颈部|0/8|否|[回倒时序](reports/getup-rebound/README.md)|
 |35°附近增加右髋偏航|0/8|否|[成功参照与单项对照](reports/getup-35-transfer/README.md)|
-|固定足底支点的质心路径预检|3/10例满足几何条件|动力学同快照评估进行中|[支撑区与25个中间姿态](reports/getup-planted-shift/README.md)|
-|仰卧单帧指令与已训练右侧卧模型四组对照|4/8（152、297、404、439）|实际四姿态保持，请求右侧卧少1例|[四组慢放与两种姿态交叉复核](reports/getup-paired-route/README.md)|
-[滚翻中段颈部俯仰对照](reports/roll-midpoint-neck-contact/README.md)记录同一快照的两遍原控制和一组候选。三路落地依次为865、864、873例（各896例），候选七项指令中最低准入123/128。
-
-[最新低摩擦路线复验](reports/getup-guidance-full-route/README.md)按每项指令记录准入与完成情况。[全局目标](../docs/training/full_training_plan.md)列出固定8例起身、两遍开发回归与独立验收的先后顺序。
+|低摩擦连续路线复验|第一遍因站立121/128和左平移120/128提前结束；第二遍整段863/896。|[两遍原评分、曲线和录像](reports/getup-guidance-full-route/README.md)|
 |冻结权重后复核仰卧起身|两种续训权重均共同恢复0/8。固定输入下297目标误差下降，真实轨迹仍未站稳|采用已通过起身门槛的组合做两遍原低摩擦连续路线|[四组结果、逐帧动作与同步慢放](reports/getup-release-guidance-evaluation/README.md)|
 |仰卧释放动作的等预算续训|两组各17次更新、每组1,253,376条转移；362条训练观测的腿部误差为对照0.11830rad、候选0.10119rad|已核验恢复点、ONNX和完整录像，进入四组同释放物理评估|[训练曲线、原片与核验](reports/getup-release-guidance/README.md)|
 |转正后由站立策略接手|固定8例恢复297和439，双口径保持；428切换后最高117.98mm|仰卧分支进入等预算续训，开发路线待复验|[慢放、实际载荷与训练准入](reports/getup-pivot-stand-entry/README.md)|
 |转脚后由双脚接住机身|428和863转正，均未站稳；固定8例共同恢复297和439|两种右侧卧口径均比第二遍原控制少1例，继续冻结权重，检验站立策略接手|[轨迹、慢放与四姿态计数](reports/getup-planted-pivot/README.md)|
+|固定足底支点的质心路径预检|3/10例满足几何条件|动力学同快照评估进行中|[支撑区与25个中间姿态](reports/getup-planted-shift/README.md)|
+|仰卧单帧指令与已训练右侧卧模型四组对照|4/8（152、297、404、439）|实际四姿态保持，请求右侧卧少1例|[四组慢放与两种姿态交叉复核](reports/getup-paired-route/README.md)|
 |右侧卧倾角仍高时由原厂起身策略接管1秒|0/8|两例实际接管，均仍由头和双足支地|[接管慢放与跨种子复查](reports/getup-side-retry/README.md)|
 |右侧卧两遍原控制的420ms物理步重放|4个场景各210帧|562和836在2ms出现约束行地址与速度差|[物理步曲线和复查命令](reports/getup-right-replay/README.md)|
 |增加关节速度条件再替换起身指令|3/8（152、297、439）|实际右侧卧148/152，原控制两遍150/152|[分组结果、慢放与恢复点核验](reports/getup-release-velocity/README.md)|
@@ -78,19 +31,405 @@
 以上均为开发种子1257的固定权重对照，学习更新为0。下一项检验右脚摆动时的实际前移和着地位置。
 
 
+<!-- saved-getup-forks -->
+## 起身快照的连续对照记录
 
-首次学习从[仿真训练到实机验证学习手册](../docs/training/sim2real_learning_guide.md)进入。要复查当前结果，先播放[颈部与左脚的50倍慢放](reports/getup-neck-order/neck-order.mp4)，按[逐帧练习](../docs/training/getup_learning_path.md)读取2、14和84ms的同次仿真数据。
+| 快照控制步 | 实验与慢放 | 固定案例共同恢复 | 请求与实际四姿态 | 数据 |
+| ---: | --- | --- | --- | --- |
+| 137 | [头部接力前的右膝接触触发对照](reports/getup-contact-knee/README.md) | 0/8 | 有分项下降 | [原始评分](reports/getup-contact-knee/analysis.json) |
+| 137 | [右膝目标、力矩与右脚持续承重](reports/getup-knee-amplitude/README.md) | 0/8 | 保持 | [原始评分](reports/getup-knee-amplitude/analysis.json) |
+| 137 | [头部增载时右脚为什么在94ms卸载](reports/getup-late-knee/README.md) | 0/8 | 保持 | [原始评分](reports/getup-late-knee/analysis.json) |
+| 137 | [头部最近点切换前，哪一项先变了](reports/getup-head-edge/README.md) | 0/8 | 保持 | [原始评分](reports/getup-head-edge/analysis.json) |
+| 100 | [起身释放后何时开始更快转正](reports/getup-release-turn/README.md) | 0/8 | 有分项下降 | [原始评分](reports/getup-release-turn/analysis.json) |
+| 100 | [头部和左脚怎样影响向外倾倒](reports/getup-support-moment/README.md) | 0/8 | 保持 | [原始评分](reports/getup-support-moment/analysis.json) |
+| 100 | [颈部指令、颈速与左脚外倾力矩的先后](reports/getup-neck-order/README.md) | 0/8 | 有分项下降 | [原始评分](reports/getup-neck-order/analysis.json) |
+<!-- end-saved-getup-forks -->
 
-| 阶段 | 确认的结果 |
-| --- | --- |
-| [头部最近点切换](reports/getup-head-edge/README.md) | 第137步快照中，改变头俯仰后297仍在90ms切换最近点、94ms失去右脚支撑。 |
-| [释放后的转正](reports/getup-release-turn/README.md) | 成功例先在头部支撑期间短暂转得更快，随后头部与左脚共同承重。降低倾倒速度的时间窗早于持续转正。 |
-| [接触力矩](reports/getup-support-moment/README.md) | 两对成功例截至观察终点的左脚外倾角冲量都较小，颈部相对运动也影响躯干转速。 |
-| [颈部指令与左脚力矩](reports/getup-neck-order/README.md) | 第100步同一快照，两原一候选，各896例。候选仅在第103步增加0.10rad颈部俯仰，持续20ms。固定8例触发7例，共同恢复0例，仰卧通过数下降，PPO更新0次。 |
+## 颈部指令、颈速与左脚外倾力矩
 
-**下一处复查。** 297的候选在82ms就产生左脚外倾力矩。对齐80–84ms的左脚间隙、落地速度和力臂，再决定是否修改控制。续训要求固定8例共同恢复至少2例，且请求姿态与实际落地姿态的四姿态通过率均保持。[逐例评分](reports/getup-neck-order/verification.json)
+从第100步同一快照运行三组，各896例。候选在60ms将颈部俯仰目标提高0.10rad，维持20ms。535例收到改动，固定8例中触发7例、共同恢复0例。两种统计口径下的四姿态通过率有分项低于原控制。PPO更新0次。297与677的候选颈速分别从72、74ms开始高于两遍原控制。297提前至82ms出现左脚外倾力矩，到140ms的外倒速度增至120.01°/s；677累计左脚外倾角冲量略小，但到208ms仍以115.18°/s外倒。 [修改与效果](reports/getup-neck-order/README.md) · [慢放](reports/getup-neck-order/neck-order.mp4)
 
-**实机接续。** 已登记原厂App自启和15台舵机在线。上次现场记录显示IMU初始化失败，机械中位待标定。恢复传感器反馈后，按顺序完成标定、原厂走停、手柄验收和单槽换模。[硬件现场记录](hardware/2026-11-22/README.md) · [换模与回退](../docs/runbooks/xgo_duck_self_trained_policy_replacement.md)
+## 起身快照的连续对照记录
 
-本次发布保留当前教材、最近四阶段的诊断与评分、代表性媒体、实验配置和关键分析代码。教材中的入门复查可直接使用已发布的数据。全量仿真快照、原始求解器轨迹、训练缓存及长日志按原运行编号保存在本机。原厂与自训练模型沿用既有交付；本次对照没有产生新权重。[此前关键交付](handoff/2026-11-22/README.md)
+| 快照控制步 | 实验与慢放 | 固定案例共同恢复 | 请求与实际四姿态 | 数据 |
+| ---: | --- | --- | --- | --- |
+| 137 | [头部接力前的右膝接触触发对照](reports/getup-contact-knee/README.md) | 0/8 | 有分项下降 | [原始评分](reports/getup-contact-knee/analysis.json) |
+| 137 | [右膝目标、力矩与右脚持续承重](reports/getup-knee-amplitude/README.md) | 0/8 | 保持 | [原始评分](reports/getup-knee-amplitude/analysis.json) |
+| 137 | [头部增载时右脚为什么在94ms卸载](reports/getup-late-knee/README.md) | 0/8 | 保持 | [原始评分](reports/getup-late-knee/analysis.json) |
+| 137 | [头部最近点切换前，哪一项先变了](reports/getup-head-edge/README.md) | 0/8 | 保持 | [原始评分](reports/getup-head-edge/analysis.json) |
+| 100 | [起身释放后何时开始更快转正](reports/getup-release-turn/README.md) | 0/8 | 有分项下降 | [原始评分](reports/getup-release-turn/analysis.json) |
+| 100 | [头部和左脚怎样影响向外倾倒](reports/getup-support-moment/README.md) | 0/8 | 保持 | [原始评分](reports/getup-support-moment/analysis.json) |
+<!-- end-saved-getup-forks -->
 
+## 向外倾倒时的接触力矩
+
+第101步头俯仰目标降低0.025rad、保持20ms。三组各896个场景，候选实际触发533例，覆盖固定8例中的7例。两种统计口径的四姿态通过率均保持，固定8例共同恢复0例，PPO更新0次。 297在140ms的向外转速由两遍原控制的98.53、100.58°/s升至116.21°/s；677在208ms由113.27、113.35°/s升至119.20°/s。两例首次头部触地时刻均未改变，候选头部法向力稍大。这次指令使头俯仰实际角度变小，却未复现成功例较轻的首次触地。 [阶段报告](reports/getup-support-moment/README.md) · [慢放](reports/getup-support-moment/support-moment.mp4)
+
+## 释放首步的头部支撑与转正
+
+第100步恢复同一快照，三组各896例。本轮只将释放首步的头横滚目标增加0.04rad、持续20ms。候选在535例中实际施加，覆盖固定案例中的7例。固定8例共同恢复0例，按请求姿态与实际落地姿态统计的四项通过率有分项下降。本阶段PPO更新0次。 [关键慢放](reports/getup-release-turn/support-at-release.mp4) · [修改、效果与评分](reports/getup-release-turn/README.md)
+
+## 头部增载窗口的右膝补脉冲
+
+297的右膝补脉冲实际施加后，94ms右载由两遍原控制的0.044／0.044BW变为0.057BW，仍低于0.10BW。三路均在94ms失去右支撑，152ms重新持续承重。677在补脉冲前已恢复右支撑；94ms的三路右载为0.395／0.391／0.393BW。固定8例有5例收到补脉冲，共同恢复0/8例。请求姿态和实际落地姿态的四项通过率均保持，PPO更新0次。[阶段报告](reports/getup-late-knee/README.md)
+
+
+## 第137步右膝幅度对照
+
+旧轨迹中297的右膝在脉冲开始4ms后出现力矩差，但20ms内仍持续负向转动。对角速度差积分得到0.002841rad。24ms时，候选头部比第一遍原控制高约0.064mm；94ms时头部再次受力，右脚跌破0.10倍体重。297的候选末角比第一遍+0.08rad对照大0.0032rad。两遍对照和候选的右脚持续承重时间依次为94、94、94ms。677的候选末角比第一遍+0.08rad对照大0.0013rad。两遍对照和候选的右脚持续承重时间依次为16、16、18ms。固定8例有5例实际收到候选偏移，共同恢复0/8例。两种口径下四姿态通过率均保持。PPO更新0次。[阶段报告](reports/getup-knee-amplitude/README.md)
+
+
+## 头部接力前的右膝接触触发对照
+
+297实际触发，20ms内右膝从-0.2759移到-0.2946rad（位移-0.0187rad）。从本排对齐点到右脚首次低于0.10倍体重，按两原一候选排列为96ms、96ms、94ms。677实际触发，20ms内右膝从-0.2820移到-0.2828rad（位移-0.0008rad）。从本排对齐点到右脚首次低于0.10倍体重，按两原一候选排列为14ms、14ms、16ms。固定8例中5例实际触发，相对两遍原控制共同恢复0/8例。通过率低于至少一遍原控制的分项为实际落地仰卧、请求仰卧。本阶段PPO更新0次。[阶段报告](reports/getup-contact-knee/README.md)
+
+
+正式候选的297实际触发。右膝目标由-0.4620rad变为-0.3820rad，20ms内实测右膝由-0.3039rad变为-0.3071rad（位移-0.0031rad），整段起身未通过。固定8例中有7例收到偏移，相对两遍原控制共同恢复0/8例。相对两遍原控制，通过率下降的分项为请求姿态右侧卧（331/336／334/336／333/336）、实际落地姿态仰卧（518/532／526/535／522/533）。本阶段PPO更新0次。[右脚回接阶段报告](reports/getup-right-return/README.md)
+
+
+正式三路均保留历史两步左髋控制。候选只在左脚卸载且右脚承重、机身倾角超过20°时将左膝目标减0.08rad，持续一条20ms指令。297未触发；按两遍原控制、候选排列，左脚卸载至双足持续回接为无左卸载零点、后续64ms、后续28ms。677未触发；按两遍原控制、候选排列，左脚卸载至双足持续回接为无左卸载零点、后续106ms、无左卸载零点。固定8例触发3例，共同恢复0/8例。请求姿态下降项为仰卧（212/224、215/224、214/224）。实际落地姿态下降项为右侧卧（149/152、151/153、148/151）。PPO更新0次。[左脚卸载后重新承重](reports/getup-left-recatch/README.md)
+
+正式左踝候选在右脚单支撑且左踝正向转动较快时，对左踝目标施加一次−0.08rad偏移。按原控制第一遍、第二遍、候选排列，首次双足承重的“起点／持续时间”，场景297为748ms／102ms、720ms／40ms、764ms／108ms；场景677为824ms／≥376ms、882ms／≥318ms、780ms／≥420ms。固定8例中触发7例，共同恢复0/8例。请求姿态下降项为右侧卧（333/336、335/336、332/336）。实际落地姿态下降项为仰卧（528/536、526/534、526/534）、右侧卧（147/150、152/153、149/153）。PPO更新0次。[首次双足承重中断阶段报告](reports/getup-handoff-exit/README.md)
+
+新候选仅将原先第103步的−0.10rad偏移延长至第104步。按正式原控制第一遍、第二遍、候选排列，297在120ms的左髋实测角为-0.3092／-0.3075／-0.3123rad，双足持续承重起点为756／758／652ms；677在120ms的左髋实测角为-0.3143／-0.3143／-0.3175rad，双足持续承重起点为678／852／680ms。固定8例中触发7例，共同恢复0/8例。请求姿态下降项为仰卧（216/224、217/224、215/224）、右侧卧（333/336、331/336、332/336）。实际落地姿态下降项为仰卧（528/536、528/536、525/534）、右侧卧（148/151、147/151、148/152）。PPO更新0次。[左髋执行链阶段报告](reports/getup-left-hip-drive/README.md)
+
+第103步只把左髋俯仰目标减去0.10rad；按两遍原控制、候选排序，场景297双足持续承重的起点为744／660／754ms，场景677双足持续承重的起点为822／804／846ms。固定8例触发7例，共同恢复0/8例。请求姿态分组下降项为仰卧（216/224、216/224、215/224）、左侧卧（224/224、224/224、223/224）；实际落地姿态分组下降项为仰卧（526/534、525/533、524/534）。PPO更新0次。[左脚分担与躯干转正阶段报告](reports/getup-left-share/README.md)
+
+历史场景297首次右脚受力后18–26ms，头和双足的载荷同时归零。+24ms时，右膝给足底最低点带来+127.1mm/s的竖直速度分量，足底总速度为−23.5mm/s。同状态候选只在首次受力后给右膝目标增加0.06rad。固定8例触发7例，共同恢复0/8例，四姿态逐项未保持，PPO更新0次。[同状态对照、关键慢放与评分](reports/getup-postcontact-lift/README.md)
+
+上一轮膝加速后的297，按控制步登记的接手推迟约40ms；按2ms求解记录实为32ms，其中首次受力晚6ms，首次受力至合格承重多等26ms。第131步，体内关节运动对最低点的竖直速度贡献由两遍原控制的向下变为向上。新对照仅在近地阶段调整右髋侧摆，297接手与较快一遍原控制持平，677提前6ms，但两例均未最终恢复。固定8例覆盖7例，共同恢复0例；请求仰卧从两遍原控制217/224降至214/224，PPO更新0次。[两段慢放与落脚时序](reports/getup-foot-approach/README.md)
+
+归档与正式原控制均显示，指令103的右膝目标差随后体现为实际膝速和转角差。正式对照从第1步同状态恢复，仅在指令103、104将实际仰卧起身的右膝目标增加0.08rad，534/896例均收到两步完整偏移。297和677实际膝速均增加；主窗口内，297的右脚接手从两遍原控制的131步推迟至133步，677保持131步。候选累计右脚承重分别为440ms和490ms，均短于各自两遍原控制。固定8例覆盖7例、共同恢复0例；请求仰卧216/224低于原控制第一遍217/224。四姿态逐项保持未通过，PPO更新0次。[右膝对照、受力慢放与原片](reports/getup-right-knee-catch/README.md)
+
+297和677与同姿态成功例对齐后，最早共同的载荷瞬变是指令区间10的头部承重差，持续4ms。首条主动指令100出现颈部目标差；持续的右髋、右膝目标差始于指令103，右膝实际角速度、机身z轴角速度和躯干倾角差分别始于状态104、105、112。正式三路从第1步同状态恢复，仅在实际仰卧起身首步施加精确−0.06rad颈部偏移。463/896个场景实际触发，固定8例覆盖7例、共同恢复0例，实际仰卧526/534低于第一遍原控制528/535。PPO更新0次。[正式对照、慢放与原片](reports/getup-early-rotation/README.md)
+
+297和677与同姿态成功例对齐后，最早一致越过本次阈值的是第112步的躯干倾角，接着在第113步出现右髋目标角差异。第112步同状态对照仅将右髋目标提前增加0.06rad，297、677均实际作用4步，右脚接手时间均与两遍原控制相同。固定8例实际触发7例，共同恢复0例。两遍原控制及候选进入滚翻分别为885、885、886/896；实际右侧卧分别为152、152、151/153。续训门槛未通过，PPO更新0次。[右髋对照、原片与慢放](reports/getup-right-preload/README.md)
+
+八例双足支撑中断对照完成。六例在两遍归档轨迹中均发生头部再承重，另两例分别表现为持续交接不足和跨运行变化。第131步共用快照，对照中断侧单次髋膝目标短保持。候选实际调整5/8例，恢复0/8例。四姿态逐项通过率未全部保持。本次PPO更新0次。 [逐例时序、受力与原片](../records/reports/getup-support-interruption/README.md)
+
+同姿态成功例与8例反复卡滞场景在第125至149步出现持续头足承重差异。第124步同状态对照将髋膝目标短时移向成功轨迹。候选实际作用于8/8例，相对两遍原控制共同恢复0例。四姿态逐项通过率未全部达到两遍参照水平。本次筛选结束，PPO更新0次。 [分歧时点、受力与三路录像](../records/reports/matched-getup-head-unload/README.md)
+
+两遍原控制与候选的滚翻入口分别为886、886、886/896。候选在8例中实际作用于8例，相对两遍原控制共同恢复0例。四姿态逐项通过率达到两遍原控制水平。 [逐例倾角、四姿态评分和冻结配置](../records/reports/persistent-getup-hip-knee-pair/README.md) · [六格动作回放](../records/reports/persistent-getup-hip-knee-pair/getup-comparison.mp4)
+
+**低摩擦双足接手及失败滚翻净空。** 开发种子1257、摩擦0.8，父权重原控制、双踝微调及双踝微调加失败后抬颈分别有857、855、859/896完成滚翻及落地。三路均在22.5秒原准入检查处结束，联合组左转119/128、右转121/128。三路合计1,948,800条仿真场景转移，学习更新0次。四次父权重原轨迹的共同卡点为8例头足接地时起身未转正，已登记为下一阶段重点。[评分、实际目标与三段原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [VS Code运行状态](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/native-view/native-status.txt) · [命令与退出码](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-clearance-command.log)
+
+**滚翻承重时长奖励的四路原路线评分已核验。** 父权重及候选的滚翻和落地为867/896及844/896。父权重左平移121/128。候选相对父权重新增40例失分，39例首先发生在有效支撑转角。两遍原奖励组分别在第1067步和第1071步按实际头部穿透结束，保护帧和各分支原片均可回看。[四路原评分、逐场景结果与原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/README.md)
+
+**滚翻承重时长奖励配对续训已核验。** 两组各31次更新和3,428,352条场景转移。候选两段分别有105,287和10,374个场景控制步改变计酬，两个ONNX、各组四个恢复点和完整原片已核对。首次候选的观察读取中断另行留档。[配对训练、恢复日志、结果与视频](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/README.md)
+
+**滚翻承重时长奖励固定权重预检已通过。** 训练专用种子1267的4,608个场景完成三个7秒回合，4,838,400条转移。头部承重和足底接手两段合计120,003个场景控制步改变计酬，覆盖全部2,647个归档入口，学习更新为0。下一阶段已登记等预算配对续训。[配置、实测结果与三段原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-preview/README.md) · [本机运行状态](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-preview/native-view/native-status.txt)
+
+**颈部与承重侧踝部的三路同快照对照及同场景复算已核验。** 候选左转122/128和左平移123/128，后退121/128，在22.5秒准入处结束。全控制步的承重时长指标与原准入方向一致的左转和后退配对分别为8/11、7/11。[配置、评分、VS Code状态和三段原片](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/ankle-transfer/README.md) · [逐场景复算](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/ankle-transfer/same-scene-contact-duration.json)
+
+**颈部俯仰微调第一次重新释放的开发复验已核验。** 滚翻及落地867/896，左转准入121/128，在22.5秒结束。当前逐场景复算左转缺额。[真实载荷、复验评分与原片](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/README.md)
+
+**头部承重时颈部俯仰微调通过原滚翻和七指令准入短对照。** 微调组滚翻及落地866/896，两遍原策略859和856/896。微调组左转122/128、左平移125/128。[配置、评分、实际目标和三段原片](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/README.md)
+
+**已复算两遍固定开发的滚翻承重时序与姿态间隙。** 8例新增失分的有效支撑转角平均少25.79°。22处存在末端接触缺失的记录中，11处末次求解仍有头部承重。基于原姿态测得的颈部微调方向，进入同快照对照。[过程、时序图与几何读数](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
+
+**两次固定开发复验与左转复算已核验。** 摩擦0.8、开发种子1257，第一遍867/896完成整段，第二遍左转117/128并在22.5秒结束。新增8个失分均在原有效支撑转角项，另有2个场景恢复准入。独立种子2247保留。[原评分、逐场景载荷和原片](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
+
+**四路同初态低摩擦原评分已核验。** 开发种子1257、摩擦0.8，续训起始权重完成866/896并逐项达标。成功动作保持组后退和左转各121/128，距准入各差1例。采用本次通过的续训起始权重进入两次固定开发复验。[四路原评分、逐场景承重和42.5秒原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/README.md)
+
+**成功滚翻动作保持配对续训已核验。** 两组各31次更新和3,428,352条场景转移。保持组在相同的540个动作小批次上的保持损失均值为0.03608，对照组为0.35741。已保存两组曲线、ONNX、恢复点、四段7秒原片和关键帧。[VS Code过程、配置、模型与媒体](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/README.md)
+
+**成功滚翻动作保持预检已通过。** 2,647个训练入口中有2,566个至少一次满足原评分。三个完整7秒回合、实际关节目标和两个承重时窗的同观测动作已归档。[数据、评分和三个完整回合](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-encoder-bias/README.md)
+
+**早段末端接触续训的三路原路线已核验。** 修改组左转准入122/128，对照两遍各120/128。修改组右转120/128、左平移121/128，三路均在22.5秒结束。两遍对照共同通过而修改组失分的10例已完成两段承重转角复算。[原评分、逐场景缺额和三段22.5秒原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/README.md)
+
+**低摩擦滚翻早段末端接触配对续训已核验。** 两组各31次更新、3,428,352条场景转移。修改组增加17,167个实际改变计酬的场景控制步。两组ONNX、四个恢复点及完整7秒回合已归档，进入同快照原路线评分。[过程、曲线、模型和命令](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/README.md)
+
+**低摩擦滚翻早段末端接触预检已通过。** 种子1265、4,608个并行场景，访问全部2,647个训练专用入口，1,970个实际改变计酬。两个回合迟段持稳率为94.70%和93.92%。下一阶段为每组31次更新的同恢复点配对续训。[实际计酬、配置、曲线与完整7秒原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-reward-preview/README.md)
+
+**低摩擦滚翻原评分与载荷同步对照已核验。** 同一第600步快照三路分别完成857、854和854/896例原滚翻及落地，左转准入121、119和119/128。三路均在22.5秒准入检查结束。原判定缺额以较早一段整机承重转角为主线继续核对。[逐场景复算、三段22.5秒原片和VS Code记录](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/README.md)
+
+**滚翻末段载荷与入口状态已复算。** 两次使用相同候选权重的运行中，128个左转场景第100步根部位置差的第95百分位为0.79mm，第600步为19.38mm。下一步把1ms载荷与原评分纳入同一快照的分支。[逐场景状态及承重结果](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/README.md)
+
+**仰卧首次轻载交接后的目标保持对照已完成。** 三路原四姿态均达标，左转各124、125和125/128。80ms保持组实际作用于533个仰卧路由场景，左转相对两遍净增1例和0例。保留原准入门槛，继续核对滚翻末段承重。[完整设置、髋膝力矩与三段12秒原片](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/target-hold-trial/README.md)
+
+**仰卧两遍同释放载荷参照已完成。** 两遍四姿态均通过、左转组滚翻前均125/128。两遍通过的527和528个实际仰卧场景中，再次头部承重均为0；每遍各有3个失分场景在完成持续交接后再次由头部承重。四关节保持预检完成，进入80ms动态对照。[头足力、髋膝、两段12秒原片及预检](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/README.md)
+
+**滚翻同入口扩展载荷测量已核验。** 两套续训权重从本轮同一第600步快照运行至21秒，分别864/896和871/896完成滚翻及落地。两组各560次同步1ms求解姿态、原始法向力、范围内转角复算和21秒仿真原片已归档。[扩展实测与录像](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/README.md)
+
+**低摩擦滚翻四路同入口评估已复核。** 四路共用第600步完整状态，滚翻落地依次为861、863、856、861/896。候选左转准入117/128，门槛122/128，四路均在22.5秒结束。逐场景原分数、多路原片和1ms承重时长已归档。[四路评分、曲线与22.5秒原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/README.md)
+
+**共同仰卧起身回触复算已完成。** 525个达到原准入的实际仰卧场景在首次双足接触后均无连续四个采样点头部回触，8个未准入场景中有6个确认早期接触并随后回触。各场景的髋膝角度和事件时刻可以在VS Code查看。[仰卧533个场景的回触与髋膝轨迹](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/supine-post-transfer-readback.json)
+
+**低摩擦滚翻等预算续训已完成。** 两组从同一检查点各完成31次更新、3,428,352条场景转移。两套ONNX、恢复点、曲线和四段完整回合已核验。进入同一第600步状态的四路动作评估。[配对续训留档](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/README.md) · [承重转角续训曲线](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/solved-load-continuation/final-view/native-curve.png) · [早期承重连续性续训曲线](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/early-support-continuity/final-view/native-curve.png)
+
+**低摩擦滚翻固定权重预检已通过。** 三批2,647个入口全部访问，2,641个不同入口实际改变早期承重计酬。两次迟段持稳率为94.40%和94.25%，本次学习更新为0。进入同一检查点的两组等预算续训。[样本、预检结果、曲线与原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/README.md)
+
+**联合起身与滚翻策略固定复验完成。** 两遍均在22.50秒结束，左转及左平移各为121/128和120/128。七指令门槛为122/128，独立种子2247预留。VS Code可回看状态、真实仿真帧、曲线和两段原片。[固定复验和留档](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md)
+
+**低摩擦连续路线权重交叉对照完成。** 原策略866/896、联合替换870/896完成42.5秒，最弱指令均为122/128。仅替换仰卧或滚翻的分支在22.50秒结束。阶段记录含冻结配置、实际模型读回、运行截图、曲线和四段原片。[四路评分与留档](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/README.md)
+
+**低摩擦连续路线原评分载荷复验结束。** 开发种子1257，两遍原策略共用第642步现场物理状态。两遍均通过四姿态起身，在22.50秒的准入结束。左转各119/128，右平移为120/128和119/128。阶段报告保留1ms载荷、运行截图、曲线和两段完整采集原片。[原评分复验运行入口](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/README.md)
+
+**低摩擦滚翻足底延续对照和状态对齐完成。** 第642步单次位置目标调整使1个场景同时恢复第643步接触并增加16ms连续足底承重，第643和644步合计丢失25处原有接触。短段原策略两遍均未重现固定路线的3个第643步原左转失接触场景。学习更新为0，阶段记录可以直接在VS Code回看。[配置、日志、曲线和三段13秒原片](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-trial/README.md)
+
+**起身与滚翻原生载荷对照完成。** 摩擦0.8、开发种子1257，两路共享到第100步并执行至13.32秒。左转组滚翻前准入为父策略124/128和首次承重时长奖励策略123/128。场景458的第643步边界无接触，边界前20次1ms求解分别有20次和19次实际承重。32ms再次承重的随机采样为16/1,590例，统一时序偏移的最弱指令组保护率为74.0%，两项均已完成归档复算。[原生载荷、曲线、原片和时序筛查](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/README.md)
+
+**仰卧首次承重交接配对训练及评分完成。** 两组各17次更新、1,253,376条转移。种子1257的三路同释放评估中，实际仰卧按时起身并末段持稳为524、525、527/535，左转组滚翻前准入为124、124、125/128。三路均通过原四姿态门槛。两组训练曲线、完整8秒原片、日志、ONNX和恢复点可在VS Code打开。[两组过程和三路评分](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/README.md) · [评估运行曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/action-comparison/live-native-curve.png)
+
+**仰卧起身首次承重试采样完成。** 种子5623、3,072个并行场景，保留20ms控制步的实际奖励、原生4ms载荷及完整8秒原片。1,590个实际仰卧场景中，1,532个完成80ms首次承重交接。58个未完成场景中55个获得部分奖励。[试采样方法、配置和原片](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-stochastic-preview/README.md) · [运行曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-stochastic-preview/live-native-curve.png) · [实际命令和退出码](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-preview-entry-recovery-command.log)
+
+**固定策略整段路线复验已出分。** 摩擦0.8、开发种子1257，两遍共用第652步完整状态，各865/896通过滚翻落地及再站稳。左转准入各120/128，均在22.50秒结束。两遍的8个失分场景相同，5例实际仰卧未进入滚翻，3例有效支撑转角不足。7个冻结权重和5份自训练恢复点已核验。[逐场景评分与两段原片](reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#固定策略425秒路线复验) · [运行状态](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/native-view/native-status.txt) · [运行曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/live-native-curve.png) · [权重与恢复核验](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/model-provenance.json)
+
+**滚翻峰值前短时偏移已评估。** 种子1257、摩擦0.8的三路均869/896通过滚翻落地。候选实际作用于6个配对场景，最大相对偏移0.0386rad，新增头部承重为0，5个共同失分恢复数为0，原成功场景继续通过。后续从保存的原策略评分核对七指令分组。[21秒原片与评分](reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#转角峰值前的短时偏移) · [仿真状态](reports/nominal-skill-composition/low-friction-roll-supported-landing/early-bilateral-trial/native-view/native-status.txt) · [运行曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/early-bilateral-trial/live-native-curve.png)
+
+**实时策略关节偏移已完成三路同状态评估。** 种子1257、摩擦0.8的三路各862/896通过原330°及落地持稳。候选在12个场景实际触发，最大相对偏移0.117rad，无新增头部承重。11个共同转角失分的恢复数为0。转角复算显示5个场景开始前已从自身峰值回退至少1°。[逐场景结果与21秒原片](reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#同状态实测与转角复算) · [运行状态](reports/nominal-skill-composition/low-friction-roll-supported-landing/live-target-trial/native-view/native-status.txt) · [运行时采样曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/live-target-trial/live-native-curve.png)
+
+**滚翻补动同状态对照已复盘。** 种子1257、摩擦0.8，从第652步分支。两遍原策略均874/896通过原滚翻与落地评分。候选实际触发4场景，在第681步被头部穿地保护停止。目标相对实时原策略最大偏离1.782rad。两遍原策略各21秒，候选录像保存至13.60秒。学习更新为0。[阶段记录与录像](reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md) · [运行状态](reports/nominal-skill-composition/low-friction-roll-supported-landing/matched-trigger/native-view/native-status.txt) · [运行时曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/matched-trigger/live-native-curve.png)
+
+**滚翻同状态对照已完成。** 58个保存位姿通过固定双足的几何预检。种子1257、摩擦0.8的三路采样中，原策略重复有721/896个场景符合恢复后60ms的一致性要求。第三路沿用原策略，三路按原330°及落地持稳通过868、869和870/896。学习更新为0。[评分及三段21秒原片](reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md) · [运行状态](reports/nominal-skill-composition/low-friction-roll-supported-landing/native-comparison/native-view/native-status.txt) · [运行曲线](reports/nominal-skill-composition/low-friction-roll-supported-landing/native-comparison/live-native-curve.png)
+
+**滚翻着地的保存数据复算已完成。** 低摩擦续训组的7个后退组转角失分中，6个最大扣角落在滚翻后0.84–0.88秒。既有1ms载荷以整机卸载4ms触发时，在849个滚翻通过场景中触发480例，在28个转角失分场景中触发19例。当前转入同状态下同时核对承重、正向转角和持稳的方案筛选。[落地时序、足底间隙、真实载荷及22.5秒原片](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/README.md)
+
+**原奖励续训与父策略的连续路线对照已完成。** 开发种子1257、足底摩擦0.8，原奖励续训右侧卧及时起身且末段持稳150/151，父策略148/151。两路均在22.5秒指令准入结束。续训组后退120/128，8个未准入场景中7个失分于滚翻支撑转角，1个未进滚翻。[逐指令评分、曲线和两段22.5秒原片](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/README.md) · [逐场景准入归因](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/command-entry-readback.json)
+
+**同释放右侧卧动作对照已完成。** 种子1257的父策略、原奖励续训与32ms候选按时起身且末段持稳为147、149、147/150。三组均达到原四姿态门槛。父策略和原奖励续训进入同释放完整路线。[三路12秒原片与逐场景结果](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/shorter-reload-dwell/README.md) · [完整路线执行日志](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route-command.log)
+
+**右侧卧32ms配对训练已完成。** 两组各17次更新、1,253,376条转移。32ms候选105个窗口控制步中63步支付代价，累计0.288。四份保存点、两份ONNX及两段完整8秒原片已核验。[训练曲线、权重和8秒原片](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/shorter-reload-dwell/README.md)
+
+**低摩擦右侧卧重新承重时长已复核。** 固定父权重随机采样的378个实际右侧卧中，80ms时命中1个，32ms时命中11个。开发种子1257三批参照的6条首次卸载后失分记录全部命中，453条成功记录均未触发。[时长复算](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/duration-readback.json) · [重新承重方案和原片](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/README.md)
+
+**低摩擦右侧卧随机采样已复核。** 固定父权重采用正式PPO的随机采样，378个实际右侧卧中364个首次卸载至少80ms，11个随后再次头足承重，只有1个持续到80ms并支付代价。[实际奖励逐场景复算](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/stochastic-exposure-archive-retry/verified-readback.json) · [采样曲线与原片](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/README.md)
+
+**低摩擦右侧卧奖励配对已归档。** 两组各17次更新和1,253,376条转移，四份可恢复保存点、两份ONNX和两段完整8秒原片均已核验。候选组105个奖励窗控制样本的新增代价均为0。[两组权重、原片和逐步奖励](reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/README.md) · [原生4ms评分和原片](reports/nominal-skill-composition/low-friction-right-side-recovery/native4ms-supported-reloading/README.md)
+
+**早期左髋膝同状态对照已完成。** 三路从2.28秒恢复同一状态。场景9首次卸载都在约2.49秒，随后头足共同承重累计为0.384、1.076和1.260秒。场景235三组均持稳。两例用于核验关节目标短时变化对实际承重的影响，学习更新为0。[对照评分、采样曲线及12秒原片](reports/nominal-skill-composition/low-friction-right-side-recovery/early-left-hip-knee/README.md)
+
+**低摩擦右侧卧支撑交接已完成。** 467条实际右侧卧开发记录分流正确，8条持续卡住的记录均命中早期判据。种子1257同释放三组的实际右侧卧按时起身且末段持稳为151、151和149/153。候选在第12秒的共同失分场景428中仍保留约34.6°倾角。学习更新为0。[对照结果、载荷与12秒原片](reports/nominal-skill-composition/low-friction-right-side-recovery/README.md) · [运行中曲线](reports/nominal-skill-composition/low-friction-right-side-recovery/live-native-curve.png) · [运行命令和退出码](reports/nominal-skill-composition/low-friction-right-side-recovery/handoff-command.log)
+
+**低摩擦独立验收已出分。** 种子2246、足底摩擦0.8，实际右侧卧起身133/143，前进和左转准入117/128和120/128。855/896完成滚翻及落地，评估止于22.5秒准入。逐场景复算已区分起身后未入滚翻与滚翻有效支撑转角不足。[独立评分、曲线与原片](reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md) · [命令与退出码](reports/nominal-skill-composition/low-friction-roll-native-load/independent-route-command.log)
+
+**低摩擦同入口连续路线评估已完成。** 开发种子1257、足底摩擦0.8，原厂第一遍通过完整路线869/896，其他三路止于22.5秒指令准入。两组训练滚翻落地持稳分别为860和865/896，承重转角奖励训练组前进准入120/128。[逐指令结果与四段原片](reports/nominal-skill-composition/low-friction-roll-native-load/continuous-route/README.md) · [配对增减](reports/nominal-skill-composition/low-friction-roll-native-load/continuous-route/training-reward-comparison.json) · [运行日志](reports/nominal-skill-composition/low-friction-roll-native-load/continuous-route-command.log)
+
+**滚翻奖励配对训练已完成。** 每组30次PPO更新、3,317,760条训练转移，各保存两段完整7秒原片、逐次曲线、可恢复检查点和已核对的ONNX。[训练报告与四段原片](reports/nominal-skill-composition/low-friction-roll-native-load/paired-learning/README.md) · [原奖励逐次曲线](reports/nominal-skill-composition/low-friction-roll-native-load/paired-learning/original-reward/final-view/native-curve.png) · [承重转角奖励逐次曲线](reports/nominal-skill-composition/low-friction-roll-native-load/paired-learning/solved-load-reward/final-view/native-curve.png) · [训练命令与退出码](reports/nominal-skill-composition/low-friction-roll-native-load/paired-learning-command.log)
+
+**原生4ms滚翻承重核验已完成。** 两组各4,608个场景，首个策略输出逐位一致，已核对实际载荷、逐步转角、奖励及重置后首步。两段7秒原片各176帧。[阶段报告、原片与曲线](reports/nominal-skill-composition/low-friction-roll-native-load/README.md) · [逐项核验](reports/nominal-skill-composition/low-friction-roll-native-load/qualified-preflight.json) · [执行命令和退出码](reports/nominal-skill-composition/low-friction-roll-native-load-command.log)
+
+**滚翻训练入口与CUDA重置已核验。** 训练采集种子1260的881个入口来自低摩擦起身轨迹，保存位姿、速度、前一关节目标与对应的1ms载荷。两组各4,608场景，样本组的1,152个重置槽覆盖全部881个入口，学习更新为0。[阶段报告](reports/nominal-skill-composition/low-friction-head-support-continuity/README.md) · [13.2秒采集原片](evaluations/duck-roll-entry-bank-friction080-s1260-20261123T000421/clip-step-0.mp4) · [采样状态](reports/nominal-skill-composition/low-friction-head-support-continuity/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-head-support-continuity/native-view/native-curve.png) · [CUDA重置核验](reports/nominal-skill-composition/low-friction-head-support-continuity/learner-reset/matched-reset.json)
+
+**低摩擦滚翻支撑对照已完成。** 三路共同起身881/896，达到原四姿态门槛。两遍原厂滚翻与低摩擦加权训练滚翻的落地持稳为861、865和860/896，三路均在22.5秒止于原准入。两遍原厂有34个场景的滚翻结果不同，共同转角失分为场景36。学习更新为0。[阶段报告和三段原片](reports/nominal-skill-composition/low-friction-roll-support-recovery/README.md) · [头部法向载荷](reports/nominal-skill-composition/low-friction-roll-support-recovery/early-roll-load-comparison.png) · [运行状态](reports/nominal-skill-composition/low-friction-roll-support-recovery/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-roll-support-recovery/native-view/native-curve.png)
+
+**低摩擦起身权重同释放对照已完成。** 摩擦分布续训权重的原限时起身及末段持稳为885/896，请求仰卧组216/224，四组中唯一通过原四姿态起身门槛。该组前进125/128、左转123/128，左平移止于120/128，其中5个场景在滚翻有效支撑转角失分。四路保留22.5秒原片，另有场景574的11秒并排回放。学习更新为0。[阶段评分与原片](reports/nominal-skill-composition/low-friction-getup-weight-comparison/README.md) · [11秒并排回放](reports/nominal-skill-composition/low-friction-getup-weight-comparison/matched-getup-replay.mp4) · [运行状态](reports/nominal-skill-composition/low-friction-getup-weight-comparison/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-getup-weight-comparison/native-view/native-curve.png)
+
+**低摩擦滚翻触地前髋部对照已完成。** 双髋调整使首次连续足底承重相对两遍原髋目标的配对中位数均提前1ms，支撑持续时间中位数均无变化。滚翻落地持稳分别为869、867和866/896，左转准入分别为118、119和119/128，三路依原门槛止于22.5秒。学习更新为0。下一阶段同释放对照已有起身权重与头部卸载。[阶段报告和三段原片](reports/nominal-skill-composition/low-friction-roll-prelanding/README.md) · [首次足底承重](reports/nominal-skill-composition/low-friction-roll-prelanding/load-configuration/prelanding-first-contact.png) · [运行状态](reports/nominal-skill-composition/low-friction-roll-prelanding/load-configuration/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-roll-prelanding/load-configuration/native-view/native-curve.png) · [采样命令与退出码](reports/nominal-skill-composition/low-friction-roll-prelanding-command.log)
+
+**低摩擦42.5秒前进输入对照已完成。** 两遍原输入及0.115m/s内部输入的整条路线分别通过858、858、863/896，前进为116、116、121/128。前进和左转准入各121/128，各距门槛差1个场景。三路共3,696,000条仿真转移，学习更新为0。[完整评分和三段42.5秒原片](reports/nominal-skill-composition/low-friction-forward-input-route/README.md) · [采样曲线](reports/nominal-skill-composition/low-friction-forward-input-route/native-view/native-curve.png) · [运行时实际画面](reports/nominal-skill-composition/low-friction-forward-input-route/live-observed.jpg) · [执行日志](reports/nominal-skill-composition/low-friction-forward-input-route-command.log)
+
+**低摩擦滚翻左足接手对照已完成。** 校准通过854/896，原评分恢复9次接触、新增16次失接触。37个左足接手事件中，5个的最长无承重间隔短于两遍参照，3个更长。学习更新为0。[阶段报告和三段13秒原片](reports/nominal-skill-composition/low-friction-roll-receiving-sole/README.md) · [运行时画面](reports/nominal-skill-composition/low-friction-roll-receiving-sole/live-observed.jpg) · [采样曲线](reports/nominal-skill-composition/low-friction-roll-receiving-sole/native-view/native-curve.png)
+
+**低摩擦滚翻足底交接同状态对照已完成。** 第640步保存点的第642和643步配对校准通过859/896。双踝目标短调在两个时点恢复8次评分接触、新增14次失接触，未进入整段对照。三路共600,320条场景转移，学习更新为0。[阶段报告和三段13秒原片](reports/nominal-skill-composition/low-friction-roll-sole-support/README.md) · [受力对照图](reports/nominal-skill-composition/low-friction-roll-sole-support/focused-reference/sole-recontact-timing.png) · [运行状态](reports/nominal-skill-composition/low-friction-roll-sole-support/focused-reference/native-view/native-status.txt) · [过程曲线](reports/nominal-skill-composition/low-friction-roll-sole-support/focused-reference/native-view/native-curve.png) · [命令与退出码](reports/nominal-skill-composition/low-friction-roll-sole-support-command.log)
+
+**低摩擦滚翻支撑交接实测已完成。** 种子1257、摩擦0.8的滚翻落地持稳为849/896，于22.5秒停在七指令准入。148个扣角区间均有内部承重，0.84至0.86秒的12次临界卸载均发生在足底。40ms回放参照均超出复现容差，下一阶段用完整CUDA状态重新对照并记录关节摩擦和阻尼。[阶段报告和22.5秒原片](reports/nominal-skill-composition/low-friction-roll-contact-load/README.md) · [载荷与评分时点](reports/nominal-skill-composition/low-friction-roll-contact-load/roll-load-timeline.png) · [运行时状态](reports/nominal-skill-composition/low-friction-roll-contact-load/native-view/native-status.txt) · [运行时画面](reports/nominal-skill-composition/low-friction-roll-contact-load/live-observed.jpg) · [采样命令与日志](reports/nominal-skill-composition/low-friction-roll-contact-load/sample-command.log)
+
+**低摩擦前进右脚单支撑反馈对照已完成评分。** 三组从同一第1125步快照恢复，前进整段评分为118、119、118/128。附加反馈相对两遍参照的平均绝对偏航分别下降0.002165和0.001947rad/s。三条42.5秒原片与场景43的20秒并排回放已归档。[阶段报告和原片](reports/nominal-skill-composition/low-friction-forward-right-feedback/README.md) · [前进并排回放](reports/nominal-skill-composition/low-friction-forward-right-feedback/observer-recovery/forward-same-scene.mp4) · [运行状态](reports/nominal-skill-composition/low-friction-forward-right-feedback/observer-recovery/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-forward-right-feedback/observer-recovery/native-view/native-curve.png) · [命令日志](reports/nominal-skill-composition/low-friction-forward-right-feedback/observer-recovery/sample-command.log)
+
+**低摩擦连续路线滚翻步长对照已归档。** 种子1257的896个场景从同一个第600步状态分支。唯一录完42.5秒的参照在全路线总体通过862/896，前进整段117/128。整段1ms候选的拟左平移入口121/128。下一阶段从前进偏航与滚翻实际支撑两项局部准入推进。[九类动作训练总计划](../docs/training/full_training_plan.md) · [阶段报告、三段原片和关键帧](reports/nominal-skill-composition/low-friction-full-roll-clock/README.md) · [运行状态](reports/nominal-skill-composition/low-friction-full-roll-clock/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-full-roll-clock/native-view/native-curve.png) · [采集日志](reports/nominal-skill-composition/low-friction-full-roll-clock/sample-command.log)
+
+**首次双足承重的髋膝同状态对照已完成。** 较轻侧和较重侧髋膝调整均在8/8个场景验证双关节实际扭矩，主观察通过均为0/4，保护通过均为3/4。续训门槛未达。[阶段报告与评分](reports/getup-first-bilateral-load-transfer/README.md) · [回看状态](reports/getup-first-bilateral-load-transfer/native-view/native-status.txt) · [采样曲线](reports/getup-first-bilateral-load-transfer/native-view/native-curve.png) · [场景439视频](reports/getup-first-bilateral-load-transfer/scene-439-comparison.mp4) · [场景779视频](reports/getup-first-bilateral-load-transfer/scene-779-comparison.mp4)
+
+**仰卧起身接地后转正测量和颈部目标限幅对照已完成。** 四路实测补齐头部、两足载荷与颈部髋膝输出。同权重两遍参照与限幅组的滚翻前准入为881/896、879/896和876/896，拟前进分组为126/128、127/128和123/128。[阶段报告、4秒及12秒原片](reports/getup-post-contact-uprighting/README.md) · [限幅采样状态](reports/getup-post-contact-uprighting/neck-limit-matched-trial/native-view/native-status.txt) · [回看曲线](reports/getup-post-contact-uprighting/neck-limit-matched-trial/native-view/native-curve.png) · [场景439关键帧](reports/getup-post-contact-uprighting/same-release-scene439.jpg)
+
+**仰卧起身摩擦分布对照已完成。** 两组各17次更新、1,253,376条转移。种子1257、摩擦0.8的同释放评分中，父策略、固定摩擦组、分布摩擦组的滚翻前准入为880/896、876/896和882/896，拟前进分组为126/128、127/128和126/128。分布组保留用于轨迹分析，独立种子2246保留待用。[本轮配置、权重、逐次日志和录像](reports/getup-friction-exposure-ppo/README.md) · [固定组训练曲线](reports/getup-friction-exposure-ppo/control/final-view/native-curve.png) · [分布组训练曲线](reports/getup-friction-exposure-ppo/candidate/final-view/native-curve.png) · [训练进度和后续目标](../docs/training/README.md)
+
+**低摩擦前进起身的4ms载荷采集与短回放已完成。** 四组同释放共448,000条转移。两个前进场景均出现头部重新承重，近承重时点的两种扭矩调整已完成回放。[结果与四段原片](reports/nominal-skill-composition/low-friction-forward-support/README.md) · [最终状态](reports/nominal-skill-composition/low-friction-forward-support/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-forward-support/final-view/native-curve.png) · [承重、倾角与颈部扭矩](reports/nominal-skill-composition/low-friction-forward-support/forward-support-timing.png) · [执行日志](reports/nominal-skill-composition/low-friction-forward-support/sample-command.log)
+
+**低摩擦承重转正配对训练和动作对照已完成。** 两组各17次更新、1,253,376条转移。父策略、原奖励对照和候选的滚翻前准入为880、882和881/896，前进分组为125、126和125/128。打开历史状态、逐次曲线和原片均可回看。[全部结果与权重](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/README.md) · [候选逐次训练曲线](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/candidate/final-view/native-curve.png) · [动作对照历史状态](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/action-comparison/final-view/native-status.txt) · [动作对照曲线](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/action-comparison/final-view/native-curve.png) · [标注关键帧](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/action-comparison/support-credit-keyframes.jpg)
+
+**前进起身时序已复算。** 同权重两遍参照的滚翻前准入各123/128，场景283和727交换判定。场景439与779在五组均未准入，随后按再接触和首次承重分别检查。[五组逐场景时序](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/action-comparison/forward-getup-readback.json)
+
+**低摩擦承重转正指标通过计分复核。** 右脚首次持续承重后的80ms中，13对归档里有12对原准入场景的双足承重转正量较高，配对中位差4.76°。3,072场景短测达到24,645条转移/秒，两组正式训练实测净吞吐为13,673和13,611条/秒。[实际读数、对照图与原始结果](reports/nominal-skill-composition/low-friction-early-transfer-authority/README.md) · [三档本机实测](reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/measured-capacity/selection.json)
+
+**供电与舵机时延对照已完成。** 7.4V和8ms组完整通过881/896和891/896，原片各覆盖42.5秒。标称组滚翻并站稳872/896，右转入口121/128，按原门槛结束于22.5秒。[三组状态、曲线、执行日志及原片](reports/nominal-skill-composition/closed-loop-voltage-delay/README.md) · [7.4V组曲线](reports/nominal-skill-composition/closed-loop-voltage-delay/voltage-7p4v/final-view/native-curve.png) · [8ms组曲线](reports/nominal-skill-composition/closed-loop-voltage-delay/delay-8ms/final-view/native-curve.png) · [标注关键帧](reports/nominal-skill-composition/closed-loop-voltage-delay/keyframes.jpg)
+
+**低摩擦双足接地时序已复算。** 新增准入场景的三组均在第139步确认双足接地，候选到第156步确认转正和头部离地。第136–156步的迈脚几何和时长复核中，左转失分场景满足执行要求的为0/4。[逐场景承重、姿态及关节时长](reports/nominal-skill-composition/low-friction-right-support-trial/support-timing/README.md)
+
+**低摩擦右髋膝位置对照已完成。** 两遍参照及候选获得884、884和885/896滚翻前准入。左转分组均为124/128。21个触发场景中有20个实际达到两关节扭矩方向和幅度要求。[VS Code最终状态](reports/nominal-skill-composition/low-friction-right-support-trial/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-right-support-trial/final-view/native-curve.png) · [运行中读回](reports/nominal-skill-composition/low-friction-right-support-trial/live-readback.json) · [逐项评分、三段12秒原片及标注帧](reports/nominal-skill-composition/low-friction-right-support-trial/README.md)
+
+**独立标称滚翻扰动对照已完成。** 无扰动、左向扰动和右向扰动的完整路线分别通过874、867和873/896。三组都跑满42.5秒。[VS Code最终状态](reports/nominal-skill-composition/closed-loop-roll-lateral-disturbance/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/closed-loop-roll-lateral-disturbance/final-view/native-curve.png) · [最终实景](reports/nominal-skill-composition/closed-loop-roll-lateral-disturbance/final-view/native-latest.jpg) · [运行中读回](reports/nominal-skill-composition/closed-loop-roll-lateral-disturbance/live-readback.json) · [三组原片、关键帧与逐项评分](reports/nominal-skill-composition/closed-loop-roll-lateral-disturbance/README.md)
+
+**低摩擦仰卧起身早段观测已复算。** 释放后720ms，固定俯仰窗口在四条实际策略观测归档分别识别15/15、15/15、12/14和9/9个实际仰卧未准入场景。后续核对右髋、右膝的位置目标与固件实际输出。[观测与覆盖复算](reports/nominal-skill-composition/low-friction-right-support-signal/README.md)
+
+**首次双足承重前后的扭矩复算已完成。** 基于保存的4ms扭矩与载荷数据核对13对实际仰卧轨迹。7对重复失分场景在首次持续双足承重前160–80ms少转正14.24°。本轮复算采用归档数据。[关节分组、原始读数与复算日志](reports/nominal-skill-composition/low-friction-first-support-effort/README.md)
+
+**低摩擦起身步长对照已完成。** 三组共2,844,800条固定权重仿真转移，滚翻完成及落地持稳依次为855、859和859/896。候选前进入口122/128，左转入口119/128，三组均结束于指令下发前。[VS Code最终状态](reports/nominal-skill-composition/low-friction-release-integrator/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-release-integrator/final-view/native-curve.png) · [最终实景](reports/nominal-skill-composition/low-friction-release-integrator/final-view/native-latest.jpg) · [运行中读回](reports/nominal-skill-composition/low-friction-release-integrator/live-readback.json) · [逐项评分、关键帧和三段原片](reports/nominal-skill-composition/low-friction-release-integrator/README.md)
+
+**低摩擦起身两组训练已完成。** 同父点两组各17次更新和1,253,376条场景转移。各组实际曲线、权重和完整8秒原片已核验，动作对照从共同释放开始。[原奖励训练曲线](reports/nominal-skill-composition/low-friction-support-effort/support-credit-ppo/control/final-view/native-curve.png) · [承重交接奖励训练曲线](reports/nominal-skill-composition/low-friction-support-effort/support-credit-ppo/candidate/final-view/native-curve.png) · [原奖励8秒原片](experiments/duck-getup-support-credit-friction080-control-s5417-20261121T154357/clip-step-0.mp4) · [承重交接奖励8秒原片](experiments/duck-getup-support-credit-friction080-candidate-s5417-20261121T154357/clip-step-0.mp4) · [容量实测和训练核验](reports/nominal-skill-composition/low-friction-support-effort/support-credit-ppo/README.md)
+
+**共同释放动作对照已完成。** 父策略、原奖励对照及承重交接奖励候选的滚翻前准入依次为885、878和880/896。候选相对原奖励净增2个，较父策略少5个。[逐场景和分组评分](reports/nominal-skill-composition/low-friction-support-effort/support-credit-ppo/action-comparison/analysis.json) · [同快照关键帧](reports/nominal-skill-composition/low-friction-support-effort/support-credit-ppo/action-comparison/support-credit-keyframes.jpg) · [候选12秒评估原片](evaluations/duck-getup-support-credit-action-friction080-s1257-20261121T155133/support-credit-reward/clip-step-0.mp4) · [评估采样曲线](reports/nominal-skill-composition/low-friction-support-effort/support-credit-ppo/action-comparison/final-view/native-curve.png)
+
+**低摩擦起身载荷核验已完成。** 896个场景的第600步准入为880/896。承重交接奖励通过归档预检，并完成GPU接触读回和单次计算耗时核验。下一阶段测量接入后的实际采样吞吐。本轮为固定策略采样。[本轮结果与奖励准入](reports/nominal-skill-composition/low-friction-support-effort/README.md) · [最终状态](reports/nominal-skill-composition/low-friction-support-effort/verified-entry/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-support-effort/verified-entry/final-view/native-curve.png) · [运行中读回](reports/nominal-skill-composition/low-friction-support-effort/verified-entry/live-readback.json) · [12秒原片](evaluations/duck-getup-support-effort-friction080-s1257-20261121T145447/clip-step-0.mp4)
+
+**起身目标提前交还对照已完成。** 两遍原策略及第450步交还候选的第600步准入分别为878、878和879/896，原起身评分同为878/896，左转准入同为123/128。[逐项评分、姿态关键帧和三段12秒原片](reports/nominal-skill-composition/low-friction-upright-early-return/README.md) · [最终状态](reports/nominal-skill-composition/low-friction-upright-early-return/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-upright-early-return/final-view/native-curve.png) · [运行中读回](reports/nominal-skill-composition/low-friction-upright-early-return/live-readback.json)
+
+**低摩擦起身恢复对照已完成。** 同一第250步快照的三组第600步准入均为881/896。候选实改15个场景，3个在第550步交还后才抬头。[评分、复算和三段12秒原片](reports/nominal-skill-composition/low-friction-upright-recovery/README.md) · [最终状态](reports/nominal-skill-composition/low-friction-upright-recovery/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/low-friction-upright-recovery/final-view/native-curve.png)
+
+**低摩擦滚翻早段步长对照已完成。** 两遍2ms参照及首1.20秒使用1ms的候选分别有853、862和870/896个场景滚翻并落地持稳。候选左转入口120/128，原门槛122/128。[逐项评分、关键帧及三段22.50秒原片](reports/nominal-skill-composition/closed-loop-low-friction-roll-window/README.md) · [最终状态](reports/nominal-skill-composition/closed-loop-low-friction-roll-window/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/closed-loop-low-friction-roll-window/final-view/native-curve.png) · [运行中读回](reports/nominal-skill-composition/closed-loop-low-friction-roll-window/live-readback.json) · [CUDA采样命令和输出](reports/nominal-skill-composition/closed-loop-low-friction-roll-window/sample-command.log)
+
+**低摩擦起身奖励对照已完成。** 仰卧父策略、原奖励组和站稳带奖励候选共用同一批896个释放快照，滚翻前准入为880、882和881/896。三组前进分组均为125/128，左转分组分别为123、124和122/128。两组各17次更新的训练档案已重新核验。[逐项评分和三段12秒原片](reports/nominal-skill-composition/early-getup-load/support-progress/low-friction-action-comparison/README.md) · [最终进度](reports/nominal-skill-composition/early-getup-load/support-progress/low-friction-action-comparison/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/early-getup-load/support-progress/low-friction-action-comparison/final-view/native-curve.png) · [仿真帧](reports/nominal-skill-composition/early-getup-load/support-progress/low-friction-action-comparison/final-view/native-latest.jpg) · [CUDA采样日志](reports/nominal-skill-composition/early-getup-load/support-progress/low-friction-action-comparison/sample-command.log)
+
+**0.8足底摩擦连续开发评估已完成。** 滚翻并落地859/896。前进和左转入口为120/128和121/128，采样按原规则结束于第1125步。[最终状态](reports/nominal-skill-composition/closed-loop-timestep-low-friction-development/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/closed-loop-timestep-low-friction-development/final-view/native-curve.png) · [仿真帧](reports/nominal-skill-composition/closed-loop-timestep-low-friction-development/final-view/native-latest.jpg) · [22.50秒原片](evaluations/duck-roll-fixed-policy-2ms-friction-low-s1257-20261121T124136/lower-friction/clip-step-0.mp4) · [逐场景失分和配置](reports/nominal-skill-composition/closed-loop-timestep-low-friction-development/README.md)
+
+**2ms连续路线独立确认已完成。** 种子2256的完整序列通过872/896，实际四种跌倒姿态和七项后续指令逐项达到原门槛。保存完整42.5秒原片。[最终状态](reports/nominal-skill-composition/closed-loop-timestep-confirmation/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/closed-loop-timestep-confirmation/final-view/native-curve.png) · [仿真帧](reports/nominal-skill-composition/closed-loop-timestep-confirmation/final-view/native-latest.jpg) · [原片](evaluations/duck-roll-fixed-policy-2ms-heldout-s2256-20261121T121926/heldout-nominal/clip-step-0.mp4) · [方案与逐项评分](reports/nominal-skill-composition/closed-loop-timestep-confirmation/README.md)
+
+**2ms连续滚翻重复评估已完成。** 种子1257的两遍各873/896完整通过，七条指令逐项达到原门槛。两段42.5秒原片和运行过程可在VS Code回看。[最终状态](reports/nominal-skill-composition/closed-loop-timestep-repeat/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/closed-loop-timestep-repeat/final-view/native-curve.png) · [最终仿真帧](reports/nominal-skill-composition/closed-loop-timestep-repeat/final-view/native-latest.jpg) · [逐项评分、命令与原片](reports/nominal-skill-composition/closed-loop-timestep-repeat/README.md)
+
+**仰卧起身站稳带奖励配对。** 两组各完成17次更新、1,253,376条训练转移。训练期间核验过本机观察入口，以下链接可在VS Code回看完整记录。
+
+| 训练组 | 状态、真实曲线和仿真帧 | 命令输出与原片 |
+| --- | --- | --- |
+| 原奖励对照组 | [17次更新状态](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/control/final-view/native-status.txt) · [曲线](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/control/final-view/native-curve.png) · [仿真帧](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/control/final-view/native-latest.jpg) | [原奖励对照组命令日志](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/control-training-command.log) · [8秒原片](experiments/duck-getup-upright-band-control-observed-s5117-20261121T112216/clip-step-0.mp4) |
+| 新增站稳带奖励候选组 | [17次更新状态](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/authorization-recovery/candidate/final-view/native-status.txt) · [曲线](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/authorization-recovery/candidate/final-view/native-curve.png) · [仿真帧](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/authorization-recovery/candidate/final-view/native-latest.jpg) | [候选组命令日志](reports/nominal-skill-composition/early-getup-load/support-progress/observed-training/authorization-recovery/candidate-training-command.log) · [8秒原片](experiments/duck-getup-upright-band-candidate-direct-s5117-20261121T112756/clip-step-0.mp4) |
+
+[奖励源码、CUDA初态及训练核验](reports/nominal-skill-composition/early-getup-load/support-progress/README.md)
+
+**同释放快照动作对照已完成。** 仰卧父策略、原奖励组和候选前进分组的滚翻前准入分别为122/128、124/128和125/128。候选按实验权重留档。[最终采样状态](reports/nominal-skill-composition/early-getup-load/support-progress/action-comparison/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/early-getup-load/support-progress/action-comparison/final-view/native-curve.png) · [标注关键帧](reports/nominal-skill-composition/early-getup-load/support-progress/action-comparison/comparison-keyframes.jpg) · [共同状态核验](evaluations/duck-getup-upright-band-action-comparison-s1257-20261121T113723/fork.json) · [评分与三组12秒原片](reports/nominal-skill-composition/early-getup-load/support-progress/README.md#同释放快照对照)
+
+**仰卧起身早段足底载荷已采样并复算。** 两批分别为886/896与879/896通过滚翻前站稳。实际仰卧场景持续双足承重的中位数在两批准入组均为596ms，在两批未准入组分别为696和656ms。[种子1256最终状态](reports/nominal-skill-composition/early-getup-load/verified-entry/seed-1256/final-view/native-status.txt) · [种子1257最终状态](reports/nominal-skill-composition/early-getup-load/verified-entry/seed-1257/final-view/native-status.txt) · [载荷图、曲线和两段原片](reports/nominal-skill-composition/early-getup-load/README.md)
+
+**仰卧起身足部实际响应对照已完成。** 两次原策略与未承重脚前移组均为880/896通过原滚翻前站稳判据。候选的57个实际修正场景中，有1个场景在共同离地窗口内的前移量比参照重复差多出至少1mm。[最终进度](reports/nominal-skill-composition/supine-pre-bilateral-support/foot-authority/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/supine-pre-bilateral-support/foot-authority/final-view/native-curve.png) · [最终实景](reports/nominal-skill-composition/supine-pre-bilateral-support/foot-authority/final-view/native-latest.jpg) · [三段原片、关键帧和评分](reports/nominal-skill-composition/supine-pre-bilateral-support/README.md)
+
+**仰卧起身双足确认前的归档复算。** 第130步倾角规则在两份种子1257参照各提前识别三分之二的未准入场景。第122步的迈脚几何在原未准入场景的覆盖为0/7、0/12和0/9。[逐步复算、轨迹来源和命令日志](reports/nominal-skill-composition/supine-pre-bilateral-support/README.md)
+
+**仰卧起身早段策略接手对照已完成。** 原策略和接手组的滚翻准入分别为885/896与884/896。18个实际接手场景分别为10/18和8/18通过准入。[最终进度](reports/nominal-skill-composition/supine-early-support/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/supine-early-support/final-view/native-curve.png) · [归档支撑曲线、评分和两段原片](reports/nominal-skill-composition/supine-early-support/README.md)
+
+**仰卧起身末段姿态对照已完成。** 三组的滚翻前站立准入均为881/896。两组处理各解除12个触发场景的头脚接触，触发场景准入均为0/12。[最终状态](reports/nominal-skill-composition/supine-terminal-stance/final-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/supine-terminal-stance/final-view/native-curve.png) · [关键帧、原片和复算](reports/nominal-skill-composition/supine-terminal-stance/README.md)
+
+**滚翻闭环积分步长对照已完成。** 4ms两条参照分别855/896、851/896，2ms候选滚翻并落地持稳872/896。候选前进准入120/128，原门槛122/128。[最终状态](reports/nominal-skill-composition/closed-loop-timestep/final-view/native-status.txt) · [全程采样曲线](reports/nominal-skill-composition/closed-loop-timestep/final-view/native-curve.png) · [最终画面](reports/nominal-skill-composition/closed-loop-timestep/final-view/native-latest.jpg) · [评分、关键帧和完整原片](reports/nominal-skill-composition/closed-loop-timestep/README.md)
+
+**仰卧滚翻支撑诊断已完成。** 已核对五条归档的4ms载荷与20ms评分边界，复算关节小幅动作，完成4,464个CPU短回放积分步。16个CUDA场景核验两次2ms积分共用一份4ms电机输入，为闭环对照提供了时钟凭据。[支撑取样图、力矩复算及CUDA时钟](reports/nominal-skill-composition/support-sampling-audit/README.md)
+
+**起身后滚翻启动状态配对训练和同场景对照已完成。** 每组4,608个环境、30次更新和3,317,760条环境转移。官方滚翻、训练对照和课程训练候选分别通过853/896、848/896和847/896，三组均在七指令入口结束。[训练方案、曲线及原片](reports/nominal-skill-composition/post-getup-roll-curriculum/README.md) · [候选训练记录](reports/nominal-skill-composition/post-getup-roll-curriculum/post-getup-start-curriculum/final-view/native-status.txt) · [动作评估复算](reports/nominal-skill-composition/post-getup-roll-curriculum/action-comparison/analysis.json)
+
+**滚翻颈部目标下调对照已完成。** 两次原策略滚翻并落地855/896、859/896，候选856/896。候选的前进、左转和右转停在七指令入口。下一阶段以种子1256的886个起身后真实启动状态构建训练课程。[采样状态](reports/nominal-skill-composition/neck-descent-pair/release-retry/native-view/native-status.txt) · [采样曲线](reports/nominal-skill-composition/neck-descent-pair/release-retry/native-view/native-curve.png) · [实际画面](reports/nominal-skill-composition/neck-descent-pair/release-retry/native-view/native-latest.jpg) · [完整评估、三段原片与逐时刻标注](reports/nominal-skill-composition/neck-descent-pair/README.md)
+
+**仰卧恢复后滚翻支撑交接已完成。** 种子1257补录860/896达到滚翻与落地站立，站立指令入口121/128。已核对4ms载荷、实际力矩和颈部目标下调候选的归档覆盖。[两组比较、载荷图和原片](reports/nominal-skill-composition/support-transfer/README.md) · [采样曲线](reports/nominal-skill-composition/support-transfer/native-view/native-curve.png) · [最近实景](reports/nominal-skill-composition/support-transfer/native-view/native-latest.jpg)
+
+**种子1257独立连续动作评估已完成。** 四姿态起身均过线，滚翻与落地站立848/896，低于七指令总入口852/896，评估在22.50秒结束。[独立评分与原片](reports/nominal-skill-composition/independent-development/README.md) · [采样曲线](reports/nominal-skill-composition/independent-development/native-view/native-curve.png) · [最近实景](reports/nominal-skill-composition/independent-development/native-view/native-latest.jpg)
+
+**标称滚翻接触与载荷核验已完成。** 原站立路线完整通过866/896，七条指令逐项过线。支撑转角不足的20个场景中，91个相关区间都在末子步承重、下一次求解卸载。[载荷结果及42.50秒原片](reports/nominal-skill-composition/contact-load/README.md) · [采样曲线](reports/nominal-skill-composition/contact-load/native-view/native-curve.png)
+
+**滚翻前站立策略对照已完成。** 同快照的两条原站立参照分别完成864/896和866/896条路线，第二条七指令均过门槛。官方站立候选的右转入口为121/128，采样停在指令下发前。[对照过程与结果](reports/nominal-skill-composition/pre-roll-stand-pair/README.md) · [采样曲线](reports/nominal-skill-composition/pre-roll-stand-pair/native-view/native-curve.png) · [标注关键帧](reports/nominal-skill-composition/pre-roll-stand-pair/keyframes.jpg)
+
+**标称连续动作已完成本轮采样和复算。** 共同场景起身与持稳886/896，官方滚翻865/896。后退和左转进入末段的场景数低于各122/128，采样停在指令下发前。已经保存从跌倒到滚翻落地站立的22.50秒原片。[标称连续动作](reports/nominal-skill-composition/README.md) · [采样曲线](reports/nominal-skill-composition/zero-recovery/native-view/native-curve.png) · [标注关键帧](reports/nominal-skill-composition/zero-recovery/keyframes.jpg)
+
+**颈部目标按观测相位调节的CUDA对照已完成。** 第49步共同站立快照后的三组共用同一个模型，候选按当前投影重力和俯仰角速度上调颈部目标，最高0.02rad。两个种子的候选分别通过108/128和115/128，原门槛为116/128。两组共358,912条仿真转移。[逐组评分与六段10秒原片](reports/roll-forward-input-integration/endpoint-progress-training/observed-neck-support/current-evaluation.md) · [标注关键帧](reports/roll-forward-input-integration/endpoint-progress-training/observed-neck-support/neck-support-keyframes.jpg) · [种子1247状态](reports/roll-forward-input-integration/endpoint-progress-training/observed-neck-support/seed-1247/native-view/native-status.txt) · [种子1248采样曲线](reports/roll-forward-input-integration/endpoint-progress-training/observed-neck-support/seed-1248/native-view/native-curve.png)
+
+**滚翻关节目标预检已完成。** 颈部俯仰上调0.02rad在两个候选配对失分组中分别有37/45和40/48条记录通过力矩、静态间隙和无约束加速度方向的联合检查。已保存1,045条原力矩复算及全部候选设置的结果。[关节目标预检与命令日志](reports/roll-forward-input-integration/endpoint-progress-training/README.md#关节目标预检)
+
+**低摩擦滚翻末端接触奖励候选已完成50次更新。** 本机RTX 3080 Laptop GPU使用4,608个并行场景，采集5,529,600条训练转移。最终ONNX、保存点、曲线及两段完整训练原片已复核。[VS Code训练状态](reports/roll-forward-input-integration/endpoint-progress-training/candidate/final-view/native-status.txt) · [完整训练曲线](reports/roll-forward-input-integration/endpoint-progress-training/candidate/final-view/native-curve.png) · [训练与评估记录](reports/roll-forward-input-integration/endpoint-progress-training/README.md)
+
+**滚翻动作对照已完成。** 末端接触奖励候选在种子1247和1248分别通过111/128和112/128，两组均低于116/128门槛。动作评分、接触复盘及关键帧已保存。[逐组评分与六段10秒原片](reports/roll-forward-input-integration/endpoint-progress-training/action-evaluation/current-evaluation.md) · [标注关键帧](reports/roll-forward-input-integration/endpoint-progress-training/action-evaluation/endpoint-reward-keyframes.jpg)
+
+**滚翻支撑时序复盘已完成。** 两组各12个配对失分场景的主要端点离地缺口集中在180°–270°，候选较两次参照多扣16.79°至20.49°。下一项测量该区间的4ms子步承重与电机力矩。[分阶段差值图](reports/roll-forward-input-integration/endpoint-progress-training/action-evaluation/support-loss-phases.png) · [原打分和逐场景账目](reports/roll-forward-input-integration/endpoint-progress-training/action-evaluation/support-loss-localization.json)
+
+**头部再接触载荷测量已完成。** 两个种子共保存142,080条4ms场景记录。两次参照都通过而候选失分的场景中，未计分正向转角的头部承重比例为85.57%和87.54%。[逐组评分与六段原片](reports/roll-forward-input-integration/endpoint-progress-training/head-recontact-load-recovery/current-evaluation.md) · [载荷和关节力矩](reports/roll-forward-input-integration/endpoint-progress-training/head-recontact-load-recovery/physical-load-summary.json) · [首次退出记录](reports/roll-forward-input-integration/endpoint-progress-training/head-recontact-load-recovery-admission.json)
+
+**低摩擦滚翻保存点对照已完成。** 第30次更新保存点在种子1247和1248分别通过121/128和111/128，两次第50次更新参照分别为116／113和117／111。候选通过首组门槛。[VS Code状态、曲线、关键帧与原片](reports/roll-forward-input-integration/checkpoint-selection/README.md) · [逐场景评分](reports/roll-forward-input-integration/checkpoint-selection/comparison.json)
+
+**滚翻进度奖励已完成固定轨迹复算。** 在种子1248的17个未通过场景中，改用末端接触后该项奖励全部下降。下一阶段准备CUDA训练前检查。[原接触取样审计](reports/roll-forward-input-integration/support-window-force/reward-contact-timing-audit.json) · [两种接触时点的奖励复算](reports/roll-forward-input-integration/support-window-force/endpoint-progress-payment-replay.json)
+
+**低摩擦滚翻颈部俯仰对照已完成。** 种子1247的两条参照与候选为118、118、114/128，种子1248为110、110、108/128。候选按原门槛关闭。[六段原片和逐场景评分](reports/roll-forward-input-integration/neck-support-pair/current-evaluation.md) · [关键帧、实际响应与执行日志](reports/roll-forward-input-integration/neck-support-pair/README.md)
+
+**低摩擦滚翻支撑载荷已复核。** 种子1248在第500步完成111/128次滚翻。17个未通过场景中，83个评分点无接触的正向转动区间各有4或5个子步承重。[物理载荷与时序](reports/roll-forward-input-integration/support-window-force/contact-sample-timing.json) · [采样曲线](reports/roll-forward-input-integration/support-window-force/s1248-friction-low-low-friction/native-view/native-curve.png) · [实景终帧](reports/roll-forward-input-integration/support-window-force/s1248-friction-low-low-friction/native-view/native-latest.jpg) · [10秒原片](evaluations/duck_roll_support_force_s1248_20261121T041038/clip-step-0.mp4) · [命令日志](reports/roll-forward-input-integration/support-force-sample.log)
+
+**自训滚翻接站立与前进开发对照已复算。** 脚底摩擦0.8下，种子1247的完整路线由0/128提升至120/128。种子1248在第500步完成112/128次滚翻，低于原门槛116/128，本批次到此结束。[对照表、采样状态和原片](reports/roll-forward-input-integration/current-evaluation.md) · [流程与复算](reports/roll-forward-input-integration/README.md) · [正式训练更新、曲线和录像](reports/roll-friction-paired-training/README.md)
+
+**0.115m/s前进模型输入的完整20秒对照已复核4/4组。** 候选在两组低摩擦和两组标称摩擦中均为128/128，通过原动作门槛。两组低摩擦参照均为0/128。[逐组评分和八段21秒原片](reports/forward-input-full-route/current-evaluation.md) · [VS Code状态、采样曲线和标注图](reports/forward-input-full-route/README.md)
+
+**完整步态周期偏航对照已复核。** 两个低摩擦种子中，0.115m/s模型输入的3秒偏航中位数分别为0.119657和0.120378rad/s，后段速度中位数均约0.128m/s。按冻结规则入选完整20秒对照。[逐组评分与十段8秒原片](reports/forward-stride-yaw-response/current-evaluation.md) · [方案、曲线与复算](reports/forward-stride-yaw-response/README.md)
+
+**右脚支撑持续修正整段对照已复核4/4组。** 两个低摩擦种子下，两条路线均为0/128。两个标称种子的仅首段脉冲／持续修正分别为128/128／128/128和127/128／126/128。[逐组评分和八段原片](reports/forward-right-support-continuation/current-evaluation.md) · [VS Code状态、日志和采样曲线](reports/forward-right-support-continuation/README.md)
+
+**右脚支撑髋俯仰时长对照已复核。** 两个低摩擦种子的持续修正分别降低160毫秒偏航0.003989和0.003583rad/s，均达到门槛。整段持续触发已通过四条20秒轨迹的目标限幅预检。[逐组评分](reports/right-support-hip-pitch-duration/current-evaluation.md) · [分支曲线与原片](reports/right-support-hip-pitch-duration/README.md) · [20秒持续修正预检](reports/forward-right-support-continuation/README.md)
+
+**髋俯仰闭环前进已复核。** 四组各完成20秒前进。两个标称组均通过128/128，两个低摩擦组的唯一失分项为偏航。四段完整原片与本机采样曲线已归档。[逐组评分](reports/forward-phase-hip-pitch/current-evaluation.md) · [累计偏航图、曲线和原片](reports/forward-phase-hip-pitch/README.md)
+
+**前进共同支撑关节对照已复核。** 四组共177,152条物理转移。两个低摩擦种子的左脚负、右脚正髋俯仰脉冲均达到160毫秒筛选门槛。[逐组评分](reports/forward-support-joint-pulse/current-evaluation.md) · [采样曲线、原片与复现步骤](reports/forward-support-joint-pulse/README.md)
+
+**可识别支撑下的髋偏航对照已复核。** 四组从前进2秒后选择传感器与物理接触一致的场景，共160,768条物理转移。低摩擦左脚的前60毫秒最佳降幅不足0.00010rad/s。下一项准备在同一批支撑场景比较髋侧摆和髋俯仰。[逐组评分](reports/forward-observed-hip-yaw-pulse/current-evaluation.md) · [完整结果与四段原片](reports/forward-observed-hip-yaw-pulse/README.md) · [下一轮方案](../configs/experiments/forward_support_joint_pulse_draft.json)
+
+**首个支撑时刻的髋偏航对照已复核。** 四组使用官方权重，左右接触分别比较双零和正负单步脉冲，共160,768条物理转移。[独立读回、曲线和共同路线原片](reports/forward-hip-yaw-pulse/README.md)
+
+**前进输出层训练与动作评分已复核。** 两组各3,072环境、12次更新、884,736条训练转移。种子1247下，全层对照和输出层候选的标称通过数为46/128和12/128，低摩擦均为0/128。[候选曲线](reports/forward-output-layer-pair/candidate/native-view/native-curve.png) · [候选训练原片](experiments/duck_forward_output_layer_candidate_e3072_s1250_20261121T002624/clip-step-0.mp4) · [8秒筛查和20秒评分](reports/forward-output-layer-pair/development/current-evaluation.md) · [配对说明和权重](reports/forward-output-layer-pair/README.md)
+
+**前进闭环观测噪声对照已独立复核。** 新增组在128场景完成原20秒前进，平均绝对偏航速度的场景中位数为0.28219rad/s，原门槛通过0/128。另用1,408个归档场景校准了8秒早期筛查。[评分、曲线与原片](reports/forward-observation-noise-trial/README.md) · [早期筛查复算](reports/forward-observation-noise-trial/early-screen-calibration.json)
+
+**前进采样配对已独立复核。** 种子1247、摩擦0.8的确定性和高斯探索组均为0/128，20秒平均绝对偏航速度的场景中位数分别为0.29468和0.28916rad/s。两组各保留21.04秒完整录像。[配对评分与原片](reports/forward-action-sampling/README.md) · [采样曲线与日志](reports/forward-action-sampling/current-evaluation.md)
+
+**官方站立接自训前进已复核。** 两组均为0/128，官方站立组的低摩擦前进偏航中位数为0.29477 rad/s。[官方站立对照与原片](reports/forward-official-stance-probe/README.md) · [训练配对最终评分](reports/forward-low-friction-yaw-reward/pair/development/current-evaluation.md)
+
+**正式偏航奖励配对和四组动作评价已复核。** 两组各3,072环境、24次更新、1,769,472条转移。种子1247的两种摩擦下，自训两组动作通过数均为0/128，偏航奖励候选的偏航低于同预算原奖励对照。官方在标称摩擦条件下通过127/128。[独立动作评价](reports/forward-low-friction-yaw-reward/pair/development/current-evaluation.md) · [对照组训练曲线](reports/forward-low-friction-yaw-reward/pair/control/native-view/native-curve.png) · [候选组训练曲线](reports/forward-low-friction-yaw-reward/pair/candidate/native-view/native-curve.png) · [权重和录像清单](reports/forward-low-friction-yaw-reward/pair/training-check.json)
+
+**低摩擦前进PPO容量已复核。** 3,072环境相对2,560环境的保守净吞吐增益为14.39%，显存峰值13,176 MiB。以3,072环境执行正式偏航奖励配对。[容量记录与曲线入口](reports/forward-low-friction-yaw-reward/capacity/current-training.md) · [实时训练截图](reports/forward-low-friction-yaw-reward/capacity/p1-e2560/running-in-vscode.jpg) · [配对方案与初始化复算](reports/forward-low-friction-yaw-reward/README.md)
+
+**归档行走权重对照已复核。** 种子1247、摩擦0.8的128个同初态场景，官方和教师约束权重均为0/128，唯一失分项为偏航。两种权重的20秒偏航组内中位数分别为0.23030和0.22656 rad/s。[VS Code评分](reports/forward-teacher-actor-probe/current-evaluation.md) · [对照方案和完整原片](reports/forward-teacher-actor-probe/README.md)
+
+**站立接前进对照已复核。** 两个标称组均通过127/128，两个低摩擦组均为0/128。256个低摩擦直接前进场景均仅因偏航失分。[直接前进结果与原片](reports/roll-friction-stand-forward/README.md) · [VS Code对照表](reports/roll-friction-stand-forward/current-evaluation.md)
+
+**关节修正上限检查已复核。** 种子1247的同一批低摩擦场景，最大单步关节修正由0.03提高到0.035 rad后仍为0/128，平均绝对偏航速度仍超门槛。[VS Code对照表](reports/forward-correction-limit-probe/current-evaluation.md) · [配对结论与原片](reports/forward-correction-limit-probe/README.md)
+
+**滚翻低摩擦配对训练已复核。** 低摩擦加权候选组与均匀摩擦对照组各完成50次更新、5,529,600条转移。两组保存点、更新曲线和各自两段完整原片均通过核对，进入同场景动作评估。[正式配对记录](reports/roll-friction-paired-training/README.md) · [实际初态核对](reports/roll-friction-paired-training/reset-admission/paired-check.json) · [候选组日志](reports/roll-friction-paired-training/low-friction/execution.log)
+
+**连续路线对照已复核12/12轮。** 候选两次低摩擦滚翻分别为118/128和116/128，完整路线均为0/128。接续前进的234个场景均因偏航失分。[VS Code评估总表](reports/roll-friction-paired-development/current-evaluation.md) · [配对分析与原片](reports/roll-friction-paired-development/README.md) · [对照组ONNX](../artifacts/duck_roll_friction_uniform_e4608_s1246_20261120T213457/policy.onnx) · [候选组ONNX](../artifacts/duck_roll_friction_low-friction_e4608_s1246_20261120T213457/policy.onnx)
+
+[候选最终曲线](reports/roll-friction-paired-training/low-friction/final-view/native-curve.png) · [候选预热原片](experiments/duck_roll_friction_low-friction_e4608_s1246_20261120T213457/clip-step-0.mp4) · [候选学习后原片](experiments/duck_roll_friction_low-friction_e4608_s1246_20261120T213457/clip-step-700.mp4) · [VS Code候选录像截图](reports/roll-friction-paired-training/low-friction/video-in-vscode.jpg)
+
+[对照组最终曲线](reports/roll-friction-paired-training/uniform/final-view/native-curve.png) · [对照组预热原片](experiments/duck_roll_friction_uniform_e4608_s1246_20261120T213457/clip-step-0.mp4) · [对照组学习后原片](experiments/duck_roll_friction_uniform_e4608_s1246_20261120T213457/clip-step-700.mp4) · [VS Code运行截图](reports/roll-friction-paired-training/uniform/running-view.jpg)
+
+[容量对照与选档](reports/roll-friction-ppo-capacity-live/README.md) · [4,608环境首遍曲线](reports/roll-friction-ppo-capacity-live/phase-2-pass-2-e4608/final-view/native-curve.png) · [完整原片](experiments/duck_roll_ppo-capacity_p2t2_e4608_s1249_20261120T210547/clip-step-0.mp4)
+
+**本机滚翻采样短测已完成。** 3,584环境两遍净吞吐为26,336和26,743条转移/秒，在三个测试规模中最佳。六轮短测均保留完整7秒仿真录像和GPU记录；正式选档还要加入PPO更新。
+
+[短测状态](reports/roll-friction-sampling-capacity-bound/native-view/native-status.txt) · [三档结果、曲线和六段原片](reports/roll-friction-sampling-capacity-bound/README.md) · [执行日志](reports/roll-friction-sampling-capacity-bound/execution.log) · [VS Code准入截图](reports/roll-friction-sampling-capacity-bound/current-view.jpg) · [低摩擦训练配方零步核验](reports/roll-friction-exposure-preflight/README.md)
+
+**本轮采样已结束：低摩擦滚翻对照。** VS Code已核验实时自动刷新，并记录第350步截图。第500步按原门槛停止，低摩擦组为112/128。当前入口包含最后状态、过程曲线和真实视频；起身训练候选的日志和原片在下方。
+
+[最后状态](reports/roll-matched-factor-low-continuation-s1242/friction-low/native-view/native-status.txt) · [采样曲线](reports/roll-matched-factor-low-continuation-s1242/friction-low/native-view/native-curve.png) · [真实原片](evaluations/duck_roll-friction-low-continuation_s1242_20261120T195158/clip-step-0.mp4) · [运行中截图](reports/roll-matched-factor-low-continuation-s1242/friction-low/running-view.jpg) · [执行日志](reports/roll-matched-factor-low-continuation-s1242/friction-low/execution.log) · [独立复算与失稳对照图](reports/roll-matched-factor-low-continuation-s1242/README.md)
+
+**独立留出已完成复算，候选未通过完整四姿态门槛。** 候选总体 2,737／2,816，请求仰卧 244／264，低于 251／264 的门槛；保留现有交付模型。[留出结果与完整原片](reports/getup-monitored-pair-holdout-s4268/README.md) · [最后画面](reports/getup-monitored-pair-holdout-s4268/native-view/native-latest.jpg) · [采样速度](reports/getup-monitored-pair-holdout-s4268/native-view/native-curve.png) · [运行截图](reports/getup-monitored-pair-holdout-s4268/running-view.png)
+
+**上一次留出评估曾中断。** 观察器读取状态文件报错后，采样器在 1,275／1,450 个控制步停止；部分数据不能作为留出成绩。观察入口的有界读取修复已检查，随后完成了上面的新种子留出。[停止与修复记录](reports/getup-monitored-pair-holdout-s4267/README.md) · [运行截图](reports/getup-monitored-pair-holdout-s4267/running-view.png)
+
+**起身开发对照已完成独立复算。** 父模型、同步组和监控候选组分别为 1,003、998、1,006／1,024；候选通过该开发门槛，但上面的独立留出未通过。三组共用跌落状态，各保存四段完整 11 秒录像。[结果与原片](reports/getup-monitored-pair-action-s3267/README.md) · [运行记录](reports/getup-monitored-pair-action-s3267/native-view/native-status.txt) · [最后画面](reports/getup-monitored-pair-action-s3267/native-view/native-latest.jpg) · [采样速度](reports/getup-monitored-pair-action-s3267/native-view/native-curve.png) · [运行截图](reports/getup-monitored-pair-action-s3267/running-view.png)
+
+[实际右侧起身关键帧](reports/getup-monitored-pair-action-s3267/actual-right-review/actual-right-keyframes.jpg) · [改善案例](reports/getup-monitored-pair-action-s3267/actual-right-review/candidate-right-env57-replay.mp4) · [退化案例](reports/getup-monitored-pair-action-s3267/actual-right-review/candidate-right-env370-replay.mp4)。这两段是从保存状态重建的完整回放，按结果选取案例，不能作为总体成功率。
+
+状态文件在运行中定期更新；最后画面来自本次视频录制时实际渲染的帧。观察器提示自身不能停止训练：本轮采样器另行检查观察器健康、项目暂停状态和显存上限，异常时停止。
+
+**最新两组均已完成。** 各完成 17 次更新、1,253,376 条转移，保存点、ONNX 和完整 8 秒原片已通过独立核验。训练期间状态约每 2 秒更新，曲线约每 15 秒更新；下面的最终文件为历史快照。[本轮对照分析](reports/getup-monitored-authorization-20261116/README.md) · [起身关键帧](reports/getup-monitored-authorization-20261116/training-key-frames.jpg)
+
+| 内容 | 同步检查组 | 监控候选组 |
+| --- | --- | --- |
+| 最终状态 | [状态](reports/getup-monitored-authorization-20261116/training/control/final-view/native-status.txt) | [状态](reports/getup-monitored-authorization-20261116/training/throughput/final-view/native-status.txt) |
+| 完整曲线 | [曲线](reports/getup-monitored-authorization-20261116/training/control/final-view/native-curve.png) | [曲线](reports/getup-monitored-authorization-20261116/training/throughput/final-view/native-curve.png) |
+| 逐轮指标 | [指标](reports/getup-monitored-authorization-20261116/training/control/final-view/native-metrics.csv) | [指标](reports/getup-monitored-authorization-20261116/training/throughput/final-view/native-metrics.csv) |
+| 8 秒起身原片 | [视频](experiments/duck_getup_auth-sync_e3072_s3266_20261116T095241/clip-step-0.mp4) | [视频](experiments/duck_getup_auth-monitor_e3072_s3266_20261116T095241/clip-step-0.mp4) |
+| 日志与退出 | [日志](reports/getup-monitored-authorization-20261116/training/control/execution.log) · [退出](reports/getup-monitored-authorization-20261116/training/control/supervisor-result.json) | [日志](reports/getup-monitored-authorization-20261116/training/throughput/execution.log) · [退出](reports/getup-monitored-authorization-20261116/training/throughput/supervisor-result.json) |
+| 独立核验 | [核验](reports/getup-monitored-authorization-20261116/training/control/independent-verification.json) | [核验](reports/getup-monitored-authorization-20261116/training/throughput/independent-verification.json) |
+
+下表为上轮已完成的固定路径对照，属于历史记录。两组各完成 17 次更新、1,253,376 条转移，工作进程已退出。[上轮归档](reports/pause-archive-20261116/README.md) · [上轮结果](reports/getup-canonical-path-20261116/README.md)
+
+| 内容 | 原检查组 | 固定路径组 |
+| --- | --- | --- |
+| 最终状态 | [状态](reports/getup-canonical-path-20261116/training/control/final-view/native-status.txt) | [状态](reports/getup-canonical-path-20261116/training/throughput/final-view/native-status.txt) |
+| 完整曲线 | [曲线](reports/getup-canonical-path-20261116/training/control/final-view/native-curve.png) | [曲线](reports/getup-canonical-path-20261116/training/throughput/final-view/native-curve.png) |
+| 8 秒训练原片 | [播放](experiments/duck_getup_auth-original_e3072_s3265_20261116T021829/clip-step-0.mp4) | [播放](experiments/duck_getup_auth-canonical_e3072_s3265_20261116T021829/clip-step-0.mp4) |
+| 完整命令与退出 | [记录](reports/getup-canonical-path-20261116/training/control/supervisor-result.json) | [记录](reports/getup-canonical-path-20261116/training/throughput/supervisor-result.json) |
+| 标准输出与错误 | [日志](reports/getup-canonical-path-20261116/training/control/execution.log) | [日志](reports/getup-canonical-path-20261116/training/throughput/execution.log) |
+| 模型与导出复核 | [核验](reports/getup-canonical-path-20261116/training/control/independent-verification.json) | [核验](reports/getup-canonical-path-20261116/training/throughput/independent-verification.json) |
+
+VS Code 按 **Ctrl+P** 输入 `records/training-current.md`，回车后按 **Ctrl+Shift+V** 预览，再点击表格链接。视频也可直接用系统播放器打开，无需访问本机网页。若预览器不播放视频，复制对应 `.mp4` 的本地路径到播放器。
+
+训练中的状态约每 2 秒更新，曲线约每 15 秒更新；完整片段在动作结束后发布。已结束组的 `native-view` 包含观察器退出状态，复盘结果优先看表中的 `final-view` 和独立核验。
+
+本轮总耗时 172.19→133.13 秒，吞吐提高 29.3%；两组间隔约三小时且只有一次顺序对照，尚需复测。训练内持稳不等于独立动作成绩，两份模型只供诊断。上一批固定路径对照的 36.5% 是单独结果，不能与本轮直接相加。
+
+滚翻参数零步诊断已完成标称和低摩擦的数值复核。初始观测与动作一致，零步没有接触；现已冻结动态对照，详细数据见[参数检查记录](reports/roll-matched-factor-preflight-20261116/README.md)。
+
+[上一批规模对照](reports/getup-observed-throughput-20261116/README.md) · [官方与自训模型](../artifacts/delivery/iteration_record.md) · [全流程报告](../docs/reports/development_report.html) · [全部目标](../docs/current_goal.md)
+
+两个训练种子的25个几何可行入口已全部复验。25例都找到路径，末端持续站稳至少500毫秒为7例，至少3000毫秒为3例。另在两个训练快照中验证：首个合格支撑拍接管会比两拍判据提前20毫秒，14个实际关节目标均发生变化。[入口覆盖](reports/getup-portable-entry-bank/README.md) · [首拍实际目标](reports/getup-training-first-supported/first-motor-packet.csv)

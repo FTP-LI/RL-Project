@@ -1,0 +1,68 @@
+{
+  "seed": 1262,
+  "world": 394,
+  "previous_example": 150,
+  "entry": 180,
+  "attempts": [
+    {
+      "control": 176,
+      "status": "outside-entry",
+      "tilt_deg": 34.6142580431975,
+      "floor_load_bw": [
+        0.9612111449241638,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "control": 177,
+      "status": "path-check-incomplete",
+      "anchor": "right-mobile",
+      "base_controls": 123,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.03946158650474163,
+      "static_and_supported_tail": 100,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 2.602862807946957
+    },
+    {
+      "control": 178,
+      "status": "path-check-incomplete",
+      "anchor": "right-mobile",
+      "base_controls": 121,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.03991036797955161,
+      "static_and_supported_tail": 5,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 2.6194088651657066
+    },
+    {
+      "control": 179,
+      "status": "path-check-incomplete",
+      "anchor": "right-mobile",
+      "base_controls": 122,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.039615900269300064,
+      "static_and_supported_tail": 111,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 2.620957007484326
+    },
+    {
+      "control": 180,
+      "status": "planned",
+      "anchor": "right-mobile",
+      "base_controls": 125,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.039,
+      "static_and_supported_tail": 116,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 2.6195046743333616
+    }
+  ],
+  "last_tilt_deg": 35.974578857421875,
+  "terminal_support_ms": 0,
+  "samples": 1880,
+  "source": "86e4eb05f5cdf04d1c0f4a5182256b62dca953bd7e2f0d119561ee26147b3c25",
+  "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "warmup": "hold last command until eligible; native motor histories initialized at control 175"
+}

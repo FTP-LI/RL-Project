@@ -403,3 +403,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
     $timing | Where-Object world -eq '223' | Format-Table original,first_head_flag_difference,first_candidate_change,first_original_entry,first_candidate_entry
 
 两行的关键数字都是367、373、393、373。头部接触先在第367拍出现差异，修改的关节目标到第373拍才开始发送。两遍原控制直到第393拍才交给站立策略。由此可以同时记下两个结论：本轮候选确实多通过了223；它提前交接的原因还需单独对照。[223的逐拍记录和同步慢放](../../records/reports/getup-standing-yaw-hold/README.md)
+
+### 从25条轨迹自己算站稳比例
+
+打开[入口覆盖表与慢放](../../records/reports/getup-portable-entry-bank/README.md)。先看已复验的分母：两个种子分别是10和15。再筛选slow_support_ms大于等于500，共7例；改成大于等于3000，共3例。回到仰卧场景47与109，分别查longest_slow_ms和slow_support_ms，区分中途短暂站稳和一直站到结束。两列报告的数字都可以从发布的物理步数据独立重算。

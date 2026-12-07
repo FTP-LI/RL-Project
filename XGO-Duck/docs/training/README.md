@@ -2,7 +2,17 @@
 
 学习整个工程请从[XGO-Duck从仿真训练到实机验证学习手册](sim2real_learning_guide.md)开始。
 
-当前推进摩擦0.8的连续路线。最新三路滚翻落地为857、855及859/896，均在22.5秒七指令准入结束。四次同父权重原控制中有8个场景始终停在起身，优先验证髋膝能否在保持足底支撑的同时完成转正。两遍完整开发达标后使用独立种子2247。[训练总计划](full_training_plan.md) · [三路短对照及原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [VS Code运行记录](../../records/training-current.md)
+## 当前从哪里接着做
+
+|想知道什么|看这里|
+|---|---|
+|现在有没有开始更新权重|当前比较冻结权重下的控制方式。髋偏航候选在固定8例中共同新增223，共1例；续训要求至少2例，并保持两种姿态统计口径。见[逐场评分与首个动作差异](../../records/reports/getup-standing-yaw-hold/README.md)。|
+|如何查看完整路线|从跌倒释放开始，在线规划起身，再检查滚翻落地和七指令。见[开发路线与运行记录](../../records/reports/measured-rise-live-planning-route/README.md)。|
+|零基础先看哪个例子|先复查[同一快照的首个站立指令](../../records/reports/getup-training-first-supported/README.md)，再用[25个训练入口中的两组同姿态对照](../../records/reports/getup-portable-entry-bank/README.md)练习判断哪只脚先失去支撑。|
+
+## 此前的连续路线记录
+
+摩擦0.8连续路线的三路滚翻落地为857、855及859/896，均在22.5秒七指令准入结束。四次同父权重原控制中有8个场景始终停在起身，优先验证髋膝能否在保持足底支撑的同时完成转正。两遍完整开发达标后使用独立种子2247。[训练总计划](full_training_plan.md) · [三路短对照及原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [VS Code运行记录](../../records/training-current.md)
 
 低摩擦滚翻实时关节偏移的三路同状态对照均为862/896按原330°及连续2秒持稳通过。候选实际触发12个场景，最大相对偏移0.117rad，无新增头部承重，恢复原评分0例。下一阶段核对更早的双足承重窗口。种子2247预留给完整路线的独立确认。[局部评分、关键帧和原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#同状态实测与转角复算)
 

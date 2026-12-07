@@ -14,6 +14,12 @@
 
 策略顺序为左腿`10–14`、头颈`30–33`、右腿`20–24`。嘴部`34`由运行时独立控制。若以后换舵机ID，先建立旧ID到新ID的一对一表，同时核对反馈排序、目标下发及校准索引。机械关节位置与读取方向按单舵机检查验收。[关节映射表](../../configs/hardware/policy_joint_mapping.csv) · [官方架构与训练接口](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-architecture)
 
+### 哪些训练结果可以放进策略槽
+
+电脑端起身对照包含两部分：ONNX根据61维观测输出14个关节动作；仿真控制器还可以读取头部和双脚接触力、绝对机身高度和足底几何，用这些量决定何时切换或修正动作。原厂build_obs依次填入角速度、重力方向、相对关节角、关节速度、上一动作、移动和头部指令，以及末尾6个零。这份输入没有独立的头脚受力通道。[本地原厂观测构造函数](../../official_resources/xgoduck_runtime_arduino/python/rl_core.py)
+
+选模型时先看成绩表中的控制方式。标为“在线规划”“接触力交接”的整段成绩属于策略和仿真控制器的组合。若要把该动作放入原厂策略槽，后续需在相同场景单独验证只读取原厂观测的导出模型，并重新统计四姿态和连续路线成绩。可以先跟着[在电脑上复算一次站立策略输出](../../records/reports/standing-onnx-example/README.md)核对接口。
+
 ## 电脑端预检和试装
 
 1. 从保存点导出ONNX，保留归一化图节点。保存训练任务、种子、权重哈希、模型槽、运行时提交和14维关节顺序。用同一批观测核对PyTorch与ONNX的输出，并验证板端同版ONNX Runtime可加载。[官方导出方法](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-reinforcement-learning)

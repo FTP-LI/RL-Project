@@ -1,0 +1,35 @@
+{
+  "seed": 1263,
+  "world": 174,
+  "previous_example": 852,
+  "entry": 177,
+  "attempts": [
+    {
+      "control": 176,
+      "status": "outside-entry",
+      "tilt_deg": 33.79908137693016,
+      "floor_load_bw": [
+        0.9515809416770935,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "control": 177,
+      "status": "planned",
+      "anchor": "right-mobile",
+      "base_controls": 130,
+      "total_controls": 316,
+      "max_joint_step_rad": 0.03999972337390445,
+      "static_and_supported_tail": 116,
+      "tail_controls": 116,
+      "minimum_head_floor_mm": 3.234479052987613
+    }
+  ],
+  "last_tilt_deg": 46.53162384033203,
+  "terminal_support_ms": 0,
+  "samples": 1880,
+  "source": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3",
+  "protocol": "e9bd59f06dc33d54b46c20febf33173155a5de2c8f4a1403cb9b6f46801108d5",
+  "warmup": "hold last command until eligible; native motor histories initialized at control 175"
+}

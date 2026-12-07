@@ -1,0 +1,63 @@
+{
+  "scope": "training-bank-entry-only",
+  "source_worlds_per_seed": 896,
+  "control_ms": 20,
+  "physics_ms": 4,
+  "source_control": 175,
+  "final_control": 550,
+  "window_controls": [
+    176,
+    190
+  ],
+  "selection": "Every unique geometry-eligible world in the two existing training-bank entry screens.",
+  "initial_motor_history": "cold, original qpos and qvel restored, first target at measured angles",
+  "result_basis": "terminal 500 ms, head <=0.01 BW, each foot >=0.10 BW, absolute height error <=20 mm, tilt <=15 degrees, consecutive quaternion average speed <=1 rad/s",
+  "learning_updates": 0,
+  "hardware_io": false,
+  "sources": {
+    "scripts/validation/getup_measured_route_control.py": "9e422778b078ced5cde5e90d1ef9f6fa3fe3ac4b49b7b37cf4141bd2f0202a5f",
+    "scripts/validation/test_measured_rise_training_entry.py": "2529e1289eff9d6ac494cbded40eaa2e2052743f0a9fbe1e64ea90912b32dbf7",
+    "scripts/validation/plan_measured_getup_path.py": "89f35834724ffe1a6b19ddaa82a3450303de7da22e0b18967e81dd31b08ae6a1",
+    "scripts/validation/replay_training_head_floor.py": "968042f54364aac2d574b7b62a9fa8062a0ba663d5fcdf7fae2b75b6a0230acc",
+    "scripts/validation/check_getup_early_settled_dwell.py": "a0b909b0a51f4f044fa62707197b296105fb68db52233a9ec7d03003ee4221ba"
+  },
+  "seeds": {
+    "1262": {
+      "expected_worlds": [
+        47,
+        109,
+        133,
+        150,
+        186,
+        199,
+        216,
+        304,
+        394,
+        877
+      ],
+      "screen_sha256": "1526a996dc896c4022a3a178bfca78ddb71b9f42ab0679a80ede9a82f19fa3d5",
+      "source_collection_sha256": "86e4eb05f5cdf04d1c0f4a5182256b62dca953bd7e2f0d119561ee26147b3c25"
+    },
+    "1263": {
+      "expected_worlds": [
+        121,
+        174,
+        187,
+        295,
+        406,
+        412,
+        514,
+        530,
+        556,
+        627,
+        656,
+        691,
+        724,
+        852,
+        867
+      ],
+      "screen_sha256": "21fbb5202e9d1e8ac5ba8695aa491ce2c5ca898a3233f168956711b9395f3ad7",
+      "source_collection_sha256": "10931c69b75a0fa89240639ca79a62fd50542fb4c39e534d737b004857e910f3"
+    }
+  }
+}

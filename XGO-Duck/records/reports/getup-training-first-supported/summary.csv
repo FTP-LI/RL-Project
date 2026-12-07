@@ -1,0 +1,7 @@
+seed,arm,world,fork,standing_entry,terminal_support_ms,terminal_slow_support_ms,end_tilt_deg,head_final_bw,max_correction_or_increment_rad
+1262,two-first,150,368,369,3392,3252,1.2325762510299683,0.0,
+1262,two-repeat,150,368,369,3352,3232,1.1725308895111084,0.0,
+1262,first-supported,150,368,368,3404,3256,1.1853117942810059,0.0,
+1263,two-first,852,379,380,3392,2956,1.350891351699829,0.0,
+1263,two-repeat,852,379,380,3392,2956,1.350891351699829,0.0,
+1263,first-supported,852,379,379,3252,2984,1.2169182300567627,0.0,

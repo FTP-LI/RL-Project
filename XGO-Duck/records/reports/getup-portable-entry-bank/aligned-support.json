@@ -1,0 +1,30 @@
+[
+  {
+    "seed": 1262,
+    "brief_world": 47,
+    "held_world": 109,
+    "brief_zero_control": 376,
+    "held_zero_control": 384,
+    "window_start_ms": -120,
+    "first_sustained_difference_ms": {
+      "yaw_rate": 384,
+      "tilt": 304,
+      "left_foot": 496,
+      "right_foot": 392
+    }
+  },
+  {
+    "seed": 1263,
+    "brief_world": 174,
+    "held_world": 121,
+    "brief_zero_control": 382,
+    "held_zero_control": 353,
+    "window_start_ms": -120,
+    "first_sustained_difference_ms": {
+      "yaw_rate": 196,
+      "tilt": 384,
+      "left_foot": 44,
+      "right_foot": 256
+    }
+  }
+]
