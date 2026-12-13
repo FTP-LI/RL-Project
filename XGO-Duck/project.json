@@ -3,7 +3,7 @@
   "project_id": "xgo-duck",
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
-  "status": "simulation-review-hardware-deferred",
+  "status": "simulation-reviewed-hardware-deferred",
   "current_phase": "walk-speed-tracking",
   "hardware_revision": null,
   "user_confirmed_hardware": [
@@ -160,11 +160,12 @@
     "hardware_acceptance": "pending IMU, calibration, and field tests"
   },
   "speed_tracking": {
-    "stage": "paired-evaluation",
+    "stage": "decision-reviewed",
     "report": "records/reports/walk-speed-tracking/README.md",
     "development_seed": 1257,
     "prior_independent_seed": 2247,
     "hardware_io": false,
-    "protocol": "configs/experiments/walk_speed_tracking.json"
+    "protocol": "configs/experiments/walk_speed_tracking.json",
+    "decision": "records/reports/walk-speed-tracking/decision.json"
   }
 }

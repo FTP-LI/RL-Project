@@ -38,10 +38,10 @@ def audit(plan,ledger,role,arm):
         v=d["velocity"][:,ids,axis].astype(float).T*np.sign(req)
         x=d["actor_axes"][:,ids,axis]*np.sign(req)
         b=v.reshape(len(ids),20,50).mean(2)
-        expected=.22 if arm=="lateral-022" else .24
+        expected=receipt["settings"].get("absolute_y_input",.24)
         if axis==1:np.testing.assert_allclose(x,expected,rtol=0,atol=1e-6)
         else:
-            plateau=.14 if arm=="forward-014" else .115
+            plateau=receipt["settings"].get("internal_input_m_s",.115)
             np.testing.assert_allclose(x[215:],1.4*plateau,rtol=0,atol=1e-6)
             np.testing.assert_allclose(x[25:201],.21,rtol=0,atol=1e-6)
         score=results[n]["original_command_score"]
@@ -50,14 +50,14 @@ def audit(plan,ledger,role,arm):
             rows.append(dict(role=role,arm=arm,command=n,world=w,eligible=int(eligible[w]),complete=int(complete[w]),**{f"s{i+1:02}":a for i,a in enumerate(values)}))
         results[n].update(full_mae=float(abs(b-abs(req)).mean()),steady_mae=float(abs(b[:,5:]-abs(req)).mean()),steady=float(b[:,5:].mean()),first_s=float(b[:,0].mean()),input_final=float(x[-1].mean()))
     table(folder/"speeds.csv",rows)
-    target_groups=("forward",) if arm=="forward-014" else NAMES[1:] if arm=="lateral-022" else ()
+    target_groups=("forward",) if arm.startswith("forward-") else NAMES[1:] if arm.startswith("lateral-") else ()
     changes={}
     if target_groups:
-        k=1326 if arm=="forward-014" else 1125
+        k=1326 if arm.startswith("forward-") else 1125
         with np.load(folder/f"readback-{k}.npz") as b,np.load(src/"original-a"/f"readback-{k}.npz") as a:
             for group in target_groups:
                 assigned=np.array(plan["seven_command"]["groups"][group]);ids=assigned[ready[assigned]]
-                column=48 if arm=="forward-014" else 49
+                column=48 if arm.startswith("forward-") else 49
                 first_diff=abs(b["actor_input"][ids,column]-a["actor_input"][ids,column])
                 changes[group]=dict(k=k,entered=len(ids),changed_input=int((first_diff>1e-6).sum()),**{key:int((abs(b[key][ids]-a[key][ids]).max(1)>1e-5).sum()) for key in ("raw","processed","motor")})
                 assert changes[group]["changed_input"]==len(ids)
@@ -70,5 +70,10 @@ if __name__=="__main__":
     for role in ROLES:
         for arm in read(CFG)["arms"]:
             folder=RAW/role/arm
+            if "--follow" in sys.argv:
+                import time
+                while not (folder/"receipt.json").exists():
+                    if (ROOT/"records/experiments/walk-speed-tracking/run.log").read_text().rstrip().splitlines()[-1].startswith("EXIT_CODE="):break
+                    time.sleep(3)
             if (folder/"receipt.json").exists() and not (folder/"result.json").exists():
                 audit(plan,ledger,role,arm)

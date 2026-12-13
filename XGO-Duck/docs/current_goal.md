@@ -2,7 +2,7 @@
 
 ## 速度跟踪任务
 
-两遍开发路线的前进与左右平移均以持续速度不足为主。固定1257、摩擦0.8和原权重，从第1125步分别测试前进内部终值、左右平移共用幅值。两个候选各自对照两遍原控制。逐组保持原通过率、通过原功能评分且整段和稳态误差均下降后再评估采用。独立种子2247已用。实机暂停。[对照条件](../records/experiments/walk-speed-tracking/protocol.md)·[分段速度](../records/reports/walk-speed-tracking/phases.csv)
+前进终值0.135与平移幅值0.28在两个共同入口均降低误差并保持逐组人数。两项改动进入连续路线双遍开发复核。原权重和默认配置保留，实机暂停。[同状态比较](../records/reports/walk-speed-tracking/README.md)·[从跌倒释放开始的验收条件](../records/experiments/walk-speed-route/protocol.md)
 
 **电脑端九动作仿真验收通过，实机暂停。** 摩擦系数0.8，开发种子1257两遍分别完成865/896和876/896。冻结模型和控制后，独立种子2247完成869/896，七组均达标。每例42.5秒，末段执行预分配的一条指令。[独立验收、录像与复算](../records/reports/standing-transfer-independent/README.md)·[模型、恢复点与控制索引](../artifacts/delivery/low-friction-simulation.json)
 

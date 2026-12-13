@@ -1,0 +1,65 @@
+{
+  "earlier_protocol_sha256": "2f99fe4202a9853901b109b49c24c1ceecdaba11022c37abf365eac3082623f9",
+  "proposal_sha256": "1504ce304b2f81e7aa275efc403ba4f7ca2b8b4dee65c2eebe2b83c2248ab068",
+  "basis": [
+    {
+      "arm": "original-a",
+      "result_sha256": "26c58b9004a19a5c0487a574f927deb6051f0e4f67c7bd672363ef0a50dc9617",
+      "world": 801,
+      "valid_controls": 1000,
+      "success": true,
+      "yaw_error": 0.14253383731523353,
+      "signed_speed": 0.12623233795166017,
+      "block_error": 0.026187723364389844,
+      "posture_bad_fraction": 0.0,
+      "close_feet_fraction": 0.0,
+      "failed_checks": []
+    },
+    {
+      "arm": "original-b",
+      "result_sha256": "18319438ea096ee16dcf8c371b157a880dee98311915a4f2c6d6fc266d00ffc9",
+      "world": 801,
+      "valid_controls": 1000,
+      "success": true,
+      "yaw_error": 0.14505066711219114,
+      "signed_speed": 0.12574049377441407,
+      "block_error": 0.026862419740388433,
+      "posture_bad_fraction": 0.0,
+      "close_feet_fraction": 0.0,
+      "failed_checks": []
+    },
+    {
+      "arm": "forward-014",
+      "result_sha256": "94e78c9fbdfc6215db5a481637572a9e1fa4514d6da8938955dac59268ba87fa",
+      "world": 801,
+      "valid_controls": 1000,
+      "success": false,
+      "yaw_error": 0.20128603149022092,
+      "signed_speed": 0.1462269592285156,
+      "block_error": 0.008235220765711685,
+      "posture_bad_fraction": 0.0,
+      "close_feet_fraction": 0.0,
+      "failed_checks": [
+        "yaw_error"
+      ]
+    }
+  ],
+  "arms": {
+    "forward-0135": {
+      "internal_input_m_s": 0.135
+    }
+  },
+  "criteria": {
+    "steady_seconds": [
+      6,
+      20
+    ],
+    "seconds_window": 1,
+    "required_improvement": "Both steady and full mean per-world absolute errors of one-second signed speed must decrease against BOTH originals in every targeted direction, both releases. Retain all group completions and upstream posture rates, original function and protection gates. No change for other motions.",
+    "acceptance_requires_fresh_holdout": true,
+    "learning": "Only consider paired learning after repeatable non-regression and evidence of residual errors not addressed by input mapping.",
+    "no_hardware": true
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

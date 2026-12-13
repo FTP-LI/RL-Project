@@ -15,6 +15,40 @@
 
 [检查原始数据和修改理由](../../records/reports/walk-speed-tracking/README.md)。这里分析的是机身前后和左右方向的速度。看曲线时，虚线是指令，蓝圈和橙叉来自两次开发试验。浅色区是第5秒，只有前进在这一秒调整了内部指令。
 
+### 为什么前进速度对了，801号仍然失分
+
+![801号直行与偏航](../../records/reports/walk-speed-tracking/yaw-801.png)
+
+先看下图最右端。紫线代表0.135，绿线代表0.140。虚线为判据上限，图中的中间点只显示截至当时的累计均值。801号在0.135时的最终均值为0.18523rad/s，恢复通过。
+
+在[801号分段读数](../../records/reports/walk-speed-tracking/yaw-801.csv)中查找`forward-014`。这是前进终值0.140的试验。找到from_s为0、to_s为20的行，mean_abs_yaw表示每一拍先取偏航角速度的绝对值，再对1000拍求平均。它衡量直行时机身左右转动的程度。
+
+- 这次801号前进均速约0.1462m/s，接近0.15m/s。平均绝对偏航却为0.201286rad/s，高于0.20rad/s。保留小数再判断，先四舍五入会漏掉这次超限。
+- 同行mean_signed_yaw只有约0.0486rad/s。向左和向右转动可以互相抵消，原判据逐拍取绝对值，两边的摆动都会计入。
+- 在[逐拍表](../../records/reports/walk-speed-tracking/yaw-801-trace.csv)里筛选同一组，自己把yaw列取绝对值再求平均。也可在XGO-Duck目录的PowerShell执行下面三行。预期显示约0.201286。只有第0至20秒这一整段用来决定本项是否通过。
+
+~~~powershell
+$trace = Import-Csv records/reports/walk-speed-tracking/yaw-801-trace.csv
+$trial = $trace | Where-Object arm -eq 'forward-014'
+($trial | ForEach-Object { [math]::Abs([double]$_.yaw) } | Measure-Object -Average).Average
+~~~
+
+### 自己检验调速后有没有走得更准
+
+先看[三方向同步回放](../../records/reports/walk-speed-tracking/comparison.mp4)。暂停在画面时钟的第4秒，上下排都在执行相同的外部指令。左列前进组从这一刻开始调整输入，中、右列平移组从起步就改了幅值。上下比较同一列，横着看是不同的场景。
+
+1. 打开[逐组对照](../../records/reports/walk-speed-tracking/matched.csv)，搜索`selected-repeat,original-a,forward`和`selected-repeat,forward-0135,forward`。两行的entered和complete都是125，表示同一批进入前进的场景都通过了。
+2. 找到steady_mae。它把最后15秒里每一秒的速度误差都取正再平均。原来约0.02584m/s，改后约0.00530m/s。用两者的差除以原值，误差减少约79.5%。把yaw_error一起读出来，你会发现机身左右偏转反而变大。
+3. 换成`strafe-left`和`lateral-028`试一次。左平移目标是0.08m/s，稳态均速从0.06360升到0.07152m/s。再看右平移，第一秒仍然只到约0.027m/s。起步还有改善空间。
+
+从XGO-Duck目录执行以下命令，只用Python标准库。
+
+~~~powershell
+python scripts/validation/recount_walk_speed_tracking.py
+~~~
+
+末行应为`PASS 84 groups 36 speed panels 287 frames`。其中`paired True`说明同一起点比较时误差减小、通过人数保持。这里的`full gates False`提醒你，入口一只有121例右平移能开始，原要求至少122例。完整验收还得从跌倒那一刻开始，重新检查起身、滚翻和末段指令。
+
 ## 先用5分钟看懂上次独立验收
 
 打开[42.5秒录像](../../records/reports/standing-transfer-independent/route.mp4)，拖到22.5秒。画面里是左转组的0号场景。其他场景按各自指令行动。在[成绩表](../../records/reports/standing-transfer-independent/commands.csv)中横着读一行，assigned是分到这组的场景数，roll_entry是进入滚翻的数量，admitted是获准执行末段指令的数量，complete是完成整条路线的数量。

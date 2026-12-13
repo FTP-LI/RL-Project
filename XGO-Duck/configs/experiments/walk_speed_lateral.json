@@ -1,0 +1,36 @@
+{
+  "earlier_protocol_sha256": "2f99fe4202a9853901b109b49c24c1ceecdaba11022c37abf365eac3082623f9",
+  "same_state_checks": {
+    "selected-first": [
+      "ae3cacacf1ec8927f4b81f23e8360a97473487ce761284f80f1bc7ee08ad780f",
+      "0e34e234ce21d68d38dc1ab003bb725c5b3da0f9e6a809f3b07f6e9861c820f7",
+      "9c10798819ed497b3a731b3f9a5febb72ccb28a51659472b376fe3329cc80a41"
+    ],
+    "selected-repeat": [
+      "26c58b9004a19a5c0487a574f927deb6051f0e4f67c7bd672363ef0a50dc9617",
+      "18319438ea096ee16dcf8c371b157a880dee98311915a4f2c6d6fc266d00ffc9",
+      "d892e10121c16f33423bea11df43e965bdfbefa1215fc382dfe313532213d89f"
+    ]
+  },
+  "proposal_sha256": "b2a9efab730c7d33a9868f06102beacb30ee0a22c0e3661ec738cf55adb8e495",
+  "probe_sha256": "bdd9de1e28aee97d5ffdba80db834301555e1abd49c214557e2faafc95749795",
+  "input_source_sha256": "2ad610c15dade86abcace06cfe1b31c211a211edab344c9b8d09c028d1dc7da1",
+  "arms": {
+    "lateral-028": {
+      "absolute_y_input": 0.28
+    }
+  },
+  "criteria": {
+    "steady_seconds": [
+      6,
+      20
+    ],
+    "seconds_window": 1,
+    "required_improvement": "Both steady and full mean per-world absolute errors of one-second signed speed must decrease against BOTH originals in every targeted direction, both releases. Retain all group completions and upstream posture rates, original function and protection gates. No change for other motions.",
+    "acceptance_requires_fresh_holdout": true,
+    "learning": "Only consider paired learning after repeatable non-regression and evidence of residual errors not addressed by input mapping.",
+    "no_hardware": true
+  },
+  "learning_updates": 0,
+  "hardware_io": false
+}

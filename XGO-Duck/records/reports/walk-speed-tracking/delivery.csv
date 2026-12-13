@@ -1,0 +1,13 @@
+role,arm,command,k,entered,changed_input,raw,processed,motor
+selected-first,forward-014,forward,1326,125,125,125,125,125
+selected-first,lateral-022,strafe-left,1125,127,127,127,127,127
+selected-first,lateral-022,strafe-right,1125,121,121,121,121,121
+selected-first,lateral-028,strafe-left,1125,127,127,127,127,127
+selected-first,lateral-028,strafe-right,1125,121,121,121,121,121
+selected-first,forward-0135,forward,1326,125,125,125,125,125
+selected-repeat,forward-014,forward,1326,125,125,125,125,125
+selected-repeat,lateral-022,strafe-left,1125,123,123,123,123,123
+selected-repeat,lateral-022,strafe-right,1125,126,126,126,126,126
+selected-repeat,lateral-028,strafe-left,1125,123,123,123,123,123
+selected-repeat,lateral-028,strafe-right,1125,126,126,126,126,126
+selected-repeat,forward-0135,forward,1326,125,125,125,125,125
