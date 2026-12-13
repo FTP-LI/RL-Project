@@ -1,0 +1,53 @@
+2026-12-14T00:03:24+08:00
+BEGIN selected-first candidate-a Mon Dec 14 00:03:45 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+PITCH 628 892
+PITCH 629 892
+PITCH 630 892
+PITCH 631 892
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 f278127adfe50d5c6942efdb07b78982be372ae14dfd7172ae345bc56c151a14
+SPEED selected-first entry 650 1125 16.67 4720.0 59.0
+WINDOW selected-first candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 25.05 4756.0 23.0
+WINDOW selected-first candidate-a 740 2000
+SPEED selected-first entry 750 1125 30.89 4822.0 59.0
+SPEED selected-first entry 800 1125 36.94 4894.0 46.0
+SPEED selected-first entry 850 1125 42.75 4897.0 60.0
+SPEED selected-first entry 900 1125 48.48 4725.0 58.0
+SPEED selected-first entry 950 1125 53.92 4725.0 57.0
+SPEED selected-first entry 1000 1125 59.4 4724.0 59.0
+SPEED selected-first entry 1050 1125 65.41 4862.0 56.0
+SPEED selected-first entry 1100 1125 69.84 4725.0 60.0
+SPEED selected-first entry 1125 1125 72.04 4725.0 54.0
+ENTRY selected-first 875 874 {'stand': 125, 'forward': 125, 'backward': 123, 'turn-left': 125, 'turn-right': 123, 'strafe-left': 127, 'strafe-right': 127}
+DONE candidate-a selected-first {'stand': 125, 'forward': 125, 'backward': 123, 'turn-left': 125, 'turn-right': 123, 'strafe-left': 127, 'strafe-right': 127}
+BEGIN selected-first candidate-b Mon Dec 14 00:05:12 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+PITCH 628 892
+PITCH 629 892
+PITCH 630 892
+PITCH 631 892
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 84b15bfe5be8ebc314e3302b89bf3964cb9cf771f22f31a15362d9602662d7a6
+SPEED selected-first entry 650 1125 12.67 4729.0 64.0
+WINDOW selected-first candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-first candidate-b 700 2000
+SPEED selected-first entry 700 1125 20.75 4719.0 41.0
+WINDOW selected-first candidate-b 740 2000
+SPEED selected-first entry 750 1125 25.98 4767.0 57.0
+SPEED selected-first entry 800 1125 31.21 4739.0 54.0
+SPEED selected-first entry 850 1125 36.79 4748.0 44.0
+SPEED selected-first entry 900 1125 42.15 4721.0 60.0
+SPEED selected-first entry 950 1125 47.89 4790.0 63.0
+SPEED selected-first entry 1000 1125 53.4 4855.0 55.0
+SPEED selected-first entry 1050 1125 59.21 4858.0 52.0
+SPEED selected-first entry 1100 1125 64.01 4876.0 63.0
+SPEED selected-first entry 1125 1125 66.58 4876.0 55.0
+ENTRY selected-first 870 869 {'stand': 123, 'forward': 123, 'backward': 126, 'turn-left': 124, 'turn-right': 126, 'strafe-left': 125, 'strafe-right': 123}
+DONE candidate-b selected-first {'stand': 123, 'forward': 123, 'backward': 126, 'turn-left': 124, 'turn-right': 126, 'strafe-left': 125, 'strafe-right': 123}

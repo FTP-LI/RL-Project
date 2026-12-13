@@ -1,6 +1,10 @@
 # XGO-Duck九类动作训练总计划
 
-**滚翻复验已检查两个入口，继续保留原九动作方案。** 首入口头部俯仰候选两遍准入1757例，25例结果不同。第二入口为1744例和38例，原控制为1754例和22例。实际转速和弱载时长未按预期改善。先核对第624至631步执行器输出，再决定下一项控制对照。调速复验和续训等待两个入口同时达标。实机暂停。
+**头部俯仰偏移延后后，转速下降，持续接地仍需改善。** 第624至627步电机电压已达到当时限值。给同一状态的头部俯仰目标加0.02rad，两个入口各17840次更新中，力矩分别只有0次和1次变化。延后5拍后，第632步向负方向转动的速度减小约0.10rad/s。首入口两遍准入合计1745例，仅一遍准入35例，验收要求分别为至少1755例和最多25例。保留已验收权重。下一项按206号头部卸载与236号脚底接触分开复查，调速、续训和实机继续等待。
+
+[执行器响应曲线](../../records/reports/roll-pitch-response/README.md) · [延后触发对照](../../records/reports/roll-pitch-window/README.md) · [同步慢放](../../records/reports/roll-pitch-window/window.mp4)
+
+**滚翻复验已检查两个入口，继续保留原九动作方案。** 首入口头部俯仰候选两遍准入1757例，25例结果不同。第二入口为1744例和38例，原控制为1754例和22例。实际转速和弱载时长未按预期改善。执行器复查见上方。调速复验和续训等待两个入口同时达标。实机暂停。
 
 [头部俯仰与两个入口](../../records/reports/roll-head-load/README.md) · [关键慢放](../../records/reports/roll-head-load/examples.mp4) · [双踝支撑](../../records/reports/roll-ankle-support/README.md) · [77号控制步刷新](../../records/reports/roll-boundary-77/README.md) · [换模与回退](../../records/reports/offline-slot-rehearsal/README.md)
 

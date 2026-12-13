@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-head-load",
+  "current_phase": "roll-pitch-window",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -209,8 +209,9 @@
     {
       "order": 2,
       "goal": "验证滚翻重复性",
-      "status": "second_entry_gate_closed",
-      "evidence": "records/reports/roll-head-load/README.md"
+      "status": "repeatability_open",
+      "evidence": "records/reports/roll-pitch-window/README.md",
+      "next": "分开复查206号头部和236号脚底接触持续时间，原保护和门槛保持不变。"
     },
     {
       "order": 3,
@@ -342,5 +343,42 @@
     "model_count": 9,
     "rollback_verified": 9,
     "simulation_io_only": true
+  },
+  "roll_pitch_response": {
+    "status": "diagnosed",
+    "protocol": "records/experiments/roll-pitch-response/protocol.md",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "code": "1e25f292296955adf7f4aeeb5fcff80ae97eaecc0005a160c10ee5b8c1a200e8",
+    "capture": "motor/original-b",
+    "startup_note": "First observer was superseded by the entry recorder. No actuator samples published from that run.",
+    "motor_ms": 4,
+    "summary": "e902fa3d9e600bb0c852c30150a7e0cf86c369038a22064a82d05ce440fcfbf5",
+    "report": "records/reports/roll-pitch-response/README.md"
+  },
+  "roll_pitch_window": {
+    "protocol": "configs/experiments/roll_pitch_window.json",
+    "protocol_sha256": "3e50a8c983945b6ec778172180bbe526c50d800a300dcb69a22dc131773077f2",
+    "candidate": "configs/experiments/roll_pitch_window_candidate.json",
+    "candidate_sha256": "ecdc3d6a1800ebe54d86015b38f52137d6ada46e80a301232bbb7b4c60ba1950",
+    "status": "first_entry_gate_closed",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "metrics": {
+      "original": {
+        "total": 1744,
+        "different": 40,
+        "both": 852,
+        "minimum": 122
+      },
+      "candidate": {
+        "total": 1745,
+        "different": 35,
+        "both": 855,
+        "minimum": 123
+      }
+    },
+    "report": "records/reports/roll-pitch-window/README.md",
+    "adopted": false
   }
 }

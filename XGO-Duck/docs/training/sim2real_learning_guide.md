@@ -17,6 +17,14 @@ python scripts/validation/recount_roll_boundary_77.py
 
 看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
 
+### 有目标角，为什么头没跟着转
+
+[头部执行器响应图](../../records/reports/roll-pitch-response/response.png)的横轴有两种单位。上图按控制步读，下图按毫秒读。第600步结束计为0ms，第624步开始就是(624−601)×20=460ms。
+
+打开[电机记录](../../records/reports/roll-pitch-response/examples.csv)，用Ctrl+F找`649,624,460`。先看`smooth`和`smooth_offset`，目标确实变了。再看`voltage`和`voltage_offset`，两列完全相同。最后看`torque`和`torque_offset`，力矩也相同。原因是原控制已经用到了当时的电压上限。再找`649,629,568`，这一次电压和力矩都变了。
+
+现在回到[延后触发对照](../../records/reports/roll-pitch-window/README.md)。先看实际角速度，再看两遍准入。一次控制能改变电机输出，最终动作仍需分别验收。
+
 ### 电脑上换模型时先看哪两列
 
 打开[模型加载与恢复记录](../../records/reports/offline-slot-rehearsal/comparison.csv)，找到`trained-solved-load-roll`。先看`rollback`确认临时副本恢复，再看`home_deg`了解两套默认角的最大偏差。到[滚翻请求对照](../../records/reports/offline-slot-rehearsal/roll.csv)找编号196、状态665，右踝目标约为−2.25°和−12.61°。二者相差10.36°。这是电脑程序发出的请求值。按[换模演练](../../records/reports/offline-slot-rehearsal/README.md)继续核对输入、滤波和限位。

@@ -8,7 +8,7 @@
 |待验证的调速方案|前进与左右平移单项对照均减小速度误差。合并后首遍完成870/896，复遍在22.5秒时左转组只有121/128获准进入末段。|先解决滚翻与落地。此时尚未发出左转指令，不能据此判断左转模型的效果。[调速复验](../records/reports/walk-speed-route/README.md)|
 |已结束的接触行排序对照|77号首次速度差从第1ms延至第21ms。排序甲前进组准入120/128，排序乙因196号在第697步触发保护而停止。|排序设置只用于定位问题。沿用原控制，保留[中断证据](../records/reports/roll-solver-77/README.md)。|
 
-首入口扩展排序两遍合计准入1741例，33例结果不同。原控制分别为1748例和30例。[第640步双踝支撑](../records/experiments/roll-ankle-support/protocol.md)合计准入1738例，40例不同。[头部俯仰对照](../records/experiments/roll-head-load/protocol.md)[首入口](../records/reports/roll-head-load/decision.json)合计准入1757例，25例不同。[第二入口](../records/reports/roll-head-load/selected-repeat/decision.json)合计1744例，38例不同。保留原控制。下一项复查第624至631步实际驱动力矩，重点看首入口649号与第二入口850号。[两入口分析与同步慢放](../records/reports/roll-head-load/README.md)
+首入口扩展排序两遍合计准入1741例，33例结果不同。原控制分别为1748例和30例。[第640步双踝支撑](../records/experiments/roll-ankle-support/protocol.md)合计准入1738例，40例不同。[头部俯仰对照](../records/experiments/roll-head-load/protocol.md)的[首入口](../records/reports/roll-head-load/decision.json)合计准入1757例，25例不同。[第二入口](../records/reports/roll-head-load/selected-repeat/decision.json)合计1744例，38例不同。保留原控制。[同状态执行器复查](../records/experiments/roll-pitch-response/protocol.md)发现早期电压饱和。[触发延后5拍](../records/reports/roll-pitch-window/README.md)后首入口合计1745例，35例不同。下一项分别复查206号头部卸载与236号脚底接触。[两入口分析与同步慢放](../records/reports/roll-head-load/README.md)
 
 ## 接下来按什么顺序做
 

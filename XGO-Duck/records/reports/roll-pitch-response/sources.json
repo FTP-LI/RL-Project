@@ -1,0 +1,40 @@
+{
+  "selected-first": {
+    "sha256": "700e8b274c1b52f70ac8909d030fc2467a57055080ae01561a51ee5e842d74fc",
+    "samples": 160,
+    "component": "bam.feetech.actuator.STS3215Actuator",
+    "dof": 12,
+    "columns": [
+      "target",
+      "position",
+      "scaled_velocity",
+      "smooth",
+      "smooth_offset",
+      "voltage",
+      "voltage_offset",
+      "torque",
+      "torque_offset",
+      "limit"
+    ],
+    "snapshot": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf"
+  },
+  "selected-repeat": {
+    "sha256": "041408d697472dfef42ce81c62b733c396aa702a65b5f56af90cefa2643453c5",
+    "samples": 160,
+    "component": "bam.feetech.actuator.STS3215Actuator",
+    "dof": 12,
+    "columns": [
+      "target",
+      "position",
+      "scaled_velocity",
+      "smooth",
+      "smooth_offset",
+      "voltage",
+      "voltage_offset",
+      "torque",
+      "torque_offset",
+      "limit"
+    ],
+    "snapshot": "59beef898191f8ea70d34f2d1169e13009e501c4e2f472dc5b34e2b12e59abeb"
+  }
+}
