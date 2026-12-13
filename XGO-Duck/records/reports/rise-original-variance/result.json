@@ -1,0 +1,26 @@
+{
+  "original_pairs": 3,
+  "events": 120,
+  "shared_omissions": [
+    [
+      297,
+      677
+    ],
+    [
+      297,
+      677
+    ],
+    [
+      439
+    ]
+  ],
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "first.csv": "48ec4533ac03f9271c24efcc49fa99ef4324aa784613eceffc7b165cfe9bdb30",
+    "pairs.png": "14530066a5787afcb7c3eb30b8b2a2fdf1b6202e6fcabeb5b86696ce85eac3ee",
+    "README.md": "54cf0a05f478ca0a707abe2da755773791ad36e5fb7c13e792bac8e1f2fa3592",
+    "samples.csv": "2607dea0b4dbf5ebcf58a66a4f20a51e322ed1bb64ffcb661e6759bf71eb6dbf"
+  }
+}

@@ -4,11 +4,13 @@
 
 ## 滚翻复验与换模检查
 
+**旧补偿保留九成后，保留原控制。** [标称摩擦同快照对照](reports/rise-memory-pair/README.md)中，原控制甲、乙及候选分别有886、887、883例通过起身、持稳与滚翻准入，共896例。[六次原控制复查](reports/rise-original-variance/README.md)发现最新一对共同遗漏的固定场景只有439号。下一步查第175至176步的求解过程。[297号和677号慢放](reports/rise-memory-pair/rise.mp4) · [167号和465号慢放](reports/rise-memory-pair/watch-rise.mp4)
+
 **8ms模拟执行延迟下，九动作两遍完成883/896和876/896。** [294号起身慢放和成绩](reports/route-lag-full/README.md)、[325号左转慢放](reports/route-drive-tracking/turn325.mp4)与[相同场景的逐秒速度](reports/route-drive-tracking/README.md)显示，前进后15秒误差较大，左右平移前5秒误差较大。
 
 **7.4V模拟供电下的两遍九动作都达标。** [完整成绩与四画面慢放](reports/route-supply-full/README.md)显示，低摩擦开发集两遍分别完成883/896和885/896。相对7.7V两遍均通过的场景，297号两遍起身受阻，325号两遍左转未完成。实机暂停。
 
-**旧补偿保留九成通过固定历史复算。** [两种累计方式对照](reports/rise-integral-memory/README.md)覆盖30条路径、755拍。按原记录复算，297号与677号在首次允许跳过等待前均低于0.12rad。动态评分另计。
+**旧补偿保留九成通过固定历史复算。** [两种累计方式对照](reports/rise-integral-memory/README.md)覆盖30条路径、755拍。按原记录复算，297号与677号在首次允许跳过等待前均低于0.12rad。动态评分见旧补偿保留九成的同快照对照。
 
 [七阶段进度与下一步](../docs/current_goal.md) · [已验收的九动作完整录像](reports/standing-transfer-independent/README.md)
 

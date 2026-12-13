@@ -1,0 +1,49 @@
+{
+  "joint_pass": [
+    886,
+    887,
+    883
+  ],
+  "fixed_recovered": [],
+  "eligible_fixed": [
+    439
+  ],
+  "pass_screen": false,
+  "pose_losses": [
+    [
+      "requested",
+      "supine"
+    ],
+    [
+      "actual",
+      "supine"
+    ]
+  ],
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "clip.json": "15ce1f382faf848a05056c2a6e912521fd899336ce2c06dc5e9253129bff3275",
+    "comparison.json": "b56cf6085bd608f0604b3924351f9e84c78ce686085026700c4f7badc0995c5a",
+    "early.csv": "61b0909f1d44ea0925cad5d41887fa1ff5f56f732e9d9ddd8169c412ca6f4ff8",
+    "excerpt.npz": "9e462fde3d90cf2fc54f11ac4dd1d34d06f0718904be4e568ed8c166a7eaabe9",
+    "feedback.png": "bf3e9f48bc57d9639bb4a689db6400696ca5f66793ef09f904ad08d5cdde4889",
+    "fixed.csv": "2b851326d041a9c0c129ac2a6acccda3f5f22a32df1bc027f0a2e913d43b7b09",
+    "focus.csv": "68c45d1b5d6a3a120838b4281ee5445ad48995723aed661efe3cd703eea4f034",
+    "input-check.csv": "dfa449566db3509efe5993c9ae3fe86ab784cd4b93287d11546d58fcbf202179",
+    "motion.csv": "c942f5965f7d2f5f1d3477bc22bda954772252e89922157f96e0726567568814",
+    "postures.csv": "94f95b826e9b881485cb817c6cef27da3b776e07a7d942e917b9a53bf9c5453f",
+    "README.md": "080827d24b49bc0a4585f1c3e36ffa5d3024a4dd06954f5de4f4f7be1a90e599",
+    "rise.mp4": "911c336fb0a6f38d3c50e1aa3b2c72bcb013f82fa3a4723837da5973ac9f94b3",
+    "step-401.png": "37c7134966c01468d8a397e63136110944d698065568cdefcaed2b3de93b2a1f",
+    "terminal.csv": "fa9265cb0267d48cd29f85f7181efee1fa1c774b1c6a672eec247978c288deae",
+    "tilt.png": "bed839c2db66f2fc839533338a5d8af35156ca490961f0bf45eac8309233ca09",
+    "wait.csv": "5a62b1e74527c3039897e99eabdee1dee2e102ebe766ae540a47bb31bea97c58",
+    "watch-clip.json": "d208a3706e26c7b725fda24533b6c8d7541a7a96e7b8925d9c66d785ef486fd0",
+    "watch-excerpt.npz": "304c2673a9f552d66d9f0bb873f7eaf44e35c883fbf0d8713ce4076c743eb6cd",
+    "watch-rise.mp4": "633b310c959f298404dae14ea384615ee36a965ce29e2ce09be49d21b205e44d",
+    "watch-step-401.png": "2c61d52998ea8c98efab5b12dc7da32d24825e3f68c53ba12dfc11aaddeaf211",
+    "watch-tilt.png": "6db57ba3f3bc29a255c0b0f42de52e2a519e6f112e84101b36d29cb87101c2c6",
+    "worlds.csv": "abec04404d0db8287add958f36067855810aa3ddc717e3059ad5e2bbe3ad57bf"
+  }
+}

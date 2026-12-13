@@ -562,6 +562,14 @@ python scripts/validation/recount_route_drive_preflight.py
 
 打开[早期补偿对照图](../../records/reports/rise-integral-memory/README.md)。用`python scripts/validation/recount_rise_integral_memory.py`检查297号的峰值。把它和[直接改小误差系数](../../records/reports/rise-gain-midpoint/README.md)比较。两张图都沿用先前实测角，动态仿真中的关节会跟着新目标移动，所以还要单独看起身成绩。
 
+### 为什么有时最多只能恢复一例
+
+看[六次原控制结果](../../records/reports/rise-original-variance/README.md)最后两列A和B，用手遮住其他列。找出两格都是橙色的行。只有439号。297号原控制甲通过，677号原控制乙通过，所以这两例都不算本组共同遗漏。
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_original_variance.py`，检查第三组的maximum recoverable。再运行`python scripts/validation/recount_rise_memory_pair.py`，看到fixed recoveries为空。打开[同步慢放](../../records/reports/rise-memory-pair/rise.mp4)，在第401步找677号。候选站得很直，但仍要把整个第401至550步看完。它只有129拍合格。
+
+下一次评估先固定两遍原控制，记录共同遗漏，再看候选。保持原门槛，避免从不同试验拼出一组容易通过的对照。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "route-lag-full",
+  "current_phase": "rise-memory-pair",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "memory_pair",
+      "status": "original_variance_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从同一快照复验旧补偿保留九成时的实际起身成绩。",
+      "next": "对齐297号、677号和439号从第175步到第176步的原控制输入、接触与物理求解，找出首个不一致的内部时刻。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -268,7 +268,9 @@
       "ankle_report": "records/reports/rise-ankle-blend/README.md",
       "entry_report": "records/reports/rise-entry-motion/README.md",
       "gain_report": "records/reports/rise-gain-midpoint/README.md",
-      "memory_preview": "records/reports/rise-integral-memory/README.md"
+      "memory_preview": "records/reports/rise-integral-memory/README.md",
+      "memory_pair": "records/reports/rise-memory-pair/README.md",
+      "original_variance": "records/reports/rise-original-variance/README.md"
     },
     {
       "order": 5,
@@ -1934,5 +1936,75 @@
     "local_protocol_sha256": "7f99db079264d0d7081d7125c46f959ac0f048babd96429d41460b1089e97e90",
     "local_result": "records/reports/route-lag-full/analysis.json",
     "local_collection": "records/evaluations/route-lag-full/collection.json"
+  },
+  "rise_memory_pair": {
+    "status": "reviewed",
+    "started": "2026-12-14T06:59:38.226682+08:00",
+    "run_id": "rise-memory-pair",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "precheck": 755,
+    "precheck_script_sha256": "a9c4d39323f141ab320138f9fe1c0b1d2f4d057d111cd333a90b6cab6cadcbd5",
+    "protocol": "records/experiments/rise-memory-pair/parameters.json",
+    "protocol_sha256": "450bb287a2ed90c9685d9a39f526e71267b4bd4d0274a3c2b6884a5967913f2c",
+    "collection_sha256": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "reviewed": "2026-12-14T07:27:48.145023+08:00",
+    "report": "records/reports/rise-memory-pair/README.md",
+    "report_sha256": "080827d24b49bc0a4585f1c3e36ffa5d3024a4dd06954f5de4f4f7be1a90e599",
+    "result": "records/reports/rise-memory-pair/result.json",
+    "result_sha256": "d7c41f8a1a63c1413a712d46b49ba2ed5ee3a7a340b1872a3579a43c3ca331c5",
+    "joint_pass": [
+      886,
+      887,
+      883
+    ],
+    "fixed_recovered": [],
+    "eligible_fixed": [
+      439
+    ],
+    "pass_screen": false,
+    "pose_losses": [
+      [
+        "requested",
+        "supine"
+      ],
+      [
+        "actual",
+        "supine"
+      ]
+    ],
+    "local_protocol_sha256": "62582c0f560c9c006f56260a737225697dd79c182341ab57abc10f4877e5677f",
+    "local_collection": "records/evaluations/rise-memory-pair/collection.json"
+  },
+  "rise_original_variance": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:25:34.796081+08:00",
+    "run_id": "rise-original-variance",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_original_variance.json",
+    "protocol_sha256": "fa22694008c9a641b3ffbf0ed38d70235597528167540a8e996bb6b4b26e9fed",
+    "reviewed": "2026-12-14T07:27:48.145023+08:00",
+    "report": "records/reports/rise-original-variance/README.md",
+    "report_sha256": "54cf0a05f478ca0a707abe2da755773791ad36e5fb7c13e792bac8e1f2fa3592",
+    "result": "records/reports/rise-original-variance/result.json",
+    "result_sha256": "28590873467a86d8515846e5ef570db5684ae2ee05f013fdc7659e6323062324",
+    "original_pairs": 3,
+    "events": 120,
+    "shared_omissions": [
+      [
+        297,
+        677
+      ],
+      [
+        297,
+        677
+      ],
+      [
+        439
+      ]
+    ]
   }
 }

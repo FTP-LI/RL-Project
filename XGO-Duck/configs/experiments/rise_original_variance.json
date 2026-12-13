@@ -1,0 +1,35 @@
+{
+  "source": {
+    "records/reports/rise-nominal-resume/worlds.csv": "cc0ffe6db026c23719aa480b8c7a22c744c0e8bb7e8c82ffd8c029e33669a3ac",
+    "records/reports/rise-nominal-resume/comparison.json": "e2dc4cbb452253c74dffe4fd2e8d242dc74f956e0f34b48d27149a6221c3405d",
+    "records/reports/rise-early-integral/worlds.csv": "85a95fa8c459501e38cd1336f342a245adb8195dbd92831431d6af221c37bf49",
+    "records/reports/rise-early-integral/comparison.json": "28f2a4d24c4a3ef03a3cee9d321147272f045944aa2b611f68bb22fb2092eb5d",
+    "records/reports/rise-memory-pair/worlds.csv": "abec04404d0db8287add958f36067855810aa3ddc717e3059ad5e2bbe3ad57bf",
+    "records/reports/rise-memory-pair/comparison.json": "b56cf6085bd608f0604b3924351f9e84c78ce686085026700c4f7badc0995c5a",
+    "records/experiments/rise-original-variance/protocol.md": "d69368c4a92e7599722f8eee4ce0d6fd0e84598adb566d429d7ce092fafbcfeb"
+  },
+  "groups": [
+    "rise-nominal-resume",
+    "rise-early-integral",
+    "rise-memory-pair"
+  ],
+  "arms": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "steps": [
+    176,
+    550
+  ],
+  "tolerance": 2e-05
+}
