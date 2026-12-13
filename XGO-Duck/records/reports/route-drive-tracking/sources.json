@@ -1,0 +1,17 @@
+{
+  "online_standing_transfer": {
+    "protocol_sha256": "2f9656f9d6ea0dfe292eeb9ad3b982fe49aaccfcbfbd62194c6a39db2c2a2465",
+    "collection_sha256": "52620076f4801c7ca627954fcc7ac391cd987864d2ef24c3417510411363d8cd",
+    "result_sha256": "617956ff9926a96cf86a11c834240d8bbef25dc36b5dc335c27aa042e6d29b44"
+  },
+  "route_supply_full": {
+    "protocol_sha256": "dddd7e341543196cfd522c5f6df09e0e430de1bcb33fdc99aa042a7ab162d113",
+    "collection_sha256": "fe7267f725bdef9fb417a67be0734044833b7029b9f01e8ffa5fd5c3a4bf1f3d",
+    "result_sha256": "1bc97bc505a02cac113faecc0d39b3938b60d230b8192206755e19ffb5a7b5f5"
+  },
+  "route_lag_full": {
+    "protocol_sha256": "7f99db079264d0d7081d7125c46f959ac0f048babd96429d41460b1089e97e90",
+    "collection_sha256": "7c024615bcafa3f1dac4fa4f972b02a472fce4b654ffdbf0a100372f423449a2",
+    "result_sha256": "aa4e9043f5dc77ac67edaa69d996b5c65a667ab0e597495805f77c10c63e9984"
+  }
+}

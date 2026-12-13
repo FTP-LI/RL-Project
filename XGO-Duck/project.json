@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "route-supply-full",
+  "current_phase": "route-lag-full",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "entry_motion_reviewed",
+      "status": "memory_pair",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用原控制和补偿减半的实测误差检查中间系数能否延后补偿触顶，再决定是否动态复验。",
+      "next": "从同一快照复验旧补偿保留九成时的实际起身成绩。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -266,7 +266,9 @@
       "outward_report": "records/reports/rise-outward-turn/README.md",
       "ankle_protocol": "records/experiments/rise-ankle-blend/protocol.md",
       "ankle_report": "records/reports/rise-ankle-blend/README.md",
-      "entry_report": "records/reports/rise-entry-motion/README.md"
+      "entry_report": "records/reports/rise-entry-motion/README.md",
+      "gain_report": "records/reports/rise-gain-midpoint/README.md",
+      "memory_preview": "records/reports/rise-integral-memory/README.md"
     },
     {
       "order": 5,
@@ -276,14 +278,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "lag_full",
+      "status": "drive_conditions_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "以7.7V供电测试8ms模拟执行延迟，复算开发集两遍表现。",
+      "next": "检查其他扰动的整段表现，核对独立支撑信号与原判据的相容性。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -301,7 +303,9 @@
       "drive_release": "records/reports/route-drive-release/README.md",
       "supply_protocol": "records/experiments/route-supply-full/protocol.md",
       "lag_protocol": "records/experiments/route-lag-full/protocol.md",
-      "supply_report": "records/reports/route-supply-full/README.md"
+      "supply_report": "records/reports/route-supply-full/README.md",
+      "lag_report": "records/reports/route-lag-full/README.md",
+      "tracking_report": "records/reports/route-drive-tracking/README.md"
     },
     {
       "order": 7,
@@ -1827,5 +1831,108 @@
     "local_protocol_sha256": "dddd7e341543196cfd522c5f6df09e0e430de1bcb33fdc99aa042a7ab162d113",
     "local_result": "records/reports/route-supply-full/analysis.json",
     "local_collection": "records/evaluations/route-supply-full/collection.json"
+  },
+  "rise_gain_midpoint": {
+    "status": "reviewed",
+    "run_id": "rise-gain-midpoint",
+    "started": "2026-12-14T06:56:32.774340+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_gain_midpoint.json",
+    "protocol_sha256": "abfefc1becb80a04bb467cefb24d4e33a4de55bcf1361455e00bc108b3eea6f9",
+    "reviewed": "2026-12-14T06:58:19.153866+08:00",
+    "report": "records/reports/rise-gain-midpoint/README.md",
+    "report_sha256": "b426d1cbb7fb19a4ebae10b920e1cd5b373057992a8e64fc577bd25966c128c4",
+    "result": "records/reports/rise-gain-midpoint/result.json",
+    "result_sha256": "3e6dd0ceaea9636e11858f8e02a2ef488707ae4bff11e986a04a46b72e0236b7",
+    "rows": 755,
+    "paths": 30
+  },
+  "rise_integral_memory": {
+    "status": "reviewed",
+    "run_id": "rise-integral-memory",
+    "started": "2026-12-14T06:58:19.153866+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_integral_memory.json",
+    "protocol_sha256": "9b1c2b74dce798568b52855c8132753415d5ab6d58362b68928ca568fbea6ad9",
+    "reviewed": "2026-12-14T06:59:38.226682+08:00",
+    "report": "records/reports/rise-integral-memory/README.md",
+    "report_sha256": "d9281e722fc04b3e6d0a770930929e23e080e97a0955a477e40c3f4cd3a02f1e",
+    "result": "records/reports/rise-integral-memory/result.json",
+    "result_sha256": "d423f34a38c4314ed73d13be4a71d928711defda448cdea56691fe1e6e184807",
+    "rows": 755,
+    "paths": 30,
+    "below_limit": 6
+  },
+  "route_drive_tracking": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:02:48.410668+08:00",
+    "run_id": "route-drive-tracking",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/route_drive_tracking.json",
+    "protocol_sha256": "8dd4fce66dc5e992a408afc25139d7acf0a442fc9799440e2f0c3e2ccccfa690",
+    "turn_protocol": "records/experiments/route-drive-tracking/turn.md",
+    "turn_protocol_sha256": "aea2da65e272e77d5aaf3e10f7549393224a42393bd5ce0669f96f121fb231ec",
+    "reviewed": "2026-12-14T07:16:58.227382+08:00",
+    "report": "records/reports/route-drive-tracking/README.md",
+    "report_sha256": "10083025bee5573abd8ba8e2de1f7df98d235ed87b20b0b430df58126d117898",
+    "summary": "records/reports/route-drive-tracking/summary.json",
+    "summary_sha256": "ac5efacde8c6df751957abde1b08d7d6e8cbf04ef305026c0148d1e550e990eb",
+    "paired": {
+      "forward": 114,
+      "strafe_left": 113,
+      "strafe_right": 116,
+      "turn_left": 116
+    },
+    "rows": 2754,
+    "frame_count": 461
+  },
+  "route_lag_full": {
+    "status": "reviewed",
+    "run_id": "route-lag-full",
+    "started": "2026-12-14T06:40:11.651275+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "development_seed": 1257,
+    "protocol": "records/experiments/route-lag-full/parameters.json",
+    "protocol_sha256": "e58498c4b0617f85662a56abe3993ebd5b025168a3facca30a48421dfba0a9b7",
+    "worlds": 896,
+    "collection_sha256": "7c024615bcafa3f1dac4fa4f972b02a472fce4b654ffdbf0a100372f423449a2",
+    "result_sha256": "aa4e9043f5dc77ac67edaa69d996b5c65a667ab0e597495805f77c10c63e9984",
+    "passing_roles": [
+      "selected-first",
+      "selected-repeat"
+    ],
+    "both_repeats_passed": true,
+    "decision": "records/reports/route-lag-full/repeat-decision.json",
+    "decision_sha256": "a906438b3d12340671ce63a8eb193b8460e519f929b0dece526e5779d8d2bfc5",
+    "reviewed": "2026-12-14T07:16:58.227382+08:00",
+    "report": "records/reports/route-lag-full/README.md",
+    "report_sha256": "a412dbfde9b15f59f34b52b3c47778be2dd22534fdf2c6a920d81db1668040e1",
+    "summary": "records/reports/route-lag-full/summary.json",
+    "summary_sha256": "f90d9c6e37d4d908515fbc91507486227c1e2d764b0ed0b520e33cfa6468036d",
+    "complete": [
+      883,
+      876
+    ],
+    "both_completed": 864,
+    "reference_both_completed": 849,
+    "repeat_losses": [
+      294
+    ],
+    "repeat_gains": [
+      155,
+      790
+    ],
+    "readings": 185,
+    "local_protocol_sha256": "7f99db079264d0d7081d7125c46f959ac0f048babd96429d41460b1089e97e90",
+    "local_result": "records/reports/route-lag-full/analysis.json",
+    "local_collection": "records/evaluations/route-lag-full/collection.json"
   }
 }

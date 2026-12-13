@@ -1,0 +1,18 @@
+{
+  "source_protocol_sha256": {
+    "online_standing_transfer": "2f9656f9d6ea0dfe292eeb9ad3b982fe49aaccfcbfbd62194c6a39db2c2a2465",
+    "route_supply_full": "dddd7e341543196cfd522c5f6df09e0e430de1bcb33fdc99aa042a7ab162d113",
+    "route_lag_full": "7f99db079264d0d7081d7125c46f959ac0f048babd96429d41460b1089e97e90"
+  },
+  "commands": [
+    "forward",
+    "strafe-left",
+    "strafe-right",
+    "turn-left"
+  ],
+  "period_ms": 20,
+  "seconds": 20,
+  "first": 1126,
+  "controls": 1000,
+  "early_seconds": 5
+}

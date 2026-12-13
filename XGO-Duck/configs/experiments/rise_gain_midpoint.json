@@ -1,0 +1,26 @@
+{
+  "source": {
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "configs/experiments/rise_early_integral.json": "40d772520b7336a24615d8ffcca9b46e62a6cec0dfc847d0f338df4c64d905e4",
+    "records/experiments/rise-entry-motion/protocol.md": "a030afcdd7e2286d1e8c1ff84d518df05128a58fd9886dcc8822b834d1b5bafd",
+    "records/reports/rise-entry-motion/timing.csv": "13e91135a989d74f85b58225291a9ac185058fc44928639fa301af7ccb9a243d",
+    "records/reports/rise-early-integral/wait.csv": "851ff1dc3ecb92a90a1c033c82436736c6594dfb3d3b1ac8091c71e5648cea33",
+    "records/experiments/rise-gain-midpoint/protocol.md": "7c36ac9aaec1b047b4db4b5da23bdd8efd3e4aa5c1acb6fa230e71888b39c72e"
+  },
+  "midpoint": 0.075,
+  "limit": 0.12,
+  "step": 0.04,
+  "clock": [
+    335,
+    374
+  ],
+  "earliest_jump": 352,
+  "targets": [
+    297,
+    677
+  ],
+  "watch": [
+    167,
+    465
+  ]
+}

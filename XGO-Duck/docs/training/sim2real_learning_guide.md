@@ -6,6 +6,12 @@
 - **自己跑一遍**　[从下载、短训练到评估和导出](../../records/reports/pc-first-run/README.md)，建议边看截图边操作。
 - **练习找原因**　先选[按问题选择实测案例](#按问题选择实测案例)中的一项。若还不熟悉术语，先看每个例子的慢放，再看表格和复查命令。
 
+第一次读训练记录，建议先做三个只需Python的练习。
+
+1. [看懂动作发生在哪个阶段](#同样没完成左转怎么知道卡在哪一步)。比较同样没完成左转的297号与325号。
+2. [把接手时间换成评分步号](#看懂同一动作的两个时间起点)。判断为什么最后一次超限会影响成绩。
+3. [在纸上算两拍补偿](#在纸上算两拍补偿)。比较改变当前误差与改变过去补偿的作用。
+
 ## 第一次打开工程
 
 第一次学习先看一段起身录像，再用同一次实验的评分判断这次修改有没有让更多机器人站起来。准备一台Windows电脑即可。下面按已经会做什么来选课，表里的时间是入门练习的建议时长，安装下载、训练和实体标定另行安排。
@@ -549,6 +555,24 @@ python scripts/validation/recount_route_drive_preflight.py
 |325号|1|0|进入了滚翻，查admitted为1，确认左转实际执行过|
 
 在XGO-Duck目录运行`python scripts/validation/recount_route_supply_full.py`。看最后的complete行，lost twice后面是297和325。两者最后一列都是0，下一步要分别查起身和左转。再对照[按阶段统计的原始结果](../../records/reports/route-supply-full/README.md)。
+
+### 在纸上算两拍补偿
+
+假设关节连续两拍都差0.10rad。第一拍从0起算，误差乘0.10，得到0.01rad。第二拍原控制保留上次全部补偿，再加0.01，得到0.02rad。把旧补偿保留九成，第二拍就是0.01×0.90+0.01=0.019rad。第一拍相同，第二拍才有区别。
+
+打开[早期补偿对照图](../../records/reports/rise-integral-memory/README.md)。用`python scripts/validation/recount_rise_integral_memory.py`检查297号的峰值。把它和[直接改小误差系数](../../records/reports/rise-gain-midpoint/README.md)比较。两张图都沿用先前实测角，动态仿真中的关节会跟着新目标移动，所以还要单独看起身成绩。
+
+### 左转卡在起步还是转得慢
+
+打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。
+
+在XGO-Duck目录运行`python scripts/validation/recount_route_drive_tracking.py`。最后四行接触计数依次为10、3、50、50。再看[速度图](../../records/reports/route-drive-tracking/README.md)右下角，橙色虚线到第13秒才持续升高，橙色实线到第20秒才升高。能转起来和能按时转起来是两个问题。
+
+### 前进速度该先改哪一段
+
+看同一张图的左上角，横向点线是0.15m/s目标。第2至4秒已经达到目标，后面才降到约0.12m/s。打开[分段结果](../../records/reports/route-drive-tracking/summary.csv)，看forward对应的first5和last15。后者更大，适合先查稳态。换成strafe-right，前5秒的误差更大。两侧平移还要分开看。
+
+最后打开[8ms延迟组的294号慢放](../../records/reports/route-lag-full/comparison.mp4)。第401步下排仍未站直，不能拿这个场景的后退速度和原组求平均。
 
 ### 亲手量一次电机延迟
 

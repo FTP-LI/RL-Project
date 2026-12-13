@@ -1,0 +1,25 @@
+{
+  "source": {
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "configs/experiments/rise_early_integral.json": "40d772520b7336a24615d8ffcca9b46e62a6cec0dfc847d0f338df4c64d905e4",
+    "records/reports/rise-gain-midpoint/summary.csv": "53deb6ce92c793e39f5c9d43fdabf3309689774528678fc76b358d08afc0bfd5",
+    "records/experiments/rise-integral-memory/protocol.md": "7904f8763e3f4112dfa87b0893fd6e545b1212d8cec89bdc73916633ed768d34"
+  },
+  "retain": 0.9,
+  "gain": 0.1,
+  "limit": 0.12,
+  "step": 0.04,
+  "clock": [
+    335,
+    374
+  ],
+  "earliest_jump": 352,
+  "targets": [
+    297,
+    677
+  ],
+  "watch": [
+    167,
+    465
+  ]
+}

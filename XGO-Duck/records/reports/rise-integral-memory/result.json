@@ -1,0 +1,14 @@
+{
+  "rows": 755,
+  "paths": 30,
+  "below_limit": 6,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "gain.png": "e3657a196cf245b75f30d6fb4d3345e728a8ba64ed02d98c8dd2d632919bfc81",
+    "history.csv": "8299f359fde832ad49016777fac079e36cae45bd8ad9dd4ecc02d2351ba87e00",
+    "README.md": "d9281e722fc04b3e6d0a770930929e23e080e97a0955a477e40c3f4cd3a02f1e",
+    "summary.csv": "8370317fe2a0acd205e0fa09d32b2bdb64e89889f3510f54f42c55ded9e2a8ea"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "paired": {
+    "forward": 114,
+    "strafe_left": 113,
+    "strafe_right": 116,
+    "turn_left": 116
+  },
+  "rows": 2754,
+  "frame_count": 461,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "adopted": false,
+  "files": {
+    "clip.json": "16da9d9fbea97c13339830b310b0614d6ad0a8213ddd956ce19bd0230d84ba80",
+    "contact325.csv": "5aa7eaf086a6dd78720fd5d29990cebe0972edb299c70eed0572a37f9d37e3eb",
+    "poses325.npz": "fed0891861808e67ef968aff8a5ccd6fc12b189deffefac4e07af30ece2e0a71",
+    "README.md": "10083025bee5573abd8ba8e2de1f7df98d235ed87b20b0b430df58126d117898",
+    "runs.csv": "4f44cf5b91c50447c9e3b5aa77d677342eb441d39ffc2221bc8629e915ec3a0f",
+    "seconds.csv": "2a539689b20a976063eb00e02f81989ed4121d2ef93b39957a373278bc5601fc",
+    "sources.json": "d2dbf9684ff7f288da4115aa57189bc64c0181c0c91748df4a7b291422f313d0",
+    "summary.csv": "8f73d7bb5f0851aa41556705817ce4ed0a22e4956d014af81ac15073fdc5d2e0",
+    "tracking.png": "d2be07e3007c1c688931147d66ef813f2714f91ef3fc32508586e50d02dfb91a",
+    "turn325.csv": "473279c35db8f7e4001b56d58f19107b621a31486a2a2fe27388e71a0e6731d4",
+    "turn325.mp4": "2e793fef4e94c021935d61af5bfe9acd0313718dbb0fd1e99c9a4447dc91f367",
+    "turn325.png": "d5386d51eb9fecb5c62e9e07596609aad508d1226db9faf9301d46960ef7c09f"
+  }
+}
