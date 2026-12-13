@@ -1,0 +1,4 @@
+role,arm,entered,last,finished,roll_complete,ready,eligible,max_delta601
+selected-first,baseline-a,887,1125,1,867,867,867,0.0
+selected-first,baseline-b,887,1125,1,876,876,876,0.0
+selected-first,extra,887,1125,1,873,873,873,0.52434796

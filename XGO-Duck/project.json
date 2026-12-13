@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-switch-support",
+  "current_phase": "roll-velocity-delay",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "review_preintervention_divergence",
-      "evidence": "records/reports/standing-left-yaw/README.md",
-      "next": "以第377步前实测状态为准，查明439号由第345步变为第352步接手时的分歧，核实可恢复场景数。",
+      "status": "head_contact_handoff_identified",
+      "evidence": "records/reports/rise-before-yaw/README.md",
+      "next": "从第345步前的同状态检查头部接触余量和双脚实际载荷，再判断可恢复的固定场景数。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -239,17 +239,18 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "support_switch_reviewed",
+      "status": "joint_velocity_delay_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "以已验收方案复查关节速度延迟一拍的闭环响应，分开验证摩擦、供电、侧扰和载荷。",
+      "next": "核对已验收模型的供电、摩擦、侧扰和新增载荷测试覆盖，先复查已有试验与当前模型是否一致。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
-      "switch_report": "records/reports/roll-switch-support/README.md"
+      "switch_report": "records/reports/roll-switch-support/README.md",
+      "delay_report": "records/reports/roll-velocity-delay/README.md"
     },
     {
       "order": 7,
@@ -946,5 +947,53 @@
       196,
       750
     ]
+  },
+  "roll_velocity_delay": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_velocity_delay.json",
+    "protocol_sha256": "9f0ca264ba50895ee58943bb98979f072103f1558cf04cd2e79e52d84bcff63d",
+    "started": "2026-12-14T03:24:39.219200+08:00",
+    "hardware_io": false,
+    "adopted": false,
+    "learning_updates": 0,
+    "run_id": "roll-velocity-delay",
+    "report": "records/reports/roll-velocity-delay/README.md",
+    "report_sha256": "d6d446613224364ce53cfd740e8399e496ebda08971a20ff20f9177e124d86dd",
+    "comparison": "records/reports/roll-velocity-delay/evidence.json",
+    "comparison_sha256": "349fd0e7af9ed42cf82fea50f9dc17db1942f9d1f7020827823bdff37f766917",
+    "finished": "2026-12-14T03:33:06.337607+08:00",
+    "continue_training": false,
+    "extend": false,
+    "admitted": [
+      867,
+      876,
+      873
+    ],
+    "input_delay_ms": [
+      20,
+      20,
+      40
+    ]
+  },
+  "rise_before_yaw": {
+    "status": "reviewed",
+    "protocol": "records/experiments/rise-before-yaw/protocol.md",
+    "protocol_sha256": "ffba55f1bd6b374a0db679fc6b50721b6366816b70b02c176522883e7149a516",
+    "started": "2026-12-14T03:26:48.218450+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "run_id": "rise-before-yaw",
+    "report": "records/reports/rise-before-yaw/README.md",
+    "report_sha256": "0e6c401bc5d7ed7aa70578e446daaa950cd6f0e0f01829ca7a33f003c7c69127",
+    "comparison": "records/reports/rise-before-yaw/pairs.csv",
+    "comparison_sha256": "db71ff648f3a956de2b6d2e47007a61aae515475075f833d66aa4294dcd9142b",
+    "adopted": false,
+    "finished": "2026-12-14T03:33:06.337607+08:00",
+    "entry": [
+      345,
+      345,
+      352
+    ],
+    "first_correction": 377
   }
 }

@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**起身接手时序和关节速度延迟已复查。** 439号候选第345至351步头部持续接地，第352步接手，第377步才首次改变左髋偏航目标。已验收方案的首入口闭环测试中，关节速度总延迟40ms时873例获准进入末段，原20ms两遍为867和876例。维持原方案。
+
+[接手前逐拍复查](../records/reports/rise-before-yaw/README.md) · [关节速度延迟](../records/reports/roll-velocity-delay/README.md) · [同步慢放](../records/reports/roll-velocity-delay/delay.mp4) · [时序曲线](../records/reports/roll-velocity-delay/signals.png)
+
 **九动作逐例核对、起身与滚翻切换对照完成。** 前进组两遍合计少完成1次，净差来自滚翻转角不足。两条路线共同进入末段的场景中，三个方向的速度误差均下降。左髋偏航调整后，起身并进入滚翻的联合通过数为887/896，原控制为889和888例。保留原方案。电脑端同一快照对照中，原落地条件比定时切换多2例在第815步前完成连续100拍持稳。
 
 [前进组逐例核对](../records/reports/route-prefix-audit/README.md) · [站立接手曲线](../records/reports/rise-pair-transfer/README.md) · [左髋偏航对照](../records/reports/standing-left-yaw/README.md) · [左髋慢放](../records/reports/standing-left-yaw/handoff.mp4) · [切换前后支撑](../records/reports/roll-switch-support/README.md) · [落地慢放](../records/reports/roll-switch-support/support.mp4)
@@ -30,9 +34,9 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. 复查第330至377步，确定439号为什么从第345步接手变为第352步接手。比较时把首次下发改动前已经出现的差异单独列出。按原完整九动作规则核对前进组和仰卧起身。
+1. 复查第345步前的头部接触余量和双脚实际载荷。使用相同控制器历史，优先检查接手前就能观察到的差异。
 2. 本轮第330步起身对照中，固定8例两遍原控制都只漏677号，至多能共同恢复1例。完整路线两遍漏掉的编号与此不同。保留共同恢复至少2例、请求与实际姿态四组均保持的续训要求。优先核对已有挑战集和本轮现场状态的区别。
-3. 电脑端保留落地判据。下一项复查已验收模型关节速度延迟一拍时的闭环表现，分项验证摩擦、供电、侧扰和载荷。实机暂停。
+3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。核对既有试验与已验收模型的对应关系，再分别验证摩擦、供电、侧扰和新增载荷。实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|

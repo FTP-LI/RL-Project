@@ -1,0 +1,21 @@
+{
+  "selected-first_baseline-a": {
+    "snapshot": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+    "observations": "54c519d0f6ad022fce3e833313680dbdd075ee3f1ce064dfdd9030deb900e811",
+    "packets": "90025ef84c03ee5cf41cd3e966a42c609699b86db90941bb0bc20991ca6ffbb3",
+    "finished": true
+  },
+  "selected-first_baseline-b": {
+    "snapshot": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+    "observations": "45118b1f3d28e600c7c31713e75cff6528c9ebc481a09f855e4de273851a86d4",
+    "packets": "e7ca58d6c9d054a88899248ab7cdfeb13088873b02ed7ae733dd85fef113ed2b",
+    "finished": true
+  },
+  "selected-first_extra": {
+    "snapshot": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+    "observations": "1024def2047abca71e3db597005b47445e1054eb2d515cb9caf11d961c3e92c1",
+    "packets": "7c5600f0f9f53ef1993e61f8f70f20252a7cd7940936af59a71cf59a248250ed",
+    "finished": true
+  },
+  "selected-first_extended": false
+}

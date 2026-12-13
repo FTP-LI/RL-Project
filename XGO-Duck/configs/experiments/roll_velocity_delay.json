@@ -1,0 +1,21 @@
+{
+  "source": "online_standing_transfer",
+  "snapshots": {
+    "selected-first": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+    "selected-repeat": "63c7131cbd0f60a380296e8e188b1fcc7ffe348e73d8217ab719c19b015fadc2"
+  },
+  "arms": [
+    "baseline-a",
+    "baseline-b",
+    "extra"
+  ],
+  "files": {
+    "scripts/validation/run_roll_velocity_delay.py": "cd285c5af72afa52e325da17cbce8670122f04ad13760ef34054d9b157dab6c1",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/nominal_skill_composition_controller.py": "836e1342735e065894ead05e3a29ae2ea1442d16d2cefd7d4d152a6cc7b35f47",
+    "records/experiments/roll-velocity-delay/protocol.md": "e030a15e1e62e1705cc4eca34e3a2d3825a6c5c3e5670edec8cd9173d6d526dd",
+    "records/reports/offline-slot-rehearsal/timing.json": "8af4fb8fd5e60c5d3d62f97eebf7e9d6d8dc38b91e7fba568622d621d6a5258f"
+  },
+  "learning_updates": 0,
+  "hardware_io": false
+}

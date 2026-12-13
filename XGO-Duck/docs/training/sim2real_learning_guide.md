@@ -1,5 +1,22 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 查一拍数据的来源
+
+一拍是机器人更新一次控制指令的时间，本例为20ms。先看[滚翻慢放](../../records/reports/roll-velocity-delay/delay.mp4)，下排是196号。再打开[关节速度输入表](../../records/reports/roll-velocity-delay/packets.csv)。
+
+1. 搜索`selected-first,extra,601,`。v196_in是第601步收到的左髋俯仰速度，约−0.211rad/s。v196_sent是模型用到的速度，约−0.161rad/s。
+2. 往上一行看第600步的v196_in，应该和第601步的v196_sent一样。原观测已经延迟20ms，这一次又多等了20ms。
+3. 在[站立接手表](../../records/reports/rise-before-yaw/pairs.csv)中搜索`left-yaw,439,345,`。points等于2，表示头部还有两个接触点。读到第352步时才变成0。再找672号第348步，接触点已经为0，但tilt约19.48°，高于接手条件19°。同样是晚7拍接手，过程有区别。
+
+在XGO-Duck目录运行以下命令。第一个输出首入口七组准入数，第二个输出每拍的头部接触点数。看到PASS即可与表格交叉核对。
+
+```powershell
+python scripts/validation/recount_roll_velocity_delay.py
+python scripts/validation/recount_rise_before_yaw.py
+```
+
+[接手前逐拍复查](../../records/reports/rise-before-yaw/README.md) · [关节速度延迟](../../records/reports/roll-velocity-delay/README.md) · [同步慢放](../../records/reports/roll-velocity-delay/delay.mp4) · [时序曲线](../../records/reports/roll-velocity-delay/signals.png)
+
 ## 目标调小了，为什么关节角还在增大
 
 1. 先看[左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4)。最上面一排是439号，右列Hip yaw correction表示上一拍确实改动了左髋偏航目标。偏航可以想成从上方看机器人向左或向右扭转。
