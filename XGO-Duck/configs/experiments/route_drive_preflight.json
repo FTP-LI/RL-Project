@@ -1,0 +1,24 @@
+{
+  "source": "configs/experiments/online_standing_transfer.json",
+  "sha256": "2f9656f9d6ea0dfe292eeb9ad3b982fe49aaccfcbfbd62194c6a39db2c2a2465",
+  "seed": 1257,
+  "worlds": 896,
+  "friction": 0.8,
+  "arms": {
+    "reference": [
+      7.7,
+      1
+    ],
+    "supply": [
+      7.4,
+      1
+    ],
+    "lag": [
+      7.7,
+      2
+    ]
+  },
+  "physics_steps": 0,
+  "learning_updates": 0,
+  "hardware_io": false
+}

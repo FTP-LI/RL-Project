@@ -413,6 +413,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|已经站直为什么还扣分？|[看躯干转速和评分时间](#站直后为什么还会扣分)|
 |下发目标怎么算出来的？|[自己算一次左膝目标](#自己算一次左膝目标)|
 |规划通过就能站起来吗？|[跟着316号复查动态起身](#从规划通过到真正站起来)|
 |画面相同，接地怎么不同？|[复查85号的1ms差异](#为什么只差1ms接地结果就会不同)|
@@ -498,6 +499,19 @@ python scripts/validation/recount_board_support_audit.py
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 站直后为什么还会扣分
+
+打开[起身转速图](../../records/reports/rise-yaw-window/aligned.png)，先看左上图。橙色背景从第401步开始，红线是297号，绿线是677号。两条线都越过1rad/s，只有红线在橙色区内越线。切到右上图，两条线从各自站立接手的时刻开始对齐。回看[第401步画面](../../records/reports/rise-early-integral/step-401.png)，再检查接下来的9拍。
+
+在XGO-Duck目录运行以下命令。
+
+```powershell
+python scripts/validation/recount_rise_yaw_window.py
+python scripts/validation/recount_route_drive_preflight.py
+```
+
+第一条会列出297号在第361步接手，第409步最后一次转速超限，677号对应第347、391步。两次相减就能得到从接手到最后一次超限用了多少拍。第二条检查[模拟供电和执行延迟](../../records/reports/route-drive-preflight/README.md)。对比供电组和延迟组，确认每组相对原控制只改变一个条件。输出的0个物理步表示只检查了起点。
 
 ## 自己算一次左膝目标
 

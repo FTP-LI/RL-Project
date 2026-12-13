@@ -2,6 +2,10 @@
 
 **第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**297号最后一次转速超限比677号晚18拍。** 其中14拍来自接手较晚，另外4拍来自接手后的调整。实机迁移准备已核对三组GPU初态，整段模拟供电和执行延迟仍待验证。
+
+[18条轨迹](../records/reports/rise-yaw-window/README.md) · [供电与延迟预检](../records/reports/route-drive-preflight/README.md) · [按时间读图](training/sim2real_learning_guide.md#站直后为什么还会扣分)
+
 **早期腿部补偿减半只恢复了677号。** 标称摩擦下，从第175步同一快照重放，两遍原控制均有886/896例按时起身、连续持稳并获准滚翻，候选885/896。297号只在第403至409步转速超限。167号和465号原先通过，候选失稳。两种仰卧统计各少1例。保留原控制和权重。
 
 [第一拍目标怎么算](../records/reports/rise-feedback-start/README.md) · [逐组成绩](../records/reports/rise-early-integral/README.md) · [三栏慢放](../records/reports/rise-early-integral/rise.mp4) · [自己算一次左膝目标](training/sim2real_learning_guide.md#自己算一次左膝目标)
@@ -85,9 +89,9 @@
 
 </details>
 
-1. 先看[297号第403至409步](../records/reports/rise-early-integral/speed.png)的躯干转速，从第403步往前追z轴转速与髋部目标、实测角度的差异。用677号和439号的稳定轨迹对照，另查167、465号失去支撑前是否有相同特征。沿用已保存的数据，不再统一减小早期补偿。
+1. [297号转速已对齐](../records/reports/rise-yaw-window/README.md)。从167号第375步、465号第355步第一次失去双足接触前回看支撑变化，对齐同场景两遍原控制与677号短暂离地后的恢复过程。区分真实失去支撑和仅接触标志变化。
 2. 起身改动要求固定8例中实际触发且相对原控制两遍共同恢复至少2例。按请求和实际落地各四姿态逐项保持，核对现用路线与总通过数，再复验完整九动作。
-3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
+3. 已完成[模拟供电和执行延迟预检](../records/reports/route-drive-preflight/README.md)。下一步分别核对运动中的实际压降、延迟和完整路线。保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|

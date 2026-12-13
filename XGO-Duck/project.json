@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-early-integral",
+  "current_phase": "route-drive-preflight",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "rise_early_integral_reviewed",
+      "status": "yaw_window_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先看[297号第403至409步](../records/reports/rise-early-integral/speed.png)的躯干转速，从第403步往前追z轴转速与髋部目标、实测角度的差异。用677号和439号的稳定轨迹对照，另查167、465号失去支撑前是否有相同特征。沿用已保存的数据，不再统一减小早期补偿。",
+      "next": "从167号第375步、465号第355步第一次失去双足接触前回看支撑变化，对齐同场景两遍原控制与677号短暂离地后的恢复过程。区分真实失去支撑和仅接触标志变化。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -257,7 +257,9 @@
       "feedback_protocol": "records/experiments/rise-feedback-start/protocol.md",
       "comparison": "records/experiments/rise-early-integral/protocol.md",
       "early_integral": "records/reports/rise-early-integral/README.md",
-      "feedback": "records/reports/rise-feedback-start/README.md"
+      "feedback": "records/reports/rise-feedback-start/README.md",
+      "yaw_protocol": "records/experiments/rise-yaw-window/protocol.md",
+      "yaw_report": "records/reports/rise-yaw-window/README.md"
     },
     {
       "order": 5,
@@ -267,14 +269,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "nominal_route_reviewed",
+      "status": "drive_preflight_verified",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "核对已验收模型在摩擦系数0.8下的7.4V模拟供电、8ms执行延迟单项整段测试条件。保留原厂和已验收模型。",
+      "next": "先核对运动中的供电、延迟与初态，再做低摩擦整段回归。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -285,7 +287,9 @@
       "gap": "records/reports/roll-sole-gap/README.md",
       "source_audit": "records/reports/board-support-audit/README.md",
       "nominal_protocol": "records/experiments/accepted-route-nominal/protocol.md",
-      "nominal_report": "records/reports/accepted-route-nominal/README.md"
+      "nominal_report": "records/reports/accepted-route-nominal/README.md",
+      "drive_protocol": "records/experiments/route-drive-preflight/protocol.md",
+      "drive_report": "records/reports/route-drive-preflight/README.md"
     },
     {
       "order": 7,
@@ -1608,5 +1612,55 @@
     "local_protocol_sha256": "40d772520b7336a24615d8ffcca9b46e62a6cec0dfc847d0f338df4c64d905e4",
     "local_result": "records/reports/rise-early-integral/result.json",
     "local_collection": "records/evaluations/rise-early-integral/collection.json"
+  },
+  "rise_yaw_window": {
+    "status": "reviewed",
+    "started": "2026-12-14T06:18:19.351706+08:00",
+    "run_id": "rise-yaw-window",
+    "protocol": "configs/experiments/rise_yaw_window.json",
+    "protocol_sha256": "348f1056738c9e6d94094c5f3aaa476f2a696184ccc58f3333b86c894b3d4925",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-14T06:26:22.341735+08:00",
+    "report": "records/reports/rise-yaw-window/README.md",
+    "report_sha256": "a786b0f71e77057e8a888faa10eeea5d5e6b42b25f9693f5d9728d24dc48ccc7",
+    "result": "records/reports/rise-yaw-window/result.json",
+    "result_sha256": "9b4fcef827f671336397b77761d9aec96aa97c5e9609cd5f08fbf4f28fdf91f0",
+    "traces": 18,
+    "target_up": 396,
+    "body_reversal": 397,
+    "hip_up": 400,
+    "missed": [
+      403,
+      409
+    ]
+  },
+  "route_drive_preflight": {
+    "status": "reviewed",
+    "started": "2026-12-14T06:21:10.536468+08:00",
+    "run_id": "route-drive-preflight",
+    "protocol": "configs/experiments/route_drive_preflight.json",
+    "protocol_sha256": "5eb6e0afdd924f2352f52dee21b5ca2fda691acbd8c4db77883b01d647a40854",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "first_exit": 1,
+    "first_error": "cold predictor initialization changed CPU RNG",
+    "retry": "isolated_components",
+    "probe_sha256": "211ee434e4ec6b5d8281812de7f3ae300a51998b7fa1699bc2739ca301123711",
+    "initial_control_differences": 8960,
+    "matched_sha256": "f00a636223b78d71bfc6e97185e3b47b832371be0b693282cc5bbe1e7a1c6517",
+    "reviewed": "2026-12-14T06:26:22.341735+08:00",
+    "report": "records/reports/route-drive-preflight/README.md",
+    "report_sha256": "4117cf228b09194f2b1a6b41452c32d53aca0f7fc2806d75608605af493307f4",
+    "result": "records/reports/route-drive-preflight/result.json",
+    "result_sha256": "fe88c581058bf53c81c6dd09f4480c637988a2559c61734ba639499ec0391772",
+    "physics_steps": 0,
+    "models": 9,
+    "joints": 14,
+    "arms": 3,
+    "worlds": 896,
+    "eligible_for_preparation": true
   }
 }

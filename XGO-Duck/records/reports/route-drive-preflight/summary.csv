@@ -1,0 +1,4 @@
+arm,worlds,control_ms,physics_ms,configured_voltage,lag_ticks,lag_ms,models,roles,compared_states,max_error,same_reset_fields,physical_arrays,changed_supply_count,steps
+reference,896,20,4,7.699999809265137,1,4,9,10,32,3.337860107421875e-06,4,36,0,0
+supply,896,20,4,7.400000095367432,1,4,9,10,32,3.337860107421875e-06,4,36,896,0
+lag,896,20,4,7.699999809265137,2,8,9,10,32,3.337860107421875e-06,4,36,0,0

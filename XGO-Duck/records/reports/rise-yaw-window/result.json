@@ -1,0 +1,19 @@
+{
+  "traces": 18,
+  "target_up": 396,
+  "body_reversal": 397,
+  "hip_up": 400,
+  "missed": [
+    403,
+    409
+  ],
+  "learning_updates": 0,
+  "files": {
+    "aligned.png": "d1d5819d416f8dbfce564b1442fe98a09c3c0837133ae0b2f5d94ba1efdd3f31",
+    "angles.csv": "afb2b115ff03a6dcfb0caffbcf915833d6d89f9b2f34ed41d15c2e67aac72df9",
+    "events.csv": "931fef424b4d4fae6cd5fc797df747204e1e70539f319a067d3f3574d6db5a9b",
+    "README.md": "a786b0f71e77057e8a888faa10eeea5d5e6b42b25f9693f5d9728d24dc48ccc7"
+  },
+  "hardware_io": false,
+  "adopted": false
+}

@@ -1,0 +1,17 @@
+{
+  "physics_steps": 0,
+  "models": 9,
+  "joints": 14,
+  "arms": 3,
+  "worlds": 896,
+  "eligible_for_preparation": true,
+  "learning_updates": 0,
+  "files": {
+    "inference.csv": "2ef2cd6dfd45eb1f7ab87113a67c718a289ebc94a828acdd67f8ab9d88b5a187",
+    "README.md": "4117cf228b09194f2b1a6b41452c32d53aca0f7fc2806d75608605af493307f4",
+    "sources.json": "652c182e8903666ea2747d0d0b0e8c7044661ab000484bdea0cf6d6fd303b193",
+    "summary.csv": "330ee53c9fb7a58e4182a46f6c07ab5f1f3f1d8856bdee2e6c458ac7b0e9868e"
+  },
+  "hardware_io": false,
+  "adopted": false
+}

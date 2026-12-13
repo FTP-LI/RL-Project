@@ -1,0 +1,170 @@
+{
+  "initial": {
+    "elements": 12544,
+    "different": 8960,
+    "scale_residual": 2.9802322387695312e-08,
+    "control_sha256": "32b4df431ceac5d10109456ce173bd990dd9ba301f4fd43fdd747ea6b3f21984",
+    "supply_sha256": "51880dc34c6cef7dcfba0aac2ea1f4f933ee36c76e114eb4ac1bcddd35e33884"
+  },
+  "ceiling": [
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ],
+    [
+      -0.9781615622273244,
+      0.9781615622273244
+    ]
+  ],
+  "evidence": {
+    "reference": {
+      "probe": "6898b5d2a0d0f9c5b6304eb763f3c61cec880310003403401bb24b8e6002423f",
+      "reset": "32b4df431ceac5d10109456ce173bd990dd9ba301f4fd43fdd747ea6b3f21984",
+      "fields": "4e433e8dabc90780c6c8ee10a87a10d6e92974c636f1b973ba933a2c45393869",
+      "model_comparison": "7ad006ebb41453dca3fbe14a416fcd02557e8b3c27b1db25cc5a4bbb487fa2c8"
+    },
+    "supply": {
+      "probe": "20a650c18de0097647772232cea6c575d6d88cef3f3d3169543aad8ac44236a4",
+      "reset": "32b4df431ceac5d10109456ce173bd990dd9ba301f4fd43fdd747ea6b3f21984",
+      "fields": "35767b55c5ed4569ae1080c813714b254304725aac8d752129f6fe8326969272",
+      "model_comparison": "7ad006ebb41453dca3fbe14a416fcd02557e8b3c27b1db25cc5a4bbb487fa2c8"
+    },
+    "lag": {
+      "probe": "60de02d71cdc1354d02655812337f7a1d9dce294b621b53d9521e3ec3f39777e",
+      "reset": "32b4df431ceac5d10109456ce173bd990dd9ba301f4fd43fdd747ea6b3f21984",
+      "fields": "4e433e8dabc90780c6c8ee10a87a10d6e92974c636f1b973ba933a2c45393869",
+      "model_comparison": "7ad006ebb41453dca3fbe14a416fcd02557e8b3c27b1db25cc5a4bbb487fa2c8"
+    }
+  },
+  "channels": {
+    "joint_names": [
+      "left_hip_yaw",
+      "left_hip_roll",
+      "left_hip_pitch",
+      "left_knee",
+      "left_ankle",
+      "neck_pitch",
+      "head_pitch",
+      "head_yaw",
+      "head_roll",
+      "right_hip_yaw",
+      "right_hip_roll",
+      "right_hip_pitch",
+      "right_knee",
+      "right_ankle"
+    ],
+    "actuator_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "motor_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "dof_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "qpos_ids": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "archived_arrays": "2755935d585c03a75b73ebdd0c7ebfaab0ea9dc6c9c51a0f7b7aab45dad543d2"
+}

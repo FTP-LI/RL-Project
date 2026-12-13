@@ -4,6 +4,10 @@
 
 ## 当前进度
 
+**297号最后一次转速超限比677号晚18拍。** 其中14拍来自接手较晚，另外4拍来自接手后的调整。实机迁移准备已核对三组GPU初态，整段模拟供电和执行延迟仍待验证。
+
+[18条轨迹](../../records/reports/rise-yaw-window/README.md) · [供电与延迟预检](../../records/reports/route-drive-preflight/README.md) · [按时间读图](sim2real_learning_guide.md#站直后为什么还会扣分)
+
 **早期腿部补偿减半只恢复了677号。** 标称摩擦下，从第175步同一快照重放，两遍原控制均有886/896例按时起身、连续持稳并获准滚翻，候选885/896。297号只在第403至409步转速超限。167号和465号原先通过，候选失稳。两种仰卧统计各少1例。保留原控制和权重。
 
 [第一拍目标怎么算](../../records/reports/rise-feedback-start/README.md) · [逐组成绩](../../records/reports/rise-early-integral/README.md) · [三栏慢放](../../records/reports/rise-early-integral/rise.mp4) · [自己算一次左膝目标](sim2real_learning_guide.md#自己算一次左膝目标)
