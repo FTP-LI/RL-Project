@@ -1,5 +1,12 @@
 # XGO-Duck 开发与部署报告
 
+**标称摩擦回归完成，左转组未达到全程要求。** 已验收方案在摩擦系数1.0下首遍左转组只有120例准入，按规则停在第1125步。复遍总完成876/896例，左转组完成121/128例，297号在起身阶段失分。保留现用权重和原门槛。
+
+[标称摩擦回归](../../records/reports/accepted-route-nominal/README.md) · [三栏起身慢放](../../records/reports/accepted-route-nominal/rise.mp4) · [当前使用的方案](../../records/reports/online-standing-transfer/README.md) · [调速候选全程结果](../../records/reports/walk-stance-route/README.md) · [起身三轴复查](../../records/reports/rise-trunk-axes/README.md) · [七阶段目标](../current_goal.md)
+
+<details>
+<summary>展开此前起身、滚翻与调速对照</summary>
+
 **第8拍俯仰读数无法可靠预测站稳。** 在两条完整路线的43次在线接手中误报失稳16次，漏报8次。保留原控制。[三轴曲线与逐例结果](../../records/reports/rise-trunk-axes/README.md)
 
 **站立策略输入已复算。** 左膝提前回落候选的404和439号在第19至20拍，躯干角速度对目标下调的贡献最大。第21至22拍两例均转为上拍动作记忆贡献最大。[五组输入与逐拍曲线](../../records/reports/rise-knee-inputs/README.md)
@@ -117,6 +124,8 @@
 开发种子1257下，站立交接上限调整到19°后893/896例完成起身并进入滚翻，固定8例共同新增223号。四姿态两种统计均保持，续训还差1例。[起身慢放与复查](../../records/reports/getup-standing-early-blend/README.md)
 
 取消颈部偏移后866/896例获准接续，后退与左转组分别为121/128。[三组实测、慢放和复查方法](../../records/reports/roll-midturn-neck-ablation-resume/README.md)
+
+</details>
 
 ## 阶段记录
 

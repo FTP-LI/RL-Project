@@ -413,6 +413,10 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|已经滚翻，起身怎么没通过？|[跟着297号区分150拍和25拍](#为什么已经滚翻起身还会被扣分)|
+|只看一拍能猜到439号会不会站稳吗？|[用两行数据认出误报和漏报](#只看一拍能猜到439号会不会站稳吗)|
+|指令差0.08rad，为什么膝盖几乎没动？|[从下发目标读到实测角](#指令相差008rad膝盖也动了这么多吗)|
+|为什么左膝一直往下走？|[区分限速和策略记忆](#策略改了主意为什么发出去的角度一样) · [找出影响最大的一项输入](#先看蓝柱还是红柱)|
 |独立验收有9例进入检查，多少例真正改了颈部指令？|打开[筛选表](../../records/reports/standing-transfer-independent/neck-cases.csv)，找neck_packets大于0的行。再数[电机指令表](../../records/reports/standing-transfer-independent/neck-delivery.csv)，只有784号，第344至349步共6拍，乘20ms得到120ms。|
 |879例开始执行指令，为什么最终只算876例？|[跟着复遍左转组算一次](../../records/reports/online-standing-transfer/README.md)。在[七组成绩](../../records/reports/online-standing-transfer/commands.csv)查找selected-repeat和turn-left。127例进入左转，316和677号起身持稳不足3秒，767号左转太慢。127减3等于124。再把复遍七组的complete相加。|
 |为什么第384步和第385步都没改到右髋？|[用677号查一次触发条件](../../records/reports/standing-right-hip-lead/README.md)。在[逐拍表](../../records/reports/standing-right-hip-lead/trace.csv)里查找`hip-lead,677,384,`。下一行的previous_target_rad减这一行的angle_rad得到0.0997rad。再看本行yaw_rate为−0.162rad/s。下一拍转速达标时，领先量只有0.0463rad。两个条件需要在同一拍成立。|
@@ -490,6 +494,17 @@ python scripts/validation/recount_board_support_audit.py
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 为什么已经滚翻，起身还会被扣分
+
+打开[起身三栏慢放](../../records/reports/accepted-route-nominal/rise.mp4)。左边316号没有站直，中间297号站起来后又失稳，右边439号持续站稳。先看第475步，再看表格。影片是首遍，下面第二步会切到复遍。
+
+1. 打开[两遍逐拍记录](../../records/reports/accepted-route-nominal/holds.csv)。搜`selected-first,297,`，从第401步到550步看stable。1代表该拍合格。150拍里只有21个1，不能算连续站稳3秒。
+2. 改搜`selected-repeat,297,`。第404至406步两脚都在地面，speed却大于1rad/s。这里只差3拍，仍然没有达到连续150拍的条件。
+3. 再看复遍第576至600步的pre_roll。这25拍全部合格，所以能进入滚翻。到[每例得分表](../../records/reports/accepted-route-nominal/worlds.csv)里搜`1.0,selected-repeat,297,`。rise是0，roll_entry是1。滚翻能继续，起身这一项的得分仍是0。
+4. 在XGO-Duck目录运行`python scripts/validation/recount_accepted_route_nominal.py`。首遍会看到`controls 1125`和`complete not run`。对照[七组指令](../../records/reports/accepted-route-nominal/commands.csv)中的turn-left，准入列是120，完成列留空。没有执行的最后20秒不能填成零分。
+
+[已验收方案标称摩擦回归](../../records/reports/accepted-route-nominal/README.md)对照了同一方案在两种摩擦下的表现。
 
 ## 只看一拍能猜到439号会不会站稳吗
 

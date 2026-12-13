@@ -1,5 +1,12 @@
 # XGO-Duck九类动作训练总计划
 
+**标称摩擦回归完成，左转组未达到全程要求。** 已验收方案在摩擦系数1.0下首遍左转组只有120例准入，按规则停在第1125步。复遍总完成876/896例，左转组完成121/128例，297号在起身阶段失分。保留现用权重和原门槛。
+
+[标称摩擦回归](../../records/reports/accepted-route-nominal/README.md) · [三栏起身慢放](../../records/reports/accepted-route-nominal/rise.mp4) · [当前使用的方案](../../records/reports/online-standing-transfer/README.md) · [调速候选全程结果](../../records/reports/walk-stance-route/README.md) · [起身三轴复查](../../records/reports/rise-trunk-axes/README.md) · [七阶段目标](../current_goal.md)
+
+<details>
+<summary>展开此前起身、滚翻与调速对照</summary>
+
 **第8拍俯仰读数无法可靠预测站稳。** 在两条完整路线的43次在线接手中误报失稳16次，漏报8次。保留原控制。[三轴曲线与逐例结果](../../records/reports/rise-trunk-axes/README.md)
 
 **站立策略输入已复算。** 左膝提前回落候选的404和439号在第19至20拍，躯干角速度对目标下调的贡献最大。第21至22拍两例均转为上拍动作记忆贡献最大。[五组输入与逐拍曲线](../../records/reports/rise-knee-inputs/README.md)
@@ -103,6 +110,8 @@
 [第330步同状态复验与4ms逐步检查](../../records/reports/online-handoff-snapshot/README.md)显示，首拍观测与目标相同，两遍原控制的末尾3秒站稳数仍为885/896和888/896。283、302、531号仅复遍通过。316、672、677号两遍均未通过。本次颈部对照另跑了两遍原控制，原始成绩分开记录。
 
 接管后240ms内只增加超速扣分。三个种子各做一次配对更新，末尾3秒持稳数分别变化−2、+3、−7，每组1536个副本。继续使用父模型核验完整路线。[超速扣分、三栏慢放与复算](../../records/reports/getup-second-dwell-training/README.md)
+
+</details>
 
 ## 全局任务与当前接续点
 

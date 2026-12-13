@@ -1,6 +1,13 @@
 # XGO-Duck当前进度与目标
 
-**全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
+**第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
+
+**标称摩擦回归完成，左转组未达到全程要求。** 已验收方案在摩擦系数1.0下首遍左转组只有120例准入，按规则停在第1125步。复遍总完成876/896例，左转组完成121/128例，297号在起身阶段失分。保留现用权重和原门槛。
+
+[标称摩擦回归](../records/reports/accepted-route-nominal/README.md) · [三栏起身慢放](../records/reports/accepted-route-nominal/rise.mp4) · [当前使用的方案](../records/reports/online-standing-transfer/README.md) · [调速候选全程结果](../records/reports/walk-stance-route/README.md) · [起身三轴复查](../records/reports/rise-trunk-axes/README.md) · [七阶段验收条件](#接下来按什么顺序做)
+
+<details>
+<summary>展开此前起身、滚翻与调速对照</summary>
 
 **第8拍俯仰读数无法可靠预测站稳。** 在两条完整路线的43次在线接手中误报失稳16次，漏报8次。保留原控制。[三轴曲线与逐例结果](../records/reports/rise-trunk-axes/README.md)
 
@@ -60,10 +67,12 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. [左膝目标和策略记忆](../records/reports/rise-knee-history/README.md)已逐拍核对。[第19至24拍的策略输入](../records/reports/rise-knee-inputs/README.md)已复算。[三轴角速度对齐](../records/reports/rise-trunk-axes/README.md)已完成。在标称摩擦下也保留第8拍读数作对照，复查连续姿态与支撑时序。
-2. 各实验分别统计。此次两遍共同漏439号。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求，再复验完整九动作。
-3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦完整回归](../records/experiments/accepted-route-nominal/protocol.md)先做两遍原路线。实机暂停。
-4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
+</details>
+
+1. 先复算316号第175步进入的[规划路径尾段](../records/reports/accepted-route-nominal/planning.csv)，区分静态和支撑条件，拿595号复核。滚翻另从第600步快照对照85、140、450和649号第624至646步的[接地及有效转角](../records/reports/accepted-route-nominal/angles.csv)。每次只改一项。
+2. 起身对照独立计分。[左膝提前回落试验](../records/reports/rise-knee-reversal/README.md)两遍原控制只共同遗漏439号。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求，再复验完整九动作。
+3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
+4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|
 |---|---|---|
@@ -107,7 +116,7 @@
 
 ### 3．复验前进和左右平移
 
-**前进和左右平移单项通过，合并方案仍需复查左转。** 合并调整后，首入口完成881/896例，第二入口完成876/896例。三个方向的20秒整段和后15秒逐秒速度平均绝对误差都低于各自两遍原控制。首入口左转完成124例，原控制两遍分别为124和125例。按逐组较高值验收，325号已完成单项复查。 [配对复验报告](../records/reports/walk-speed-retest/README.md) · [同步慢放](../records/reports/walk-speed-retest/comparison.mp4)
+**前进和左右平移单项通过，左转限幅已通过两个配对入口的末段复验。** 合并调整后，首入口完成881/896例，第二入口完成876/896例。三个方向的20秒整段和后15秒逐秒速度平均绝对误差都低于各自两遍原控制。首入口左转完成124例，原控制两遍分别为124和125例。按逐组较高值验收，325号已完成单项复查。 [配对复验报告](../records/reports/walk-speed-retest/README.md) · [同步慢放](../records/reports/walk-speed-retest/comparison.mp4)
 
 [两入口速度复验](../records/reports/walk-speed-retest/README.md)共10组。首入口325号左转失分，[等待25拍](../records/experiments/turn-left-325/protocol.md)时325号自行起步。[缩短等待时间](../records/experiments/turn-left-instant/protocol.md)后两入口均通过，完整路线结果见下一节。
 

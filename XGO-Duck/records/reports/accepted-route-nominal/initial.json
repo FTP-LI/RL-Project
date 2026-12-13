@@ -1,0 +1,15 @@
+{
+  "source": "2f9656f9d6ea0dfe292eeb9ad3b982fe49aaccfcbfbd62194c6a39db2c2a2465",
+  "low": "2755935d585c03a75b73ebdd0c7ebfaab0ea9dc6c9c51a0f7b7aab45dad543d2",
+  "nominal": "675ac1289a075782b7fea4da0c1eddd95ac3d2e7295802633eda70291192300c",
+  "reset_equal": true,
+  "differences": {
+    "expanded_geom_friction": 1792
+  },
+  "geom_ids": [
+    12,
+    30
+  ],
+  "worlds": 896,
+  "seed": 1257
+}

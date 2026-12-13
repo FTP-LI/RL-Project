@@ -1,0 +1,5 @@
+friction,role,controls,timely,terminal,rise,pre_roll,roll_entry,roll,post_roll,admitted,eligible,complete,functional_gate
+0.8,selected-first,2125,887,887,887,887,887,865,865,865,865,865,1
+0.8,selected-repeat,2125,889,889,889,891,891,879,879,879,877,876,1
+1.0,selected-first,1125,890,890,890,890,890,875,875,875,875,,0
+1.0,selected-repeat,2125,886,886,886,887,887,878,878,878,877,876,0

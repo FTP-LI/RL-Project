@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-trunk-axes",
+  "current_phase": "accepted-route-nominal",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "axes_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用标称摩擦记录核对第8拍提示，检查连续姿态和双脚支撑信号，不用单拍俯仰读数改动控制。",
+      "next": "先对照316号和595号第175步规划尾段，再复查标称摩擦下第624至646步接地中断。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -251,14 +251,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "running_accepted_nominal",
+      "status": "nominal_route_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "用已验收模型复查全程扰动，核对可回退模型包及已知板端差异。",
+      "next": "复查316号静态与支撑检查并分列其他扰动测试，保留原厂和已验收模型。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -268,7 +268,8 @@
       "signals": "records/reports/roll-support-signals/README.md",
       "gap": "records/reports/roll-sole-gap/README.md",
       "source_audit": "records/reports/board-support-audit/README.md",
-      "nominal_protocol": "records/experiments/accepted-route-nominal/protocol.md"
+      "nominal_protocol": "records/experiments/accepted-route-nominal/protocol.md",
+      "nominal_report": "records/reports/accepted-route-nominal/README.md"
     },
     {
       "order": 7,
@@ -1304,12 +1305,52 @@
     "learning_updates": 0,
     "adopted": false,
     "report": "records/reports/rise-trunk-axes/README.md",
-    "report_sha256": "e653ea13904824c136ea2233e577c65b4988163d7b89130b1de388778965b3e4",
+    "report_sha256": "62db3f4167e374ffff1b22927f998e6f52e67ea16f7986a27860fc499180eac1",
     "comparison": "records/reports/rise-trunk-axes/transfer.csv",
     "comparison_sha256": "727528dd7a75a762cc1e130a19e826d46eee0880e78344edef781895c9181ea7",
     "finished": "2026-12-14T04:46:57.216526+08:00",
     "rows": 630,
     "transfer_rows": 43,
-    "continue_training": false
+    "continue_training": false,
+    "nominal_rows": 20,
+    "missed": 3,
+    "false_alarms": 13
+  },
+  "accepted_route_nominal": {
+    "status": "reviewed",
+    "protocol": "records/experiments/accepted-route-nominal/parameters.json",
+    "protocol_sha256": "5a53494093e5ee2c665b3df99855e52a03d7c7488dfafcaae1192689ae67cc5e",
+    "run_id": "accepted-route-nominal",
+    "development_seed": 1257,
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "collection_sha256": "b79b423a78b5b46600f1704a316bff141f581c3b1aa0fa5e68777781f0d6fd1b",
+    "result_sha256": "ef183fc41b2e1d6948db3acff5b9c287bb6aea7517fa312acaf4fb4b7dfa61a2",
+    "passing_roles": [],
+    "decision": "records/reports/accepted-route-nominal/decision.json",
+    "decision_sha256": "a40cccb9cf4b7ea22e3c46b0db9b16c8f2c7ce133b7ef1fe4872be119038f841",
+    "both_repeats_passed": false,
+    "finished": "2026-12-14T05:09:33.490681+08:00",
+    "report": "records/reports/accepted-route-nominal/README.md",
+    "report_sha256": "dffdfee09c1b7f6585d3296dc2d713df07dc6b9401434b04db98f0f7512170fc",
+    "summary": "records/reports/accepted-route-nominal/summary.csv",
+    "summary_sha256": "67fb6312482fa2cf6fd9b53b064dcb26d586940b52eafbd92bdeb5b792f77f25",
+    "nominal_complete": [
+      null,
+      876
+    ],
+    "admitted_left": [
+      120,
+      122
+    ],
+    "complete_left": [
+      null,
+      121
+    ],
+    "continue_training": false,
+    "local_protocol_sha256": "1c875b3822242a55345cc634d9e6dd531079e1b4971f43df9526af1541d8b250",
+    "local_result": "records/reports/accepted-route-nominal/analysis.json",
+    "local_collection": "records/evaluations/accepted-route-nominal/collection.json"
   }
 }

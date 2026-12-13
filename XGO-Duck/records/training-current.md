@@ -2,6 +2,13 @@
 
 ## 滚翻复验与换模检查
 
+**标称摩擦回归完成，左转组未达到全程要求。** 已验收方案在摩擦系数1.0下首遍左转组只有120例准入，按规则停在第1125步。复遍总完成876/896例，左转组完成121/128例，297号在起身阶段失分。保留现用权重和原门槛。
+
+[标称摩擦回归](reports/accepted-route-nominal/README.md) · [三栏起身慢放](reports/accepted-route-nominal/rise.mp4) · [当前使用的方案](reports/online-standing-transfer/README.md) · [调速候选全程结果](reports/walk-stance-route/README.md) · [起身三轴复查](reports/rise-trunk-axes/README.md) · [七阶段目标](../docs/current_goal.md)
+
+<details>
+<summary>展开此前起身、滚翻与调速对照</summary>
+
 **第8拍俯仰读数无法可靠预测站稳。** 在两条完整路线的43次在线接手中误报失稳16次，漏报8次。保留原控制。[三轴曲线与逐例结果](reports/rise-trunk-axes/README.md)
 
 **站立策略输入已复算。** 左膝提前回落候选的404和439号在第19至20拍，躯干角速度对目标下调的贡献最大。第21至22拍两例均转为上拍动作记忆贡献最大。[五组输入与逐拍曲线](reports/rise-knee-inputs/README.md)
@@ -81,6 +88,8 @@
 **滚翻复验已检查两个入口，继续保留原九动作方案。** 首入口头部俯仰候选两遍准入1757例，25例结果不同。第二入口为1744例和38例，原控制为1754例和22例。实际转速和弱载时长未按预期改善。执行器复查见上方。调速复验和续训等待两个入口同时达标。实机暂停。
 
 [头部俯仰与两个入口](reports/roll-head-load/README.md) · [关键慢放](reports/roll-head-load/examples.mp4) · [双踝支撑](reports/roll-ankle-support/README.md) · [77号控制步刷新](reports/roll-boundary-77/README.md) · [换模与回退](reports/offline-slot-rehearsal/README.md)
+
+</details>
 
 ## 77号首拍求解复验
 

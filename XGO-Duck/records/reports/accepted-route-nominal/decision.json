@@ -1,0 +1,11 @@
+{
+  "roles": {
+    "selected-first": false,
+    "selected-repeat": false
+  },
+  "passed": false,
+  "friction": 1.0,
+  "source": "ef183fc41b2e1d6948db3acff5b9c287bb6aea7517fa312acaf4fb4b7dfa61a2",
+  "hardware_io": false,
+  "learning_updates": 0
+}
