@@ -1,0 +1,386 @@
+{
+  "status": "verified-four-pose-getup-simulation-components",
+  "scope": "fixed 11-second four-pose getup on the shared simulation plant",
+  "hardware_io": false,
+  "continuous_skill_handoff_verified": false,
+  "single_onnx_contains_routing": false,
+  "official": {
+    "file": {
+      "path": "artifacts/delivery/official/xgoduck_getup.onnx",
+      "sha256": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3"
+    },
+    "upstream": {
+      "path": "official_resources/xgoduck_runtime_arduino/python/xgoduck_getup.onnx",
+      "sha256": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3"
+    },
+    "upstream_receipt": {
+      "path": "records/reports/official-reference-refresh/getup-roll-blob-check.json",
+      "sha256": "16344eb19ffd9bff636d4a0ffaf1e7ccfec1d10e103c93af1b65ef808bbc742e"
+    },
+    "commit": "b401d85d20bb5bfd0237242a8a5ab6847fc962a2"
+  },
+  "components": {
+    "fallback": {
+      "onnx": {
+        "path": "artifacts/duck_getup_side-to-supine-ppo_candidate_s1086_20261110T041411/policy.onnx",
+        "sha256": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f"
+      },
+      "checkpoint": {
+        "path": "records/experiments/duck_getup_side-to-supine-ppo_candidate_s1086_20261110T041411/model-final.pt",
+        "sha256": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27"
+      },
+      "training_evidence": {
+        "path": "records/reports/getup-side-to-supine-replay/training/candidate-verification.json",
+        "sha256": "908b89a6cf3dfb38d8da0eb5bcfbb84d56f5956c893629c9a86f9d9f31180a08"
+      },
+      "checkpoint_completed_updates": 17,
+      "max_checkpoint_onnx_error_rad": 1.1473894119262695e-06,
+      "files": {
+        "onnx": {
+          "path": "artifacts/delivery/trained/getup-pose-routing/fallback.onnx",
+          "sha256": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+          "source": "artifacts/duck_getup_side-to-supine-ppo_candidate_s1086_20261110T041411/policy.onnx"
+        },
+        "checkpoint": {
+          "path": "artifacts/delivery/trained/getup-pose-routing/fallback.pt",
+          "sha256": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+          "source": "records/experiments/duck_getup_side-to-supine-ppo_candidate_s1086_20261110T041411/model-final.pt"
+        }
+      }
+    },
+    "supine": {
+      "onnx": {
+        "path": "artifacts/duck_getup_latched-corrective-ppo-signature_control_s1165_20261110T184708/policy.onnx",
+        "sha256": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db"
+      },
+      "checkpoint": {
+        "path": "records/experiments/duck_getup_latched-corrective-ppo-signature_control_s1165_20261110T184708/model-final.pt",
+        "sha256": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5"
+      },
+      "training_evidence": {
+        "path": "records/reports/getup-latched-head-corrective-ppo/signature-recovery/training-verification.json",
+        "sha256": "1f0cc0e4cd77be79576f54ed1feb858fc4198ace8461ae5f3b2b4da085ac0b11"
+      },
+      "checkpoint_completed_updates": 17,
+      "max_checkpoint_onnx_error_rad": 1.1026859283447266e-06,
+      "files": {
+        "onnx": {
+          "path": "artifacts/delivery/trained/getup-pose-routing/supine.onnx",
+          "sha256": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db",
+          "source": "artifacts/duck_getup_latched-corrective-ppo-signature_control_s1165_20261110T184708/policy.onnx"
+        },
+        "checkpoint": {
+          "path": "artifacts/delivery/trained/getup-pose-routing/supine.pt",
+          "sha256": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5",
+          "source": "records/experiments/duck_getup_latched-corrective-ppo-signature_control_s1165_20261110T184708/model-final.pt"
+        }
+      }
+    },
+    "right-side": {
+      "onnx": {
+        "path": "artifacts/duck_getup_adaptive-scale_throughput_s3063_20261110T011523/policy.onnx",
+        "sha256": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab"
+      },
+      "checkpoint": {
+        "path": "records/experiments/duck_getup_adaptive-scale_throughput_s3063_20261110T011523/model-final.pt",
+        "sha256": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48"
+      },
+      "training_evidence": {
+        "path": "records/reports/getup-local-ppo-20261110T011523/throughput-training-verification.json",
+        "sha256": "3568ffa2a9f4b207c23cce132801dc476f7e7d8dc2562770d3fcdadfa81cb6f9"
+      },
+      "checkpoint_completed_updates": 17,
+      "max_checkpoint_onnx_error_rad": 8.940696716308594e-07,
+      "files": {
+        "onnx": {
+          "path": "artifacts/delivery/trained/getup-pose-routing/right-side.onnx",
+          "sha256": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+          "source": "artifacts/duck_getup_adaptive-scale_throughput_s3063_20261110T011523/policy.onnx"
+        },
+        "checkpoint": {
+          "path": "artifacts/delivery/trained/getup-pose-routing/right-side.pt",
+          "sha256": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48",
+          "source": "records/experiments/duck_getup_adaptive-scale_throughput_s3063_20261110T011523/model-final.pt"
+        }
+      }
+    }
+  },
+  "joint_order": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "control_contract": {
+    "control_hz": 50,
+    "input_size": 61,
+    "output_size": 14,
+    "projected_gravity_slice": [
+      3,
+      6
+    ],
+    "shared_release_control": 100,
+    "alignment": 0.75,
+    "simulation_home": [
+      0.0,
+      -0.08730000257492065,
+      -0.3839724361896515,
+      -0.004900000058114529,
+      0.3839724361896515,
+      0.3490999937057495,
+      0.3490999937057495,
+      0.0,
+      0.0,
+      0.0,
+      0.08730000257492065,
+      0.3839724361896515,
+      0.004900000058114529,
+      -0.3839724361896515
+    ],
+    "model_home": [
+      0.0,
+      -0.087,
+      -0.349,
+      -0.005,
+      0.349,
+      0.349,
+      0.349,
+      0.0,
+      0.0,
+      0.0,
+      0.087,
+      0.349,
+      0.005,
+      -0.349
+    ],
+    "joint_limits_rad": [
+      [
+        -0.22,
+        0.45
+      ],
+      [
+        -0.3839724354387525,
+        0.3839724354387525
+      ],
+      [
+        -1.570796326795005,
+        1.5707963267947882
+      ],
+      [
+        -1.570796326795012,
+        1.570796326794781
+      ],
+      [
+        -1.5707963267949019,
+        1.5707963267948912
+      ],
+      [
+        -2.356194490192345,
+        1.0471975511965976
+      ],
+      [
+        -1.8325957145940461,
+        1.8325957145940461
+      ],
+      [
+        -2.967059728390373,
+        2.967059728390348
+      ],
+      [
+        -0.43633231299859127,
+        0.4363323129985735
+      ],
+      [
+        -0.45,
+        0.22
+      ],
+      [
+        -0.3839724354387525,
+        0.3839724354387525
+      ],
+      [
+        -1.5707963267949268,
+        1.5707963267948664
+      ],
+      [
+        -1.570796326794932,
+        1.570796326794861
+      ],
+      [
+        -1.5707963267949054,
+        1.5707963267948877
+      ]
+    ],
+    "late_target_slew_rad_s": 2.0,
+    "late_target_slew_start_seconds": 5.0,
+    "decision_order": [
+      "right-side",
+      "supine",
+      "fallback"
+    ],
+    "fixed_during_episode": true,
+    "implementation": [
+      {
+        "path": "scripts/training/getup_pose_router.py",
+        "sha256": "780dd36e232a4b6d50710e528b306f33f453404211227813a9371ea35dabb8e6"
+      },
+      {
+        "path": "scripts/training/getup_supine_release_actor.py",
+        "sha256": "cb9729dd8b1b52e5ca1ae367bb032a1dcf62ab397d2502e1cf8c7d1760ace0d3"
+      },
+      {
+        "path": "scripts/validation/evaluate_getup_dual_pose_route.py",
+        "sha256": "bb183b3f52bda225ae734144ebd2a6a51895b33f20cf4151f9bfa1d264afa68a"
+      }
+    ]
+  },
+  "heldout": {
+    "protocol": {
+      "path": "configs/experiments/getup_right_robustness_holdout_s2065.json",
+      "sha256": "bb1dded338ab1af2e68ff9844792593b703a793886c0fd492638388f54dfea4e"
+    },
+    "decision": {
+      "path": "records/reports/getup-right-robustness/holdout/decision.json",
+      "sha256": "32c469a7f424016223550595be757936eeb359ef1e489569f54fa24557cb34d0"
+    },
+    "score": {
+      "path": "records/reports/getup-right-robustness/holdout/analysis.json",
+      "sha256": "5f6667e27777585b06152b0fae67e571cdc10135aa21cfa86200a9b23a410fef"
+    },
+    "consumption": {
+      "path": "records/reports/getup-right-robustness/holdout/consumption.json",
+      "sha256": "0bf2e9145011291a1c59d49ef6069743cb6cb0d6653f1efdc393d401f740abf6"
+    },
+    "release": {
+      "path": "records/reports/getup-right-robustness/holdout/release-verification.json",
+      "sha256": "c2d3b05120d7a40018382455939534e2b4287b843ff9f3c9379c67224ae74348"
+    },
+    "overall": {
+      "episodes": 3072,
+      "timely_holds": 2983,
+      "required_successes": 2919,
+      "coverage_passed": true,
+      "rate": 0.9710286458333334,
+      "wilson95": [
+        0.9644838201843945,
+        0.976396923750173
+      ],
+      "passed": true
+    },
+    "actual": {
+      "prone": {
+        "episodes": 288,
+        "timely_holds": 287,
+        "required_successes": 274,
+        "coverage_passed": true,
+        "rate": 0.9965277777777778,
+        "wilson95": [
+          0.9805973321036996,
+          0.9993868043370273
+        ],
+        "passed": true
+      },
+      "supine": {
+        "episodes": 2412,
+        "timely_holds": 2328,
+        "required_successes": 2292,
+        "coverage_passed": true,
+        "rate": 0.9651741293532339,
+        "wilson95": [
+          0.9570862797372979,
+          0.9717826209129214
+        ],
+        "passed": true
+      },
+      "left-side": {
+        "episodes": 189,
+        "timely_holds": 189,
+        "required_successes": 180,
+        "coverage_passed": true,
+        "rate": 1.0,
+        "wilson95": [
+          0.9800797046227183,
+          1.0
+        ],
+        "passed": true
+      },
+      "right-side": {
+        "episodes": 183,
+        "timely_holds": 179,
+        "required_successes": 174,
+        "coverage_passed": true,
+        "rate": 0.9781420765027322,
+        "wilson95": [
+          0.9451551317315708,
+          0.9914678271372207
+        ],
+        "passed": true
+      }
+    },
+    "requested": {
+      "prone": {
+        "episodes": 288,
+        "timely_holds": 287,
+        "required_successes": 274,
+        "coverage_passed": true,
+        "rate": 0.9965277777777778,
+        "wilson95": [
+          0.9805973321036996,
+          0.9993868043370273
+        ],
+        "passed": true
+      },
+      "supine": {
+        "episodes": 2016,
+        "timely_holds": 1934,
+        "required_successes": 1916,
+        "coverage_passed": true,
+        "rate": 0.9593253968253969,
+        "wilson95": [
+          0.9497930643459667,
+          0.9671105826765625
+        ],
+        "passed": true
+      },
+      "left-side": {
+        "episodes": 384,
+        "timely_holds": 384,
+        "required_successes": 365,
+        "coverage_passed": true,
+        "rate": 1.0,
+        "wilson95": [
+          0.9900952857583228,
+          0.9999999999999999
+        ],
+        "passed": true
+      },
+      "right-side": {
+        "episodes": 384,
+        "timely_holds": 378,
+        "required_successes": 365,
+        "coverage_passed": true,
+        "rate": 0.984375,
+        "wilson95": [
+          0.9663350498714426,
+          0.9928197582069328
+        ],
+        "passed": true
+      }
+    }
+  },
+  "component_preflight": {
+    "path": "records/reports/getup-right-robustness/delivery-preflight.json",
+    "sha256": "c79ff9acd8536019b5d07228a0056755b6d0d7699d6738b67e91cb41823e8a1c"
+  },
+  "iteration_record": "artifacts/delivery/iteration_record.md"
+}

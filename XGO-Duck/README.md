@@ -1,6 +1,6 @@
 # XGO Duck
 
-第一次下载工程，先打开[全流程学习手册](docs/training/sim2real_learning_guide.md)。在[九类动作训练总计划](docs/training/full_training_plan.md)查看各阶段门槛，跟随[最新低摩擦路线复验](records/reports/getup-guidance-full-route/README.md)复查两遍滚翻落地与七指令的结果。
+第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与待验收条件](docs/current_goal.md)，或用[颈部偏移对照与三栏慢放](records/reports/roll-midturn-neck-ablation-resume/README.md)复查滚翻。
 
 
 ## 2026年11月28日阶段归档

@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw
 from render_disk_roll_lateral_median import ROOT,Scene,configured
 
 def main():
-    stage="roll-midturn-neck-ablation"
+    stage="roll-midturn-neck-ablation-resume"
     out=ROOT/"records/reports"/stage
     cfg=json.loads((ROOT/"configs/experiments/online_route_with_entry_receipts.json").read_bytes())
     panels=[]
@@ -21,7 +21,7 @@ def main():
     camera=mujoco.MjvCamera();camera.elevation=-14;camera.distance=.48
     video=out/"world-244-head-force.mp4"
     encoder=imageio_ffmpeg.write_frames(str(video),(960,320),fps=15,codec="libx264");encoder.send(None)
-    times=[*range(400,961,20),*range(540,641,20),*range(980,2001,40),*range(2040,10501,160)]
+    times=[*range(20,961,20),*range(500,681,20),*range(980,2001,40),*range(2040,10501,160),10500]
     cap=max(np.max(f) for _,_,f in panels)
     try:
         with mujoco.Renderer(model,width=320,height=160) as renderer:

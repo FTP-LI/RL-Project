@@ -1,5 +1,23 @@
 # XGO-Duck九类动作训练总计划
 
+**电脑端仿真评估已恢复，实机暂停。** [当前进度与目标](../current_goal.md)汇总了各项成绩和验收条件。[第600步滚翻复验](../../records/reports/roll-midturn-neck-ablation-resume/README.md)已完成，当前复查固定8例的起身交接。
+
+## 全局任务与当前接续点
+
+全局交付目标是形成可复现的电脑端九动作方案：保留官方参照和自训练权重，给每项策略配上来源、恢复点、评估记录和复查示例。每个短实验只关闭自己的任务，继续使用这份清单跟踪整体进度。实机标定、上电和换模按用户指令暂停。
+
+|任务|当前状态|继续执行的依据|
+|---|---|---|
+|九动作与标称路线的已有证据|2026年12月7日重新运行证据审计，核对456个来源。独立七指令各32/32，起身2983/3072，官方前滚翻留出117/128，标称路线872/896。|新候选按相同接口和原评分回归；这些数字属于各自已归档的方案。|
+|短训行走与学习手册|已完成0.20m/s六初态复核。偏移提前结束后，1003初态0右脚由第74步提前至第73步承重，确认换脚仍为1/6。5ms重放确认全幅比半幅晚5ms接地。成功例右脚接手15ms后左脚离地，初态0仍与地面接触。新重放中成功例在+10ms离地，初态0在+15ms仍有4点接触。左髋俯仰对照实际仅触发1/6，确认换脚仍为1/6。已从第69步末完成两遍原控制和一组候选；第74步实测角仅差0.000496rad，左脚仍接触。结束该脉冲试验，回到低摩擦起身固定8例准入。[同状态复验](../../records/reports/walk-pitch-fork/README.md)[脚底几何和触发覆盖](../../records/reports/walk-left-clear/README.md)[物理步复核](../../records/reports/walk-substeps/README.md)|每次锁定一个改动，复核接触、两脚高度、实际速度和跌倒；能稳定增加换脚后再评估续训价值。|
+|低摩擦起身与连续路线|右髋位置补偿候选和两遍原控制均通过固定8例中的相同6例。两遍在线路线分别有120和121个左转组场景到达指令入口，每组128例。|起身共同新增至少2例且四姿态双口径逐项保持后续训。两遍完整开发路线都达标后再开启独立验收。[起身对照](../../records/reports/getup-standing-foot-bearing/README.md)·[在线准入明细](../../records/reports/online-route-with-entry-receipts/README.md)|
+|权重和软件交付|官方、自训练权重、训练恢复点已有索引。|准入新权重后更新导出、动作路由、运行参数、视频与哈希；学习手册和关键证据上传main后远端回读。|
+
+起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。固定8例按[正式末段的首个失分项](../../records/reports/getup-braking-moment/README.md)确定下一项干预。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/measured-rise-live-planning-route/README.md)。两项评估使用的策略组合和分母各自独立。
+
+<details>
+<summary>查阅低摩擦起身的历次单项对照</summary>
+
 在开发种子1257的896个场景中，右髋位置补偿实际改变3例，完整起身并进入滚翻892/896。固定8例通过6例，相对现用路线和两遍原控制共同新增且收到修正的有0例。[质心前移、右髋补偿与站稳时长](../../records/reports/getup-standing-foot-bearing/README.md)
 
 右髋俯仰反馈实际改变9个场景的目标。候选完整起身并进入滚翻892/896，固定8例通过5例，相对现用路线与两遍原控制共同新增1例。[右髋俯仰反馈与三组慢放](../../records/reports/getup-supported-pitch-damping/README.md)
@@ -10,7 +28,7 @@
 
 换向后二次加速的右髋对照中，候选完整起身并进入滚翻892/896，固定8例通过6例，相对现用路线和两遍原控制共同新增0例。[换向反馈、同步慢放和逐场复查](../../records/reports/getup-reversal-yaw-damping/README.md)
 
-## 当前阶段进展
+### 过往的起身交接对照
 
 在失分前100ms内，176、223、677号的右脚角冲量均更偏向机身失稳时的旋转方向。每例有3个有效配对，共9个；404号在原控制复遍也未通过，因此没有计作成功参照。左脚在677号的3个配对中只有1个方向相同。右髋偏航反馈实际改变9个场景的目标。候选完整起身并进入滚翻889/896，固定8例通过4例，相对现用路线与两遍原控制共同新增0例。[右髋指令、机身转速与三场景慢放](../../records/reports/getup-supported-yaw-damping/README.md)。[接触点示意、同步慢放与逐步复查](../../records/reports/getup-standing-yaw-wrench/README.md)
 
@@ -20,7 +38,6 @@
 
 最终仿真交付包含原厂参照、自训练ONNX、对应恢复点、动作路由与控制参数。用同一套权重和接口逐项验收九类动作，再验收跌倒、起身、站稳、滚翻、落地站稳和指令接续。实机试装沿现场验收表独立推进。[工程开发路线](../development_roadmap.md) · [原课程与条件](../../configs/experiments/motion_curriculum.json) · [本轮权重与阶段证据复核](../../records/reports/full-motion-training-plan/evidence-audit.json) · [自训练策略换模与回退](../runbooks/xgo_duck_self_trained_policy_replacement.md)
 
-## 全局任务与当前接续点
 
 先读[当前阶段验收表](../current_goal.md)。固定8例的首拍交接共同新增0例，滚翻首拍均值在站立和左平移各差1例。站立前缘缺口已在独立于开发种子1257的训练种子中复核，支撑髋和膝的同状态实测已完成，已逐拍核实六例的目标与限幅。右膝在成功与失败例均会限幅，首次站立历史对照已完成，质心前移时延后交接的三路回放已完成。[接手时间和右膝实测](../../records/reports/getup-native-stand-transfer/README.md)。[阶段结果](../../records/reports/getup-knee-capacity-training/README.md)
 
@@ -28,19 +45,7 @@
 
 [固定起身场景与连续路线缺口的对应关系](../../records/reports/full-route-admission-review/README.md)。左平移的前段缺口包含176、223、428；站立组仍需寻找固定8例以外的改善。
 
-全局交付目标是形成可复现的电脑端九动作方案：保留官方参照和自训练权重，给每项策略配上来源、恢复点、评估记录和复查示例。每个短实验只关闭自己的任务，继续使用这份清单跟踪整体进度。实机标定、上电和换模按用户指令暂停。
 
-|任务|当前状态|继续执行的依据|
-|---|---|---|
-|九动作与标称路线的已有证据|2026年12月7日重新运行证据审计，核对456个来源。独立七指令各32/32，起身2983/3072，官方前滚翻留出117/128，标称路线872/896。|新候选按相同接口和原评分回归；这些数字属于各自已归档的方案。|
-|短训行走与学习手册|已完成0.20m/s六初态复核。偏移提前结束后，1003初态0右脚由第74步提前至第73步承重，确认换脚仍为1/6。5ms重放确认全幅比半幅晚5ms接地。成功例右脚接手15ms后左脚离地，初态0仍与地面接触。新重放中成功例在+10ms离地，初态0在+15ms仍有4点接触。左髋俯仰对照实际仅触发1/6，确认换脚仍为1/6。已从第69步末完成两遍原控制和一组候选；第74步实测角仅差0.000496rad，左脚仍接触。结束该脉冲试验，回到低摩擦起身固定8例准入。[同状态复验](../../records/reports/walk-pitch-fork/README.md)[脚底几何和触发覆盖](../../records/reports/walk-left-clear/README.md)[物理步复核](../../records/reports/walk-substeps/README.md)|每次锁定一个改动，复核接触、两脚高度、实际速度和跌倒；能稳定增加换脚后再评估续训价值。|
-|低摩擦起身与连续路线|髋偏航对照按共同新增口径恢复1例。两批训练种子的25个可规划场景中，7例在终点连续站稳至少0.5秒。|固定8例达到2例共同新增，且四姿态双口径保持后续训。两遍完整路线同时达标后再开启独立验收。[当前起身证据](../../records/reports/getup-standing-yaw-hold/README.md)·[复算25个场景](../../records/reports/getup-portable-entry-bank/README.md)|
-|权重和软件交付|官方、自训练权重、训练恢复点已有索引。|准入新权重后更新导出、动作路由、运行参数、视频与哈希；学习手册和关键证据上传main后远端回读。|
-
-起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。固定8例按[正式末段的首个失分项](../../records/reports/getup-braking-moment/README.md)确定下一项干预。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/measured-rise-live-planning-route/README.md)。两项评估使用的策略组合和分母各自独立。
-
-<details>
-<summary>查阅低摩擦起身的历次单项对照</summary>
 
 此前各项对照的结论与索引如下。
 
@@ -121,14 +126,16 @@
 | 顺序 | 执行工作 | 进入下一步的依据 |
 | --- | --- | --- |
 | 1 核对已验收证据 | 核对九类动作和标称连续路线的独立成绩、模型哈希、恢复点和动作路由。保留官方参照及现有自训练模型。 | 验证证据可按同一运行编号查阅。后续候选复用这些模型作基线。 |
-| 2 定量定位低摩擦瓶颈 | 用父权重归档的4个有效转角失分场景复算支持转角，并在两个保护场景上核对滚翻失败后持目标阶段的实际头足间隙。 | 根据实际载荷、姿态与有效转角差选出可观测量。换算静态几何时记录原姿态及可达关节范围。 |
-| 3 开发短对照 | 用同一释放、父权重、摩擦0.8、896个场景和同一评分规则对照一次改动。先评分滚翻落地及22.5秒七指令准入，并保存每路到实际结束时刻的录像。 | 达到原安全与动作门槛的候选进入完整复验。需要学习时先验证奖励确实在目标阶段生效，再决定等预算训练。 |
+| 2 复验中断的滚翻对照 | 从第二遍第600步快照恢复，仅取消第627至631步的颈部偏移。复查540至640ms头部载荷、滚翻落地与七组准入。 | 对照两遍原控制，分别报告1ms物理载荷和20ms正式判据。 |
+| 3 复查起身与续训条件 | 复查176和677号首次分歧，在同一快照运行两遍原控制和一组单项改动。 | 固定8例中相对现用路线和两遍原控制共同新增≥2例，新增场景确实收到修正，两种口径四姿态均≥95%且逐项保持。核实奖励进入训练样本后进行等预算对照。 |
 | 4 完整开发与独立复验 | 在开发种子1257用重新释放的两遍42.5秒路线核对四姿态、滚翻、落地与七指令。两遍达标后用独立种子2247。学习收益使用同方案的三个训练种子核验。 | 原头部穿透5mm、330°有效支撑转角、2秒落地持稳、滚翻落地至少812/896、七指令各至少122/128及整段至少852/896。 |
 | 5 软件交付与实机准备 | 把准入后的ONNX、恢复点、原厂参照、路由、报告、逐例成绩和原片写入交付索引，复核原厂接口及回退步骤。 | 按运行编号追溯相同条件的成绩与文件。实机标定、首动及换模走已有现场流程。 |
 
 同阶段优先用已有原轨迹进行离线归因，再决定采样和训练预算。结果以原验收门槛和逐场景变化决定下一步，失分归因用于确认改动针对的是起身、滚翻、落地或行走。
 
-短对照已完成。三路在第600步共用释放和控制器快照，第1125步原准入时分别有857、855及859/896通过滚翻及落地。短对照的两种踝部改动在共同接触条件下，100ms双足同步承重时长变化的中位数均为0ms。当前进入起身交接预检准备。[短对照、原评分和原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [当前目标](../current_goal.md)
+### 早期短对照与固定8例的来源
+
+三路在第600步共用释放和控制器快照，第1125步原准入时分别有857、855及859/896通过滚翻及落地。短对照的两种踝部改动在共同接触条件下，100ms双足同步承重时长变化的中位数均为0ms。随后开展了起身交接预检。[短对照、原评分和原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [当前目标](../current_goal.md)
 
 以四次相同初始状态和父权重的原控制建立开发基准。共同未进入滚翻的8例在第551至600步均以头足接地并保持起身模式。7路归档起身对照最多恢复其中1例。髋膝对照以训练专用释放中的同类接触为入口，用改动前的完整状态复现载荷交接。候选相对两遍原控制均恢复至少2个反复失分场景，原四姿态覆盖、15°姿态、1rad/s角速度及连续25个控制步的站立准入沿用原协议。扶正阶段通过后，再用原滚翻及七指令门槛筛选，随后进入完整复验。失败滚翻后的颈部净空另用实际触发头部保护的场景独立核验。[原评分下的反复失分与切换状态](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/physical-readback.json) · [归档起身对照复算](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/archived-getup-entry-recovery.json)
 

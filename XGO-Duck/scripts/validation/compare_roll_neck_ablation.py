@@ -4,12 +4,12 @@ import numpy as np
 from score_roll_midturn_forces import ROOT,pitch
 
 def main():
-    reports=ROOT/"records/reports/roll-midturn-neck-ablation"
+    reports=ROOT/"records/reports/roll-midturn-neck-ablation-resume"
     reports.mkdir(exist_ok=True)
     arms=("original-a","original-b","zero-neck-offset")
     joined={};summary={};proof=None
     for arm in arms:
-        stage="roll-midturn-neck-ablation" if arm==arms[-1] else "roll-midturn-solved-loads"
+        stage="roll-midturn-neck-ablation-resume" if arm==arms[-1] else "roll-midturn-solved-loads"
         folder=ROOT/"records/evaluations"/stage/"selected-repeat"/arm
         result=json.loads((folder/"result.json").read_bytes())
         assert result["guard"] is None and result["steps"]==525

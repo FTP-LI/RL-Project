@@ -1,0 +1,1460 @@
+{
+  "status": "verified-existing-motion-evidence",
+  "sources": {
+    "artifacts/delivery/walking-simulation.json": "985cc74b5ba6aa3caaa12d09837c9b096e8312f7166623ea6eadfd47265f630e",
+    "artifacts/delivery/trained/walk-common-base.onnx": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "artifacts/delivery/trained/walk-common-base.pt": "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea",
+    "artifacts/delivery/trained/walk-right-support.onnx": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481",
+    "artifacts/delivery/trained/walk-right-support.pt": "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68",
+    "artifacts/delivery/official/walk-simulation-reference.onnx": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a",
+    "records/reports/common-walk-yaw-history-probe/saved-actuator-feedback-screen.json": "4b9cf5d63026839905932dd946463acf235ea84cfe61b369f1b60cbe72e60dea",
+    "records/reports/common-walk-right-support-yaw-training/forward-yaw-direction-fit-cpu.json": "dacaa16eae84e3c6f5789ea628da917a66e004d7bcfdd88eec3d36db52b2c0ca",
+    "configs/experiments/common_walk_forward_stance_observation.json": "69f393353c4704e7a132e181108fdc36bc5c5df39ffca9367883e672e188db56",
+    "records/reports/common-walk-right-support-yaw-training/forward-stance-observation-cpu.json": "2c4b3d09af2edf31bb518635b87938a808a08e85c13a3aa16904578ad562b6c8",
+    "configs/experiments/common_walk_forward_yaw_direction_holdout.json": "0b56531bd8baae00791e9e836651daa11a28b44e1bb731ac8de6a03303113677",
+    "records/reports/common-walk-right-support-yaw-training/yaw-direction-development/analysis.json": "99131c470d6c0f0e97c2c07576a34d14db64f69f03bb2ea84287ed9f086febe6",
+    "records/reports/common-walk-right-support-yaw-training/yaw-direction-fresh/analysis.json": "3a613b31fc438eb57456447d48d461e28ab9f8a1458cc18697fa7f13cf3a76ba",
+    "records/reports/common-walk-right-support-yaw-training/yaw-direction-holdout/analysis.json": "cb264f2f55bd8d6adcc595462d119f6896a33b1613fe814fdd02a91fb9c503d6",
+    "artifacts/delivery/getup-simulation.json": "25b86311b0c4a6868081b9fd41512b5c691d2aef82a0872fd090b5d4193c0414",
+    "artifacts/delivery/official/xgoduck_getup.onnx": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3",
+    "official_resources/xgoduck_runtime_arduino/python/xgoduck_getup.onnx": "c414f2bd84b0a79b89f0ba6997135eb45e4ecd9df9271ea989c237864027b2a3",
+    "records/reports/official-reference-refresh/getup-roll-blob-check.json": "16344eb19ffd9bff636d4a0ffaf1e7ccfec1d10e103c93af1b65ef808bbc742e",
+    "artifacts/duck_getup_side-to-supine-ppo_candidate_s1086_20261110T041411/policy.onnx": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+    "records/experiments/duck_getup_side-to-supine-ppo_candidate_s1086_20261110T041411/model-final.pt": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+    "records/reports/getup-side-to-supine-replay/training/candidate-verification.json": "908b89a6cf3dfb38d8da0eb5bcfbb84d56f5956c893629c9a86f9d9f31180a08",
+    "artifacts/delivery/trained/getup-pose-routing/fallback.onnx": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+    "artifacts/delivery/trained/getup-pose-routing/fallback.pt": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+    "artifacts/duck_getup_latched-corrective-ppo-signature_control_s1165_20261110T184708/policy.onnx": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db",
+    "records/experiments/duck_getup_latched-corrective-ppo-signature_control_s1165_20261110T184708/model-final.pt": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5",
+    "records/reports/getup-latched-head-corrective-ppo/signature-recovery/training-verification.json": "1f0cc0e4cd77be79576f54ed1feb858fc4198ace8461ae5f3b2b4da085ac0b11",
+    "artifacts/delivery/trained/getup-pose-routing/supine.onnx": "6732b764e052bd634adf136842876e331bd58b7b2816e09c2448763468b1c8db",
+    "artifacts/delivery/trained/getup-pose-routing/supine.pt": "8364a639e19f2b5e0341e2219ebb50b5789c4c2c0ccd8701aa492bccc1c911d5",
+    "artifacts/duck_getup_adaptive-scale_throughput_s3063_20261110T011523/policy.onnx": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+    "records/experiments/duck_getup_adaptive-scale_throughput_s3063_20261110T011523/model-final.pt": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48",
+    "records/reports/getup-local-ppo-20261110T011523/throughput-training-verification.json": "3568ffa2a9f4b207c23cce132801dc476f7e7d8dc2562770d3fcdadfa81cb6f9",
+    "artifacts/delivery/trained/getup-pose-routing/right-side.onnx": "3b5479667314c984d65c579c870ebc7c49c53cc56d80a061f442729a679feeab",
+    "artifacts/delivery/trained/getup-pose-routing/right-side.pt": "c8c8a7265d8f76070e7f77e4c79345b826e777aa74b6853c270f0d2c1522dc48",
+    "configs/experiments/getup_right_robustness_holdout_s2065.json": "bb1dded338ab1af2e68ff9844792593b703a793886c0fd492638388f54dfea4e",
+    "records/reports/getup-right-robustness/holdout/decision.json": "32c469a7f424016223550595be757936eeb359ef1e489569f54fa24557cb34d0",
+    "records/reports/getup-right-robustness/holdout/analysis.json": "5f6667e27777585b06152b0fae67e571cdc10135aa21cfa86200a9b23a410fef",
+    "records/reports/getup-right-robustness/holdout/consumption.json": "0bf2e9145011291a1c59d49ef6069743cb6cb0d6653f1efdc393d401f740abf6",
+    "records/reports/getup-right-robustness/holdout/release-verification.json": "c2d3b05120d7a40018382455939534e2b4287b843ff9f3c9379c67224ae74348",
+    "records/reports/getup-right-robustness/delivery-preflight.json": "c79ff9acd8536019b5d07228a0056755b6d0d7699d6738b67e91cb41823e8a1c",
+    "artifacts/delivery/nominal-continuous-simulation.json": "1ab4363fc1eaff4be0dafdabdbb77809dde1b75d1a24841086779fa963ffa963",
+    "configs/experiments/nominal_roll_timestep_confirmation.json": "2bdd22646395f265e1a296098a992587f498c461821fd94172a7bb43ad16ce3b",
+    "records/reports/nominal-skill-composition/closed-loop-timestep-confirmation/analysis.json": "a2908b480440e55144d06e8830f6b6f9dbf0f34c4b46b6ca7506eabee8a5a347",
+    "records/reports/nominal-skill-composition/closed-loop-timestep-repeat/analysis.json": "585d0a6e3e632c2ec55ef42c257477d456cc461ca7e2cf2cbc1919209dc58289",
+    "records/reports/native-ppo-observation-preflight/delivery-checkpoint-cpu-loader-checked.json": "9763537aff0453a80afbcada10b6b63ef53c9d0059d27c9b96789d2ff98d4e5d",
+    "artifacts/delivery/official/xgoduck_walk.onnx": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "official_resources/xgoduck_runtime_arduino/python/xgoduck_walk.onnx": "57cdebf36e7fa23116270dec96f013a6a64511f37311d322443f5297bdc3d6db",
+    "artifacts/delivery/official/xgoduck_roulade.onnx": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97",
+    "official_resources/xgoduck_runtime_arduino/python/xgoduck_roulade.onnx": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97",
+    "artifacts/simulation/duck_walk_command-gyro_reference_20261103/policy.onnx": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a",
+    "records/evaluations/duck-roll-fixed-policy-2ms-heldout-s2256-20261121T121926/heldout-nominal/clip-step-0.mp4": "3cae7672e5d10758bea34cf3cc18c35b847ba932cce2d319debe3179820c41cb",
+    "scripts/validation/export_nominal_roll_timestep_delivery.py": "2225cb2508a5a4c43b3a8f6dfadbb11ceec1e7f41a25613c498276314e98e7e9",
+    "records/reports/s1-integration/completion-gate.json": "25e5de83100d0a17d402558754841fecf61f516a3db8e9c7a6c10b320136c7c0",
+    "records/reports/roll-endpoint-confirmation/analysis.json": "d2c69f0224a3a8da55c7c05c8f53c4985e080352a8cbc290b90642cc514e6133",
+    "records/reports/nominal-skill-composition/closed-loop-timestep-low-friction-development/analysis.json": "f15ed40995749828860531adde926b9daf2c144b5e4b54f35e7d773145b1cd69",
+    "records/reports/nominal-skill-composition/low-friction-right-support-trial/analysis.json": "2a68f20c9e1a6a6d3234bd3e510a2728eeca8bfcd98d541d3cdad1d5433bd41f",
+    "records/reports/getup-first-bilateral-load-transfer/analysis.json": "faed7113938a1d26836f8d14105355d6b313dc81e6eabe2ee2384309b869687c",
+    "records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/analysis.json": "7be7184a7fa668799fbf88ad63707252b31a3925768ea0fd75fa8205d6252d67",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-entry-ceiling.json": "e314bd97ecd2d47a046e67ef2f71207951fa4dd1602fa4d6f9c0f253f2257eae",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/analysis.json": "81d6fc4b3a5005a49b92daf216897805e386d094a54e242fcac703341f3922b0",
+    "configs/experiments/nominal_low_friction_supine_transfer_stochastic_preview_entry_recovery.json": "352179d778599c2ae43b425b76cb2477712dcfcf8b8dc8342b0f5629f7b6974a",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-stochastic-preview/analysis.json": "c8b66eaef2b276f74a57db3bc9b303ebada6ca55f0186be1d464c5b9f70ff6f4",
+    "records/evaluations/duck-getup-supine-first-transfer-preview-e3072-s5623-20261127T141201-entry-recovery/clip-step-0.mp4": "6d3ef3a204493d82e35ac248726ab2b48df8d17845d74be79ddeac466d9646c7",
+    "records/evaluations/duck-getup-supine-first-transfer-preview-e3072-s5623-20261127T141201-entry-recovery/native-first-transfer.npz": "7ede171fe24c001f23b6241ef58c8f510e4c0f1863969511dbce246ca5005618",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/training-verification.json": "8c62925eb42171adfd9907b462894d2fda497f373f231a56dda1f750d04a26de",
+    "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/model-init.pt": "4ec318504d1503fe09c9ff15ad5d793c9e0ec0427eccee07a4200390b5dee11b",
+    "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/model-8.pt": "808c849d7b0f8b7d468de2e017d98d6d0f8d90e3f675bcdf50073ffd91d80cce",
+    "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/model-final.pt": "8772dd81362485ae72dd7f63718b846cff6b6a4bfcdd147b83ef015b7180579c",
+    "artifacts/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/policy.onnx": "6dac38cdd3434d20b017501c2e48c6f966bd82caacac28647d92563363c0c991",
+    "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/clip-step-0.mp4": "302ad7d6ec1bef237e499763b7289b88c58b4c4883683d73c512c3308d9b49f2",
+    "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-init.pt": "4ec318504d1503fe09c9ff15ad5d793c9e0ec0427eccee07a4200390b5dee11b",
+    "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-8.pt": "9378345184423242aca3e0876565f65009a947a8ec2daea139183a1fd03439c2",
+    "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+    "artifacts/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/policy.onnx": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+    "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/clip-step-0.mp4": "7dbb87e306f67287c875e59168cbea029dcdfeb1d246dba45bfc931199a7d82a",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/action-comparison/analysis.json": "c3a25792a1fc91897f720a9cd1d44ecbae255d5ac7b65a593a8cb573d99c87ae",
+    "configs/experiments/nominal_low_friction_supine_roll_load_trace.json": "23341cfaa9960bbc35b50972d0ad515825af75db36d9a6d6be50bb351b42a224",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/analysis.json": "a55338b6d40624c977f378005a307de5ba2a623dcbd270eb9e0345b543d09564",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/collection.json": "f101656cce42e3edf8a78bc8c4a57d10639f26c21b8f2ce41f86c1d8049e2c6e",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/solved-getup-roll-load.npz": "e6ad0dd173f18fc75454e6bb5e439c402ac29c36bdda658c6d140bcd19b156ec",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/clip-step-0.mp4": "597558dcc928d4ae3218571ab84abe07f3b3366f48edd98c962e5be4a231a5a8",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/candidate/solved-getup-roll-load.npz": "434f2796de203b6b093264c0f0669df742f88b235f1a34903e4dcad6bb75b6d6",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/candidate/clip-step-0.mp4": "0a7a1e2b0be9a734ebbb749fa86b47af3b20f941b046c35cd139139acba3b6d6",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/supported-head-reload-exposure.json": "ff2a381eae6704c8cbcfb7d8352722ce1d8b160a6df9c9a92b1cd60c93f907f8",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/roll-phase-margin-readback.json": "e01d26e52b8629b16f87ed7ef95e7e1af4f38762ed2aa5449551e2481d6f83e5",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-geometry.json": "27a705bd8cbd004fd58c53e8c7b06471b3b7b6e48cb7811c8c5647cd275e3d10",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-trial/analysis.json": "68a0454169475da71692dae9438289f9a9b05a219bbe0a5f22216958883df995",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-trial/route-context-alignment.json": "749f79ee81637a1e31409561ce071ae8a156bdb06587b392362df45195232966",
+    "configs/experiments/nominal_low_friction_roll_sole_hold_trial.json": "5ee59dc3665e86c575cf31ddcbc0300a41da3668b1f17c0b12560076022c9c22",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/collection.json": "a7d9910643df8fa58229b9ff302501f310676b0737af6334847f3922aa91a4d7",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/original-first/clip-step-0.mp4": "a64a475d4883a102566977da76de1a0a8f3e1fbd8ed36607315abc0fe5beefe1",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/original-repeat/clip-step-0.mp4": "23c62c254c9a74259ddb385f406532aa9d38a4647e53f9df72e407174afee984",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/load-conditioned-sole-hold/clip-step-0.mp4": "f452da4637a5740b8bfd17911bf8167d9cda7988459b39dee057c079d1463f2d",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/original-first/native-loaded-sole.npz": "e96ce12005a8de43893ba64efabace4454900d09c907b4515da538646f1fe902",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/original-repeat/native-loaded-sole.npz": "bd6ca25471111ba47729baba0b177494358cc80ca691dd1a45d98d1543a1cb2b",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/load-conditioned-sole-hold/native-loaded-sole.npz": "0acf3a685a5a828c8a3468524320b8ab8a45b76c33c434da181cfaa82814fd8c",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/sole-hold-actions.json": "ee86069cc626380ba61640795f39d25b58b4ee924077300c2a51c851c5822e8b",
+    "configs/experiments/nominal_low_friction_original_route_repeat.json": "808fbf28163fbef7dc97bccac10cc3b259caa6f59c7c8b694221468538d2151e",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/collection.json": "7ba5dd891af7346422ad4ae79ad2c91fcfb362fac58a1c9c5977a5ee21c4718b",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0001-0100.npz": "101be8bed6c2cfc90e5fcd06ddb52603df3dddb7ab8ad72974f140474ac41ae4",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0101-0200.npz": "2c9b6cba11622c2a6f5b69b57f3f410e4ea7b68ca7382595bbd1f7ac6d2bf1e3",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0201-0300.npz": "adccca92305a9982f04d19de25ac9cb8c30f62ab15a955776f6af7be9676a9e6",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0301-0400.npz": "e0debad87ae057918c596e9ab23e927ab0711c6e846897857bc42c3927009d09",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0401-0500.npz": "b7e448b5984573d65b25d649e0be7bf9388feda6794d9c72336fdec8d5c52d92",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0501-0600.npz": "25cd8317325bc172e69707c1c678708543f0471ac29883504fc104320efad1f5",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/shared/trace-0601-0652.npz": "aafd9c30716e0c06dfc159102faad9d13ad54dcedb2679b9b80e4225402a6e75",
+    "records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/release-poses.npz": "846f6db5f62dd4fabd2ae28181a919da279b38b39caa558fc3723f85502a2e29",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/shared/trace-0001-0100.npz": "94e4336de1023601a0294bf0ef6b59e5125cf7359304205f232eff24b52e0d23",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/trace-0101-0200.npz": "115f604bf18b06a195ce9d7a2dcdbd78b245e5366539feddd8257d5ae20126a6",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/trace-0201-0300.npz": "0e62895a6d702b11c0a5d71eae4ae3d7e8a6d7c4ebdf278cbbf69dd5e8c8a75d",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/trace-0301-0400.npz": "3bb68abcbab36f4cc916262f6f3175b49d31aa026f43c5f439b99c71054579c0",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/trace-0401-0500.npz": "b69f9ec3d09a55c951f9b7bef899251fd19c56df10ad038351c79ebe7dccadca",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/trace-0501-0600.npz": "732c9a2579f4ad59419cb057c7d83bd3610ca886b3570b30a4d506dd7060c32b",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/parent/trace-0601-0666.npz": "c7cbc3c060f5001d95aa17be97de06306bfdbf70ac76783acbb3dedfe5a270c9",
+    "records/evaluations/duck-getup-roll-native-load-friction080-s1257-20261127T144031/release-poses.npz": "0a1691260581c4e77223eb10566ae3bf226925e7ae87205cb80740725608cdf0",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0001-0100.npz": "1a4b5776a86746ac37eae27d7b9bc37d714a9eb9b73180aede11e456fdd2cb74",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0101-0200.npz": "0d3c4ddbe3912d743e260cf4f4e8604b877d728cc0e87ff5991e80ee2e69b58d",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0201-0300.npz": "3db64373dbf34cb98eebbcf326673acfc79be9b60a7132ea2fb0bb92507b3b61",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0301-0400.npz": "81f23dcb42a81384db4e717f00a00782dae7d5f3c513173e580e01d3966b4577",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0401-0500.npz": "0d0a8daf96e351bc52bf81f7919d5933d2753c687a106ba86ce6a18520e378ba",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0501-0600.npz": "cecce9389ea7b3bc0241f2e35f0bbe663de2a0d018f30791ca704cb0191dbc33",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/shared/trace-0601-0642.npz": "aff556318ee8d80f984de8169a6fab807c24901421c28e83efa725ffea98269f",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/original-first/trace-0643-0650.npz": "09460dc34381676628d7bf1d6d28053d87d2d7f064eb221cbe01ab6798b50355",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/release-poses.npz": "3c56df970f4fe65ca20120b8b4ab92c4dad2beda16982d6f5e04902a48be223b",
+    "records/evaluations/duck-roll-causal-sole-hold-friction080-s1257-20261127T150311/original-repeat/trace-0643-0650.npz": "5270334c78db357b1ae966df1d7dc17bffb539d5caefda841694e6ce65e47e46",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/command-entry-readback.json": "dfa7eadbeed499f123d3dbf566dbb38e2f1c8bf5646914203492dc075eee9255",
+    "configs/experiments/nominal_low_friction_original_route_scoring_context.json": "bd90e5149d6be91bd0a1b339e6e41e4c0ecff1a10f4020ccd6d0518c2e9d8761",
+    "records/evaluations/duck-original-score-native-roll-friction080-s1257-20261127T151621/collection.json": "b97830203edb19d0ae9f4f60542a97e054ad3b59b5a6908ab4b2881b08fbf82c",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/analysis.json": "d897bf77f0c317578505c729410979e090b6d58669888b7a9c6bc75559a2368c",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/native-scoring-context.json": "72cf053951df9aa1bc2449684de5da6bd2da0408175d69ed5029c4e90a6d591d",
+    "records/evaluations/duck-original-score-native-roll-friction080-s1257-20261127T151621/original-first/clip-step-0.mp4": "e04cca87b26538f7950160f3f77da1051ea160c114cb61f61b5a710ae05777e4",
+    "records/evaluations/duck-original-score-native-roll-friction080-s1257-20261127T151621/original-repeat/clip-step-0.mp4": "dd2b932afdeb2815844ad8642404937e9e2154ed9371dd3faab9d9306843a2ef",
+    "records/evaluations/duck-original-score-native-roll-friction080-s1257-20261127T151621/shared/original-score-native-roll.npz": "e1d016326e9b11fcf45e0c93d717db478f6a401c599565535e0860ef05de1bb7",
+    "records/evaluations/duck-original-score-native-roll-friction080-s1257-20261127T151621/original-first/original-score-native-roll.npz": "a3067cee2e22a821d75a0657ac1aea11398e68666686535a57fb91a59ba94069",
+    "records/evaluations/duck-original-score-native-roll-friction080-s1257-20261127T151621/original-repeat/original-score-native-roll.npz": "740c8104dc45abe29dc05d8c8b8ac6d4ccba9635293853417c97037e4cf18e29",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/command-admission-readback.json": "ed475b3a6ad28ec341c93eb9ac88b3d71ed0fe1110d8a15dfa5356da60fddd47",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/mechanism-readback.json": "f6f41c2e756372a5b4032ea9ffa19dfe0a4b1c58732fd55c03df7370ea6b5e23",
+    "configs/experiments/nominal_low_friction_archived_actor_cross.json": "032c9bbcebb018630aa08392848bc55f1296f4d9e06baf24ab6f15b03744cd36",
+    "records/evaluations/duck-archived-actor-cross-friction080-s1257-20261127T153248/collection.json": "dd6acf06154aff04d222918f3570ed1f9670ce05146347195455c1158eca3553",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/analysis.json": "39bdda955da2bacf0a7f624f7f9d03bf3fe68fd6e0d42888f997f9551f6eb335",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/paired-effects.json": "e7acf47a74c7b679573691917214a8ae25bd892c61a7f672972efd0253d3a30f",
+    "records/evaluations/duck-archived-actor-cross-friction080-s1257-20261127T153248/original/clip-step-0.mp4": "6c96d62ed836447dcd118e7d55bc2fc5c5eb26e19b0912ac2b06c87a36c858b9",
+    "records/evaluations/duck-archived-actor-cross-friction080-s1257-20261127T153248/supine-transfer-only/clip-step-0.mp4": "40284325a194320d4cc0503bb76dbe2fd19fc889a025d8a357ca8e89c8b5afbe",
+    "records/evaluations/duck-archived-actor-cross-friction080-s1257-20261127T153248/loaded-roll-only/clip-step-0.mp4": "a2126049c82d8812d9521cb321a7dfda92a062ca420101893a1fde9b31b6fab3",
+    "records/evaluations/duck-archived-actor-cross-friction080-s1257-20261127T153248/supine-transfer-and-loaded-roll/clip-step-0.mp4": "e42e9b671f0c4029a77a1edea12c1058315ddf040a2f8cc16e2b3f690fac7111",
+    "artifacts/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/policy.onnx": "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a",
+    "records/experiments/duck-roll-ppo-solved-load-reward-e4608-s1261-20261123T003859/profile-final.pt": "507ebbb633f586bf491b07e0c29e4bf8edfc07049a0655a2e198c180190f3936",
+    "configs/experiments/nominal_low_friction_selected_actor_repeat.json": "013bf4c47794cc98e4aa8116a8e91859a122fdea42873ca7a3c2f8740030a5c9",
+    "records/evaluations/duck-selected-actor-repeat-friction080-s1257-20261127T155431/collection.json": "acaf3878ff98d619009cbed3c9de824f7fbc7501293ac8572c21c42bb0dff42f",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/analysis.json": "20cb179022f663494310805c89080e65c29856d2559b89933edf7441b5cde544",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/repeat-decision.json": "2e7a415b2132daafbde0061794ed93a75011dac20bc175e333911ffb5745760b",
+    "records/evaluations/duck-selected-actor-repeat-friction080-s1257-20261127T155431/selected-first/clip-step-0.mp4": "f002954be1d494831dd4a40118383729ff635c8b9c818d899bcad9cc860f116c",
+    "records/evaluations/duck-selected-actor-repeat-friction080-s1257-20261127T155431/selected-repeat/clip-step-0.mp4": "a0da64584fc6f9e00a12882e2fdad40c61bf8ade917c6cea1e42511daa8ffd7a",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/repeat-gap-readback.json": "8a3e26e07f1fcf471995c70ec456bef16dfcd023adb161c1631064e2aa377997",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/multi-entry-bank-readback.json": "e8cfe17e701b67e0c6d003b9e6cce19967ce8bded12ed89ba95d94fd8272c1e5",
+    "configs/experiments/nominal_low_friction_early_support_preview.json": "d476f73b5df3d553ddaadfdb13e1308ac7bc41c475f2bc4791f6300e1e2fb49f",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-preview/qualification.json": "baa5cf670bc1cf9bfc183ab4da3198a3fddee758f404144d33122cc19584c4e2",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/multi-context-roll-entry-states.npz": "cd8672f747b0de0a5c25cc90b339b156030753a977a95996b820c80f696636d8",
+    "records/reports/nominal-skill-composition/low-friction-head-support-continuity/local-roll-entry-states.npz": "6347a0a74c4ae4522d26cabd88ff62f83807c359a772aab82546e76a3903f6c0",
+    "records/reports/nominal-skill-composition/low-friction-head-support-continuity/training-bank-readback.json": "d33554dc1dbc11e4883dca03ad2f34a224fc09e10a56d423e25e65ab42352326",
+    "records/evaluations/duck-roll-entry-bank-friction080-s1260-20261123T000421/entry-bank-head-load.npz": "9c8c4762720926ed389fde4ba27dcbe1f017f864b928b36223421213522a0dc8",
+    "records/evaluations/duck-roll-entry-bank-friction080-s1260-20261123T000421/clip-step-0.mp4": "7c5fb13938a0c5b82ac8840cd98afabec5f7b78b0ad4ddca3f6df089bf898355",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/seed-1262/local-roll-entry-states.npz": "066f967c1c27fc9a643f07f5f7344847a671e3ac498333775836186a2cb9f862",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/seed-1262/training-bank-readback.json": "54681640798c1a474e98e5b8c629189ec081a2fdd9a1a3a81cc2f524d2b5063e",
+    "records/evaluations/duck-roll-entry-early-load-friction080-s1262-20261127T160949/entry-bank-head-load.npz": "f5fffaba69c4262ac4e0940984f7f87a20a88aeb3f0f81f9a5b75f524bb812e0",
+    "records/evaluations/duck-roll-entry-early-load-friction080-s1262-20261127T160949/clip-step-0.mp4": "bbe790ce800e3d95f3a9e2e662d9c47395a8521c65e764b9bd19290566766799",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/seed-1263/local-roll-entry-states.npz": "ea814fc357a22865e5c51b0b71263fba3c23c5ec18f9f95f34f2b9321ffba1be",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/seed-1263/training-bank-readback.json": "5e5e9daf7d15f046098172fb8c7e077b00b1e4879d475a347c5f8883085916bf",
+    "records/evaluations/duck-roll-entry-early-load-friction080-s1263-20261127T161253/entry-bank-head-load.npz": "b2716cd9a4b6a86082862d552fd5c2929bcada71977ddd4f28f104368df350c8",
+    "records/evaluations/duck-roll-entry-early-load-friction080-s1263-20261127T161253/clip-step-0.mp4": "b08824498fc9ecae5b8ada7f4b1d48c941c9eda34111765265ba551c2bcdbbb7",
+    "records/evaluations/duck-roll-early-support-preview-e4608-s1264-20261127T161653/early-support-reward-readback.npz": "64517f958b995b8b85fab29d2849f89033dcf11bab87006a7adb4475f5ba04d4",
+    "records/evaluations/duck-roll-early-support-preview-e4608-s1264-20261127T161653/startup-inputs.npz": "9b19ba6374191ae5c6ed270cbc10e2aa43ac4f818f692aec86b6992296edf036",
+    "records/evaluations/duck-roll-early-support-preview-e4608-s1264-20261127T161653/clip-step-0.mp4": "2aeddd9db541e5ceaec8e738a5fa6ca3fa6f2608d30d5c32a425c443b30d2e1f",
+    "configs/experiments/nominal_low_friction_early_support_pair.json": "19989c6fc4148ff92f066436e51d8a94aaacd55a78a2b30a3cebb7d1ef2cee4e",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/matched-startup.json": "fe920e1d700570dc4ba37d2cc992d78c9b185472837401d06a0f2478fea12aed",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/paired-training-results.json": "4ef2911b842d5770137c370b7ec8e34e31ef2da305ff44163dcba83a35d49c44",
+    "artifacts/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/policy.onnx": "b0cd637357a6c2a732852eb1c7b7151c46277edc4a74708298496ba07561a196",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/reward-exposure.json": "7f3281aefd0fef4a22edda15e0bfa1f6781ed90fe849dd6ed6f36a5d1809f304",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/checkpoint-update-4.pt": "b86628e4ed9d25ab3dd748774eb91c0e4e0b1d2a661384fe1dcbd107273eda0d",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/checkpoint-update-15.pt": "df3eb5a420099f2819807a6759699fbdcd291c848bc3805041e874462b8d8ca7",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/checkpoint-update-24.pt": "b185b4a0d859a355ceb1594a89fb7408151472fd1d4618e118bf502893042e2b",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/profile-final.pt": "93b29e2e21ca570d401427842e7b769cadb858041f200c7bffb2606d8ad14ea3",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/clip-step-0.mp4": "279fe3eed8560caffc8869f2dbdfbfa3b74e8604c88fac0e204e2523b90ef8c3",
+    "records/experiments/duck-roll-ppo-solved-load-continuation-e4608-s1264-20261127T162304/clip-step-350.mp4": "68cba33e2c139266818fed530ad0931c5d020524088333ed17ab3c1cf1100725",
+    "artifacts/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/policy.onnx": "2582b7092d86179228f22aa4976b602efe990ac4bfacf7857fd1c35d3f9abd3d",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/reward-exposure.json": "f017bab61235802e0177feb5011da9dc9b1f90bf7f42458d211085c3332eb076",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/checkpoint-update-4.pt": "6e0827a0d9910a757d66d9bc4a19fecdaa958d3f8073c0b8b901c984542399b8",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/checkpoint-update-15.pt": "7ad2db54a0b748d812ce7b4dec7958230dbda35660b5f86e5b4344e479a22c96",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/checkpoint-update-24.pt": "acb82ea5a6b56e40865569721d030035b8f8917239e2953eaa2de982099ab8a0",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/profile-final.pt": "6d057d1c66c2e3ec28dc1817394623ff5b86467b896ba18a94893adc54e5783d",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/clip-step-0.mp4": "c9216a3df1feea1dd300be52fcda6c3c17192ed82cbae52460e8f1395363858a",
+    "records/experiments/duck-roll-ppo-early-support-continuity-e4608-s1264-20261127T162304/clip-step-350.mp4": "f35c560d2054217ad58586b359dd00c6ea5d80eb90f35b62d1978953f9163fd8",
+    "configs/experiments/nominal_low_friction_early_support_route.json": "0ab9fef9a22b2453b67ee38a3ffc90da56c3ced6e908ddd8e1c925114026d36c",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/collection.json": "81f72b07715d611e52f411ba2740bdfda67c7b1acbd8701738ede4db9d1caf90",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/analysis.json": "8de2620d5373726ce9e2ec01ef659ff88defeb2fdce90f3b26ac982f08a60ed9",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/matched-policy-comparison.json": "5e9400f3f813229b026a1baaeae87aef51ab9681ef38bf897d1562197c2e8424",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/parent-solved-load-first/clip-step-0.mp4": "b74171a8f82ff98fd94377bd275ac9f3febee7412ddf513da00f4fcb3946b21b",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/parent-solved-load-repeat/clip-step-0.mp4": "19e895d12ee22645059ad46b5c2aeb228816ac103867df17753c459372921fb2",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/solved-load-continuation/clip-step-0.mp4": "c18d03a111d5ad5b62e2a998a00dc6d1fc33eee9bc04e4d62a5aeb5ced2ba81c",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/early-support-continuity/clip-step-0.mp4": "b33c9c5f90e8a2f910ec45fd0e8ed0c4095fee004a580f12c61bdfb383e55095",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/parent-solved-load-first/early-roll-normal-load.npz": "be3ae8a8e43742eb7fb9f5954d006929ed9457d69b9e1d4428ff88df5fc7b466",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/parent-solved-load-repeat/early-roll-normal-load.npz": "4e89477a91743724e3ddd132c9bb21c26dfc2b3494cc4826e6f77f55779371e0",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/solved-load-continuation/early-roll-normal-load.npz": "b0292e713625238314d18d43464f166e71adec7884f34f83df568f675524c524",
+    "records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/early-support-continuity/early-roll-normal-load.npz": "036ff0a1ffe204914367944454b19b6e68ad5640fb238707acb128c10ca3ae86",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/early-native-load-readback.json": "e92748dc8c21e53c8afb643cc9293be7fe1fcd60920f92106d3b9c3482c0e694",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/rotation-gap-readback.json": "35b5415e751e2147aa326c48e13d5eb737dc37a757b54c276fafc5f750acc76a",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/supine-post-transfer-readback.json": "477cf166e8646b0f3b7ef0221b4c5b703d943ce8c8fdbb18d1f94658887e3d2e",
+    "configs/experiments/nominal_low_friction_extended_roll_readback.json": "11fcc860a987d339d63453afce9252e8177c9d92cd3bd3b7322d9a5bb5f41b19",
+    "records/evaluations/duck-roll-extended-native-load-friction080-s1257-20261127T165306/collection.json": "56a12b14c0e6de25763df1b0d18bbfa05cc60ab458a82aed61d956ed0db538d2",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/analysis.json": "683d4bc5df066885ae7e5e9884e5f3844f74f12de272fbf30f0cbd87154145b9",
+    "records/evaluations/duck-roll-extended-native-load-friction080-s1257-20261127T165306/solved-load-continuation/native-pose-and-load.npz": "470eafaa639eb6433c0a433c42d32dd591cf81efec22bb7f6cebefb4f680ba80",
+    "records/evaluations/duck-roll-extended-native-load-friction080-s1257-20261127T165306/solved-load-continuation/clip-step-0.mp4": "579cbfbc07ae095d8465d756a123ba40d1ce853d6e6859d489885372d4299af8",
+    "records/evaluations/duck-roll-extended-native-load-friction080-s1257-20261127T165306/early-support-continuity/native-pose-and-load.npz": "8749d9cd6d910ffe7872e2665269191bd1335b4ada1b03a2f762dde5ea507bac",
+    "records/evaluations/duck-roll-extended-native-load-friction080-s1257-20261127T165306/early-support-continuity/clip-step-0.mp4": "872dd1108678cc98a38185735162adefc44924e2e96cf6b0dbca1de3d46a1f38",
+    "configs/experiments/nominal_low_friction_supine_transfer_reference.json": "19c98ecc670ef76226ba39399d73fd83093ba8b6702f78b9c810b3162ad1970a",
+    "records/evaluations/duck-supine-post-transfer-native-friction080-s1257-20261127T170533/collection.json": "b76c1f34a17cdd09684fb6b041790e287bef84eb46a9d3cb795dce7c659d75b7",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/analysis.json": "e2e70b3e33a4a6137a920a71cc08996d36ba17b6524c691d1e7a9f2103cdcc57",
+    "records/evaluations/duck-supine-post-transfer-native-friction080-s1257-20261127T170533/fixed-transfer-first/native-transfer-load-and-effort.npz": "819ccad1a535657c60420a642d86c49dec310ff10827f62af37d200a2520415f",
+    "records/evaluations/duck-supine-post-transfer-native-friction080-s1257-20261127T170533/fixed-transfer-first/clip-step-0.mp4": "d4f037beeb272749011059239a19acedaa937868824a718915d22df9cbd6265b",
+    "records/evaluations/duck-supine-post-transfer-native-friction080-s1257-20261127T170533/fixed-transfer-repeat/native-transfer-load-and-effort.npz": "8c4ff4e89711dab0bbbc13d8ec63273a9565f4f1567735672699e3f3294a40e8",
+    "records/evaluations/duck-supine-post-transfer-native-friction080-s1257-20261127T170533/fixed-transfer-repeat/clip-step-0.mp4": "8d91a09fdd051e9f0e6891dc54693377140d0a7e38d15a37462a62eaefb1ae72",
+    "configs/experiments/nominal_low_friction_supine_target_hold_trial.json": "4cee82a2d2c504a5977f141531508f094db517744ef87bb8884c30d9f219c8ad",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/collection.json": "008248220005cda939857199dbfb60eb868f8f25576f0409a5ca1143fbfd9ebf",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/target-hold-trial/analysis.json": "a1f199027f605381116a7123e19bdb658d6b00b3e72ef8e442508f40003ca634",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/fixed-transfer-first/native-transfer-load-and-effort.npz": "f624ecd7355b005959a0efdc777276e729f156f444da69e1e163f8f39f8aa2c2",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/fixed-transfer-first/clip-step-0.mp4": "7b4f297b79d62ba80fa46257f3f22360506eebe24886d4f0375a1361e07e2f8c",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/fixed-transfer-repeat/native-transfer-load-and-effort.npz": "95f3ad6ad543fe3772dd9e4f1a5ae4243eeff37e9b64042e01a32d25f9821f35",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/fixed-transfer-repeat/clip-step-0.mp4": "b929a9d474d224c2454715f08bc51f6f1d07fbd46c62b362a78169baa8322e22",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/bilateral-hip-knee-hold/native-transfer-load-and-effort.npz": "27ec8e98be64b7053bac34a7889dc97a647d2b393d5ae20e5b7952b52ba18b8f",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/bilateral-hip-knee-hold/clip-step-0.mp4": "686982fae8befd69bf08a439f28e669b7f993f22cf69fc8a2c6a5ecda76f6ba2",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/bounded-target-hold-screen.json": "69a596dfa3ffbc170a053d5339d9c4c58e35f7ec7261cd9015b396bf07ad3e3d",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/target-hold-trial/paired-transfer-decision.json": "4b890f485a0e51d51d87e4a0fc372a0a8a763328bce6b2d021fba55ab4c917d7",
+    "records/evaluations/duck-supine-bilateral-target-hold-friction080-s1257-20261127T171602/bilateral-hip-knee-hold/hip-knee-target-hold.npz": "2407b6944cb10fe84b9d1f7776052c06aea87c8858d966bbbe551b2b3c45d687",
+    "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/target-hold-trial/transfer-mechanics-readback.json": "80a7a1aec4356b73bc17e0439a2657a511973e1873a558424557016fb96c5481",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/late-foot-support-screen.json": "7b329d4b78f61abcf167d1f96d59f829a84e4a5f5eebf1b6ae125de1159d76e1",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/roll-entry-context-readback.json": "6be4f07a077ec72a50b7ba3f7b3c0111e45d4c642194803e2cc4319ab66923a1",
+    "configs/experiments/nominal_low_friction_roll_synchronous_scoring_pair.json": "eb02a21070fb07d1661914172c3a2370ad3690ca979f83534d32db0a223aa3cf",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/collection.json": "9ab6547fdbf00fada33d922e9f8fb59b4e835f87ecea620ad2c12568d8212943",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/analysis.json": "ccf6e9b954a36eb5424e8994905b342bd933940ba31c6d00df2abd233bd353e4",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/synchronous-native-support.json": "6b1f252dcb93d1f87dec028c500080143818aa1c41143208fc97de05ce6fceec",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/solved-load-continuation-first/clip-step-0.mp4": "9cf68bc28e619cbb2e10d386853f3cd1343fbcb44787030c378f86f0ecb0598f",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/solved-load-continuation-repeat/clip-step-0.mp4": "cef2f9a0ed59d10549f5b5971d8c40352ca6a14f04d8af0dfaf58e51e6b6be31",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/early-support-continuity/clip-step-0.mp4": "bbd691e09f2319ad314ecf6ed479ea0b2046588632abc8514ce88af50f313045",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/solved-load-continuation-first/native-pose-and-load.npz": "55270db5b83875c8637e5dabd0901097c0344d9bad4ab91d47fa052daedc3bd6",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/solved-load-continuation-repeat/native-pose-and-load.npz": "8cc317f2e6d979da53e80d549c3393e3d8b6dae521a7366ccb851c0ef9a60573",
+    "records/evaluations/duck-roll-synchronous-scoring-friction080-s1257-20261127T173445/early-support-continuity/native-pose-and-load.npz": "d25732d66582072ffacf925f4075ac27fd6da8db5ff6905cc317fe75df760712",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/same-scene-roll-load.png": "210cd304057c4676070aec2296e6b6b78ce7c52c829295a29cf3bc7cf66c6ea3",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/native-rotation-margin.json": "d1a28937fcf9872147bd3660a59ace3ef0f4914227d972f59ec00eb3f47ff280",
+    "configs/experiments/nominal_low_friction_early_endpoint_reward_preview.json": "f8c0c74c13ae5d49d32f1e408044cc0f99330de3216d48786ef52a39cdb59110",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-reward-preview/qualification.json": "7becef7d51a0fcdf95b0dbfb9b15eceba080b9fefd5d2ac30065f51e17c57bf6",
+    "records/evaluations/duck-roll-early-endpoint-preview-e4608-s1265-20261127T175029/early-endpoint-reward-readback.npz": "84c4f2f674674fdba8f86bcc190134e0454bfe4adbb24cf04ecc6317c25b9956",
+    "records/evaluations/duck-roll-early-endpoint-preview-e4608-s1265-20261127T175029/startup-inputs.npz": "1d8d1726794ebbfee8b59ef4ede97d5c086b8078b9a67d39def8387d1ad19f2d",
+    "records/evaluations/duck-roll-early-endpoint-preview-e4608-s1265-20261127T175029/clip-step-0.mp4": "b05f2630dcaba6d0768c089a64c58722b2ef8c948607b7b0e832d86e32f797d0",
+    "configs/experiments/nominal_low_friction_early_endpoint_ppo_matched_retry.json": "67ce9d78b276bd3afb9bac67a06229c56edfa245c9b40aa974763fb279c01211",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/matched-startup.json": "b9f621463125a0bf2bc4e1536be171aaa168812da79d59f6af9b3a70fbea88f5",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/matched-reset-retry/paired-training-results.json": "3d316c21fa87ab0837c3c6ea3cf8952f9e7c16c4c965b211159b26ef9928ee20",
+    "configs/experiments/nominal_low_friction_early_endpoint_ppo_pair.json": "6752f0fb7e6c131f949880114b9b62b4ae13fb9dcab2cfef2656ceae43850817",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/solved-load-control/training-receipt.json": "6c90ae6292c507d4f9cfc92a1a7167c4d040c54ba3767ce84c600c06812cecdf",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/early-endpoint-support/training-receipt.json": "86ff919c4c44f3819bc4ab4ecade76a9f7f546036c83c76585c2adc0ba080daa",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/observer-recovery/live-chart-check.json": "6d688d17b530109755e203e7e1362d4c5a1ed7962ef38160d304c61e6fdc4632",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/matched-reset-retry/reset-binding-check.json": "7d81b7ab8eb0d525538f98cfe52fc6790c5eef7c3a84d41ce6621e1cec8ed666",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-retry-e4608-s1265-20261127T180711/worker-stop.json": "aef5d28bad4ce8269ae20242de0fce83ab847984f4de7a780f8b96199c6680a4",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-retry-e4608-s1265-20261127T180711/startup-inputs.npz": "5bf41f227512cae4effe6f8f8a772cfe5193bed25834724625345e39173b58d7",
+    "artifacts/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/policy.onnx": "1c5a5392fdf4e217cd3002cf4e7f6dda3ceb94778e31a2ec969b7c16600f76d5",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/profile-final.pt": "f22a02286595c603d74b880bbbd1aa929fd0de83f96353b9431859e2bb5af74b",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/checkpoint-update-4.pt": "08b59d60e6fc4400c839d7b651ee62cd5e60c1f011dc16b384d4338926e85d56",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/checkpoint-update-15.pt": "b43ac66600c3b9b808b1e5695b2e8944e703868528c076b9527f42d8d5b326ed",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/checkpoint-update-24.pt": "f61fc74719804ddd4d4827bda855678a2d4294f2be8bebe40af33cf7997afb0a",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/clip-step-0.mp4": "b001311a3b8310d9ee11f5cffcfbb08a204f53b5816ee5aec4a37882d875996a",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/clip-step-350.mp4": "d612c7713d7100118a27746e00a18e43d7b981748e45dc6bcb7969b47ddd0571",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/reward-exposure.json": "895eba305a665e809964169983f631943858a6da33e4c8263b904d818bcd28fe",
+    "artifacts/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/policy.onnx": "5f2d2fad56f0057dd43e79c631f2583f5aec08949ad183cea3fa45a44f95d217",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/profile-final.pt": "0b39fa45b224ef9d3a3359bf8cd9bbfdf3cebf3ebe1532608d71fde6dfd39fd7",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/checkpoint-update-4.pt": "01f2bd2ac5b007bd7c94960a4cb53bb638429bcd9842274e134ebde3317881e6",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/checkpoint-update-15.pt": "6082741dae4f64f0a3c0caa9665c253b4e7332553939feb25c3dc99acf0569c9",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/checkpoint-update-24.pt": "87ad478b52ec4340fde45d249bac20a02508a1567d85196ccaee90ccd6af98d5",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/clip-step-0.mp4": "33abf239d986425cf138ba9244751aac8727fa35930b4c8d3bb6df37422a9deb",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/clip-step-350.mp4": "8d927fac8527a96517ba75c9f97bfaaba9de5b31cdf7d154df0f13d5b5eaa4cc",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/reward-exposure.json": "530ef32b9bb32a54242fdbee33e934b9ebdd8af9c131eb606787bc33c1846b33",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/matched-reset-retry/paired-training-keyframes.jpg": "baad20aaadd904cf9e96940049a3df758e4b827e398737523e9f5e2d16920a75",
+    "records/experiments/duck-roll-ppo-solved-load-control-e4608-s1265-20261127T175903/clips.json": "09ffb7be8aafca8df2f9abee3eafff41a8a92f1c5fa5ce39b44aedb96676aa86",
+    "records/experiments/duck-roll-ppo-early-endpoint-support-matched-e4608-s1265-20261127T181009/clips.json": "cb018fffe96459df275b59d4a06d1cabc673854cfa91cf5e22d7a4a27fb6e3e2",
+    "configs/experiments/nominal_low_friction_early_endpoint_ppo_route.json": "10447359646a2a36f1885e2f90bfd8021950108b41b385233a543e87ac927575",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/collection.json": "791be0dc6211ebf11c2e65e5479fb7c265b8657149fa27aee29b3f23fe2833de",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/analysis.json": "26fd2e7906d0dc28d2bd0065e9d5d20fd60e314e679b375816daa9f90b0f8cb9",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/synchronous-native-support.json": "317d4d5de6d4e7c4f0a70c2dbdb8573f7aa8fd625fd96c7548146cbb0efeb5b2",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/early-contact-and-original-route.json": "28cd3bc18a835f9ba69431d30a1ec54b50d495e69382df29800559d73892ea5c",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/solved-load-control-first/clip-step-0.mp4": "fd724b8b7fe32afefa394c086e32f7f78dce0a19741f8473152f382a75f0164f",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/solved-load-control-repeat/clip-step-0.mp4": "2214019101edba3241f2d04bf99504c56d65292fbc15d24e7cc6c96b7f4a6e7f",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/early-endpoint-support/clip-step-0.mp4": "8b669a7a2b6beb67bd2d02643fe60a0ab13097b664ece2c743a42a91c0fa9269",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/solved-load-control-first/native-pose-and-load.npz": "3ba8f00e506482b4d92fd46b5fcd0d65b49aaf4a1f31a0b76b04fc3e1bec0eb3",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/solved-load-control-repeat/native-pose-and-load.npz": "5362555858a3027b06de4b2b3aa0a5cd2847442835ebee0c8e24c60d758dce02",
+    "records/evaluations/duck-roll-early-endpoint-paired-route-friction080-s1257-20261127T181524/early-endpoint-support/native-pose-and-load.npz": "c304c07a8c46037e248653498061bfd8ecdb0f89ba51a6fc284ed8abe182d980",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/paired-admission-breakdown.json": "9c74f94d6f0cf4dcc773f12ff63c7f86824f9201f8ceaf3c138e325299469a9e",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/protected-roll-margin.json": "dce03951de99c6675e6506a434ad54df4a32fd469774cc34620607c4823dfceb",
+    "configs/experiments/nominal_low_friction_successful_roll_retention_bias_recovery.json": "1a84a8a07973b91100fc3781aa1aa8bca2f5997bf2768389b12790919e64b1fd",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-encoder-bias/collection.json": "d1ab14ddd723a79fd1bebdc23fa09f456052a68fe24addfde152905dc2d85c14",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-encoder-bias/qualification.json": "5da5fb07191eb30020c991bd5633e55b76d13878fda65a44677712147a11f300",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-encoder-bias/successful-roll-actions.npz": "6613e48967b52a7714170c9bb03ae815600cca862248a3f55660eb17d305bb09",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/startup-inputs.npz": "48e91827ab050e6f8b131128c6571ac7b8f8bbe451a9d6d9245ca549d1a8afcc",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/physical-episode-1.npz": "95cd7eeabc86e718170ff949f01181193d5685a26045fdc8e237271bad08c7df",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/physical-episode-2.npz": "c9881bb6c0124877fc2b403ec81902978afd723cfeed5dd3a8be5cdf644810b1",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/physical-episode-3.npz": "8f36b31d4010207ff8d7a4dc54118efa8da2115772cea1134f7f19b30ba96292",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/clip-step-0.mp4": "152239cfea94f315dea2a49459772b2cf3444bfc811c56631767ae1a3ddf72c9",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/clip-step-350.mp4": "e23e6b7b6a43d6d032236404537e208b86be5f9a0d13fa2f685df28c37dabc1a",
+    "records/evaluations/duck-roll-success-retention-encoder-e4608-s1266-20261127T183646/clip-step-700.mp4": "656ef1623bade5ef801779d33c855e6d0ab97a3a2ba68f75e0c56fdf25395aa5",
+    "configs/experiments/nominal_low_friction_successful_roll_retention_pair.json": "abbc50bece0404f24635267bbb238b152e8978f70fa6cb5dc81f2929d2b2deb6",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/matched-startup.json": "0667c72ad805cfaf3557599aeff0cff89e4d201fd49d1dba4b4da3eb5e49b05f",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/paired-training-results.json": "5b54fca7e3efe3d56e65a65ce216752f8a51750247f99cc95e3ff8a6a342fd15",
+    "artifacts/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/policy.onnx": "a95acc662cceb3bdc116d2c9814ad9348195dd20fd7177a1b073b871b7d9559d",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/profile-final.pt": "ad89d7cba3ad2c96f5ead1bc36d4965b1c8b26696133fd5fe03b6922c8460a1c",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/checkpoint-update-4.pt": "8536c5ab48aba285fa891504cdfb4945539ac6aa49be4ad9c31bc6715f7bd2e2",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/checkpoint-update-15.pt": "97d41c4206f23515852821853ba1779f02cb5f00b0d557def7ddd7f2d59cd054",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/checkpoint-update-24.pt": "76107d1c3ad1c8950772f75e44d137a63d2233b5cf436b7e64d91729b489f710",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/clip-step-0.mp4": "8801fd23b2960b153b712cfcdd308dca065e6dcd11523468906d1e70577539fa",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/clip-step-350.mp4": "249855b9226d2511635f7161153a84238501e931cadafff74db2e23ceb457ffb",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/successful-action-replay.json": "857bfc489aea7861a53f28f2bb47584d4df751f361eb12ffed8ed514b10a2a3e",
+    "artifacts/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/policy.onnx": "6c60178cb2fca42f622a12bbece71944e7fea8e0191774cbe88cbbb0645eae81",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/profile-final.pt": "2fe9bd02f656d349cf0407b6d1d43e51a6da58c26e66c4818375cbcb8081f7dc",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/checkpoint-update-4.pt": "753282f01f79a95d70a3acb7687e4c6cbae23105a6904ec4887a2bda61b9a3c9",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/checkpoint-update-15.pt": "8d792912f8f0c2bcbdd027728c0b6671aa2350bcfec7848875db0fa05204b21f",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/checkpoint-update-24.pt": "027f47015704d6cf466788b768cdd0958e83129f17eeb2f71e9b7bf2dbecf448",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/clip-step-0.mp4": "5632464ae6cb66f0d5f2952d549f7613edbf8901fda5b715448edae23e7d23de",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/clip-step-350.mp4": "c944744e2943f2c3a00abe50f0d26ded043affc1e2317f5ba7b6175e7046826b",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/successful-action-replay.json": "82ff459e99a47d02fab7fcb55ffdef18db7c551167e559c9d63e0dc99ac15d0a",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/paired-training-keyframes.jpg": "48337d8c3abf1cb40753cf053eb36adf7f673a68ab997b0c769eef566912f92d",
+    "records/experiments/duck-roll-ppo-retention-control-e4608-s1266-20261127T184314/clips.json": "f25555b2cc7f8113b78cebeda34ab79e703ee37849b90d095df71ef471862f85",
+    "records/experiments/duck-roll-ppo-successful-roll-action-anchor-e4608-s1266-20261127T184314/clips.json": "21b92088e427433f9dd5f64927475336803b0d0d73c82cbc121d8e874eb3672f",
+    "configs/experiments/nominal_low_friction_successful_roll_retention_route.json": "02b7dcfb2fcf1830e4bd80788dedfa7ccab46118ca245604f09aa18b349ee4a8",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/collection.json": "56982fc7e96479b4f9fe08f91515cd194f2dd2fdf2e32001c6bdc38fe2bbb18a",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/analysis.json": "c60e91bb04741def0aceafdb21387b60810f711598d889154710fd6bcceef526",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/synchronous-native-support.json": "06bc1c37ac8afc5dc71055f5ce15606b131bb573b14fe5cf0f376cf6aaa264e0",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/matched-command-and-support-readback.json": "ab85147e2018fcede84a84bb35785e7cc9523e5cd4abd36d24872c619ce36f62",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/retention-control-first/clip-step-0.mp4": "82d6d5c2556787cc5db2f68fd5426dce95e53a72d26be74c29787d4bc9e84ece",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/retention-control-repeat/clip-step-0.mp4": "1651a78f3e6b53419eada2427deedb405d47b9b5f2f664c47a8838ba1ea5f89d",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/early-endpoint-parent/clip-step-0.mp4": "7349d61e5ea3002ac29057413b6d3b78d78a9a969cbad00bb2dd7dab39d8f4d7",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/successful-roll-action-anchor/clip-step-0.mp4": "705278b9de3aa0d2d56e055fa66c68cfb20cb956b661b00fc83b7acf47dc3fb2",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/retention-control-first/native-pose-and-load.npz": "021cd7eb32d7820c6c5e41be0b721aae6beb466febc88227ef7ddadec88228c8",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/retention-control-repeat/native-pose-and-load.npz": "7836893b2481fa25fec5aadc12bfa9b44316deabbf7e60aadb3da706b0611f74",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/early-endpoint-parent/native-pose-and-load.npz": "429a394b8817ea1ad2f9d0890ee6dbd85edd76be8a3114015a3631a1c525d0cd",
+    "records/evaluations/duck-roll-successful-action-retention-route-friction080-s1257-20261127T185244/successful-roll-action-anchor/native-pose-and-load.npz": "1e1f2460d8501fdc3f73fc01b3786ed7048885a12605d5feaec6eb34fb23f100",
+    "configs/experiments/nominal_low_friction_early_endpoint_fixed_development_1.json": "13e73b55da0b8bfbf025b78aee016ba070f7fd5d2bbbb5c8079fe0cbcbefd010",
+    "records/evaluations/duck-early-endpoint-fixed-development-1-friction080-s1257-20261127T190657/collection.json": "966ebbfd8627dcde6340f1435c2116777f83aba700b85c67b4faba0dad843bda",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/release-1/analysis.json": "33fab6a65c734cf82d7fda45096f657c2ef344bc7b9db3d33f555d709e557326",
+    "records/evaluations/duck-early-endpoint-fixed-development-1-friction080-s1257-20261127T190657/fixed-early-endpoint-roll/clip-step-0.mp4": "7388fe6797f286630dcc2ba0db0233b4c55698f74479e980522853d5ecfb8e4a",
+    "configs/experiments/nominal_low_friction_early_endpoint_fixed_development_2.json": "e609452047f4686736f61bce7cd5cf405ac05ed25fb79717139979c1e5a72a7b",
+    "records/evaluations/duck-early-endpoint-fixed-development-2-friction080-s1257-20261127T191402/collection.json": "e8abf503f0eef3b250e08b6a8178dd4311819ad443d8b7e17bfc5c5723f5fd86",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/release-2/analysis.json": "23fac6d7bf994aa76d6a6cc9dd2e1e37500975ac286c8a638426e21ba1e5e7e7",
+    "records/evaluations/duck-early-endpoint-fixed-development-2-friction080-s1257-20261127T191402/fixed-early-endpoint-roll/clip-step-0.mp4": "e6d9275290f4a590337162f57b5d7d41b8d8eb1e549591fd7f5c719e402230c0",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-left-turn-readback.json": "baf8d1b316164b7071c84bc96993fc28f1fb24a70202e299f207ae69e9546b68",
+    "records/evaluations/duck-early-endpoint-fixed-development-1-friction080-s1257-20261127T190657/fixed-early-endpoint-roll/early-roll-normal-load.npz": "ee5c9cc59fdf2f177fb0ed9c6c32cf762c6abbff8bbf676cc1927ce9730057ce",
+    "records/evaluations/duck-early-endpoint-fixed-development-2-friction080-s1257-20261127T191402/fixed-early-endpoint-roll/early-roll-normal-load.npz": "f1d0351780ce09722ef116825e3fbf33692fae548178e9df687ccae4eb214584",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-roll-timing.json": "213fe773e9d89dd63355c49b5597418fd20ea89991558c8eac1456e31553833f",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-roll-timing.csv": "bdbd598e92c084ae6875b2f5870fb100922f4dae024eb75e4b8f0ccc7b4ffc62",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-roll-timing.png": "6a5455e60c69f52a7594b851f0f022e99af75853c58d457038bda13e4b9d6228",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-contact-geometry.json": "80950fe7ad03ee5289ea921bc1a89b3b86ade2696705e2ac62aa93a6d3582507",
+    "configs/experiments/nominal_low_friction_head_load_neck_offset_screen.json": "0c875b735d7fbc645c03b99701d2c5b0ab621081724e5893f6c443092fb6c2e0",
+    "records/evaluations/duck-neck-offset-head-load-friction080-s1257-20261127T193446/collection.json": "050e1c01ddeaa3503d4da3384ae7e1c5bb225fddda1e28a97057eae948cd2315",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/analysis.json": "bf1887219ce24dd87eb0bb568a1a607b3e58a35098a81f7174c9044d498c0f1c",
+    "records/evaluations/duck-neck-offset-head-load-friction080-s1257-20261127T193446/neck-target-readback.json": "3654177ea54aace99fdb29ae5c44d98b42284a5945a38d7072bbbd969ff71ee1",
+    "records/evaluations/duck-neck-offset-head-load-friction080-s1257-20261127T193446/original-first/clip-step-0.mp4": "306facfb627eb58e5701d75b0d89c8cfec9def870da2e3bb274b1ea3f735d6f0",
+    "records/evaluations/duck-neck-offset-head-load-friction080-s1257-20261127T193446/original-repeat/clip-step-0.mp4": "6c68c84dd643bc9e7f60e0ea2fd2cf7ba75ddfe676a6c1f14e5a45876b088676",
+    "records/evaluations/duck-neck-offset-head-load-friction080-s1257-20261127T193446/positive-neck-offset/clip-step-0.mp4": "2e234d8df583ae925ca925ae976b4a9480980ab98f70546f5341af1f620888a5",
+    "configs/experiments/nominal_low_friction_head_load_neck_offset_full_development_1.json": "a7cb8932f7a4dcbc4109ec2b17857ce6859eee46763e650275522177bbb7d627",
+    "records/evaluations/duck-neck-offset-full-development-1-friction080-s1257-20261127T194439/collection.json": "118e29d1cfba1db88be81c6985658892dd6ba26b2ca7388a1f1baae99c4b1526",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/release-1/analysis.json": "86f3206ac5fecc3f4fe0faaa143d4e86f61727e96f45ff9a92a8b66ece68e403",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/release-1/applied-target-audit.json": "9442e92a263f7ce33c68e108256e9c44fca0e2c8f3c6312c51e63dfb0e957ada",
+    "records/evaluations/duck-neck-offset-full-development-1-friction080-s1257-20261127T194439/neck-target-readback.json": "7b40fa3766a36e563aacc0f051e6822f6d5ea03b7c1109e6f58544721511f850",
+    "records/evaluations/duck-neck-offset-full-development-1-friction080-s1257-20261127T194439/positive-neck-offset/early-roll-normal-load.npz": "08df228f6bb95824ebd3b3e5a5c0e8b48c3401366276974f0b6c42b0fc475816",
+    "records/evaluations/duck-neck-offset-full-development-1-friction080-s1257-20261127T194439/positive-neck-offset/clip-step-0.mp4": "501d9388b6d9b121526102679c7a5afa3777288265c39a343995c9e1a72064cc",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/residual-left-turn.json": "f0f5403a252dd832ecc5d22dd495b09a0d94534a391623b5fb1f7fa304a022e1",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/foot-transfer-geometry.json": "a9563671d797f72b4c46d2c1f1dfd9fddfd3324565036d35beaff6832935a8d3",
+    "configs/experiments/nominal_low_friction_neck_and_ankle_transfer_screen.json": "4e37fcddb450422f83f202371588acba1e1fab2eecd6bf818e0a0c0f69dad9d3",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/collection.json": "004f9914f92c0dd806a36c56b4ebf9b3748221ad3768f69fc9dbb2ed693b7e6b",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/ankle-transfer/analysis.json": "b8097d95008d1475ac5abd939ab971e5662733a50d36523cd46be0b643c45a38",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/joint-target-readback.json": "b203a44c753183e8a73d5763482ae382bafb8afbec71891b9745d892fabc5f36",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/neck-only-first/early-roll-normal-load.npz": "4cabaa3806cab988bee99e25bbf52da67e0f860888f5cff2ffb59959ed1556cb",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/neck-only-first/clip-step-0.mp4": "bc8d52115afb83db7d1d0b12a3adde6854c3bb38ab2d3df90a1c98411bca5008",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/neck-only-repeat/early-roll-normal-load.npz": "ebc06731eadb43c339553ac7acb54fcfc84337c9054e5136b67e439a31e9a91b",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/neck-only-repeat/clip-step-0.mp4": "13d2ffc4b41e05ae62ae9aa9a8d85f054206bae5a04aeb9b3cfc3544bff5193d",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/neck-and-ankle/early-roll-normal-load.npz": "e0a8432c2cd47f22810db8c59b69207f3c358dac9a1c8dde3958468c73e3b982",
+    "records/evaluations/duck-neck-plus-loaded-ankle-friction080-s1257-20261127T195525/neck-and-ankle/clip-step-0.mp4": "e661ce3ab8fe70041717f3b44dfa55a2b258d636e171dfee27e3ff8ed3e83b78",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/ankle-transfer/same-scene-contact-duration.json": "2f3c90d8a2bbf338af188b729cff825e7cbdf328c1005c1c5b3fbaafc2deff6e",
+    "configs/experiments/nominal_low_friction_roll_support_duration_preview.json": "652d750d8d8ffb3947bd3687649f2583889bba559d68492f05e65914d768f42a",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-preview/frozen-before-recording-boundary-review.json": "6d69013d19fdc3a54a0486aa13955d36e79edf83c1e3098aab144243b8cf1ba1",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-preview/qualification.json": "97cf0107cf8e3ea1d963b941d36fb88010cc8505c25f412b9112e1b3fd5288bf",
+    "records/evaluations/duck-roll-support-duration-preview-e4608-s1267-20261127T201111/startup-inputs.npz": "4720849db16ebeaa9955af5ae63c88779c50227f76272df1e2a1be08d4e32c0d",
+    "records/evaluations/duck-roll-support-duration-preview-e4608-s1267-20261127T201111/support-duration-reward-readback.npz": "1d2d179a792b5fbe7c24cb687ed5a65fd873e8d0eed213a6bd83d7a3cf79437d",
+    "records/evaluations/duck-roll-support-duration-preview-e4608-s1267-20261127T201111/clip-step-0.mp4": "d22701722f082a39404c9dcbccb47203777de285848c6d37079330d5e6955fb0",
+    "records/evaluations/duck-roll-support-duration-preview-e4608-s1267-20261127T201111/clip-step-350.mp4": "9bfd718efdf974c02689179932452a680017a2f58b36dbac7b202e6c6fd32f18",
+    "records/evaluations/duck-roll-support-duration-preview-e4608-s1267-20261127T201111/clip-step-700.mp4": "902961200f8808e1d89da38b1553f30ccc7558b1f2880a557f8a0509cf6842e4",
+    "configs/experiments/nominal_low_friction_roll_support_duration_ppo_pair.json": "d006624cd69382fe95e93874708c6999f664b5c60b7a46e93c7f9357e384f1c1",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/matched-startup.json": "374301ab4276fcb7c8e6e233351f8244b53753d717393331af42eb6cd986eb7a",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/early-endpoint-control/zero/startup-inputs.npz": "4720849db16ebeaa9955af5ae63c88779c50227f76272df1e2a1be08d4e32c0d",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/support-duration-reward/zero/startup-inputs.npz": "4720849db16ebeaa9955af5ae63c88779c50227f76272df1e2a1be08d4e32c0d",
+    "records/experiments/duck-roll-ppo-support-duration-reward-e4608-s1267-20261127T202237/worker-stop.json": "b98370a25993992da14f1bfcd36d10d7b6dec095c29b813d8c29cd7347b86571",
+    "configs/experiments/nominal_low_friction_roll_support_duration_ppo_recovery.json": "51b26ab6238adf64de5a7b1718ee26532bcce0458a0562b53cbe8f99f52a20af",
+    "records/experiments/duck-roll-ppo-support-duration-reward-e4608-s1267-20261127T202237/checkpoint-update-4.pt": "ac36195e4355037a798c07fe84717ba1a1c591fa369e63da448d67ae3dd1b408",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/observer-recovery/observer-readback-preflight.json": "3d6ef46a2980d2f860c15d790e7a89f442105b6bfa197b230e1e1eb0f049634a",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/observer-recovery/paired-training-results.json": "340c0d896bed5ac8210b566fa5504ae2f45039b798c2d0b801b609ae6d596136",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/checkpoint-update-4.pt": "0c41ff1f4a69a4bb34a0397c2c4336267d78ff11ec04f9d9ce505b7d934ca6fd",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/checkpoint-update-15.pt": "09d957b75f3ae1ee0efbc1ad8de1b7f2f3af5ca79123dc9e51d323e372ccc3b3",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/checkpoint-update-24.pt": "053e8b1be7d1453adc486f73a070b262a7cba3db4fd9b19a43c276c3dc089168",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/profile-final.pt": "9ccd9f744d8b632528671eacfb0643b2ebe98bc29dba22820cb855184f0b0357",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/clip-step-0.mp4": "071171376cdeb9da4edf371306a5aadb83797b6b8c4a6bf82bdc4f4a861e79b1",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/clip-step-350.mp4": "3c26ecba5f774e05dbf20b10b9d5af0b56a95d27a2b9c198d392f8a9ab7194b6",
+    "records/experiments/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/reward-exposure.json": "70b86e1ad26035ec42e5eaa0c49b4ce3898c0924121e9dcfac4e88ff8325929d",
+    "artifacts/duck-roll-ppo-early-endpoint-control-e4608-s1267-20261127T202237/policy.onnx": "1115a5206ad69b3b76a96759fa3e72fc198038f3236ed59e6dd58ec20f7ca76c",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/checkpoint-update-4.pt": "8d2c04d4b274f9eea61c1723b1c4557ac7487c198560c1864cbb68880ba1c441",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/checkpoint-update-15.pt": "355ccae88ec45ec7d75c1aa8f02e8eefc8aed4d47fa460004a63471f2ad1df9d",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/checkpoint-update-24.pt": "4640cd63217a42eab76050a1fd629d23b5e7c9f59957c07d49efd7edb143e0b9",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/profile-final.pt": "0a67ee5d8c24711e5dd0c67b9798d96cf7051748db737e0a45488422a4e494ed",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/clip-step-0.mp4": "f7889330aee729aa89ebdfd4590a597fc9c8ad8ce9070bfdd0d2a14f664cb702",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/clip-step-350.mp4": "af39e11497552d134d2bf09e4f0b8ac37c7cc543210696d8ca3a4b648d2fb2a0",
+    "records/experiments/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/reward-exposure.json": "c085cf853deeecb6d8388961b0e92d2cfe8d63abb672e7c3825ebe29f18912d5",
+    "artifacts/duck-roll-ppo-support-duration-reward-observer-recovery-e4608-s1267-20261127T203108/policy.onnx": "e57e13093a32cf643bc4b166f164ef62af72c5bbb4f323d724c4d9f54496d65d",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/candidate-drift-probes.npz": "ad3b09e25919fc4e0f9fe2ab0c3914018259f21564c33383c543bcae616bd7e0",
+    "configs/experiments/nominal_low_friction_roll_support_duration_ppo_route.json": "4f3b4eefc0a6e913faad3aa73fa5db0d0519f6b63c91c02138574b14e73e5645",
+    "records/evaluations/duck-roll-support-duration-route-friction080-s1257-20261127T203605/collection.json": "6391f51b915aff9133464cc78eb3db19867332fae9aa7e690cea4984392904d2",
+    "configs/experiments/nominal_low_friction_roll_support_duration_guarded_route.json": "3dd6395d592f1ffa1bc95e79546c2b6eb761de35a2a37be6c1193f28404029cf",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/analysis.json": "3f07bb94b08385950d34e246509d0f8b2ce4ea80d8f6d8ef89ba32121d87da44",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/collection.json": "4a6131452c1e9fb62cd54ccdcfc5c583f923801659f85d20b84e61df39f7b44c",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-control-first/clip-step-0.mp4": "940a78cc5cf11b1154c107c5157cefffe84108b174e47adca768964c3bb0302e",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-control-first/native-pose-and-load.npz": "b92d1c274ca76ac87c60c79c6fdd6e64393d2db6b39f0359e3fdbb20b3bdc045",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-control-first/head-protection.json": "8094a589d825752bdc5b5c88855bc89325cbd7859bc088ac83050713234cf6fa",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-control-repeat/clip-step-0.mp4": "618294c3583afd69dbe186f7fdcd25c6dbe2007e28a931f7be4d404e9023147e",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-control-repeat/native-pose-and-load.npz": "6b073a86edbd9a0777b1fa2a7734e961fcff1cd89cc5c464635fdb7412c0be7d",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-control-repeat/head-protection.json": "2804f8601324e6e6807463c45d1b33e7a417a05d1911652d9a262da7f9ab694d",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-parent/clip-step-0.mp4": "47256753786cddbd9d298c710fe4b5efdef35a52d69cb0ad1a2b3a2b44c851bd",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/early-endpoint-parent/native-pose-and-load.npz": "ef75831f6c67d9acbdf261f5f502f859370f8ee89b85ab5650e16e5cb11d14ed",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/support-duration-reward/clip-step-0.mp4": "26c3ec6e3882e74c658e65a1718f08d594f2de19e3d6d5c0d41931d66bb6f711",
+    "records/evaluations/duck-roll-support-duration-guarded-route-friction080-s1257-20261127T204800/support-duration-reward/native-pose-and-load.npz": "d893d72f411e94237b2e242dd02a3c868871472b4a7c1eb317aa30cbb6a1d40d",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/matched-admission-reasons.json": "fe4de5a74b5eb623e5b3af84cee199a77cdf47c35b36998f0c0bddcd24683d53",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/head-protection-depth.png": "0a3e5a9eb1a45906c5bd06a33ba62918a1fb33a4f12180bf8a7ce33240d50c66",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/parent-clearance-and-support-margin.json": "35b614d6d3d06f6a7669433d6e06aad028c241c0112ce4c929944fc9b1d06d8e",
+    "configs/experiments/nominal_low_friction_bilateral_ankle_and_failed_clearance_screen.json": "1d46bbce9031b26d3e48de4d8ce33c68f071d351766236754ff637af01c4a0e8",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/short-screen.json": "789b9035b73a0800d2bc22421cf78b38bf80086b7332d31d3f80715f26a2a6b7",
+    "records/evaluations/duck-roll-bilateral-ankle-clearance-friction080-s1257-20261127T212156/collection.json": "a9abbb0965d0405c4845eb1d77e86a8d813ce2fe70e973bf99c8a157b2908cb4",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/analysis.json": "eed9609bd8e46eeedc6f85656df93db86faa96700694ef9179258752d21040f8",
+    "records/evaluations/duck-roll-bilateral-ankle-clearance-friction080-s1257-20261127T212156/applied-joint-targets.json": "0d9ed72004ce1be5141439da50de5cc2871785679a37284e22b69ea1ed4312e5",
+    "records/evaluations/duck-roll-bilateral-ankle-clearance-friction080-s1257-20261127T212156/unmodified-parent/clip-step-0.mp4": "c77f207b814743822e361ee8c1dd926619ae2eb4aedee80d21089375b80542a4",
+    "records/evaluations/duck-roll-bilateral-ankle-clearance-friction080-s1257-20261127T212156/single-bilateral-ankle-pulse/clip-step-0.mp4": "ebb43be25e4f7c09626d337d39088350979d46ebc382e2b872c90114da17af29",
+    "records/evaluations/duck-roll-bilateral-ankle-clearance-friction080-s1257-20261127T212156/bilateral-pulse-and-failed-clearance/clip-step-0.mp4": "a626ff1352650ce9206483e307573dbbfe16617899d937dd20e5ea0d063fa750",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/physical-readback.json": "942a180871655ba05dee96c0f6f03ce52f0d1de000e79e3c69b0908c5f26f817",
+    "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/archived-getup-entry-recovery.json": "36f07c5d602a0faa2a99a0d283ca413e52b933493ad83552b8f38e2ff5b438d9",
+    "configs/experiments/nominal_low_friction_getup_weight_comparison.json": "b18cb2dbd2565fb01c396c549dc31238ea1414db55393a6b8a477b65c60df8d6",
+    "records/evaluations/duck-getup-archived-weights-friction080-s1257-20261122T224946/collection.json": "36872c641ff331d82c2197800925ea3962051cdf29d14a27f688486126ef5ac6",
+    "records/reports/nominal-skill-composition/low-friction-getup-weight-comparison/analysis.json": "f73aae733fa9752414cfd86b7b924baf25f1268cc24c730a6199503117aaee25",
+    "records/evaluations/duck-getup-archived-weights-friction080-s1257-20261122T224946/original-supine-first/trace-0501-0600.npz": "3a4af4083d4af73656e2e62b9be3074ab36954e56cab94b3d2cb65fe04de63a6",
+    "records/evaluations/duck-getup-archived-weights-friction080-s1257-20261122T224946/original-supine-repeat/trace-0501-0600.npz": "d6adee6af61e2c9b35a335a45cd5f5b8a7290b1831a4b7330549e7ed8fea1aba",
+    "records/evaluations/duck-getup-archived-weights-friction080-s1257-20261122T224946/archived-original-reward/trace-0501-0600.npz": "c23e893466d0112a0ca861b69a9be28082a2ca8e00a7b2a9c978dd715467afd2",
+    "records/evaluations/duck-getup-archived-weights-friction080-s1257-20261122T224946/archived-friction-distribution/trace-0501-0600.npz": "05da9770b8e7a66073d715959ee93338129432ea785a213718f8bbae1e60e5cb",
+    "configs/experiments/nominal_low_friction_supine_transfer_pair_evaluation.json": "9c6fb11eba8d63ecee9b2068f6ed236f5e7ce4c03e5d04bde029ca6540fe2937",
+    "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/collection.json": "1f5b26af95fdff351b47aa2033cfc4181d8c4dd03e2e1034b3d7759bd19a4f4e",
+    "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/parent/trace-0501-0600.npz": "4dc3810ee46d1fcbb432388fa4e82aff74b837000793db890bb7bbaca009e2be",
+    "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/control/trace-0501-0600.npz": "e721380a581f831344b8938eec8fd35f6e144abda86046b84211cbd6394bf7a0",
+    "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/candidate/trace-0501-0600.npz": "1e07c29802ee1b069748031827654603dcdf14b0f9bae1b235b8595ffaa5b97f"
+  },
+  "identified_motion_count": 9,
+  "walking": {
+    "seed": 2153,
+    "counts": {
+      "stand": [
+        32,
+        32
+      ],
+      "forward": [
+        32,
+        32
+      ],
+      "backward": [
+        32,
+        32
+      ],
+      "turn-left": [
+        32,
+        32
+      ],
+      "turn-right": [
+        32,
+        32
+      ],
+      "strafe-left": [
+        32,
+        32
+      ],
+      "strafe-right": [
+        32,
+        32
+      ]
+    }
+  },
+  "getup": {
+    "overall": {
+      "episodes": 3072,
+      "timely_holds": 2983,
+      "required_successes": 2919,
+      "coverage_passed": true,
+      "rate": 0.9710286458333334,
+      "wilson95": [
+        0.9644838201843945,
+        0.976396923750173
+      ],
+      "passed": true
+    },
+    "actual": {
+      "prone": {
+        "episodes": 288,
+        "timely_holds": 287,
+        "required_successes": 274,
+        "coverage_passed": true,
+        "rate": 0.9965277777777778,
+        "wilson95": [
+          0.9805973321036996,
+          0.9993868043370273
+        ],
+        "passed": true
+      },
+      "supine": {
+        "episodes": 2412,
+        "timely_holds": 2328,
+        "required_successes": 2292,
+        "coverage_passed": true,
+        "rate": 0.9651741293532339,
+        "wilson95": [
+          0.9570862797372979,
+          0.9717826209129214
+        ],
+        "passed": true
+      },
+      "left-side": {
+        "episodes": 189,
+        "timely_holds": 189,
+        "required_successes": 180,
+        "coverage_passed": true,
+        "rate": 1.0,
+        "wilson95": [
+          0.9800797046227183,
+          1.0
+        ],
+        "passed": true
+      },
+      "right-side": {
+        "episodes": 183,
+        "timely_holds": 179,
+        "required_successes": 174,
+        "coverage_passed": true,
+        "rate": 0.9781420765027322,
+        "wilson95": [
+          0.9451551317315708,
+          0.9914678271372207
+        ],
+        "passed": true
+      }
+    }
+  },
+  "forward_roll": {
+    "development-b": {
+      "seed": 1026,
+      "passed": 117,
+      "episodes": 128,
+      "minimum": 116
+    },
+    "heldout": {
+      "seed": 2026,
+      "passed": 117,
+      "episodes": 128,
+      "minimum": 116
+    }
+  },
+  "nominal_route": {
+    "seed": 2256,
+    "complete": 872,
+    "worlds": 896,
+    "commands": {
+      "stand": 125,
+      "forward": 125,
+      "backward": 126,
+      "turn-left": 124,
+      "turn-right": 124,
+      "strafe-left": 123,
+      "strafe-right": 125
+    }
+  },
+  "low_friction": {
+    "seed": 1257,
+    "complete_gate_passed": false,
+    "previous_entry": {
+      "stand": 123,
+      "forward": 120,
+      "backward": 125,
+      "turn-left": 121,
+      "turn-right": 123,
+      "strafe-left": 122,
+      "strafe-right": 125
+    },
+    "entry_debt": {
+      "stand": 0,
+      "forward": 2,
+      "backward": 0,
+      "turn-left": 1,
+      "turn-right": 0,
+      "strafe-left": 0,
+      "strafe-right": 0
+    },
+    "qualified_to_roll_reference_counts": {
+      "original-first": {
+        "stand": 127,
+        "forward": 126,
+        "backward": 126,
+        "turn-left": 124,
+        "turn-right": 128,
+        "strafe-left": 125,
+        "strafe-right": 128
+      },
+      "original-repeat": {
+        "stand": 127,
+        "forward": 126,
+        "backward": 126,
+        "turn-left": 124,
+        "turn-right": 128,
+        "strafe-left": 125,
+        "strafe-right": 128
+      }
+    },
+    "independent_2246": {
+      "passed": false,
+      "reached_controls": 1125,
+      "command_admission": {
+        "stand": 123,
+        "forward": 117,
+        "backward": 122,
+        "turn-left": 120,
+        "turn-right": 125,
+        "strafe-left": 125,
+        "strafe-right": 123
+      }
+    },
+    "archived_eligible_for_repeat": [
+      "nominal_low_friction_roll_supported_landing_trial",
+      "nominal_low_friction_roll_landing_matched_trigger"
+    ],
+    "latest_development_repeat": {
+      "run_id": "duck-original-route-repeat-friction080-s1257-20261127T134818",
+      "status": "reviewed",
+      "both_passed": false,
+      "roles": {
+        "original-first": {
+          "controls": 1125,
+          "roll_and_landing": 865,
+          "command_admission": {
+            "stand": 125,
+            "forward": 124,
+            "backward": 124,
+            "turn-left": 120,
+            "turn-right": 125,
+            "strafe-left": 123,
+            "strafe-right": 124
+          },
+          "complete": null
+        },
+        "original-repeat": {
+          "controls": 1125,
+          "roll_and_landing": 865,
+          "command_admission": {
+            "stand": 125,
+            "forward": 124,
+            "backward": 124,
+            "turn-left": 120,
+            "turn-right": 125,
+            "strafe-left": 123,
+            "strafe-right": 124
+          },
+          "complete": null
+        }
+      }
+    },
+    "supine_reward_preview": {
+      "actual_supine": 1590,
+      "incomplete": 58,
+      "partially_credited": 55,
+      "full_first_transfer": 1532,
+      "full_transfer_and_supported_reload": 14,
+      "reward_sum": 155.95998865179718,
+      "passes_exposure_gate": true,
+      "excluded_non_supine": 1482,
+      "record": "records/evaluations/duck-getup-supine-first-transfer-preview-e3072-s5623-20261127T141201-entry-recovery/native-first-transfer.npz",
+      "sha256": "7ede171fe24c001f23b6241ef58c8f510e4c0f1863969511dbce246ca5005618",
+      "nominal_weight_n": 7.8263068741960105,
+      "distinct_paid_controls": 55
+    },
+    "supine_training_pair": {
+      "status": "verified-equal-budget-learning",
+      "matched_initial_state": true,
+      "protocol_sha256": "905a5718dc48b1fd6f82cb547ec52b4bee19aae0179b8c0a738d159ddf99b4c9",
+      "arms": {
+        "control": {
+          "updates": 17,
+          "transitions": 1253376,
+          "physics_substeps": 2040,
+          "record": "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827",
+          "checkpoints": {
+            "model-init.pt": {
+              "path": "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/model-init.pt",
+              "sha256": "4ec318504d1503fe09c9ff15ad5d793c9e0ec0427eccee07a4200390b5dee11b",
+              "optimizers": {
+                "actor": {
+                  "parameter_slots": 8,
+                  "populated_slots": 2
+                },
+                "critic": {
+                  "parameter_slots": 8,
+                  "populated_slots": 8
+                }
+              },
+              "completed_updates": 0,
+              "saved_iteration_index": null,
+              "rng_fields": [
+                "anchor_rng",
+                "cpu_rng",
+                "cuda_rng",
+                "minibatch_rng"
+              ]
+            },
+            "model-8.pt": {
+              "path": "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/model-8.pt",
+              "sha256": "808c849d7b0f8b7d468de2e017d98d6d0f8d90e3f675bcdf50073ffd91d80cce",
+              "optimizers": {
+                "actor": {
+                  "parameter_slots": 8,
+                  "populated_slots": 2
+                },
+                "critic": {
+                  "parameter_slots": 8,
+                  "populated_slots": 8
+                }
+              },
+              "completed_updates": 8,
+              "saved_iteration_index": null,
+              "rng_fields": [
+                "anchor_rng",
+                "cpu_rng",
+                "cuda_rng",
+                "minibatch_rng"
+              ]
+            },
+            "model-final.pt": {
+              "path": "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/model-final.pt",
+              "sha256": "8772dd81362485ae72dd7f63718b846cff6b6a4bfcdd147b83ef015b7180579c",
+              "optimizers": {
+                "actor": {
+                  "parameter_slots": 8,
+                  "populated_slots": 2
+                },
+                "critic": {
+                  "parameter_slots": 8,
+                  "populated_slots": 8
+                }
+              },
+              "completed_updates": 17,
+              "saved_iteration_index": null,
+              "rng_fields": [
+                "anchor_rng",
+                "cpu_rng",
+                "cuda_rng",
+                "minibatch_rng"
+              ]
+            }
+          },
+          "onnx": {
+            "path": "artifacts/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/policy.onnx",
+            "sha256": "6dac38cdd3434d20b017501c2e48c6f966bd82caacac28647d92563363c0c991"
+          },
+          "clip": {
+            "path": "records/experiments/duck-getup-supine-first-transfer-control-e3072-s5623-20261127T141827/clip-step-0.mp4",
+            "sha256": "302ad7d6ec1bef237e499763b7289b88c58b4c4883683d73c512c3308d9b49f2",
+            "frames": 201,
+            "final_simulation_second": 8.0
+          },
+          "paid_unscaled_reward": 0.0,
+          "paid_controls": 0,
+          "throughput": 11149.13758278315,
+          "peak_gpu": {
+            "peak_mib": 12102.0,
+            "cap_fraction": 0.85,
+            "samples": 115,
+            "gpu": {
+              "used_mib": 12070.0,
+              "total_mib": 16384.0,
+              "gpu_percent": 13.0,
+              "temp_c": 68.0,
+              "power_w": 47.94,
+              "clock_mhz": 1545.0,
+              "at": "2026-11-27T14:21:58+08:00"
+            }
+          }
+        },
+        "candidate": {
+          "updates": 17,
+          "transitions": 1253376,
+          "physics_substeps": 2040,
+          "record": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827",
+          "checkpoints": {
+            "model-init.pt": {
+              "path": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-init.pt",
+              "sha256": "4ec318504d1503fe09c9ff15ad5d793c9e0ec0427eccee07a4200390b5dee11b",
+              "optimizers": {
+                "actor": {
+                  "parameter_slots": 8,
+                  "populated_slots": 2
+                },
+                "critic": {
+                  "parameter_slots": 8,
+                  "populated_slots": 8
+                }
+              },
+              "completed_updates": 0,
+              "saved_iteration_index": null,
+              "rng_fields": [
+                "anchor_rng",
+                "cpu_rng",
+                "cuda_rng",
+                "minibatch_rng"
+              ]
+            },
+            "model-8.pt": {
+              "path": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-8.pt",
+              "sha256": "9378345184423242aca3e0876565f65009a947a8ec2daea139183a1fd03439c2",
+              "optimizers": {
+                "actor": {
+                  "parameter_slots": 8,
+                  "populated_slots": 2
+                },
+                "critic": {
+                  "parameter_slots": 8,
+                  "populated_slots": 8
+                }
+              },
+              "completed_updates": 8,
+              "saved_iteration_index": null,
+              "rng_fields": [
+                "anchor_rng",
+                "cpu_rng",
+                "cuda_rng",
+                "minibatch_rng"
+              ]
+            },
+            "model-final.pt": {
+              "path": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/model-final.pt",
+              "sha256": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+              "optimizers": {
+                "actor": {
+                  "parameter_slots": 8,
+                  "populated_slots": 2
+                },
+                "critic": {
+                  "parameter_slots": 8,
+                  "populated_slots": 8
+                }
+              },
+              "completed_updates": 17,
+              "saved_iteration_index": null,
+              "rng_fields": [
+                "anchor_rng",
+                "cpu_rng",
+                "cuda_rng",
+                "minibatch_rng"
+              ]
+            }
+          },
+          "onnx": {
+            "path": "artifacts/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/policy.onnx",
+            "sha256": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf"
+          },
+          "clip": {
+            "path": "records/experiments/duck-getup-supine-first-transfer-candidate-e3072-s5623-20261127T141827/clip-step-0.mp4",
+            "sha256": "7dbb87e306f67287c875e59168cbea029dcdfeb1d246dba45bfc931199a7d82a",
+            "frames": 201,
+            "final_simulation_second": 8.0
+          },
+          "paid_unscaled_reward": 156.34998558461666,
+          "paid_controls": 55,
+          "throughput": 11309.474468212406,
+          "peak_gpu": {
+            "peak_mib": 12068.0,
+            "cap_fraction": 0.85,
+            "samples": 113,
+            "gpu": {
+              "used_mib": 12065.0,
+              "total_mib": 16384.0,
+              "gpu_percent": 27.0,
+              "temp_c": 69.0,
+              "power_w": 49.16,
+              "clock_mhz": 1545.0,
+              "at": "2026-11-27T14:24:17+08:00"
+            }
+          }
+        }
+      },
+      "development_evaluation_pending": true,
+      "independent_seed_reserved": 2247,
+      "hardware_io": false
+    },
+    "supine_action_evaluation": {
+      "status": "verified-same-release-supine-first-transfer-evaluation",
+      "protocol_sha256": "9c6fb11eba8d63ecee9b2068f6ed236f5e7ce4c03e5d04bde029ca6540fe2937",
+      "collection_sha256": "1f5b26af95fdff351b47aa2033cfc4181d8c4dd03e2e1034b3d7759bd19a4f4e",
+      "results": {
+        "parent": {
+          "getup": {
+            "requested": {
+              "prone": {
+                "episodes": 112,
+                "timely_holds": 112,
+                "required_successes": 107,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9668386529330562,
+                  1.0
+                ],
+                "passed": true
+              },
+              "supine": {
+                "episodes": 224,
+                "timely_holds": 214,
+                "required_successes": 213,
+                "coverage_passed": true,
+                "rate": 0.9553571428571429,
+                "wilson95": [
+                  0.9197865393791537,
+                  0.9755728963262823
+                ],
+                "passed": true
+              },
+              "left-side": {
+                "episodes": 224,
+                "timely_holds": 223,
+                "required_successes": 213,
+                "coverage_passed": true,
+                "rate": 0.9955357142857143,
+                "wilson95": [
+                  0.9751502300668541,
+                  0.9992115087890615
+                ],
+                "passed": true
+              },
+              "right-side": {
+                "episodes": 336,
+                "timely_holds": 335,
+                "required_successes": 320,
+                "coverage_passed": true,
+                "rate": 0.9970238095238095,
+                "wilson95": [
+                  0.9833367877100029,
+                  0.9994744359677524
+                ],
+                "passed": true
+              }
+            },
+            "actual": {
+              "prone": {
+                "episodes": 112,
+                "timely_holds": 112,
+                "required_successes": 107,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9668386529330562,
+                  1.0
+                ],
+                "passed": true
+              },
+              "supine": {
+                "episodes": 535,
+                "timely_holds": 524,
+                "required_successes": 509,
+                "coverage_passed": true,
+                "rate": 0.9794392523364486,
+                "wilson95": [
+                  0.9635614009423147,
+                  0.9884811555505532
+                ],
+                "passed": true
+              },
+              "left-side": {
+                "episodes": 97,
+                "timely_holds": 97,
+                "required_successes": 93,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9619059574740523,
+                  1.0
+                ],
+                "passed": true
+              },
+              "right-side": {
+                "episodes": 152,
+                "timely_holds": 151,
+                "required_successes": 145,
+                "coverage_passed": true,
+                "rate": 0.993421052631579,
+                "wilson95": [
+                  0.9636789485378944,
+                  0.998837708679649
+                ],
+                "passed": true
+              }
+            },
+            "overall": {
+              "episodes": 896,
+              "timely_holds": 884,
+              "required_successes": 852,
+              "coverage_passed": true,
+              "rate": 0.9866071428571429,
+              "wilson95": [
+                0.9767372199020677,
+                0.9923223754880112
+              ],
+              "passed": true
+            },
+            "other_release_episodes": 0,
+            "functional_coverage_gate": true,
+            "strict_requested_successes": 574,
+            "wrong_release_episodes": 311
+          },
+          "model_sha256": "21d52e554c25fe3e7c5091c28a68934c59bbf94a65bbc5523dd915066759a5f6",
+          "routed_to_roll": 884,
+          "accepted_roll_entry": 884,
+          "entering_actual_supine": 524,
+          "entry_by_command": {
+            "stand": 127,
+            "forward": 126,
+            "backward": 127,
+            "turn-left": 124,
+            "turn-right": 127,
+            "strafe-left": 125,
+            "strafe-right": 128
+          },
+          "original_video": {
+            "path": "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/parent/clip-step-0.mp4",
+            "sha256": "09caca8d2ef09e810a6df9be9c6221d3e5152dd1b6d6e55073fd65b97e627fe5",
+            "frames": 301,
+            "actual_seconds": 12.0,
+            "full_route_duration": true,
+            "camera_command": "strafe-left",
+            "camera_world": 0,
+            "actual_release_pose": "right-side"
+          }
+        },
+        "control": {
+          "getup": {
+            "requested": {
+              "prone": {
+                "episodes": 112,
+                "timely_holds": 112,
+                "required_successes": 107,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9668386529330562,
+                  1.0
+                ],
+                "passed": true
+              },
+              "supine": {
+                "episodes": 224,
+                "timely_holds": 215,
+                "required_successes": 213,
+                "coverage_passed": true,
+                "rate": 0.9598214285714286,
+                "wilson95": [
+                  0.9254171615003551,
+                  0.9787203078884675
+                ],
+                "passed": true
+              },
+              "left-side": {
+                "episodes": 224,
+                "timely_holds": 224,
+                "required_successes": 213,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9831397725393022,
+                  1.0
+                ],
+                "passed": true
+              },
+              "right-side": {
+                "episodes": 336,
+                "timely_holds": 334,
+                "required_successes": 320,
+                "coverage_passed": true,
+                "rate": 0.9940476190476191,
+                "wilson95": [
+                  0.9785600046939111,
+                  0.9983661218360735
+                ],
+                "passed": true
+              }
+            },
+            "actual": {
+              "prone": {
+                "episodes": 112,
+                "timely_holds": 112,
+                "required_successes": 107,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9668386529330562,
+                  1.0
+                ],
+                "passed": true
+              },
+              "supine": {
+                "episodes": 535,
+                "timely_holds": 525,
+                "required_successes": 509,
+                "coverage_passed": true,
+                "rate": 0.9813084112149533,
+                "wilson95": [
+                  0.9659382075778925,
+                  0.989816015801887
+                ],
+                "passed": true
+              },
+              "left-side": {
+                "episodes": 97,
+                "timely_holds": 97,
+                "required_successes": 93,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9619059574740523,
+                  1.0
+                ],
+                "passed": true
+              },
+              "right-side": {
+                "episodes": 152,
+                "timely_holds": 151,
+                "required_successes": 145,
+                "coverage_passed": true,
+                "rate": 0.993421052631579,
+                "wilson95": [
+                  0.9636789485378944,
+                  0.998837708679649
+                ],
+                "passed": true
+              }
+            },
+            "overall": {
+              "episodes": 896,
+              "timely_holds": 885,
+              "required_successes": 852,
+              "coverage_passed": true,
+              "rate": 0.9877232142857143,
+              "wilson95": [
+                0.9781509885596211,
+                0.9931312205813523
+              ],
+              "passed": true
+            },
+            "other_release_episodes": 0,
+            "functional_coverage_gate": true,
+            "strict_requested_successes": 575,
+            "wrong_release_episodes": 311
+          },
+          "model_sha256": "6dac38cdd3434d20b017501c2e48c6f966bd82caacac28647d92563363c0c991",
+          "routed_to_roll": 885,
+          "accepted_roll_entry": 885,
+          "entering_actual_supine": 525,
+          "entry_by_command": {
+            "stand": 126,
+            "forward": 128,
+            "backward": 127,
+            "turn-left": 124,
+            "turn-right": 127,
+            "strafe-left": 125,
+            "strafe-right": 128
+          },
+          "original_video": {
+            "path": "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/control/clip-step-0.mp4",
+            "sha256": "ee3359b8ceb75ccbea56024aeb61519610948751e10d04e75db3f7c18a5d65ca",
+            "frames": 301,
+            "actual_seconds": 12.0,
+            "full_route_duration": true,
+            "camera_command": "strafe-left",
+            "camera_world": 0,
+            "actual_release_pose": "right-side"
+          }
+        },
+        "candidate": {
+          "getup": {
+            "requested": {
+              "prone": {
+                "episodes": 112,
+                "timely_holds": 112,
+                "required_successes": 107,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9668386529330562,
+                  1.0
+                ],
+                "passed": true
+              },
+              "supine": {
+                "episodes": 224,
+                "timely_holds": 216,
+                "required_successes": 213,
+                "coverage_passed": true,
+                "rate": 0.9642857142857143,
+                "wilson95": [
+                  0.9311215602402679,
+                  0.9817939428319412
+                ],
+                "passed": true
+              },
+              "left-side": {
+                "episodes": 224,
+                "timely_holds": 224,
+                "required_successes": 213,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9831397725393022,
+                  1.0
+                ],
+                "passed": true
+              },
+              "right-side": {
+                "episodes": 336,
+                "timely_holds": 335,
+                "required_successes": 320,
+                "coverage_passed": true,
+                "rate": 0.9970238095238095,
+                "wilson95": [
+                  0.9833367877100029,
+                  0.9994744359677524
+                ],
+                "passed": true
+              }
+            },
+            "actual": {
+              "prone": {
+                "episodes": 112,
+                "timely_holds": 112,
+                "required_successes": 107,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9668386529330562,
+                  1.0
+                ],
+                "passed": true
+              },
+              "supine": {
+                "episodes": 535,
+                "timely_holds": 527,
+                "required_successes": 509,
+                "coverage_passed": true,
+                "rate": 0.9850467289719627,
+                "wilson95": [
+                  0.970773658115572,
+                  0.9924038990380312
+                ],
+                "passed": true
+              },
+              "left-side": {
+                "episodes": 97,
+                "timely_holds": 97,
+                "required_successes": 93,
+                "coverage_passed": true,
+                "rate": 1.0,
+                "wilson95": [
+                  0.9619059574740523,
+                  1.0
+                ],
+                "passed": true
+              },
+              "right-side": {
+                "episodes": 152,
+                "timely_holds": 151,
+                "required_successes": 145,
+                "coverage_passed": true,
+                "rate": 0.993421052631579,
+                "wilson95": [
+                  0.9636789485378944,
+                  0.998837708679649
+                ],
+                "passed": true
+              }
+            },
+            "overall": {
+              "episodes": 896,
+              "timely_holds": 887,
+              "required_successes": 852,
+              "coverage_passed": true,
+              "rate": 0.9899553571428571,
+              "wilson95": [
+                0.9810208236878383,
+                0.9947066129549244
+              ],
+              "passed": true
+            },
+            "other_release_episodes": 0,
+            "functional_coverage_gate": true,
+            "strict_requested_successes": 576,
+            "wrong_release_episodes": 311
+          },
+          "model_sha256": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+          "routed_to_roll": 887,
+          "accepted_roll_entry": 887,
+          "entering_actual_supine": 527,
+          "entry_by_command": {
+            "stand": 127,
+            "forward": 127,
+            "backward": 127,
+            "turn-left": 125,
+            "turn-right": 128,
+            "strafe-left": 125,
+            "strafe-right": 128
+          },
+          "original_video": {
+            "path": "records/evaluations/duck-getup-supine-first-transfer-same-release-friction080-s1257-20261127T142521/candidate/clip-step-0.mp4",
+            "sha256": "96519a2399138d0b274316578b132badbc211a2fc7547a202d35566d1bc33f30",
+            "frames": 301,
+            "actual_seconds": 12.0,
+            "full_route_duration": true,
+            "camera_command": "strafe-left",
+            "camera_world": 0,
+            "actual_release_pose": "right-side"
+          }
+        }
+      },
+      "compared_to_parent": {
+        "control": {
+          "roll_entry_gains": [
+            229,
+            439,
+            574,
+            610
+          ],
+          "roll_entry_losses": [
+            242,
+            402,
+            531
+          ],
+          "left_turn_gains": [
+            574
+          ],
+          "left_turn_losses": [
+            402
+          ],
+          "left_turn_net_gain": 0,
+          "qualifies_full_route": false
+        },
+        "candidate": {
+          "roll_entry_gains": [
+            229,
+            574,
+            610
+          ],
+          "roll_entry_losses": [],
+          "left_turn_gains": [
+            574
+          ],
+          "left_turn_losses": [],
+          "left_turn_net_gain": 1,
+          "qualifies_full_route": false
+        }
+      },
+      "candidate_vs_control": {
+        "candidate_gains_over_control": [
+          242,
+          402,
+          531
+        ],
+        "candidate_losses_against_control": [
+          439
+        ]
+      },
+      "supine_route_worlds": 535,
+      "transitions": 1433600,
+      "full_route_admitted": [],
+      "development_seed": 1257,
+      "independent_seed_reserved": 2247,
+      "reserved_seed_used": false,
+      "hardware_io": false,
+      "learning_updates": 0
+    },
+    "native_getup_roll_readback": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/analysis.json",
+    "reload_exposure": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/supported-head-reload-exposure.json",
+    "roll_phase_margin": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/roll-phase-margin-readback.json",
+    "sole_hold_geometry": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-geometry.json",
+    "sole_hold_trial": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-trial/analysis.json",
+    "roll_context_alignment": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/sole-hold-trial/route-context-alignment.json",
+    "roll_scoring_context": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/native-scoring-context.json",
+    "scoring_context_admission": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/command-admission-readback.json",
+    "route_mechanisms": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/scoring-context/mechanism-readback.json",
+    "crossed_actor_routes": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/paired-effects.json",
+    "selected_actor_repeat": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/repeat-decision.json",
+    "selected_actor_gaps": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/repeat-gap-readback.json",
+    "multi_entry_bank": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/multi-entry-bank-readback.json",
+    "early_support_preview": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-preview/qualification.json",
+    "early_support_pair": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/paired-training-results.json",
+    "early_support_route": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/matched-policy-comparison.json",
+    "early_support_gaps": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/rotation-gap-readback.json",
+    "shared_supine_post_transfer": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/supine-post-transfer-readback.json",
+    "extended_roll_pose_and_load": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/analysis.json",
+    "same_release_supine_native_transfer": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/analysis.json",
+    "supine_target_hold_screen": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/bounded-target-hold-screen.json",
+    "supine_target_hold_trial": "records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/post-transfer-reference/target-hold-trial/paired-transfer-decision.json",
+    "late_foot_support_screen": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/late-foot-support-screen.json",
+    "roll_entry_context": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/roll-entry-context-readback.json",
+    "synchronous_roll_load_and_score": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/synchronous-native-support.json",
+    "native_rotation_margin": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/synchronous-scoring-pair/native-rotation-margin.json",
+    "early_endpoint_reward_preview": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-reward-preview/qualification.json",
+    "early_endpoint_paired_learning": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/matched-reset-retry/paired-training-results.json",
+    "early_endpoint_continuous_route": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/early-contact-and-original-route.json",
+    "early_endpoint_admission": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/paired-admission-breakdown.json",
+    "early_endpoint_protected_roll": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-endpoint-paired-training/continuous-route/protected-roll-margin.json",
+    "successful_roll_training_actions": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-encoder-bias/qualification.json",
+    "successful_roll_zero_match": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/matched-startup.json",
+    "successful_roll_paired_learning": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/paired-training-results.json",
+    "successful_roll_continuous_route": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/matched-command-and-support-readback.json",
+    "fixed_low_friction_development": {
+      "1": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/release-1/analysis.json",
+      "2": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/release-2/analysis.json"
+    },
+    "fixed_low_friction_left_turn_readback": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-left-turn-readback.json",
+    "fixed_low_friction_roll_timing": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-roll-timing.json",
+    "fixed_low_friction_contact_geometry": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-contact-geometry.json",
+    "head_load_neck_offset_screen": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/analysis.json",
+    "head_load_neck_offset_full_development": {
+      "1": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/release-1/analysis.json",
+      "2": null
+    },
+    "head_load_neck_offset_residual": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/residual-left-turn.json",
+    "neck_offset_foot_transfer_geometry": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/full-development/foot-transfer-geometry.json",
+    "neck_and_ankle_transfer_screen": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/ankle-transfer/analysis.json",
+    "same_scene_support_duration": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/head-load-neck-offset/ankle-transfer/same-scene-contact-duration.json",
+    "support_duration_preview": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-preview/qualification.json",
+    "support_duration_training": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/observer-recovery/paired-training-results.json",
+    "support_duration_route": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/analysis.json",
+    "support_duration_admission_reasons": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/matched-admission-reasons.json",
+    "parent_support_margin": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/parent-clearance-and-support-margin.json",
+    "bilateral_ankle_and_failed_clearance": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/short-screen.json",
+    "bilateral_ankle_physical_readback": "records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/physical-readback.json",
+    "reserved_seed": 2247
+  },
+  "local_hip_knee_training_admitted": false,
+  "physics_steps_in_audit": 0,
+  "learning_updates": 0
+}

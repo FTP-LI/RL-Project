@@ -2,13 +2,16 @@
 
 学习整个工程请从[XGO-Duck从仿真训练到实机验证学习手册](sim2real_learning_guide.md)开始。
 
-## 当前从哪里接着做
+## 当前进度
+
+**2026年12月13日核对。** 电脑端仿真评估已恢复，正式续训等待起身验收。九类动作的单项成绩、标称路线和低摩擦路线分别列在[当前进度与目标](../current_goal.md)。
 
 |想知道什么|看这里|
 |---|---|
-|现在有没有开始更新权重|当前比较冻结权重下的控制方式。髋偏航候选在固定8例中共同新增223，共1例；续训要求至少2例，并保持两种姿态统计口径。见[逐场评分与首个动作差异](../../records/reports/getup-standing-yaw-hold/README.md)。|
-|如何查看完整路线|从跌倒释放开始，在线规划起身，再检查滚翻落地和七指令。见[开发路线与运行记录](../../records/reports/measured-rise-live-planning-route/README.md)。|
-|零基础先看哪个例子|先复查[同一快照的首个站立指令](../../records/reports/getup-training-first-supported/README.md)，再用[25个训练入口中的两组同姿态对照](../../records/reports/getup-portable-entry-bank/README.md)练习判断哪只脚先失去支撑。|
+|上次停在哪里|从第600步重跑至第1125步，后退和左转各差1例。[滚翻复验与慢放](../../records/reports/roll-midturn-neck-ablation-resume/README.md)·[暂停记录与复验条件](../../records/experiments/roll-midturn-neck-ablation/README.md)|
+|为什么还没续训|右髋位置补偿候选和两遍原控制在固定8例中都通过相同6例。共同新增0例，要求至少2例。[实际指令和慢放](../../records/reports/getup-standing-foot-bearing/README.md)|
+|完整路线还缺什么|低摩擦在线评估两遍都停在22.5秒。预分配的左转组尚差2例和1例完成起身、滚翻与站稳。[两遍逐项评分](../../records/reports/online-route-with-entry-receipts/README.md)|
+|零基础先看哪个例子|在[三栏慢放](../../records/reports/getup-standing-foot-bearing/matched-pitch.mp4)看第一行176号，再在[逐场响应表](../../records/reports/getup-standing-foot-bearing/fixed-response.csv)查候选第一次改变右髋目标的步号。将它与[站稳条件表](../../records/reports/getup-standing-foot-bearing/terminal-components.csv)的首次失分步比较。|
 
 ## 此前的连续路线记录
 
@@ -56,6 +59,8 @@
 
 ## 后续训练目标可直接引用
 
-> 在开发数据上检查实际右侧卧的姿态分流、首次支撑与滚翻入口。先用同释放状态比较现有起身策略，再核对330°有效支撑转角、落地持稳及七指令接续。前进沿用0.115m/s内部输入和0.15m/s外部评分。满足原四姿态和42.5秒整段门槛后，用保留种子2247独立确认。配置、变更原因、逐次曲线、动作原片、结果和关键恢复点随阶段归档。
+滚翻快照复验已完成，后续目标如下。
+
+> 对齐176和677号的首次接触分歧，从分歧前同一状态运行两遍原控制和一组单项改动。固定8例共同新增至少2例、请求和实际落地四姿态均达到95%且逐项保持后，再进行等预算续训。开发种子1257的完整路线两遍达标后，再用预留种子2247独立验收。保存可在VS Code查看的日志、配置、曲线、慢放与模型恢复点。
 
 启动前先核对实际GPU吞吐。上一轮摩擦0.8的短测在3,072场景得到24,645条转移/秒，两正式训练组分别为13,673和13,611条/秒。新任务沿用实测容量方法，在VS Code验证真实观察入口。若动作朝向、支撑或奖励读回明显偏离协议，按已有异常规则停止并保存当前记录。[容量选择](../../records/reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/measured-capacity/selection.json) · [观察与录像规则](../runbooks/pc_training.md)

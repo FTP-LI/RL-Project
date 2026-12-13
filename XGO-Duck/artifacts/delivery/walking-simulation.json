@@ -1,0 +1,159 @@
+{
+  "status": "verified-seven-command-simulation-components",
+  "scope": "XGO-Duck shared plant fixed 20-second command episodes",
+  "hardware_io": false,
+  "continuous_skill_handoff_verified": false,
+  "single_onnx_contains_routing": false,
+  "models": {
+    "base": {
+      "files": {
+        "onnx": {
+          "path": "artifacts/delivery/trained/walk-common-base.onnx",
+          "source": "records/experiments/duck_walk_backward-focus-ppo_control_s1138_20261110T092909/policy.onnx",
+          "sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1"
+        },
+        "pt": {
+          "path": "artifacts/delivery/trained/walk-common-base.pt",
+          "source": "records/experiments/duck_walk_backward-focus-ppo_control_s1138_20261110T092909/checkpoint-42.pt",
+          "sha256": "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea"
+        }
+      },
+      "checkpoint_step": 42,
+      "training_verification": "records/experiments/duck_walk_backward-focus-ppo_control_s1138_20261110T092909/verification.json"
+    },
+    "ppo-candidate": {
+      "files": {
+        "onnx": {
+          "path": "artifacts/delivery/trained/walk-right-support.onnx",
+          "source": "records/experiments/duck_walk_right-support-ppo_candidate_s1151_20261110T131802/policy.onnx",
+          "sha256": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481"
+        },
+        "pt": {
+          "path": "artifacts/delivery/trained/walk-right-support.pt",
+          "source": "records/experiments/duck_walk_right-support-ppo_candidate_s1151_20261110T131802/checkpoint-14.pt",
+          "sha256": "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68"
+        }
+      },
+      "checkpoint_step": 14,
+      "training_verification": "records/experiments/duck_walk_right-support-ppo_candidate_s1151_20261110T131802/verification.json"
+    },
+    "official": {
+      "files": {
+        "onnx": {
+          "path": "artifacts/delivery/official/walk-simulation-reference.onnx",
+          "source": "workspace/official-reference/b401d85d20bb5bfd0237242a8a5ab6847fc962a2/python/xgoduck_walk.onnx",
+          "sha256": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a"
+        }
+      }
+    }
+  },
+  "commands": {
+    "stand": [
+      0,
+      0,
+      0
+    ],
+    "forward": [
+      0.15,
+      0,
+      0
+    ],
+    "backward": [
+      -0.1,
+      0,
+      0
+    ],
+    "turn-left": [
+      0,
+      0,
+      0.4
+    ],
+    "turn-right": [
+      0,
+      0,
+      -0.4
+    ],
+    "strafe-left": [
+      0,
+      0.08,
+      0
+    ],
+    "strafe-right": [
+      0,
+      -0.08,
+      0
+    ]
+  },
+  "route_by_command": {
+    "stand": "base",
+    "forward": "official",
+    "backward": "base",
+    "turn-left": "base",
+    "turn-right": "ppo-candidate",
+    "strafe-left": "base",
+    "strafe-right": "base"
+  },
+  "joint_names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "command_input_control_hz": 50,
+  "feedback_baseline_first_control": 51,
+  "direction_feedback_first_control": 85,
+  "maximum_extra_input_rad_s": 0.02,
+  "maximum_total_input_rad_s": 0.12,
+  "maximum_joint_correction_rad": 0.03,
+  "controller_inputs": {
+    "feedback_screen": {
+      "path": "records/reports/common-walk-yaw-history-probe/saved-actuator-feedback-screen.json",
+      "sha256": "4b9cf5d63026839905932dd946463acf235ea84cfe61b369f1b60cbe72e60dea"
+    },
+    "direction_predictor": {
+      "path": "records/reports/common-walk-right-support-yaw-training/forward-yaw-direction-fit-cpu.json",
+      "sha256": "dacaa16eae84e3c6f5789ea628da917a66e004d7bcfdd88eec3d36db52b2c0ca"
+    },
+    "observer_protocol": {
+      "path": "configs/experiments/common_walk_forward_stance_observation.json",
+      "sha256": "69f393353c4704e7a132e181108fdc36bc5c5df39ffca9367883e672e188db56"
+    },
+    "observer_receipt": {
+      "path": "records/reports/common-walk-right-support-yaw-training/forward-stance-observation-cpu.json",
+      "sha256": "2c4b3d09af2edf31bb518635b87938a808a08e85c13a3aa16904578ad562b6c8"
+    }
+  },
+  "frozen_protocol": {
+    "path": "configs/experiments/common_walk_forward_yaw_direction_holdout.json",
+    "sha256": "0b56531bd8baae00791e9e836651daa11a28b44e1bb731ac8de6a03303113677"
+  },
+  "verified_scores": {
+    "development": {
+      "path": "records/reports/common-walk-right-support-yaw-training/yaw-direction-development/analysis.json",
+      "sha256": "99131c470d6c0f0e97c2c07576a34d14db64f69f03bb2ea84287ed9f086febe6"
+    },
+    "fresh": {
+      "path": "records/reports/common-walk-right-support-yaw-training/yaw-direction-fresh/analysis.json",
+      "sha256": "3a613b31fc438eb57456447d48d461e28ab9f8a1458cc18697fa7f13cf3a76ba"
+    },
+    "holdout": {
+      "path": "records/reports/common-walk-right-support-yaw-training/yaw-direction-holdout/analysis.json",
+      "sha256": "cb264f2f55bd8d6adcc595462d119f6896a33b1613fe814fdd02a91fb9c503d6"
+    }
+  },
+  "successful_candidate_episodes": {
+    "development": 223,
+    "fresh": 224,
+    "holdout": 224
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "original-a": {
+    "entered": 887,
+    "landed": 860,
+    "admitted": 860,
+    "command_admission": {
+      "stand": 122,
+      "forward": 124,
+      "backward": 123,
+      "turn-left": 121,
+      "turn-right": 126,
+      "strafe-left": 123,
+      "strafe-right": 121
+    }
+  },
+  "original-b": {
+    "entered": 887,
+    "landed": 863,
+    "admitted": 863,
+    "command_admission": {
+      "stand": 125,
+      "forward": 123,
+      "backward": 121,
+      "turn-left": 120,
+      "turn-right": 126,
+      "strafe-left": 123,
+      "strafe-right": 125
+    }
+  },
+  "zero-neck-offset": {
+    "entered": 887,
+    "landed": 866,
+    "admitted": 866,
+    "command_admission": {
+      "stand": 123,
+      "forward": 122,
+      "backward": 121,
+      "turn-left": 121,
+      "turn-right": 126,
+      "strafe-left": 125,
+      "strafe-right": 128
+    }
+  },
+  "paired_median": {
+    "head_loaded_ms": 0.0,
+    "head_impulse_bw_ms": 0.6101112365722656,
+    "head_supported_rotation_deg": -0.37986899219382053
+  },
+  "snapshot_sha256": "d052d22aed09ae6609a2d0e87c6f9bdb1fc1bcd8de843c02d7f58491dba5a44e",
+  "learning_updates": 0
+}

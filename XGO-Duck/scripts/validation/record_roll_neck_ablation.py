@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import record_roll_midturn_forces as audit
 
-STAGE="roll-midturn-neck-ablation"
+STAGE="roll-midturn-neck-ablation-resume"
 ARM="zero-neck-offset"
 
 def main():

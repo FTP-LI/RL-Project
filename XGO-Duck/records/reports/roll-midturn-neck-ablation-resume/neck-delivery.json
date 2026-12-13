@@ -1,0 +1,34 @@
+{
+  "controls": [
+    {
+      "control": 627,
+      "rolling": 887,
+      "different": 887,
+      "mean_difference_rad": -0.019999993965029716
+    },
+    {
+      "control": 628,
+      "rolling": 887,
+      "different": 887,
+      "mean_difference_rad": -0.019999993965029716
+    },
+    {
+      "control": 629,
+      "rolling": 887,
+      "different": 887,
+      "mean_difference_rad": -0.019999993965029716
+    },
+    {
+      "control": 630,
+      "rolling": 887,
+      "different": 887,
+      "mean_difference_rad": -0.019999993965029716
+    },
+    {
+      "control": 631,
+      "rolling": 887,
+      "different": 887,
+      "mean_difference_rad": -0.019999997690320015
+    }
+  ]
+}
