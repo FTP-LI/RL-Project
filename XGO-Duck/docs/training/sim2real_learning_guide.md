@@ -413,6 +413,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|下发目标怎么算出来的？|[自己算一次左膝目标](#自己算一次左膝目标)|
 |规划通过就能站起来吗？|[跟着316号复查动态起身](#从规划通过到真正站起来)|
 |画面相同，接地怎么不同？|[复查85号的1ms差异](#为什么只差1ms接地结果就会不同)|
 |想自己复算一组结果？|[检查脚底高度和滚翻转角](#如何复查脚底高度和滚翻转角)|
@@ -497,6 +498,39 @@ python scripts/validation/recount_board_support_audit.py
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 自己算一次左膝目标
+
+先打开[三栏同步慢放](../../records/reports/rise-early-integral/rise.mp4)。上排297号，下排677号。左、中两列用的是同一控制方式。右列只减小起身早期的关节角度补偿。观察第401步的颜色，再看能否把青色保持到第550步。
+
+### 第一步，读懂三个角度
+
+以[前一次对照的第一拍数据](../../records/reports/rise-feedback-start/onset.csv)为例，找`297,selected-first,304,335,left_knee`这一行。304是仿真控制步，335是规划走到的那一拍。当关节速度、路径和脚底载荷达到条件时，程序会跳过一段等待。
+
+|要找的数|列名|第304步左膝|
+|---|---|---:|
+|规划希望关节到哪里|plan|0.60492694rad|
+|实际测到哪里|actual|0.69761795rad|
+|发给关节的目标|sent|0.5956578rad|
+
+实测比规划大约0.09269rad。第一次补偿取差值的十分之一，向小的方向修正约0.00927rad。用0.60493减0.00927得到0.59566rad，和表里发出的目标一致。下一拍还会加上之前的补偿，直到达到±0.12rad。每拍能改变的目标角度还受0.04rad上限约束。
+
+### 第二步，核对改动是否送到了关节
+
+打开[新对照的逐拍记录](../../records/reports/rise-early-integral/early.csv)，找`early-integral,297,`的第一行。看`normal`、`command`和`received`。这里三列依次是同样的姿态按原系数会给出的目标、新系数给出的目标、仿真器实际收到的目标。`joint`指当拍目标变化最大的关节，左膝实测角单独看`knee_measured`。
+
+### 第三步，核对结果
+
+在XGO-Duck目录打开终端，依次运行以下命令。只需Python和仓库里的数据表。
+
+```powershell
+python scripts/validation/recount_rise_feedback_start.py
+python scripts/validation/recount_rise_early_integral.py
+```
+
+第一条末行应显示`Matched 636 control packets`。第二条把两遍原控制和候选分别计数。本次应看到`fixed recoveries [677]`和`pass False`。再打开[297号速度图](../../records/reports/rise-early-integral/speed.png)，右图橙色区域就是第403至409步。找[逐拍表](../../records/reports/rise-early-integral/terminal.csv)里的`297,405`，倾角只有0.37°，转速却达到1.45rad/s，比1rad/s的上限高。这就是只看截图容易漏掉的7拍之一。
+
+看[固定8例](../../records/reports/rise-early-integral/fixed.csv)时，先看两列`repeat`是否都为0，再核对`triggered`和`candidate`是否都为1。两列`reference`是此前标称摩擦完整路线的起身和滚翻准入，用于分辨别的起始状态下也会出现的问题。[查看完整对照](../../records/reports/rise-early-integral/README.md)
 
 ## 从规划通过到真正站起来
 

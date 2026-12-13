@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-nominal-resume",
+  "current_phase": "rise-early-integral",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "rise_nominal_reviewed",
+      "status": "rise_early_integral_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先查297、677号从第176步策略输入到第304、300步关节目标的首处分歧。再查863号第366至386步站立接手。",
+      "next": "先看[297号第403至409步](../records/reports/rise-early-integral/speed.png)的躯干转速，从第403步往前追z轴转速与髋部目标、实测角度的差异。用677号和439号的稳定轨迹对照，另查167、465号失去支撑前是否有相同特征。沿用已保存的数据，不再统一减小早期补偿。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -253,7 +253,11 @@
       "dynamic_protocol": "records/experiments/rise-nominal-reserve/protocol.md",
       "resume_protocol": "records/experiments/rise-nominal-resume/protocol.md",
       "dynamic_report": "records/reports/rise-nominal-resume/README.md",
-      "transfer_450": "records/reports/roll-transfer-450/README.md"
+      "transfer_450": "records/reports/roll-transfer-450/README.md",
+      "feedback_protocol": "records/experiments/rise-feedback-start/protocol.md",
+      "comparison": "records/experiments/rise-early-integral/protocol.md",
+      "early_integral": "records/reports/rise-early-integral/README.md",
+      "feedback": "records/reports/rise-feedback-start/README.md"
     },
     {
       "order": 5,
@@ -270,7 +274,7 @@
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "复查316号静态与支撑检查并分列其他扰动测试，保留原厂和已验收模型。",
+      "next": "核对已验收模型在摩擦系数0.8下的7.4V模拟供电、8ms执行延迟单项整段测试条件。保留原厂和已验收模型。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -1538,5 +1542,71 @@
     "local_protocol_sha256": "1dd748f4e9c60f3cfa344ecf3ef73eb95796fc90ec7c98e0afdf66cf9a728b32",
     "local_result": "records/reports/rise-nominal-resume/result.json",
     "local_collection": "records/evaluations/rise-nominal-resume/collection.json"
+  },
+  "rise_feedback_start": {
+    "status": "reviewed",
+    "started": "2026-12-14T05:59:24.956317+08:00",
+    "run_id": "rise-feedback-start",
+    "protocol": "configs/experiments/rise_feedback_start.json",
+    "protocol_sha256": "11c110321fc7372c38734c21f320427e0c92c019877011b5a8059e8f19a208bb",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "reviewed": "2026-12-14T06:17:36.075935+08:00",
+    "report": "records/reports/rise-feedback-start/README.md",
+    "report_sha256": "cb42044f1438856d1b14f2ef9f933f47172f2f85c142bf2110481f1bb7d8a00a",
+    "result": "records/reports/rise-feedback-start/result.json",
+    "result_sha256": "569333493067dccea89b2d2e7658f66af209f8b7f3efc03ea78a083539dd6db8",
+    "rows": 636,
+    "first_target_steps": [
+      304,
+      300
+    ],
+    "first_capped_steps": [
+      316,
+      313
+    ],
+    "first_capped_joints": [
+      "left_knee",
+      "left_ankle"
+    ]
+  },
+  "rise_early_integral": {
+    "status": "reviewed",
+    "started": "2026-12-14T06:04:09.897013+08:00",
+    "run_id": "rise-early-integral",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "records/experiments/rise-early-integral/parameters.json",
+    "protocol_sha256": "fb64e78fa3e0bff13a6b1e50cfc34521cd82480719e64368f4b27c404c942d59",
+    "collection_sha256": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "reviewed": "2026-12-14T06:17:36.075935+08:00",
+    "report": "records/reports/rise-early-integral/README.md",
+    "report_sha256": "146766a5c06c5897a9b26eb739aecef6075729189aadb8562a5184773bec6aa2",
+    "result_sha256": "df6f6386afae60d2e258232bbab7b99d10c643920bee94810463110e3d6a0f94",
+    "joint_pass": [
+      886,
+      886,
+      885
+    ],
+    "fixed_recovered": [
+      677
+    ],
+    "outside_fixed_recovered": [],
+    "pose_losses": [
+      [
+        "requested",
+        "supine"
+      ],
+      [
+        "actual",
+        "supine"
+      ]
+    ],
+    "pass_screen": false,
+    "local_protocol_sha256": "40d772520b7336a24615d8ffcca9b46e62a6cec0dfc847d0f338df4c64d905e4",
+    "local_result": "records/reports/rise-early-integral/result.json",
+    "local_collection": "records/evaluations/rise-early-integral/collection.json"
   }
 }

@@ -1,0 +1,34 @@
+{
+  "focus": [
+    297,
+    677
+  ],
+  "cross_check": [
+    863
+  ],
+  "reference": [
+    223,
+    439
+  ],
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "sole-reserve"
+  ],
+  "controls": [
+    175,
+    420
+  ],
+  "source": {
+    "records/evaluations/rise-nominal-resume/collection.json": "a4ad6b238e6237d3f9e2ccdaf4033cdf4094c9b1a075fdce6c2dfd6f7bb4e4a3",
+    "configs/experiments/rise_nominal_resume.json": "1dd748f4e9c60f3cfa344ecf3ef73eb95796fc90ec7c98e0afdf66cf9a728b32",
+    "records/reports/rise-nominal-resume/focus.csv": "564fcc8c7ebcfa8d8a3ee3727d52d98d9bf7b4ce36ff827d210f7cd547f01380",
+    "records/reports/rise-nominal-resume/differences.csv": "d90e91b0a88e5f103e2de7690a0d942f3bd436d489fbecfb3727f91c961c59a5",
+    "scripts/validation/getup_measured_route_control.py": "9e422778b078ced5cde5e90d1ef9f6fa3fe3ac4b49b7b37cf4141bd2f0202a5f",
+    "scripts/validation/check_getup_early_settled_dwell.py": "a0b909b0a51f4f044fa62707197b296105fb68db52233a9ec7d03003ee4221ba",
+    "scripts/validation/test_standing_transfer_repeatability.py": "3833f1e1011b5e64e495c89a62fe17c01ac833beb98a46bbf188fcc298baed49",
+    "scripts/validation/run_online_second_dwell_route.py": "f325c2410c187dcc4da3ad61d44a778aec98064c4a510b44421d330ba2271cfc"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

@@ -2,6 +2,10 @@
 
 ## 滚翻复验与换模检查
 
+**早期腿部补偿减半只恢复了677号。** 标称摩擦下，从第175步同一快照重放，两遍原控制均有886/896例按时起身、连续持稳并获准滚翻，候选885/896。297号只在第403至409步转速超限。167号和465号原先通过，候选失稳。两种仰卧统计各少1例。保留原控制和权重。
+
+[第一拍目标怎么算](reports/rise-feedback-start/README.md) · [逐组成绩](reports/rise-early-integral/README.md) · [三栏慢放](reports/rise-early-integral/rise.mp4) · [自己算一次左膝目标](../docs/training/sim2real_learning_guide.md#自己算一次左膝目标)
+
 **脚底余量已做动态验证。** 同一第175步快照，两遍原控制通过886和887例，候选通过890例，共896例。这里要求按时起身、连续持稳并获准进入滚翻。218号和316号恢复，863号仍失稳。两套四姿态通过率保持，固定8例共同恢复0例。保留原控制，续训待评估。
 
 [起身对照结果](reports/rise-nominal-resume/README.md) · [三栏慢放](reports/rise-nominal-resume/rise.mp4) · [跟着316号复查](../docs/training/sim2real_learning_guide.md#从规划通过到真正站起来) · [450号双脚载荷](reports/roll-transfer-450/README.md)

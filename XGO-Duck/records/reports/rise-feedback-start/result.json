@@ -1,0 +1,28 @@
+{
+  "rows": 636,
+  "first_target_steps": [
+    304,
+    300
+  ],
+  "first_capped_steps": [
+    316,
+    313
+  ],
+  "first_capped_joints": [
+    "left_knee",
+    "left_ankle"
+  ],
+  "files": {
+    "check.csv": "ab2d4fecdb4f6ac28f62624fa119daa083ce084e77ba3fe15ccdef20c2d163d8",
+    "first.csv": "5f579cfd2a50ff11c9668e69c3a804dfabdbf6f9f171f9cbccde0895629526a5",
+    "handoff.csv": "745f3229d9d6879fb3b68985a15d83abed698aa7a78519b57024dfc85d3b5b77",
+    "onset.csv": "9810dca5944fe60d8bd206ba191e21544b06b2880308c7aba12bec877146d3a1",
+    "projection.csv": "cb1a93b34f3d154700b158c59dab5bfed35ff9675bd426f6b64731e1e2ec576d",
+    "README.md": "cb42044f1438856d1b14f2ef9f933f47172f2f85c142bf2110481f1bb7d8a00a",
+    "timeline.csv": "89c34c64bf491b68c94aa3dab99db98c6651fa1abcccda7bdb5785f08c2c8073",
+    "timing.png": "5b2822e402c9f3927ebe32508ac10a9aee2dae51a94e568d327212fd0eac57fc"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}

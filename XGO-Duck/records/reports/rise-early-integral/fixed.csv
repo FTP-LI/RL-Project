@@ -1,0 +1,9 @@
+world,reference_a,reference_b,repeat_a,repeat_b,candidate,triggered,recoverable,paired_recovery,also_missing_both_references,recovered_vs_all
+152,1,1,1,1,1,0,0,0,0,0
+176,1,1,1,1,1,0,0,0,0,0
+223,1,1,0,1,0,1,0,0,0,0
+297,0,0,0,0,0,1,1,0,1,0
+404,1,1,1,1,1,0,0,0,0,0
+428,1,1,1,1,1,0,0,0,0,0
+439,1,1,1,0,1,1,0,0,0,0
+677,1,0,0,0,1,1,1,1,0,0

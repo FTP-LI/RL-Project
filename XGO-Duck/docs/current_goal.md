@@ -2,6 +2,10 @@
 
 **第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**早期腿部补偿减半只恢复了677号。** 标称摩擦下，从第175步同一快照重放，两遍原控制均有886/896例按时起身、连续持稳并获准滚翻，候选885/896。297号只在第403至409步转速超限。167号和465号原先通过，候选失稳。两种仰卧统计各少1例。保留原控制和权重。
+
+[第一拍目标怎么算](../records/reports/rise-feedback-start/README.md) · [逐组成绩](../records/reports/rise-early-integral/README.md) · [三栏慢放](../records/reports/rise-early-integral/rise.mp4) · [自己算一次左膝目标](training/sim2real_learning_guide.md#自己算一次左膝目标)
+
 **脚底余量已做动态验证。** 同一第175步快照，两遍原控制通过886和887例，候选通过890例，共896例。这里要求按时起身、连续持稳并获准进入滚翻。218号和316号恢复，863号仍失稳。两套四姿态通过率保持，固定8例共同恢复0例。保留原控制，续训待评估。
 
 [起身对照结果](../records/reports/rise-nominal-resume/README.md) · [三栏慢放](../records/reports/rise-nominal-resume/rise.mp4) · [跟着316号复查](training/sim2real_learning_guide.md#从规划通过到真正站起来) · [450号双脚载荷](../records/reports/roll-transfer-450/README.md)
@@ -81,8 +85,8 @@
 
 </details>
 
-1. 先从[同一第175步入口](../records/reports/rise-nominal-resume/README.md)复查297、677号。沿第176步开始的输入差异，分别追到第304步左膝和第300步左髋偏航目标，查明两遍原控制下变化的先后。再查863号第366至386步的站立接手。滚翻[450号第642步](../records/reports/roll-transfer-450/README.md)已复查。
-2. 固定8例中两遍原控制共同漏掉297、677号。按最早的共同证据只改一项，实际触发且共同恢复至少2例、请求与实际落地各四姿态通过率均保持，再复验完整九动作。
+1. 先看[297号第403至409步](../records/reports/rise-early-integral/speed.png)的躯干转速，从第403步往前追z轴转速与髋部目标、实测角度的差异。用677号和439号的稳定轨迹对照，另查167、465号失去支撑前是否有相同特征。沿用已保存的数据，不再统一减小早期补偿。
+2. 起身改动要求固定8例中实际触发且相对原控制两遍共同恢复至少2例。按请求和实际落地各四姿态逐项保持，核对现用路线与总通过数，再复验完整九动作。
 3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
