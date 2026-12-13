@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-order-horizon",
+  "current_phase": "rise-refresh-horizon",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": "records/reports/rise-contact-order/README.md",
       "goal": "从跌倒开始验收九动作",
-      "status": "order_horizon_reviewed",
+      "status": "refresh_horizon_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第176步结束的状态刷新追到第179步，分开比较接触行、其他约束行和电机输出，再判定是否值得做闭环起身对照。",
+      "next": "用已有轨迹定位297号、439号和677号转速差放大的动作段，对齐原控制闭环起身成功与失败例。优先检查影响连续持稳的共同差异。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -274,7 +274,9 @@
       "boundary": "records/reports/rise-restore-boundary/README.md",
       "first_solver": "records/reports/rise-first-solver/README.md",
       "matched": "records/reports/rise-matched-graph/README.md",
-      "horizon": "records/reports/rise-order-horizon/README.md"
+      "horizon": "records/reports/rise-order-horizon/README.md",
+      "refresh_trace": "records/reports/rise-refresh-trace/README.md",
+      "refresh_horizon": "records/reports/rise-refresh-horizon/README.md"
     },
     {
       "order": 5,
@@ -2179,5 +2181,68 @@
     ],
     "first_crossover": 187,
     "strictly_fewer_steps": 70
+  },
+  "rise_refresh_trace": {
+    "status": "reviewed",
+    "created": "2026-12-14T07:47:29.434624+08:00",
+    "run_id": "rise-refresh-trace",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "objective": "固定第175步快照，逐次记录第176至179步求解前后与状态刷新，区分接触、其他约束和电机输出。只切换刷新时的接触排序，两组各重放两遍。",
+    "started": "2026-12-14T07:48:02.503889+08:00",
+    "protocol": "configs/experiments/rise_refresh_trace.json",
+    "protocol_sha256": "2f79d0c318231f5874a2c07055a39b9254459fb117e1d4401103b56cd0859826",
+    "stopped": "2026-12-14T07:49:36.719039+08:00",
+    "files": {
+      "first.npz": "b283ff9cca0cd87b0c2ce439af1c20165e71f40e48b0ac0dacb643b88ce07480",
+      "ordered-first.npz": "a18ccb699dff9d4cc0482ef44a845e5a4d7763f8fb8db514775f6fbcab5267cd",
+      "ordered-repeat.npz": "225d5706d9ab4f3e1508f4856cac88ca70ea7dd58a50a93a0632593c10b68786",
+      "repeat.npz": "7e00e1886775a75d1cb51fff0c22896cf1b37fa668e21e72eeb0dab3dd7892bc"
+    },
+    "reviewed": "2026-12-14T07:53:08.921307+08:00",
+    "report": "records/reports/rise-refresh-trace/README.md",
+    "report_sha256": "fc1562e03e6d6b81ab91cc4fa216b957ecb4153a693e39db79f052c714f697c2",
+    "summary_sha256": "beccb6d4846d2186ec972ddcb8413f24b96c4635792a2b8a3c41cc0346fc0e2f",
+    "rate_above_179": [
+      526,
+      146
+    ],
+    "new_acceleration_after176": [
+      752,
+      10
+    ]
+  },
+  "rise_refresh_horizon": {
+    "status": "reviewed",
+    "created": "2026-12-14T07:50:18.116896+08:00",
+    "run_id": "rise-refresh-horizon",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "objective": "从同一第175步快照重放到第300步，两组积分时都排列接触行，仅改变刷新时是否排列。检查转速差、关节角差与固定8例。",
+    "started": "2026-12-14T07:50:18.116896+08:00",
+    "protocol": "configs/experiments/rise_refresh_horizon.json",
+    "protocol_sha256": "9bc62cd216d89b0ba393ecd173d2b0b7c0271e678834ba542ecbc8228c94ae4d",
+    "stopped": "2026-12-14T07:51:39.215057+08:00",
+    "files": {
+      "first.npz": "a975d833b3cb4f30907f9b10c6f556300342a302eafd411778fc08c3af0f01c8",
+      "ordered-first.npz": "dec01aa7a290a7831155f5f1a4584bdc7ab19c587a53535244db2df7081c3f18",
+      "ordered-repeat.npz": "c93db5119f5b2470a6aa6694cafa7b7d017f43e62d0141726d3b2aaa50bad45e",
+      "repeat.npz": "b0ec8312f2e6f0da6b9ee65e730a89777d0db6ff50c2dd9348a5dcd3402acc65"
+    },
+    "reviewed": "2026-12-14T07:53:08.921307+08:00",
+    "report": "records/reports/rise-refresh-horizon/README.md",
+    "report_sha256": "6d2f8951494652a79d4376adaefcc951404f0a36b3099e74913b5cf41cdc133b",
+    "summary_sha256": "a5416ae7722ccc97b360701978bcf531d85b20a5be32ad85e570bb77859c6214",
+    "rate_above_300": [
+      855,
+      712
+    ],
+    "angle_above_300": [
+      769,
+      575
+    ],
+    "steps_with_fewer_rate_exceedances": 124
   }
 }

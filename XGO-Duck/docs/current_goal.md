@@ -2,10 +2,12 @@
 
 **第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
-**排序带来的首拍改善在2.5秒后已很小。** [第175至300步固定动作复查](../records/reports/rise-order-horizon/README.md)中，第176步转速差超出复查阈值的场景由192例降至26例，第300步由860例降至856例。297号和439号末步转速差增加。保留原求解和权重。
+**刷新时也排列接触行，整体重复性提高，重点场景仍有波动。** [第176步刷新前后](../records/reports/rise-refresh-trace/README.md)，297号和677号先出现约束力和加速度差异，电机输出差异随后出现。[独立重放到第300步](../records/reports/rise-refresh-horizon/README.md)，转速差超过0.00002rad/s的场景由855/896降至712/896。297号和439号末步差异增大。保留现用求解方式和模型，继续按原标准评估起身。
 
 <details>
 <summary>首拍复核、速度跟踪与起身对照</summary>
+
+**只在积分时排序，首拍改善在2.5秒后已很小。** [第175至300步固定动作复查](../records/reports/rise-order-horizon/README.md)中，第176步转速差超出复查阈值的场景由192例降至26例，第300步由860例降至856例。297号和439号末步转速差增加。保留原求解和权重。
 
 **排序后起身首拍的重复性提高。** [两组均重新生成计算图的复核](../records/reports/rise-matched-graph/README.md)中，20ms时躯干角速度分量差超过0.00002rad/s的场景从206/896降至25/896。该数值只衡量两次重放之间的差异。保留已验收模型，续训待评估。
 
@@ -37,7 +39,7 @@
 
 ### 本轮安排
 
-1. [第175至300步的排序对照](../records/reports/rise-order-horizon/README.md)完成。从第176步结束的状态刷新追到第179步，分开比较接触行、其他约束行和电机输出，再判定是否值得做闭环起身对照。
+1. 用已有轨迹定位297号、439号和677号转速差放大的动作段，对齐原控制闭环起身成功与失败例。优先检查影响连续持稳的共同差异。
 2. 起身改动要求固定8例中实际触发且相对原控制两遍共同恢复至少2例。按请求和实际落地各四姿态逐项保持，核对现用路线与总通过数，再复验完整九动作。
 3. 已完成[模拟供电和执行延迟预检](../records/reports/route-drive-preflight/README.md)。已核对[跌倒释放时的带载电压与延迟](../records/reports/route-drive-release/README.md)，[7.4V模拟供电整段路线](../records/experiments/route-supply-full/protocol.md)两遍完成883和885例。已完成[8ms执行延迟](../records/reports/route-lag-full/README.md)和[相同场景的起步与稳态速度比较](../records/reports/route-drive-tracking/README.md)。保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

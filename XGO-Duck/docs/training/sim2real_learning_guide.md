@@ -592,6 +592,24 @@ python scripts/validation/recount_route_drive_preflight.py
 
 这是一轮重新开始的长窗口试验，各时刻都用本轮原控制作比较。上一个例子中的206和25属于另一轮首拍试验。最后回到[297号的起身慢放](../../records/reports/rise-memory-pair/rise.mp4)，理解为什么数值重复性和真正站稳需要分别检验。
 
+### 297号是电机先变，还是接触先变
+
+小鸭每20ms收到一次关节目标，中间做5次4ms物理计算。第5次计算结束后，仿真器还要更新一次接触和受力信息。这次更新称为刷新，仿真时间仍停在20ms。
+
+1. 打开[297号所在的固定场景表](../../records/reports/rise-refresh-trace/fixed.csv)。在表格工具中筛选mode为native、world为297。每个数表示两遍重放的最大分量差，0表示完全相同。电机力差为0时，两遍电机仍可能同时在用力。
+2. 找到post5和after176。两行都处于20ms。前一行全零，后一行先看qfrc_constraint（约束广义力）和qacc（加速度），已经出现非零差值。rate（躯干转速）仍是0。
+3. 向下读到post6，转速开始出现差值。再看qfrc_actuator（电机广义力），到post8才出现差值。换成677号重复操作，电机广义力在post7出现差值。
+4. 看[刷新前后曲线](../../records/reports/rise-refresh-trace/README.md)，绿线表示刷新时也按固定顺序排列接触行。接着打开[第300步的统计表](../../records/reports/rise-refresh-horizon/summary.csv)，筛选k为300、field为rate。两行above相减得到855−712＝143。这个数字说明超出重复性阈值的场景净减少143例。起身恢复数还需要看带反馈控制下每例能否持续站稳。
+
+在XGO-Duck目录用安装了NumPy的Python复查，两条命令都读取现成数据，不启动训练。
+
+```powershell
+python scripts/validation/recount_rise_refresh_trace.py
+python scripts/validation/recount_rise_refresh_horizon.py
+```
+
+第一条末行显示720项汇总和720行单例记录，第二条显示500项汇总和4000行单例记录。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。
