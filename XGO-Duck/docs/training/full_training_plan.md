@@ -1,5 +1,9 @@
 # XGO-Duck九类动作训练总计划
 
+**起身接手时刻已逐拍核对。** 439号和672号最早在第344和345步允许接手。支撑复测中672号原控制首遍先等路径进度，再等头部离地和倾角达标，第349步接手。完整调速路线两遍都漏了404号和439号，现有第330步快照的两遍原控制只共同漏了677号。保留原门槛和权重。
+
+[头部间隙与载荷复查](../../records/reports/rise-head-clearance/README.md) · [接手曲线](../../records/reports/rise-head-clearance/timing.png) · [完整路线接手对照](../../records/reports/rise-pair-transfer/README.md)
+
 **已验收模型的滚翻短段扰动复核完成。** 分别测试左右侧扰、供电、摩擦和躯干附加质量。以进入滚翻的887例为分母，第815步前连续持稳100拍的场景数在附加39.89g时为870例，同快照两遍空载为867和866例。站立和右平移分组各少于空载较高值。附加质量是仿真假设，完整九动作仍按原条件验收。
 
 [侧扰、供电与摩擦](../../records/reports/roll-factor-check/README.md) · [六画面慢放](../../records/reports/roll-factor-check/factors.mp4) · [躯干附加质量](../../records/reports/roll-center-mass/README.md) · [46号三栏慢放](../../records/reports/roll-center-mass/mass.mp4)

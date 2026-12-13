@@ -458,6 +458,17 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 在XGO-Duck目录运行`python scripts/validation/recount_roll_center_mass.py`。看到PASS以及2688条记录、21个分组统计，就完成了这次复算。这里假设增加原模型总质量的5%，实际装配要用实测质量和安装位置。
 
+## 头部离地了，为什么还要等
+
+打开[接手曲线](../../records/reports/rise-head-clearance/timing.png)，先看下排。左图红线是头部载荷，右图蓝线是机身倾角。每拍20ms。先猜第344、348、349步中哪一步能站起来，再去[逐拍记录](../../records/reports/rise-head-clearance/standing-support-clock.csv)搜`672,selected-first,344,`。
+
+- 第344步，头部已离地。看earliest这一列，最早允许接手的是第345步。
+- 第345到347步，points为2，表示头部又有两个接触点。左右脚一直在承重。
+- 第348步，points回到0。倾角tilt_deg为19.48°，还超过19°。
+- 第349步，倾角约16.96°。此时entry和当前步号相同，站立控制器开始接手。是否站稳还要继续检查后面的动作。
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_head_clearance.py`。看到PASS后，打开[接手分析](../../records/reports/rise-head-clearance/README.md)，试着用两遍遗漏编号找出重复出现的场景。
+
 ## 查一拍数据的来源
 
 一拍是机器人更新一次控制指令的时间，本例为20ms。先看[滚翻慢放](../../records/reports/roll-velocity-delay/delay.mp4)，下排是196号。再打开[关节速度输入表](../../records/reports/roll-velocity-delay/packets.csv)。

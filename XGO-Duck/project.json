@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-center-mass",
+  "current_phase": "rise-head-clearance",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,15 +221,16 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "head_contact_handoff_identified",
+      "status": "entry_clock_checked",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第345步前的同状态检查头部接触余量和双脚实际载荷，再判断可恢复的固定场景数。",
+      "next": "核对完整路线404号与439号共同进入起身规划的快照和历史，在同一状态复查两遍原控制。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
       "support": "records/reports/roll-landing-balance/README.md",
       "routes": "records/reports/route-prefix-audit/README.md",
-      "transfer": "records/reports/rise-pair-transfer/README.md"
+      "transfer": "records/reports/rise-pair-transfer/README.md",
+      "clearance": "records/reports/rise-head-clearance/README.md"
     },
     {
       "order": 5,
@@ -1050,5 +1051,24 @@
     "payload_held": 870,
     "simulated_added_mass_fraction": 0.05,
     "last_step": 815
+  },
+  "rise_head_clearance": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/rise_head_clearance.json",
+    "protocol_sha256": "445b2df47fcb602b9eac807d2adc0601cbd5a5f9bc47b4ce5e280cc06a4ca590",
+    "started": "2026-12-14T03:49:00.045469+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "run_id": "rise-head-clearance",
+    "report": "records/reports/rise-head-clearance/README.md",
+    "report_sha256": "412ac873db0c3c5f41a7cad16566fccf6464c4ae76a462b94be57e1319ecfd72",
+    "comparison": "records/reports/rise-head-clearance/standing-support-clock.csv",
+    "comparison_sha256": "3c9b30a0a87ae77ecda183e4b82164f49a8f32f2c211c30eab85b3f9ae0e5531",
+    "earliest": {
+      "439": 344,
+      "672": 345
+    },
+    "finished": "2026-12-14T03:52:45.460307+08:00"
   }
 }

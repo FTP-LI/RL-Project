@@ -1,0 +1,18 @@
+trace_rise_head_clearance 2026-12-14T03:51:01.7230072+08:00
+standing-left-yaw 132 sign mismatch 1
+439 selected-first 345 0.0110448 0 
+672 selected-first 345 0.029657 0 
+439 selected-repeat 345 0.0083839 0 
+672 selected-repeat 345 0.0032635 0 
+439 left-yaw 352 -0.0030776 2 
+672 left-yaw 352 -0.0246922 2 
+standing-support-clock 132 sign mismatch 3
+439 selected-first 345 0.0109927 0 0.0
+672 selected-first 349 -0.0138732 2 0.08108484
+439 selected-repeat 345 0.0108269 0 0.0
+672 selected-repeat 349 -0.0203709 2 0.11609653
+439 pitch-brake 344 0.0384751 0 0.0
+672 pitch-brake 345 0.0100385 0 0.0
+EXIT_CODE=0
+plot_rise_head_clearance 2026-12-14T03:51:16.0021424+08:00
+EXIT_CODE=0
