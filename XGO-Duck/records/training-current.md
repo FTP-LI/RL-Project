@@ -1,5 +1,11 @@
 # 当前训练记录
 
+## 滚翻复验与换模检查
+
+**滚翻复验已检查两个入口，继续保留原九动作方案。** 首入口头部俯仰候选两遍准入1757例，25例结果不同。第二入口为1744例和38例，原控制为1754例和22例。实际转速和弱载时长未按预期改善。先核对第624至631步执行器输出，再决定下一项控制对照。调速复验和续训等待两个入口同时达标。实机暂停。
+
+[头部俯仰与两个入口](reports/roll-head-load/README.md) · [关键慢放](reports/roll-head-load/examples.mp4) · [双踝支撑](reports/roll-ankle-support/README.md) · [77号控制步刷新](reports/roll-boundary-77/README.md) · [换模与回退](reports/offline-slot-rehearsal/README.md)
+
 ## 77号首拍求解复验
 
 **77号首拍差异来自接触求解，保留原控制。** 两遍原控制第1ms的接触约束行顺序与躯干角速度已经不同。只固定接触行顺序后，77号的速度差推迟到第21ms。排序甲前进组准入120/128，排序乙因196号在第697步触发头部保护而中止。滚翻重复性尚未达标，调速复验、续训和实机操作暂停。[报告与同步慢放](reports/roll-solver-77/README.md)·[运行与保护记录](experiments/roll-solver-77/progress.log)·[逐毫秒差值](reports/roll-solver-77/differences.csv)。在VS Code中打开本机完整日志`records/experiments/roll-solver-77/run.log`，搜索CANONICAL可查看排序执行检查点。

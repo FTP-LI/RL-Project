@@ -1,0 +1,50 @@
+{
+  "source": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+  "role": "selected-first",
+  "metrics": {
+    "original": {
+      "total": 1744,
+      "different": 40,
+      "both": 852,
+      "minimum": 122
+    }
+  },
+  "guards": [],
+  "passed": null,
+  "proof": {
+    "original-a": {
+      "boundary-read.npz": "a071e620beded7bfd5dbbcc1550bb7d0be947118bd89262170ae60aff451ceb0",
+      "boundary.npz": "c1fc14f7c8b1b22273b887506f465cf81e57a19aae1f1ad0fa33299017d0f04b",
+      "command-entry.pt": "68dc9b07d911296cfe6ef4f07c58ef84be7ab6b074ab73625fe9490f8c4f3ddb",
+      "entry-file.json": "a48d0bc9fcd03ab834ff4af5b0aa33869b8dcac144323ad4b2c762a6cedce542",
+      "landing.npz": "b13fb3ed3686e3332d2bacc52c813c635193108052486b0139fe6d3ef8fd1b57",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "3d4e01d733ba91a836a1a22b21b318270a0b981d0f40101af2eaeff64e78aaa1",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "ecd3a92c4be0a6e7fcb931290c998c696cdb1ea07d27390db4347dffbeda445f",
+      "solver.npz": "344321201e2ffcfafc6d573ae868643a08cd87d0044cfc1f397c07e53cc0ee2f",
+      "start.json": "66d1f4a6783d878fc5e7c14d15f3b6eafc33ebdc61b63a17cb3440485ab5562c",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "support.npz": "ee5f99b7cd412247b185b4e3e4c6c909ec085cce22ac2fd523908e88c60cde54",
+      "window.npz": "dc60545582055e58648f01bce8c6ba0b3455229f489ea6b34e088130aa1b5244"
+    },
+    "original-b": {
+      "boundary-read.npz": "8788ddc00b852d7fefdf015d43581ed718073ef9e57dc7dc543e07cefedf5567",
+      "boundary.npz": "246c64d67f876da576c0581e56cb9867bc8653dd5aa80bc17909a84458b7f714",
+      "command-entry.pt": "92de380cb17fabe57abe4d585c93c0a30b34e796162df8e1a584c479026115e1",
+      "entry-file.json": "2ae3cc86ab80d4c9ef61fd6bd13deda3b802839ea79b21fb53f75e429d68d12e",
+      "landing.npz": "0d5f5e2eea3d6bbbb1e9916af3961cdee7a858ecf8c1393771d30559e596733b",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "721660d54a8262afdfb1fc8023d281b824e4967531ce97ed612908fc70a0c177",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "8112fa153d29b3975dfdd1d69f905668ea712651e6fc08803b63fe4997a7171a",
+      "solver.npz": "4f73357162103f8a960d108670ae07974422509dea595e9d7a8428537b9b16be",
+      "start.json": "5828246fcbfee4772a7c92b042b9093d65f5299d4176527b78998d6dec54aedf",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "support.npz": "b075ec7d4623ad31f720ae8fe1a121b965478843a815d94dfc9b72449497fe89",
+      "window.npz": "4084ff006f68b070be03791b6e17f539cf57d26f4535e2cba0aa1d904b31a053"
+    }
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

@@ -1,0 +1,198 @@
+2026-12-13T23:33:28+08:00
+BEGIN selected-first original-a Sun Dec 13 23:33:51 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'original-a', 'device': 'cuda:0'}
+SOLVED original-a 60
+SOLVED original-a 920
+SUPPORT original-a 940 ee5f99b7cd412247b185b4e3e4c6c909ec085cce22ac2fd523908e88c60cde54
+SPEED selected-first entry 650 1125 16.9 4744.0 62.0
+WINDOW selected-first original-a 670 1400
+SOLVED original-a 2000
+WINDOW selected-first original-a 700 2000
+SPEED selected-first entry 700 1125 24.91 4745.0 47.0
+WINDOW selected-first original-a 740 2000
+SPEED selected-first entry 750 1125 30.24 4743.0 48.0
+SPEED selected-first entry 800 1125 36.11 4743.0 56.0
+SPEED selected-first entry 850 1125 41.76 4744.0 57.0
+SPEED selected-first entry 900 1125 47.32 4744.0 57.0
+SPEED selected-first entry 950 1125 53.11 4743.0 47.0
+SPEED selected-first entry 1000 1125 58.87 4734.0 58.0
+SPEED selected-first entry 1050 1125 64.56 4734.0 58.0
+SPEED selected-first entry 1100 1125 69.55 4733.0 57.0
+SPEED selected-first entry 1125 1125 72.24 4716.0 59.0
+ENTRY selected-first 870 869 {'stand': 123, 'forward': 124, 'backward': 123, 'turn-left': 126, 'turn-right': 127, 'strafe-left': 122, 'strafe-right': 125}
+DONE original-a selected-first {'stand': 123, 'forward': 124, 'backward': 123, 'turn-left': 126, 'turn-right': 127, 'strafe-left': 122, 'strafe-right': 125}
+BEGIN selected-first original-b Sun Dec 13 23:35:17 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'original-b', 'device': 'cuda:0'}
+SOLVED original-b 60
+SOLVED original-b 920
+SUPPORT original-b 940 b075ec7d4623ad31f720ae8fe1a121b965478843a815d94dfc9b72449497fe89
+SPEED selected-first entry 650 1125 13.97 4734.0 59.0
+WINDOW selected-first original-b 670 1400
+SOLVED original-b 2000
+WINDOW selected-first original-b 700 2000
+SPEED selected-first entry 700 1125 22.18 4755.0 44.0
+WINDOW selected-first original-b 740 2000
+SPEED selected-first entry 750 1125 27.72 4793.0 47.0
+SPEED selected-first entry 800 1125 33.32 4765.0 55.0
+SPEED selected-first entry 850 1125 39.4 4798.0 55.0
+SPEED selected-first entry 900 1125 45.02 4798.0 49.0
+SPEED selected-first entry 950 1125 51.47 4852.0 60.0
+SPEED selected-first entry 1000 1125 57.11 4844.0 58.0
+SPEED selected-first entry 1050 1125 62.87 4810.0 60.0
+SPEED selected-first entry 1100 1125 67.54 4841.0 53.0
+SPEED selected-first entry 1125 1125 70.0 4815.0 60.0
+ENTRY selected-first 874 873 {'stand': 126, 'forward': 126, 'backward': 125, 'turn-left': 122, 'turn-right': 123, 'strafe-left': 126, 'strafe-right': 126}
+DONE original-b selected-first {'stand': 126, 'forward': 126, 'backward': 125, 'turn-left': 122, 'turn-right': 123, 'strafe-left': 126, 'strafe-right': 126}
+EXIT_CODE=0
+2026-12-13T23:39:57+08:00
+BEGIN selected-first candidate-a Sun Dec 13 23:40:26 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+PITCH 623 892
+PITCH 624 892
+PITCH 625 892
+PITCH 626 892
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 8240d0f4bcab42c9e68f8485dcfb8a34e3222218725000258bd50df58f69b72a
+SPEED selected-first entry 650 1125 23.26 4723.0 60.0
+WINDOW selected-first candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 32.82 4747.0 29.0
+WINDOW selected-first candidate-a 740 2000
+SPEED selected-first entry 750 1125 38.34 4747.0 46.0
+SPEED selected-first entry 800 1125 43.9 4765.0 56.0
+SPEED selected-first entry 850 1125 49.49 4732.0 61.0
+SPEED selected-first entry 900 1125 54.91 4764.0 49.0
+SPEED selected-first entry 950 1125 60.48 4741.0 48.0
+SPEED selected-first entry 1000 1125 66.0 4721.0 57.0
+SPEED selected-first entry 1050 1125 71.93 4731.0 61.0
+SPEED selected-first entry 1100 1125 76.62 4725.0 58.0
+SPEED selected-first entry 1125 1125 79.11 4726.0 57.0
+ENTRY selected-first 877 876 {'stand': 127, 'forward': 126, 'backward': 123, 'turn-left': 124, 'turn-right': 125, 'strafe-left': 126, 'strafe-right': 126}
+DONE candidate-a selected-first {'stand': 127, 'forward': 126, 'backward': 123, 'turn-left': 124, 'turn-right': 125, 'strafe-left': 126, 'strafe-right': 126}
+BEGIN selected-first candidate-b Sun Dec 13 23:42:02 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+PITCH 623 892
+PITCH 624 892
+PITCH 625 892
+PITCH 626 892
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 3772fcfdeb546f9bb3a8c9f69b4ea763051d3b8afc78d1f1b620caee8e56cdf0
+SPEED selected-first entry 650 1125 14.02 4767.0 41.0
+WINDOW selected-first candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-first candidate-b 700 2000
+SPEED selected-first entry 700 1125 22.15 4728.0 40.0
+WINDOW selected-first candidate-b 740 2000
+SPEED selected-first entry 750 1125 27.54 4729.0 51.0
+SPEED selected-first entry 800 1125 33.22 4728.0 55.0
+SPEED selected-first entry 850 1125 38.86 4751.0 58.0
+SPEED selected-first entry 900 1125 44.36 4754.0 53.0
+SPEED selected-first entry 950 1125 50.04 4721.0 60.0
+SPEED selected-first entry 1000 1125 55.74 4757.0 50.0
+SPEED selected-first entry 1050 1125 61.97 4728.0 38.0
+SPEED selected-first entry 1100 1125 66.98 4726.0 57.0
+SPEED selected-first entry 1125 1125 69.43 4726.0 56.0
+ENTRY selected-first 880 879 {'stand': 127, 'forward': 127, 'backward': 125, 'turn-left': 123, 'turn-right': 127, 'strafe-left': 125, 'strafe-right': 126}
+DONE candidate-b selected-first {'stand': 127, 'forward': 127, 'backward': 125, 'turn-left': 123, 'turn-right': 127, 'strafe-left': 125, 'strafe-right': 126}
+EXIT_CODE=0
+2026-12-13T23:46:47+08:00
+BEGIN selected-repeat original-a Sun Dec 13 23:47:07 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'original-a', 'device': 'cuda:0'}
+SOLVED original-a 60
+SOLVED original-a 920
+SUPPORT original-a 940 5175dc59df6cb7a6450aeda5e125d0d202d78d06e5c18c5dfc084b72ff0ee198
+SPEED selected-repeat entry 650 1125 16.66 4747.0 59.0
+WINDOW selected-repeat original-a 670 1400
+SOLVED original-a 2000
+WINDOW selected-repeat original-a 700 2000
+SPEED selected-repeat entry 700 1125 24.98 4748.0 10.0
+WINDOW selected-repeat original-a 740 2000
+SPEED selected-repeat entry 750 1125 30.64 4746.0 60.0
+SPEED selected-repeat entry 800 1125 36.16 4714.0 52.0
+SPEED selected-repeat entry 850 1125 41.6 4715.0 56.0
+SPEED selected-repeat entry 900 1125 47.23 4749.0 58.0
+SPEED selected-repeat entry 950 1125 52.76 4715.0 54.0
+SPEED selected-repeat entry 1000 1125 58.38 4748.0 53.0
+SPEED selected-repeat entry 1050 1125 63.84 4714.0 56.0
+SPEED selected-repeat entry 1100 1125 68.26 4742.0 56.0
+SPEED selected-repeat entry 1125 1125 70.68 4750.0 51.0
+ENTRY selected-repeat 878 875 {'stand': 126, 'forward': 126, 'backward': 125, 'turn-left': 127, 'turn-right': 126, 'strafe-left': 124, 'strafe-right': 124}
+DONE original-a selected-repeat {'stand': 126, 'forward': 126, 'backward': 125, 'turn-left': 127, 'turn-right': 126, 'strafe-left': 124, 'strafe-right': 124}
+BEGIN selected-repeat original-b Sun Dec 13 23:48:33 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'original-b', 'device': 'cuda:0'}
+SOLVED original-b 60
+SOLVED original-b 920
+SUPPORT original-b 940 4da3342a3fadce6bd86d26828097ec97e526b0eb665b47b9d99021154e6f7166
+SPEED selected-repeat entry 650 1125 13.59 4714.0 59.0
+WINDOW selected-repeat original-b 670 1400
+SOLVED original-b 2000
+WINDOW selected-repeat original-b 700 2000
+SPEED selected-repeat entry 700 1125 21.85 4719.0 19.0
+WINDOW selected-repeat original-b 740 2000
+SPEED selected-repeat entry 750 1125 27.67 4753.0 60.0
+SPEED selected-repeat entry 800 1125 33.41 4719.0 58.0
+SPEED selected-repeat entry 850 1125 39.15 4753.0 55.0
+SPEED selected-repeat entry 900 1125 46.14 4753.0 57.0
+SPEED selected-repeat entry 950 1125 55.24 4720.0 51.0
+SPEED selected-repeat entry 1000 1125 63.26 4715.0 58.0
+SPEED selected-repeat entry 1050 1125 69.16 4714.0 57.0
+SPEED selected-repeat entry 1100 1125 73.98 4715.0 56.0
+SPEED selected-repeat entry 1125 1125 76.27 4715.0 60.0
+ENTRY selected-repeat 876 873 {'stand': 125, 'forward': 124, 'backward': 126, 'turn-left': 125, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 124}
+DONE original-b selected-repeat {'stand': 125, 'forward': 124, 'backward': 126, 'turn-left': 125, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 124}
+BEGIN selected-repeat candidate-a Sun Dec 13 23:50:03 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+PITCH 623 892
+PITCH 624 892
+PITCH 625 892
+PITCH 626 892
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 f3745525021c833720defbff242fceee621bfc22748569e2e302a49e414ac7ff
+SPEED selected-repeat entry 650 1125 13.96 4748.0 57.0
+WINDOW selected-repeat candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-repeat candidate-a 700 2000
+SPEED selected-repeat entry 700 1125 22.24 4718.0 23.0
+WINDOW selected-repeat candidate-a 740 2000
+SPEED selected-repeat entry 750 1125 27.78 4716.0 59.0
+SPEED selected-repeat entry 800 1125 33.19 4716.0 54.0
+SPEED selected-repeat entry 850 1125 38.78 4716.0 53.0
+SPEED selected-repeat entry 900 1125 44.82 4747.0 51.0
+SPEED selected-repeat entry 950 1125 50.59 4746.0 61.0
+SPEED selected-repeat entry 1000 1125 56.26 4714.0 54.0
+SPEED selected-repeat entry 1050 1125 61.84 4715.0 61.0
+SPEED selected-repeat entry 1100 1125 66.29 4715.0 59.0
+SPEED selected-repeat entry 1125 1125 68.54 4714.0 61.0
+ENTRY selected-repeat 870 867 {'stand': 122, 'forward': 126, 'backward': 127, 'turn-left': 124, 'turn-right': 122, 'strafe-left': 124, 'strafe-right': 125}
+DONE candidate-a selected-repeat {'stand': 122, 'forward': 126, 'backward': 127, 'turn-left': 124, 'turn-right': 122, 'strafe-left': 124, 'strafe-right': 125}
+BEGIN selected-repeat candidate-b Sun Dec 13 23:51:25 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+PITCH 623 892
+PITCH 624 892
+PITCH 625 892
+PITCH 626 892
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 92a1c26b5eaff0c2212601066a2ffda996de6e578fb29c0c0f9537e95d373ff8
+SPEED selected-repeat entry 650 1125 13.65 4721.0 59.0
+WINDOW selected-repeat candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-repeat candidate-b 700 2000
+SPEED selected-repeat entry 700 1125 21.57 4716.0 51.0
+WINDOW selected-repeat candidate-b 740 2000
+SPEED selected-repeat entry 750 1125 27.1 4716.0 61.0
+SPEED selected-repeat entry 800 1125 32.73 4716.0 60.0
+SPEED selected-repeat entry 850 1125 38.15 4748.0 53.0
+SPEED selected-repeat entry 900 1125 43.69 4748.0 48.0
+SPEED selected-repeat entry 950 1125 48.99 4732.0 58.0
+SPEED selected-repeat entry 1000 1125 54.23 4714.0 58.0
+SPEED selected-repeat entry 1050 1125 59.8 4747.0 59.0
+SPEED selected-repeat entry 1100 1125 64.49 4722.0 61.0
+SPEED selected-repeat entry 1125 1125 66.76 4721.0 45.0
+ENTRY selected-repeat 874 871 {'stand': 126, 'forward': 126, 'backward': 122, 'turn-left': 125, 'turn-right': 124, 'strafe-left': 124, 'strafe-right': 127}
+DONE candidate-b selected-repeat {'stand': 126, 'forward': 126, 'backward': 122, 'turn-left': 125, 'turn-right': 124, 'strafe-left': 124, 'strafe-right': 127}
+EXIT_CODE=0

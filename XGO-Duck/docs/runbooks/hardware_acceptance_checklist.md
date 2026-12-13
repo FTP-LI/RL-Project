@@ -13,4 +13,4 @@
 
 现场资料保存在`records/hardware/<日期>/`。优先核对[逐舵机记录表](../../configs/hardware/commissioning_record_template.csv)。若是11月1日上板记录中的同一块UNO Q，从已装程序的IMU反馈复查开始。[既有上板记录](https://github.com/FTP-LI/RL-Project/blob/b9d7f58fdde1b74e25ec82ebd78a75931ad61f91/XGO-Duck/bringup/2026-11-01/README.md)
 
-表内六项现场证据齐备后恢复低摩擦仿真。自训练策略上机仍按独立卸力推理、台架默认姿势和同条件对照推进。[当前训练恢复点与关键结果](../../records/handoff/2026-11-22/README.md)
+表内六项用于原厂套机现场验收。电脑端低摩擦仿真独立推进，按[当前进度与目标](../current_goal.md)接续。自训练策略上机仍按独立卸力推理、台架默认姿势和同条件对照推进。[当前训练恢复点与关键结果](../../records/handoff/2026-11-22/README.md)

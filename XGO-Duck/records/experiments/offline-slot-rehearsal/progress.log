@@ -1,0 +1,11 @@
+2026-12-13T23:52:55+08:00
+SyntaxError: unmatched ')'
+EXIT_CODE=1
+2026-12-13T23:53:03+08:00
+BEGIN selected-first original-a Sun Dec 13 23:53:22 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'original-a', 'device': 'cuda:0'}
+SOLVED original-a 60
+SOLVED original-a 920
+SPEED selected-first entry 650 1125 16.55 4714.0 61.0
+EXACT 33bf2d2464e5269914eb23d7e360b58f31e168edaf8488bd3c4197ab2bc69919
+EXIT_CODE=0

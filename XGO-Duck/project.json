@@ -3,8 +3,8 @@
   "project_id": "xgo-duck",
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
-  "status": "simulation-reviewed-hardware-deferred",
-  "current_phase": "roll-solver-77",
+  "status": "active-hardware-deferred",
+  "current_phase": "roll-head-load",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -198,5 +198,149 @@
     "hardware_io": false,
     "report": "records/reports/roll-solver-77/README.md",
     "evidence": "records/reports/roll-solver-77/decision.json"
+  },
+  "global_plan": [
+    {
+      "order": 1,
+      "goal": "先查两处差异",
+      "status": "diagnosed",
+      "evidence": "records/reports/roll-boundary-77/README.md"
+    },
+    {
+      "order": 2,
+      "goal": "验证滚翻重复性",
+      "status": "second_entry_gate_closed",
+      "evidence": "records/reports/roll-head-load/README.md"
+    },
+    {
+      "order": 3,
+      "goal": "复验前进和左右平移",
+      "status": "after_roll_gate"
+    },
+    {
+      "order": 4,
+      "goal": "从跌倒开始验收九动作",
+      "status": "after_speed_screen"
+    },
+    {
+      "order": 5,
+      "goal": "决定是否续训，再独立验收",
+      "status": "conditional"
+    },
+    {
+      "order": 6,
+      "goal": "准备从仿真迁移到实机",
+      "status": "offline_replay_checked",
+      "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
+      "evidence": "records/reports/offline-slot-rehearsal/README.md"
+    },
+    {
+      "order": 7,
+      "goal": "现场验收与扩展",
+      "status": "hardware_deferred"
+    }
+  ],
+  "roll_boundary_77": {
+    "status": "first_entry_gate_closed",
+    "protocol": "configs/experiments/roll_boundary_77.json",
+    "protocol_sha256": "bf033b487b46c27885275bac1d3eb08a9c9d30be0d542acef99d1c939303ae03",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "started": "2026-12-13T23:15:24.834052+08:00",
+    "candidate": "configs/experiments/roll_boundary_77_candidate.json",
+    "candidate_sha256": "86aefa169b2be61358fafeef9fa16a9de0f5f44fe3fb9555d192597f9d07e283",
+    "reference": "7a337663238056e4bdc32bc5d6db199ad1adf61bf0ff4c8a28dcc0201117677d",
+    "result": {
+      "original": {
+        "total": 1748,
+        "different": 30,
+        "both": 859,
+        "minimum": 118
+      },
+      "candidate": {
+        "total": 1741,
+        "different": 33,
+        "both": 854,
+        "minimum": 121
+      }
+    },
+    "report": "records/reports/roll-boundary-77/README.md",
+    "adopted": false
+  },
+  "roll_ankle_support": {
+    "status": "first_entry_gate_closed",
+    "protocol": "configs/experiments/roll_ankle_support.json",
+    "protocol_sha256": "6f824b37ca6628ff4e668838e11a425caa6c3c1003acc6cc0e232b1481876aa0",
+    "started": "2026-12-13T23:28:23.478008+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "result": {
+      "original": {
+        "total": 1748,
+        "different": 30,
+        "both": 859,
+        "minimum": 118
+      },
+      "candidate": {
+        "total": 1738,
+        "different": 40,
+        "both": 849,
+        "minimum": 120
+      }
+    },
+    "adopted": false,
+    "report": "records/reports/roll-ankle-support/README.md"
+  },
+  "roll_head_load": {
+    "status": "second_entry_gate_closed",
+    "protocol": "configs/experiments/roll_head_load.json",
+    "protocol_sha256": "9359d4c666f17495d7e147a7f4deca97f2a572e552e9b70837be05727d34f444",
+    "started": "2026-12-13T23:33:22.637046+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "candidate": "configs/experiments/roll_head_load_candidate.json",
+    "candidate_sha256": "a134ff96081d63c9b47bcefd40ef61706220db7654a66ef7b64e917e7eae890a",
+    "first_decision": "e8711be7ddc72bad1101be409dcfe263259fb021d1543c197acc293d3f259cec",
+    "first_result": {
+      "original": {
+        "total": 1744,
+        "different": 40,
+        "both": 852,
+        "minimum": 122
+      },
+      "candidate": {
+        "total": 1757,
+        "different": 25,
+        "both": 866,
+        "minimum": 123
+      }
+    },
+    "second_decision": "a72fc975eb1126e6b04452f8357017ae37fce94a6a1478b2b021ff98b0370536",
+    "second_result": {
+      "original": {
+        "total": 1754,
+        "different": 22,
+        "both": 866,
+        "minimum": 124
+      },
+      "candidate": {
+        "total": 1744,
+        "different": 38,
+        "both": 853,
+        "minimum": 122
+      }
+    },
+    "adopted": false,
+    "report": "records/reports/roll-head-load/README.md"
+  },
+  "offline_slot_rehearsal": {
+    "status": "offline_replay_checked",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "report": "records/reports/offline-slot-rehearsal/README.md",
+    "protocol": "records/experiments/offline-slot-rehearsal/protocol.md",
+    "model_count": 9,
+    "rollback_verified": 9,
+    "simulation_io_only": true
   }
 }

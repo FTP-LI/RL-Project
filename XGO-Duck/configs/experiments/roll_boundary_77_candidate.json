@@ -1,0 +1,28 @@
+{
+  "code": "da8a277121d6a135a88c5df7e03e7fe7a602bbc1a51a6d432db0d6907825c8bc",
+  "prior": "eec7751c2b82008085c0a1f2a12568d9ec1c8811c5ff929a3aa983fc9aa6e50a",
+  "source": "bf033b487b46c27885275bac1d3eb08a9c9d30be0d542acef99d1c939303ae03",
+  "evidence": "571372eca2b54e4df8d7a45457957c9470d88655258230ae1d968b6ed8613884",
+  "base": "original",
+  "factor": "order contact blocks for every 1 ms integration and end-of-step refresh at controls 601..660",
+  "control_pair": [
+    "original-a",
+    "original-b"
+  ],
+  "probe_pair": [
+    "sorted-p",
+    "sorted-q"
+  ],
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "max_switches": 25,
+  "required_total": 1755,
+  "minimum_group": 122,
+  "minimum_roll": 812,
+  "minimum_whole": 852,
+  "guard": 0.005,
+  "learning_updates": 0,
+  "hardware_io": false
+}

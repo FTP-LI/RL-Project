@@ -2,6 +2,10 @@
 
 第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与验收结果](docs/current_goal.md)。
 
+## 滚翻重复性与电脑端换模
+
+[七阶段目标](docs/current_goal.md) · [两个滚翻入口](records/reports/roll-head-load/README.md) · [电脑端换模与回退](records/reports/offline-slot-rehearsal/README.md)
+
 ## 77号首拍求解复验
 
 [77号逐毫秒求解、接触与有效转角](records/reports/roll-solver-77/README.md)

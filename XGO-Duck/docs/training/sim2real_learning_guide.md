@@ -2,6 +2,25 @@
 
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
+## 从一段慢放读懂两遍复验
+
+先在VS Code打开XGO-Duck文件夹。用5分钟完成下面的练习，电脑无需安装仿真器，也无需连接机器人。
+
+1. 打开[第642步截图](../../records/reports/roll-boundary-77/step-642.png)。上排两只小鸭姿态很像。读图下方，左边写着“左脚”，右边写着“未接地”。一次控制步持续20ms，右边只说明这一拍结束时没有接触。[同步慢放](../../records/reports/roll-boundary-77/boundary.mp4)中关键画面停留得更久，时间以画面上的步号为准。
+2. 打开[逐次求解记录](../../records/reports/roll-boundary-77/probe.csv)，搜`before_refresh20`和`after_refresh20`。它们都在第20ms，刷新后`changed_blocks`从0变为6，`constraint`从0变成极小的数。再搜`post21`，此时躯干转速差`omega`才大于0。先找变化次序，再推测原因。
+3. 打开[双踝对照](../../records/reports/roll-ankle-support/contacts.csv)，只看`subset=all`的四行。把前两行和后两行各自的`lost642`相加，得到212和198。再看`lost642_646`，得到716和720。第642步离地少了，连续五拍累计却多了4拍。[双踝与头部对照慢放](../../records/reports/roll-head-load/examples.mp4)依次选取236号、649号，画面上下排是不同控制，左右列是同一控制跑两遍。
+4. 在VS Code终端确认当前位置是XGO-Duck。运行下面的命令复算。它只读仓库里的表和视频摘要，使用Python标准库。
+
+```powershell
+python scripts/validation/recount_roll_boundary_77.py
+```
+
+看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
+
+### 电脑上换模型时先看哪两列
+
+打开[模型加载与恢复记录](../../records/reports/offline-slot-rehearsal/comparison.csv)，找到`trained-solved-load-roll`。先看`rollback`确认临时副本恢复，再看`home_deg`了解两套默认角的最大偏差。到[滚翻请求对照](../../records/reports/offline-slot-rehearsal/roll.csv)找编号196、状态665，右踝目标约为−2.25°和−12.61°。二者相差10.36°。这是电脑程序发出的请求值。按[换模演练](../../records/reports/offline-slot-rehearsal/README.md)继续核对输入、滤波和限位。
+
 ## 77号练习：同样的指令，为什么转速不同
 
 用时约5分钟。只读已有记录，无需启动训练或连接机器人。打开[四画面慢放](../../records/reports/roll-solver-77/solver.mp4)。上排是原控制甲、乙，下排是把接触行按固定次序排列后的两遍。先看上排。

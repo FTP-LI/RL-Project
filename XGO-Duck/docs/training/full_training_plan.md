@@ -1,5 +1,11 @@
 # XGO-Duck九类动作训练总计划
 
+**滚翻复验已检查两个入口，继续保留原九动作方案。** 首入口头部俯仰候选两遍准入1757例，25例结果不同。第二入口为1744例和38例，原控制为1754例和22例。实际转速和弱载时长未按预期改善。先核对第624至631步执行器输出，再决定下一项控制对照。调速复验和续训等待两个入口同时达标。实机暂停。
+
+[头部俯仰与两个入口](../../records/reports/roll-head-load/README.md) · [关键慢放](../../records/reports/roll-head-load/examples.mp4) · [双踝支撑](../../records/reports/roll-ankle-support/README.md) · [77号控制步刷新](../../records/reports/roll-boundary-77/README.md) · [换模与回退](../../records/reports/offline-slot-rehearsal/README.md)
+
+后续按[当前进度与目标](../current_goal.md)执行，以下对照按时间倒序保留。
+
 **77号首拍差异来自接触求解，保留原控制。** 两遍原控制第1ms的接触约束行顺序与躯干角速度已经不同。只固定接触行顺序后，77号的速度差推迟到第21ms。排序甲前进组准入120/128，排序乙因196号在第697步触发头部保护而中止。滚翻重复性尚未达标，调速复验、续训和实机操作暂停。[接触顺序、有效转角与保护记录](../../records/reports/roll-solver-77/README.md)
 
 **196号补录和右踝对照已完成，沿用原方案。** 上次第663步出现回转，第667步开始连续4拍超过1rad/s，双脚仍接地。本轮五次仿真均取得196号准入。只限制右踝目标后，两遍全组准入合计由1755变为1748，准入不一致的场景由25例增至34例，差异已在限幅前出现。滚翻重复性条件尚未满足，速度复验、续训与实机操作暂停。[196号落地、右踝对照及逐组准入](../../records/reports/roll-landing-196/README.md)
@@ -29,7 +35,7 @@
 |任务|当前状态|继续执行的依据|
 |---|---|---|
 |九动作与标称路线的已有证据|2026年12月7日重新运行证据审计，核对456个来源。独立七指令各32/32，起身2983/3072，官方前滚翻留出117/128，标称路线872/896。|新候选按相同接口和原评分回归；这些数字属于各自已归档的方案。|
-|短训行走与学习手册|已完成0.20m/s六初态复核。偏移提前结束后，1003初态0右脚由第74步提前至第73步承重，确认换脚仍为1/6。5ms重放确认全幅比半幅晚5ms接地。成功例右脚接手15ms后左脚离地，初态0仍与地面接触。新重放中成功例在+10ms离地，初态0在+15ms仍有4点接触。左髋俯仰对照实际仅触发1/6，确认换脚仍为1/6。已从第69步末完成两遍原控制和一组候选；第74步实测角仅差0.000496rad，左脚仍接触。结束该脉冲试验，回到低摩擦起身固定8例准入。[同状态复验](../../records/reports/walk-pitch-fork/README.md)[脚底几何和触发覆盖](../../records/reports/walk-left-clear/README.md)[物理步复核](../../records/reports/walk-substeps/README.md)|每次锁定一个改动，复核接触、两脚高度、实际速度和跌倒；能稳定增加换脚后再评估续训价值。|
+|短训行走与学习手册|已完成0.20m/s六初态复核。偏移提前结束后，1003初态0右脚由第74步提前至第73步承重，确认换脚仍为1/6。5ms重放确认全幅比半幅晚5ms接地。成功例右脚接手15ms后左脚离地，初态0仍与地面接触。新重放中成功例在+10ms离地，初态0在+15ms仍有4点接触。左髋俯仰对照实际仅触发1/6，确认换脚仍为1/6。已从第69步末完成两遍原控制和一组候选；第74步实测角仅差0.000496rad，左脚仍接触。该脉冲试验已结束，作为短训练教学案例保留。[同状态复验](../../records/reports/walk-pitch-fork/README.md)[脚底几何和触发覆盖](../../records/reports/walk-left-clear/README.md)[物理步复核](../../records/reports/walk-substeps/README.md)|每次锁定一个改动，复核接触、两脚高度、实际速度和跌倒；能稳定增加换脚后再评估续训价值。|
 |低摩擦起身与连续路线|固定8例共同新增176、677号。三对等预算训练后保留父模型。两遍开发达标，独立验收869/896。|[查完成数、速度和录像](../../records/reports/standing-transfer-independent/README.md)。独立种子2247已用，后续新方案另选独立种子。|
 |权重和软件交付|低摩擦路线已核验9份不同模型、7份恢复点及指令分配。|[软件交付索引](../../artifacts/delivery/low-friction-simulation.json)记录实际文件和校验入口。|
 
@@ -134,7 +140,7 @@
 | 跌倒起身 | 四姿态独立确认通过，总体2,983/3,072，实际右侧卧179/183。 | 保留姿态分流和回退；任何仰卧改动先用同释放、四姿态原评分及非目标姿态回归，进入整段低摩擦路线前核对站稳。[独立起身与交付权重](../../artifacts/delivery/getup-simulation.json) |
 | 前滚翻 | 官方权重单动作开发、留出各117/128，保留完整接触序列、转角和落地评分。 | 沿用官方基线。发生低摩擦滚翻失分时沿原接触、支撑转角与落地判据定位，再由连续路线验收。[前滚翻原评分](../../records/reports/roll-endpoint-confirmation/analysis.json) |
 | 标称连续路线 | 足底摩擦1.0的独立种子2256中，872/896完成42.5秒路线，七指令逐项达标。 | 保留该套已确认权重和路线作为交付参照。改动后在原时钟和评分上执行开发回归。供电、时延、侧扰分别保留各自的实测条件。[标称路线交付清单](../../artifacts/delivery/nominal-continuous-simulation.json) · [连续路线结果](../../records/reports/nominal-skill-composition/closed-loop-timestep-confirmation/README.md) |
-| 低摩擦连续路线 | 摩擦0.8、开发种子1257的同释放交叉对照，原策略866/896、联合策略870/896完成42.5秒。联合策略两遍固定复验的左转及左平移各为121/128和120/128。 | 覆盖多种实际起身后滚翻入口，按原四姿态各≥95%、330°有效支撑转角、2秒落地持稳、滚翻落地至少812/896、42.5秒整段至少852/896、各指令至少122/128验收。两遍通过后使用独立种子2247。[同释放交叉对照](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/README.md) · [联合策略固定复验](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md) · [已完成的独立评分](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md) |
+| 低摩擦连续路线 | 摩擦0.8、开发种子1257的同释放交叉对照，原策略866/896、联合策略870/896完成42.5秒。联合策略两遍固定复验的左转及左平移各为121/128和120/128。 | 覆盖多种实际起身后滚翻入口，按原四姿态各≥95%、330°有效支撑转角、2秒落地持稳、滚翻落地至少812/896、42.5秒整段至少852/896、各指令至少122/128验收。后续原方案已用[独立种子2247完成验收](../../records/reports/standing-transfer-independent/README.md)。新方案使用未用过的独立种子。[同释放交叉对照](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/README.md) · [联合策略固定复验](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md) · [已完成的独立评分](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md) |
 | 权重和过程交付 | 已有原厂与自训练权重、恢复包、阶段报告和换模步骤。 | 在最终集成验收后核对每个模型的训练来源、对应评估、可恢复保存点、ONNX输出、路由和视频哈希。实机IMU、零点和卸力试装走已有流程。[关键权重和迭代](../../artifacts/delivery/key_model_iterations.md) · [真机验收表](../runbooks/hardware_acceptance_checklist.md) |
 
 电脑端交付检查已复跑。20份关键权重与恢复点通过哈希核对，12个ONNX通过61维输入与14维有限输出检查。原厂安装包中的策略适配器对3个原厂模型和8个自训练模型分别读取128帧保存观测并换算关节目标。需在换模时比对默认关节角。已验收标称路线的相关模型相差约2.00°，早期`roll-angle-control.onnx`与`walk-baseline-5000.onnx`各相差4.01°。[权重和CPU接口检查](../../records/reports/full-motion-training-plan/offline-model-delivery.json) · [原厂适配器逐模型读回](../../records/reports/full-motion-training-plan/official-runtime-model-readback.json)

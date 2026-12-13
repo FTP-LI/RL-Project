@@ -1,0 +1,86 @@
+{
+  "source": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+  "role": "selected-first",
+  "metrics": {
+    "original": {
+      "total": 1748,
+      "different": 30,
+      "both": 859,
+      "minimum": 118
+    },
+    "candidate": {
+      "total": 1738,
+      "different": 40,
+      "both": 849,
+      "minimum": 120
+    }
+  },
+  "guards": [],
+  "passed": false,
+  "proof": {
+    "original-a": {
+      "boundary-read.npz": "fdb22c0c80e133c55f021fdba6f0fdf46da443b5f7010315a7b975bc800189bc",
+      "boundary.npz": "022f57df2c3d70ae4e750429fd5a1cc11b49b6f51fdadc5ce8c0ded978a695a6",
+      "command-entry.pt": "eca8a46b31ff5503d69fff9ed3b17d035f9a193d41611323cf8ab4a1509b914a",
+      "entry-file.json": "7edd475afde03994fa9e2d1af2a467d7c2fdb1ca0685606c96a109a625a8d4f7",
+      "landing.npz": "f2fb2d9a0410573b13cc6ec0161a89ddcb800915813330ed0d0ff38c8ece08d5",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "cdc61f06197ef41e4b7d13dbcef3cd99461f6e9717d510f90b1f6f42f6c24cce",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "ecd3a92c4be0a6e7fcb931290c998c696cdb1ea07d27390db4347dffbeda445f",
+      "solver.npz": "078c4c13317b8594f200883d5a3c37a16fd2a986eff36f1f2d0ceb0b1860bd64",
+      "start.json": "66d1f4a6783d878fc5e7c14d15f3b6eafc33ebdc61b63a17cb3440485ab5562c",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "window.npz": "49b1ab9cd58e0f3172c5e8d56a665e31921ed43a42472fd985b17967a924ff9c"
+    },
+    "original-b": {
+      "boundary-read.npz": "5e58bd527418d981ceca5037e0504feb1f8846e360dc09cef395029dd1645773",
+      "boundary.npz": "0e27a83945728168cb289bbffb1f5d93870663b377d8b28fd4e33c7a786c1fdc",
+      "command-entry.pt": "b6cb755297d0eea38ea5e06096c377fe9b8ef5c604da69316e5f784b20676d18",
+      "entry-file.json": "ae0f37e24b4f4157be39c933e92c845231a970d45f1ed05359c0c0a942c44ab5",
+      "landing.npz": "469356437983489a4a4452f93982c58a63e7ae9d78540edf832d09177dbd8cba",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "ef315c738a0ca6d113ce5c4174a800695fa708c9276d8767e6089906059111f1",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "8112fa153d29b3975dfdd1d69f905668ea712651e6fc08803b63fe4997a7171a",
+      "solver.npz": "115fe52ca34fe804b6e0b4d90623ec671e618f5ea732179a8931844a6bdbeaf2",
+      "start.json": "5828246fcbfee4772a7c92b042b9093d65f5299d4176527b78998d6dec54aedf",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "window.npz": "4cf1c1e10e1e3beb068a9970b2e3b6530ef3e5018335dcb6c55b48515550324f"
+    },
+    "candidate-a": {
+      "ankle.npz": "3a3ebbd8d1a4212df9727c2a5c87109e76c63d4dd991a65f770eb63d13056dcb",
+      "boundary-read.npz": "5cdc03a5b3c662f7ca2ccf2a4ea23e4974e1ef055e2a62d38918fb130615a700",
+      "boundary.npz": "f9216fb8dc85b9011a6c6483e755e6fe9383c71280e5f162e097a9d40a80cecb",
+      "command-entry.pt": "ffe30b20a627b1ece337bd1521c59c93e20743f1d54db115cf10ee1fbef57619",
+      "entry-file.json": "274ea473ffc11ffbc3e14055ef99811dd57b841b48c8a1f7abe02b6475ad2607",
+      "landing.npz": "300ba4490eb5422a877c6dd119ba8499d88b4b03c65077b2ddf5d9244e1fdddf",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "dfc03587abd8c6ca85641ec691d0a2c222ec7389394baa1be2be76e927879f3f",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "635726c26d97f5e98016982de380b222bc435b70b726ccde99e5a19e1fc6a97a",
+      "solver.npz": "96a73f7861ef0d7236ad8586cc17a6899998745e3d53eadfd2e5795fdf0d8931",
+      "start.json": "771dacf20d770612de8bcbef21026fd89b017a7ac0e4c6eb77f77a3990426fbe",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "window.npz": "eaa7ce9bc7f261b5adc2da1122fb58702c11c92865f985e10f4ec055c5afc8f7"
+    },
+    "candidate-b": {
+      "ankle.npz": "9f1c0660c0d5f97bc17d8e699d7c391dbb85bb516f1f015752fce18492486ff5",
+      "boundary-read.npz": "65574857a730ec42d4e465c9a5331af092c85375f1a3d384c7be242cd39e9363",
+      "boundary.npz": "70b2316cc2c42d0a649a717bacd51bac386f8c2701eff90ac249383a0929e1c0",
+      "command-entry.pt": "2df1e388e9ce3744b17d21e6381f613387d267adfa04adff986518609b4b35c4",
+      "entry-file.json": "1f5234c944409d31a9a529cd23aaf20523c62c4b884fd7396410023863d8567a",
+      "landing.npz": "76951c150a58a5b1f5ba73c4f692581903ac2918bdd0628472180464a611c34e",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "3f36d2e9c020ba39ce6a6be872f2a3a0647dc1b719ce35a646c2b11ec41bf41c",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "9d4a8de3ca2cfde6663259a8ec20e0124a377275819262aa66a2eedd6ea0975e",
+      "solver.npz": "14e16a24184417413c1cbce42580d91e4d0dfa55931cf50320f081c3a670dc59",
+      "start.json": "acc6fe769d66466d69ae4fde149fc4aea6e5ca525f3b562d81a96e7d898bced0",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "window.npz": "636acb4a2bc77424918deeb3cfa784c24e3408ea622534e5dba9818fbe3a6bbc"
+    }
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

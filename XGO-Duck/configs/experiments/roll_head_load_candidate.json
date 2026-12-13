@@ -1,0 +1,29 @@
+{
+  "offset_rad": 0.02,
+  "joint": "head_pitch",
+  "first": 623,
+  "last": 626,
+  "observed": [
+    624,
+    627
+  ],
+  "source": "9359d4c666f17495d7e147a7f4deca97f2a572e552e9b70837be05727d34f444",
+  "code": "d2a270ad5233568e8c2a6b79ac85a5afbc3e8fa5152148417899b7b72b1abfe1",
+  "evidence": {
+    "original-a": "ee5f99b7cd412247b185b4e3e4c6c909ec085cce22ac2fd523908e88c60cde54",
+    "original-b": "b075ec7d4623ad31f720ae8fe1a121b965478843a815d94dfc9b72449497fe89"
+  },
+  "control_pair": [
+    "original-a",
+    "original-b"
+  ],
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "required_total": 1755,
+  "max_switches": 25,
+  "minimum_group": 122,
+  "hardware_io": false,
+  "learning_updates": 0
+}
