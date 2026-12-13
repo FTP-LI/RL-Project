@@ -1,0 +1,11 @@
+role,arm,passed,functional,ready,eligible,complete,stand,forward,backward,turn-left,turn-right,strafe-left,strafe-right
+selected-first,original-a,1,1,883,882,881,125,128,127,124,125,126,126
+selected-first,original-b,1,1,883,882,882,125,128,127,125,125,126,126
+selected-first,forward-0135,1,1,883,882,882,125,128,127,125,125,126,126
+selected-first,lateral-028,1,1,883,882,882,125,128,127,125,125,126,126
+selected-first,combined,0,1,883,882,881,125,128,127,124,125,126,126
+selected-repeat,original-a,1,1,879,876,876,126,126,127,122,124,127,124
+selected-repeat,original-b,1,1,879,876,876,126,126,127,122,124,127,124
+selected-repeat,forward-0135,1,1,879,876,876,126,126,127,122,124,127,124
+selected-repeat,lateral-028,1,1,879,876,876,126,126,127,122,124,127,124
+selected-repeat,combined,1,1,879,876,876,126,126,127,122,124,127,124

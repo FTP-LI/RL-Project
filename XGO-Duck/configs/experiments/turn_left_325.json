@@ -1,0 +1,16 @@
+{
+  "snapshots": {
+    "selected-first": "b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3",
+    "selected-repeat": "a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc"
+  },
+  "reference": "a167d76efc1050c9c1b55f7a8e59caff0071a396d6d648f9829410ad98227268",
+  "arms": {
+    "turn-cap": {
+      "internal_input_m_s": 0.135,
+      "absolute_y_input": 0.28
+    }
+  },
+  "code": "ee31a8b3ab0f52e5c613a9e813c9074c28891df70578e8d90a60491d61de468a",
+  "hardware_io": false,
+  "learning_updates": 0
+}

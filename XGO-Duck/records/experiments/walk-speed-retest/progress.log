@@ -27,3 +27,206 @@ RESTORE_VERIFIED selected-first original-b b27eba9dd1698084409d33497344efc021d09
 SPEED selected-first original-b 1175 2125 5.89 4728.0 51.0
 SPEED selected-first original-b 1225 2125 11.81 4729.0 21.0
 SPEED selected-first original-b 1275 2125 18.64 4726.0 56.0
+SPEED selected-first original-b 1325 2125 25.66 4759.0 39.0
+SPEED selected-first original-b 1375 2125 32.11 4718.0 47.0
+SPEED selected-first original-b 1425 2125 38.4 4719.0 26.0
+SPEED selected-first original-b 1475 2125 44.7 4751.0 52.0
+SPEED selected-first original-b 1525 2125 51.06 4739.0 44.0
+SPEED selected-first original-b 1575 2125 57.0 4751.0 53.0
+SPEED selected-first original-b 1625 2125 63.97 4726.0 22.0
+SPEED selected-first original-b 1675 2125 71.04 4725.0 43.0
+SPEED selected-first original-b 1725 2125 87.35 4726.0 25.0
+SPEED selected-first original-b 1775 2125 100.66 4755.0 50.0
+SPEED selected-first original-b 1825 2125 112.12 4754.0 30.0
+SPEED selected-first original-b 1875 2125 122.87 4721.0 54.0
+SPEED selected-first original-b 1925 2125 133.34 4752.0 62.0
+SPEED selected-first original-b 1975 2125 144.68 4775.0 56.0
+SPEED selected-first original-b 2025 2125 157.19 4721.0 11.0
+SPEED selected-first original-b 2075 2125 169.93 4720.0 51.0
+SPEED selected-first original-b 2125 2125 180.2 4721.0 46.0
+SCORED selected-first original-b {'passed': True, 'complete': 882, 'sha256': 'befefa6d28e2fe79e138e8e401454c87a1fc1064817b321fbfa16375f6c9b3e9'}
+BEGIN selected-first forward-0135
+RESTORE_VERIFIED selected-first forward-0135 b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3
+SPEED selected-first forward-0135 1175 2125 9.37 4824.0 60.0
+SPEED selected-first forward-0135 1225 2125 23.16 4736.0 57.0
+SPEED selected-first forward-0135 1275 2125 33.89 4737.0 53.0
+SPEED selected-first forward-0135 1325 2125 44.45 4762.0 39.0
+SPEED selected-first forward-0135 1375 2125 55.03 4730.0 58.0
+SPEED selected-first forward-0135 1425 2125 63.33 4730.0 35.0
+SPEED selected-first forward-0135 1475 2125 69.9 4730.0 50.0
+SPEED selected-first forward-0135 1525 2125 75.99 4731.0 41.0
+SPEED selected-first forward-0135 1575 2125 81.85 4731.0 55.0
+SPEED selected-first forward-0135 1625 2125 88.31 4731.0 31.0
+SPEED selected-first forward-0135 1675 2125 94.84 4729.0 52.0
+SPEED selected-first forward-0135 1725 2125 100.89 4729.0 24.0
+SPEED selected-first forward-0135 1775 2125 107.21 4769.0 49.0
+SPEED selected-first forward-0135 1825 2125 113.55 4722.0 40.0
+SPEED selected-first forward-0135 1875 2125 119.72 4754.0 57.0
+SPEED selected-first forward-0135 1925 2125 125.29 4774.0 30.0
+SPEED selected-first forward-0135 1975 2125 130.39 4753.0 55.0
+SPEED selected-first forward-0135 2025 2125 136.14 4763.0 32.0
+SPEED selected-first forward-0135 2075 2125 141.54 4728.0 51.0
+SPEED selected-first forward-0135 2125 2125 147.13 4754.0 36.0
+SCORED selected-first forward-0135 {'passed': True, 'complete': 882, 'sha256': '0b2cbe1b8a5e5095567c9f0254933ce2f534a2b967d80677b925196fe947c3e6'}
+BEGIN selected-first lateral-028
+RESTORE_VERIFIED selected-first lateral-028 b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3
+SPEED selected-first lateral-028 1175 2125 5.56 4846.0 59.0
+SPEED selected-first lateral-028 1225 2125 11.01 4726.0 12.0
+SPEED selected-first lateral-028 1275 2125 16.39 4719.0 60.0
+SPEED selected-first lateral-028 1325 2125 21.72 4745.0 42.0
+SPEED selected-first lateral-028 1375 2125 27.05 4713.0 55.0
+SPEED selected-first lateral-028 1425 2125 32.69 4745.0 37.0
+SPEED selected-first lateral-028 1475 2125 38.56 4744.0 58.0
+SPEED selected-first lateral-028 1525 2125 44.47 4726.0 53.0
+SPEED selected-first lateral-028 1575 2125 50.12 4719.0 52.0
+SPEED selected-first lateral-028 1625 2125 56.01 4718.0 59.0
+SPEED selected-first lateral-028 1675 2125 61.76 4750.0 51.0
+SPEED selected-first lateral-028 1725 2125 67.82 4730.0 33.0
+SPEED selected-first lateral-028 1775 2125 73.46 4749.0 53.0
+SPEED selected-first lateral-028 1825 2125 78.95 4728.0 50.0
+SPEED selected-first lateral-028 1875 2125 84.38 4715.0 53.0
+SPEED selected-first lateral-028 1925 2125 90.09 4715.0 54.0
+SPEED selected-first lateral-028 1975 2125 95.37 4715.0 60.0
+SPEED selected-first lateral-028 2025 2125 100.73 4749.0 58.0
+SPEED selected-first lateral-028 2075 2125 106.43 4748.0 57.0
+SPEED selected-first lateral-028 2125 2125 111.8 4715.0 26.0
+SCORED selected-first lateral-028 {'passed': True, 'complete': 882, 'sha256': '299f409d6e54e7dc5ff9420d3f02824a660a4650e7ec5ea66de2448550ba4183'}
+BEGIN selected-repeat original-a
+RESTORE_VERIFIED selected-repeat original-a a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc
+SPEED selected-repeat original-a 1175 2125 5.93 4718.0 56.0
+SPEED selected-repeat original-a 1225 2125 11.66 4749.0 37.0
+SPEED selected-repeat original-a 1275 2125 17.14 4715.0 49.0
+SPEED selected-repeat original-a 1325 2125 22.46 4748.0 35.0
+SPEED selected-repeat original-a 1375 2125 27.75 4715.0 60.0
+SPEED selected-repeat original-a 1425 2125 33.12 4748.0 59.0
+SPEED selected-repeat original-a 1475 2125 38.31 4746.0 58.0
+SPEED selected-repeat original-a 1525 2125 43.71 4715.0 41.0
+SPEED selected-repeat original-a 1575 2125 49.09 4748.0 56.0
+SPEED selected-repeat original-a 1625 2125 54.25 4754.0 53.0
+SPEED selected-repeat original-a 1675 2125 59.55 4722.0 63.0
+SPEED selected-repeat original-a 1725 2125 64.79 4720.0 57.0
+SPEED selected-repeat original-a 1775 2125 69.99 4715.0 56.0
+SPEED selected-repeat original-a 1825 2125 75.3 4747.0 51.0
+SPEED selected-repeat original-a 1875 2125 80.5 4715.0 52.0
+SPEED selected-repeat original-a 1925 2125 85.72 4715.0 41.0
+SPEED selected-repeat original-a 1975 2125 90.99 4746.0 57.0
+SPEED selected-repeat original-a 2025 2125 96.6 4723.0 26.0
+SPEED selected-repeat original-a 2075 2125 102.15 4722.0 48.0
+SPEED selected-repeat original-a 2125 2125 107.65 4721.0 36.0
+SCORED selected-repeat original-a {'passed': True, 'complete': 876, 'sha256': '341f743346d85d18b53d0fdbd6e59353154c0f820e68d0a738f1d94dc3f85bdf'}
+BEGIN selected-repeat original-b
+RESTORE_VERIFIED selected-repeat original-b a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc
+SPEED selected-repeat original-b 1175 2125 5.13 4714.0 58.0
+SPEED selected-repeat original-b 1225 2125 10.11 4715.0 52.0
+SPEED selected-repeat original-b 1275 2125 15.38 4748.0 49.0
+SPEED selected-repeat original-b 1325 2125 20.62 4715.0 56.0
+SPEED selected-repeat original-b 1375 2125 25.88 4715.0 62.0
+SPEED selected-repeat original-b 1425 2125 31.35 4748.0 33.0
+SPEED selected-repeat original-b 1475 2125 36.36 4723.0 51.0
+SPEED selected-repeat original-b 1525 2125 42.14 4746.0 42.0
+SPEED selected-repeat original-b 1575 2125 47.13 4718.0 60.0
+SPEED selected-repeat original-b 1625 2125 52.36 4747.0 39.0
+SPEED selected-repeat original-b 1675 2125 57.92 4715.0 58.0
+SPEED selected-repeat original-b 1725 2125 63.5 4715.0 47.0
+SPEED selected-repeat original-b 1775 2125 68.8 4715.0 54.0
+SPEED selected-repeat original-b 1825 2125 74.37 4715.0 59.0
+SPEED selected-repeat original-b 1875 2125 79.68 4715.0 55.0
+SPEED selected-repeat original-b 1925 2125 85.24 4715.0 57.0
+SPEED selected-repeat original-b 1975 2125 90.72 4716.0 60.0
+SPEED selected-repeat original-b 2025 2125 96.25 4749.0 55.0
+SPEED selected-repeat original-b 2075 2125 101.62 4715.0 67.0
+SPEED selected-repeat original-b 2125 2125 107.23 4747.0 61.0
+SCORED selected-repeat original-b {'passed': True, 'complete': 876, 'sha256': '8e9e1e79bd46dcb49cac7d44b744f75aaa038cd4c6527d2d5df2da4e5321dab9'}
+BEGIN selected-repeat forward-0135
+RESTORE_VERIFIED selected-repeat forward-0135 a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc
+SPEED selected-repeat forward-0135 1175 2125 5.51 4722.0 56.0
+SPEED selected-repeat forward-0135 1225 2125 10.93 4716.0 29.0
+SPEED selected-repeat forward-0135 1275 2125 16.98 4752.0 58.0
+SPEED selected-repeat forward-0135 1325 2125 22.98 4745.0 46.0
+SPEED selected-repeat forward-0135 1375 2125 28.56 4749.0 57.0
+SPEED selected-repeat forward-0135 1425 2125 34.13 4716.0 36.0
+SPEED selected-repeat forward-0135 1475 2125 39.78 4716.0 60.0
+SPEED selected-repeat forward-0135 1525 2125 45.22 4716.0 55.0
+SPEED selected-repeat forward-0135 1575 2125 50.84 4717.0 54.0
+SPEED selected-repeat forward-0135 1625 2125 56.62 4725.0 53.0
+SPEED selected-repeat forward-0135 1675 2125 62.52 4727.0 46.0
+SPEED selected-repeat forward-0135 1725 2125 68.79 4723.0 45.0
+SPEED selected-repeat forward-0135 1775 2125 74.7 4723.0 62.0
+SPEED selected-repeat forward-0135 1825 2125 80.48 4724.0 26.0
+SPEED selected-repeat forward-0135 1875 2125 86.32 4724.0 63.0
+SPEED selected-repeat forward-0135 1925 2125 92.09 4724.0 29.0
+SPEED selected-repeat forward-0135 1975 2125 98.97 4729.0 48.0
+SPEED selected-repeat forward-0135 2025 2125 105.79 4730.0 38.0
+SPEED selected-repeat forward-0135 2075 2125 114.11 4729.0 51.0
+SPEED selected-repeat forward-0135 2125 2125 127.44 4723.0 16.0
+SCORED selected-repeat forward-0135 {'passed': True, 'complete': 876, 'sha256': '6045254489f5b7d121b80fa25f696d1c3272c8ccf7890364712ff566680a153c'}
+BEGIN selected-repeat lateral-028
+RESTORE_VERIFIED selected-repeat lateral-028 a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc
+SPEED selected-repeat lateral-028 1175 2125 10.65 4750.0 48.0
+SPEED selected-repeat lateral-028 1225 2125 20.68 4717.0 21.0
+SPEED selected-repeat lateral-028 1275 2125 31.28 4724.0 71.0
+SPEED selected-repeat lateral-028 1325 2125 41.53 4724.0 20.0
+SPEED selected-repeat lateral-028 1375 2125 52.2 4724.0 56.0
+SPEED selected-repeat lateral-028 1425 2125 64.91 4725.0 15.0
+SPEED selected-repeat lateral-028 1475 2125 75.51 4724.0 49.0
+SPEED selected-repeat lateral-028 1525 2125 88.37 4723.0 44.0
+SPEED selected-repeat lateral-028 1575 2125 100.99 4812.0 32.0
+SPEED selected-repeat lateral-028 1625 2125 114.04 4724.0 15.0
+SPEED selected-repeat lateral-028 1675 2125 124.91 4785.0 46.0
+SPEED selected-repeat lateral-028 1725 2125 139.02 4830.0 14.0
+SPEED selected-repeat lateral-028 1775 2125 150.16 4751.0 60.0
+SPEED selected-repeat lateral-028 1825 2125 159.33 4780.0 47.0
+SPEED selected-repeat lateral-028 1875 2125 166.63 4727.0 57.0
+SPEED selected-repeat lateral-028 1925 2125 173.14 4721.0 47.0
+SPEED selected-repeat lateral-028 1975 2125 179.38 4758.0 43.0
+SPEED selected-repeat lateral-028 2025 2125 185.63 4725.0 26.0
+SPEED selected-repeat lateral-028 2075 2125 191.92 4756.0 54.0
+SPEED selected-repeat lateral-028 2125 2125 198.32 4728.0 59.0
+SCORED selected-repeat lateral-028 {'passed': True, 'complete': 876, 'sha256': 'ac80f4f92d74dbd2ee74bfa7c45519809266b8a31e384a38a3dabac91bf1e959'}
+BEGIN selected-first combined
+RESTORE_VERIFIED selected-first combined b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3
+SPEED selected-first combined 1175 2125 6.14 4722.0 53.0
+SPEED selected-first combined 1225 2125 12.73 4772.0 51.0
+SPEED selected-first combined 1275 2125 18.75 4780.0 52.0
+SPEED selected-first combined 1325 2125 24.63 4756.0 43.0
+SPEED selected-first combined 1375 2125 30.62 4756.0 55.0
+SPEED selected-first combined 1425 2125 36.96 4775.0 19.0
+SPEED selected-first combined 1475 2125 46.07 4725.0 57.0
+SPEED selected-first combined 1525 2125 57.19 4735.0 9.0
+SPEED selected-first combined 1575 2125 67.92 4733.0 41.0
+SPEED selected-first combined 1625 2125 80.28 4756.0 28.0
+SPEED selected-first combined 1675 2125 90.95 4746.0 43.0
+SPEED selected-first combined 1725 2125 101.38 4751.0 11.0
+SPEED selected-first combined 1775 2125 111.76 4750.0 46.0
+SPEED selected-first combined 1825 2125 122.83 4726.0 20.0
+SPEED selected-first combined 1875 2125 132.79 4721.0 53.0
+SPEED selected-first combined 1925 2125 143.01 4721.0 15.0
+SPEED selected-first combined 1975 2125 153.08 4720.0 55.0
+SPEED selected-first combined 2025 2125 161.7 4716.0 18.0
+SPEED selected-first combined 2075 2125 167.39 4715.0 58.0
+SPEED selected-first combined 2125 2125 173.28 4715.0 53.0
+SCORED selected-first combined {'passed': False, 'complete': 881, 'sha256': '533b9564d4f148641b27fbf1d5a661b9495b9981317175f35cd5e83005680d00'}
+BEGIN selected-repeat combined
+RESTORE_VERIFIED selected-repeat combined a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc
+SPEED selected-repeat combined 1175 2125 5.41 4715.0 61.0
+SPEED selected-repeat combined 1225 2125 10.66 4715.0 55.0
+SPEED selected-repeat combined 1275 2125 16.06 4721.0 59.0
+SPEED selected-repeat combined 1325 2125 21.69 4715.0 63.0
+SPEED selected-repeat combined 1375 2125 27.27 4748.0 55.0
+SPEED selected-repeat combined 1425 2125 32.68 4713.0 65.0
+SPEED selected-repeat combined 1475 2125 38.06 4747.0 51.0
+SPEED selected-repeat combined 1525 2125 43.58 4746.0 36.0
+SPEED selected-repeat combined 1575 2125 49.23 4713.0 49.0
+SPEED selected-repeat combined 1625 2125 54.86 4746.0 59.0
+SPEED selected-repeat combined 1675 2125 60.5 4741.0 44.0
+SPEED selected-repeat combined 1725 2125 66.05 4718.0 52.0
+SPEED selected-repeat combined 1775 2125 71.77 4714.0 57.0
+SPEED selected-repeat combined 1825 2125 77.73 4727.0 12.0
+SPEED selected-repeat combined 1875 2125 83.68 4720.0 58.0
+SPEED selected-repeat combined 1925 2125 89.37 4747.0 32.0
+SPEED selected-repeat combined 1975 2125 95.0 4714.0 57.0
+SPEED selected-repeat combined 2025 2125 100.92 4747.0 29.0
+SPEED selected-repeat combined 2075 2125 106.41 4714.0 52.0
+SPEED selected-repeat combined 2125 2125 111.94 4713.0 29.0
+SCORED selected-repeat combined {'passed': True, 'complete': 876, 'sha256': '58cfc7e233d4e2fe775240c5fc5a01743cb98dd6bc9a868348d6fc54c2d1656b'}
+EXIT_CODE=0

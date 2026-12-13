@@ -1,6 +1,12 @@
 # XGO-Duck 开发与部署报告
 
-**两份快照都通过了滚翻重复性验收。** 同一开发种子1257，每份快照采用896个场景各运行两遍。第650步后才满足双脚支撑等条件的场景，双髋偏移幅度从0.30减至0.15rad，持续100ms。首入口原控制有40例只通过一遍，候选为16例。第二入口从22例变为21例。这里统计滚翻后能否接续指令。现从两份末段快照复验速度，权重保持不变，实机暂停。
+**前进和左右平移单项通过，合并方案仍需复查左转。** 合并调整后，首入口完成881/896例，第二入口完成876/896例。三个方向的20秒整段和后15秒逐秒速度平均绝对误差都低于各自两遍原控制。首入口左转完成124例，原控制两遍分别为124和125例。按逐组较高值验收，下一项复查325号。
+
+[逐秒曲线与复算](../../records/reports/walk-speed-retest/README.md) · [原控制与单项调整慢放](../../records/reports/walk-speed-retest/comparison.mp4) · [完整路线验收条件](../../records/experiments/walk-stance-route/protocol.md)
+
+**电脑端换模检查。** 原厂进入滚翻后，腿部与头部滤波都保留上一拍的5%。按相同的自训练模型、三个场景各70拍复查，加载时设置与仿真目标的平均绝对差为4.369°，切到滚翻滤波后为3.928°。使用原厂计时和仿真接稳判据的退出条件仍有差异。去掉双脚接地条件，四遍3568条记录中有226条提前触发。[切换记录](../../records/reports/offline-slot-rehearsal/README.md) · [625号复查](../../records/reports/roll-contact-proxy/README.md)
+
+**两份快照都通过了滚翻重复性验收。** 同一开发种子1257，每份快照采用896个场景各运行两遍。第650步后才满足双脚支撑等条件的场景，双髋偏移幅度从0.30减至0.15rad，持续100ms。首入口原控制有40例只通过一遍，候选为16例。第二入口从22例变为21例。这里统计滚翻后能否接续指令。权重保持不变，实机暂停。
 
 [逐组结果与复查步骤](../../records/reports/roll-stance-amplitude/README.md) · [628号慢放](../../records/reports/roll-stance-amplitude/landing.mp4) · [速度复验条件](../../records/experiments/walk-speed-retest/protocol.md) · [传感器时序复查](../../records/reports/offline-slot-rehearsal/README.md)
 

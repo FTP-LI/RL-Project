@@ -1,0 +1,5 @@
+role,arm,n,exact,early,late,max_early_ms,amplitude_changed,zero_feet,one_foot
+selected-first,candidate-a,892,834,58,0,100,58,0,58
+selected-first,candidate-b,892,842,50,0,60,50,0,50
+selected-repeat,candidate-a,892,829,63,0,60,63,0,63
+selected-repeat,candidate-b,892,837,55,0,60,54,0,55

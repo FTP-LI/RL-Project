@@ -1,0 +1,163 @@
+<svg width="1160" height="845" viewBox="0 0 1160 845" xmlns="http://www.w3.org/2000/svg">
+<rect width="1160" height="845" fill="#fafcfd"/>
+<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#18394b">
+<text x="32" y="38" font-size="24" text-anchor="start" font-weight="700">末段20秒速度跟踪</text>
+<text x="32" y="65" font-size="15" text-anchor="start" font-weight="400">按指令方向取正，逐秒计算准入场景的平均速度（m/s）</text>
+<line x1="510" y1="42" x2="536" y2="42" stroke="#77899B" stroke-width="3" stroke-dasharray="none"/>
+<text x="544" y="47" font-size="14" text-anchor="start" font-weight="400">原控制甲</text>
+<line x1="630" y1="42" x2="656" y2="42" stroke="#374e68" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="664" y="47" font-size="14" text-anchor="start" font-weight="400">原控制乙</text>
+<line x1="750" y1="42" x2="776" y2="42" stroke="#087f85" stroke-width="3" stroke-dasharray="none"/>
+<text x="784" y="47" font-size="14" text-anchor="start" font-weight="400">单项调整</text>
+<line x1="870" y1="42" x2="896" y2="42" stroke="#d06534" stroke-width="3" stroke-dasharray="none"/>
+<text x="904" y="47" font-size="14" text-anchor="start" font-weight="400">合并调整</text>
+<line x1="990" y1="42" x2="1016" y2="42" stroke="#875793" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="1024" y="47" font-size="14" text-anchor="start" font-weight="400">目标速度</text>
+<text x="300" y="105" font-size="19" text-anchor="middle" font-weight="700">首入口</text>
+<text x="88" y="137" font-size="16" text-anchor="start" font-weight="700">前进</text>
+<rect x="172" y="151" width="24" height="154" fill="#f6ebd5"/>
+<text x="76" y="310.0" font-size="13" text-anchor="end" font-weight="400">0.00</text>
+<line x1="88" y1="305.0" x2="544" y2="305.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="279.2" font-size="13" text-anchor="end" font-weight="400">0.04</text>
+<line x1="88" y1="274.2" x2="544" y2="274.2" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="248.4" font-size="13" text-anchor="end" font-weight="400">0.08</text>
+<line x1="88" y1="243.4" x2="544" y2="243.4" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="217.59999999999997" font-size="13" text-anchor="end" font-weight="400">0.12</text>
+<line x1="88" y1="212.59999999999997" x2="544" y2="212.59999999999997" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="186.8" font-size="13" text-anchor="end" font-weight="400">0.16</text>
+<line x1="88" y1="181.8" x2="544" y2="181.8" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="156.0" font-size="13" text-anchor="end" font-weight="400">0.20</text>
+<line x1="88" y1="151.0" x2="544" y2="151.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="88" y="325" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="184" y="325" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="304" y="325" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="424" y="325" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="544" y="325" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<line x1="88" y1="189.5" x2="544" y2="189.5" stroke="#875793" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline fill="none" points="88.00,236.78 112.00,180.91 136.00,181.27 160.00,181.63 184.00,203.29 208.00,209.59 232.00,209.48 256.00,209.41 280.00,209.37 304.00,209.59 328.00,209.37 352.00,209.39 376.00,209.32 400.00,209.45 424.00,209.56 448.00,209.32 472.00,209.21 496.00,209.49 520.00,209.40 544.00,209.51" stroke="#77899B" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="88.00,236.81 112.00,180.87 136.00,181.35 160.00,181.75 184.00,203.13 208.00,209.80 232.00,209.55 256.00,209.28 280.00,209.32 304.00,209.53 328.00,209.31 352.00,209.75 376.00,209.49 400.00,209.52 424.00,209.54 448.00,209.50 472.00,209.19 496.00,209.35 520.00,209.38 544.00,209.36" stroke="#374e68" stroke-width="2.7" stroke-dasharray="4 4"/>
+<polyline fill="none" points="88.00,236.78 112.00,180.86 136.00,181.37 160.00,181.78 184.00,190.86 208.00,193.83 232.00,193.76 256.00,193.37 280.00,193.52 304.00,193.53 328.00,193.46 352.00,193.50 376.00,193.51 400.00,193.51 424.00,193.66 448.00,193.50 472.00,193.37 496.00,193.45 520.00,193.43 544.00,193.38" stroke="#087f85" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="88.00,236.79 112.00,180.68 136.00,181.48 160.00,181.80 184.00,190.86 208.00,193.63 232.00,193.55 256.00,193.15 280.00,193.43 304.00,193.56 328.00,193.48 352.00,193.49 376.00,193.56 400.00,193.55 424.00,193.49 448.00,193.61 472.00,193.45 496.00,193.72 520.00,193.55 544.00,193.45" stroke="#d06534" stroke-width="2.7" stroke-dasharray="none"/>
+<text x="88" y="364" font-size="16" text-anchor="start" font-weight="700">左平移</text>
+<rect x="172" y="378" width="24" height="154" fill="#f6ebd5"/>
+<text x="76" y="537.0" font-size="13" text-anchor="end" font-weight="400">0.00</text>
+<line x1="88" y1="532.0" x2="544" y2="532.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="506.2" font-size="13" text-anchor="end" font-weight="400">0.02</text>
+<line x1="88" y1="501.2" x2="544" y2="501.2" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="475.4" font-size="13" text-anchor="end" font-weight="400">0.04</text>
+<line x1="88" y1="470.4" x2="544" y2="470.4" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="444.59999999999997" font-size="13" text-anchor="end" font-weight="400">0.06</text>
+<line x1="88" y1="439.59999999999997" x2="544" y2="439.59999999999997" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="413.8" font-size="13" text-anchor="end" font-weight="400">0.08</text>
+<line x1="88" y1="408.8" x2="544" y2="408.8" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="383.0" font-size="13" text-anchor="end" font-weight="400">0.10</text>
+<line x1="88" y1="378.0" x2="544" y2="378.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="88" y="552" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="184" y="552" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="304" y="552" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="424" y="552" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="544" y="552" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<line x1="88" y1="408.8" x2="544" y2="408.8" stroke="#875793" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline fill="none" points="88.00,453.48 112.00,417.00 136.00,427.87 160.00,442.52 184.00,451.90 208.00,448.42 232.00,437.57 256.00,427.48 280.00,423.87 304.00,425.88 328.00,433.06 352.00,437.64 376.00,439.08 400.00,437.60 424.00,435.41 448.00,432.64 472.00,432.19 496.00,432.68 520.00,433.01 544.00,434.99" stroke="#77899B" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="88.00,453.62 112.00,417.10 136.00,427.91 160.00,442.62 184.00,451.41 208.00,448.15 232.00,437.65 256.00,427.74 280.00,423.99 304.00,425.76 328.00,433.32 352.00,438.79 376.00,439.98 400.00,437.39 424.00,434.41 448.00,431.51 472.00,431.39 496.00,432.90 520.00,434.15 544.00,436.45" stroke="#374e68" stroke-width="2.7" stroke-dasharray="4 4"/>
+<polyline fill="none" points="88.00,436.63 112.00,407.16 136.00,420.90 160.00,435.71 184.00,442.14 208.00,434.69 232.00,422.94 256.00,413.35 280.00,408.64 304.00,413.28 328.00,421.43 352.00,428.33 376.00,431.05 400.00,428.86 424.00,423.67 448.00,419.12 472.00,416.96 496.00,417.38 520.00,420.65 544.00,424.80" stroke="#087f85" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="88.00,436.39 112.00,407.48 136.00,421.23 160.00,436.03 184.00,442.50 208.00,434.53 232.00,422.05 256.00,413.40 280.00,408.70 304.00,413.52 328.00,421.48 352.00,428.44 376.00,430.81 400.00,429.44 424.00,424.50 448.00,420.05 472.00,417.23 496.00,416.23 520.00,419.64 544.00,424.38" stroke="#d06534" stroke-width="2.7" stroke-dasharray="none"/>
+<text x="88" y="591" font-size="16" text-anchor="start" font-weight="700">右平移</text>
+<rect x="172" y="605" width="24" height="154" fill="#f6ebd5"/>
+<text x="76" y="764.0" font-size="13" text-anchor="end" font-weight="400">0.00</text>
+<line x1="88" y1="759.0" x2="544" y2="759.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="733.2" font-size="13" text-anchor="end" font-weight="400">0.02</text>
+<line x1="88" y1="728.2" x2="544" y2="728.2" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="702.4" font-size="13" text-anchor="end" font-weight="400">0.04</text>
+<line x1="88" y1="697.4" x2="544" y2="697.4" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="671.6" font-size="13" text-anchor="end" font-weight="400">0.06</text>
+<line x1="88" y1="666.6" x2="544" y2="666.6" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="640.8" font-size="13" text-anchor="end" font-weight="400">0.08</text>
+<line x1="88" y1="635.8" x2="544" y2="635.8" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="76" y="610.0" font-size="13" text-anchor="end" font-weight="400">0.10</text>
+<line x1="88" y1="605.0" x2="544" y2="605.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="88" y="779" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="184" y="779" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="304" y="779" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="424" y="779" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="544" y="779" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<line x1="88" y1="635.8" x2="544" y2="635.8" stroke="#875793" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline fill="none" points="88.00,718.45 112.00,653.45 136.00,648.03 160.00,648.13 184.00,646.39 208.00,646.41 232.00,645.88 256.00,645.77 280.00,645.21 304.00,645.94 328.00,646.76 352.00,647.49 376.00,647.95 400.00,648.89 424.00,650.14 448.00,650.70 472.00,649.86 496.00,651.01 520.00,650.48 544.00,650.28" stroke="#77899B" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="88.00,718.69 112.00,653.20 136.00,648.07 160.00,647.87 184.00,646.67 208.00,646.21 232.00,645.80 256.00,645.68 280.00,645.63 304.00,645.79 328.00,646.69 352.00,647.89 376.00,648.37 400.00,648.84 424.00,650.10 448.00,651.25 472.00,650.15 496.00,650.48 520.00,650.56 544.00,650.10" stroke="#374e68" stroke-width="2.7" stroke-dasharray="4 4"/>
+<polyline fill="none" points="88.00,714.46 112.00,651.67 136.00,638.13 160.00,637.93 184.00,637.24 208.00,636.65 232.00,636.19 256.00,636.35 280.00,637.64 304.00,638.00 328.00,639.36 352.00,640.76 376.00,640.93 400.00,640.77 424.00,641.96 448.00,642.80 472.00,641.74 496.00,641.98 520.00,642.08 544.00,641.72" stroke="#087f85" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="88.00,714.11 112.00,650.96 136.00,637.53 160.00,637.75 184.00,637.04 208.00,637.10 232.00,637.38 256.00,637.14 280.00,638.11 304.00,638.70 328.00,640.05 352.00,640.19 376.00,640.24 400.00,641.50 424.00,642.08 448.00,642.77 472.00,641.78 496.00,641.80 520.00,641.12 544.00,640.72" stroke="#d06534" stroke-width="2.7" stroke-dasharray="none"/>
+<text x="865" y="105" font-size="19" text-anchor="middle" font-weight="700">第二入口</text>
+<text x="653" y="137" font-size="16" text-anchor="start" font-weight="700">前进</text>
+<rect x="737" y="151" width="24" height="154" fill="#f6ebd5"/>
+<text x="641" y="310.0" font-size="13" text-anchor="end" font-weight="400">0.00</text>
+<line x1="653" y1="305.0" x2="1109" y2="305.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="279.2" font-size="13" text-anchor="end" font-weight="400">0.04</text>
+<line x1="653" y1="274.2" x2="1109" y2="274.2" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="248.4" font-size="13" text-anchor="end" font-weight="400">0.08</text>
+<line x1="653" y1="243.4" x2="1109" y2="243.4" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="217.59999999999997" font-size="13" text-anchor="end" font-weight="400">0.12</text>
+<line x1="653" y1="212.59999999999997" x2="1109" y2="212.59999999999997" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="186.8" font-size="13" text-anchor="end" font-weight="400">0.16</text>
+<line x1="653" y1="181.8" x2="1109" y2="181.8" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="156.0" font-size="13" text-anchor="end" font-weight="400">0.20</text>
+<line x1="653" y1="151.0" x2="1109" y2="151.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="653" y="325" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="749" y="325" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="869" y="325" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="989" y="325" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1109" y="325" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<line x1="653" y1="189.5" x2="1109" y2="189.5" stroke="#875793" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline fill="none" points="653.00,236.62 677.00,181.00 701.00,181.39 725.00,181.81 749.00,203.29 773.00,209.68 797.00,209.52 821.00,209.34 845.00,209.50 869.00,209.57 893.00,209.40 917.00,209.34 941.00,209.46 965.00,209.46 989.00,209.54 1013.00,209.52 1037.00,209.34 1061.00,209.50 1085.00,209.25 1109.00,209.40" stroke="#77899B" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="653.00,236.67 677.00,180.82 701.00,181.49 725.00,181.95 749.00,203.14 773.00,209.73 797.00,209.46 821.00,209.45 845.00,209.33 869.00,209.60 893.00,209.34 917.00,209.57 941.00,209.31 965.00,209.32 989.00,209.41 1013.00,209.60 1037.00,209.46 1061.00,209.53 1085.00,209.20 1109.00,209.32" stroke="#374e68" stroke-width="2.7" stroke-dasharray="4 4"/>
+<polyline fill="none" points="653.00,236.76 677.00,180.76 701.00,181.57 725.00,181.69 749.00,191.03 773.00,193.80 797.00,193.70 821.00,193.44 845.00,193.49 869.00,193.58 893.00,193.67 917.00,193.66 941.00,193.69 965.00,193.70 989.00,193.62 1013.00,193.59 1037.00,193.72 1061.00,193.53 1085.00,193.52 1109.00,193.44" stroke="#087f85" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="653.00,236.79 677.00,180.87 701.00,181.60 725.00,181.93 749.00,190.99 773.00,193.38 797.00,193.58 821.00,193.38 845.00,193.39 869.00,193.71 893.00,193.33 917.00,193.66 941.00,193.61 965.00,193.68 989.00,193.57 1013.00,193.78 1037.00,193.57 1061.00,193.59 1085.00,193.49 1109.00,193.55" stroke="#d06534" stroke-width="2.7" stroke-dasharray="none"/>
+<text x="653" y="364" font-size="16" text-anchor="start" font-weight="700">左平移</text>
+<rect x="737" y="378" width="24" height="154" fill="#f6ebd5"/>
+<text x="641" y="537.0" font-size="13" text-anchor="end" font-weight="400">0.00</text>
+<line x1="653" y1="532.0" x2="1109" y2="532.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="506.2" font-size="13" text-anchor="end" font-weight="400">0.02</text>
+<line x1="653" y1="501.2" x2="1109" y2="501.2" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="475.4" font-size="13" text-anchor="end" font-weight="400">0.04</text>
+<line x1="653" y1="470.4" x2="1109" y2="470.4" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="444.59999999999997" font-size="13" text-anchor="end" font-weight="400">0.06</text>
+<line x1="653" y1="439.59999999999997" x2="1109" y2="439.59999999999997" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="413.8" font-size="13" text-anchor="end" font-weight="400">0.08</text>
+<line x1="653" y1="408.8" x2="1109" y2="408.8" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="383.0" font-size="13" text-anchor="end" font-weight="400">0.10</text>
+<line x1="653" y1="378.0" x2="1109" y2="378.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="653" y="552" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="749" y="552" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="869" y="552" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="989" y="552" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1109" y="552" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<line x1="653" y1="408.8" x2="1109" y2="408.8" stroke="#875793" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline fill="none" points="653.00,454.05 677.00,417.10 701.00,428.45 725.00,443.65 749.00,450.31 773.00,447.23 797.00,436.98 821.00,428.05 845.00,424.61 869.00,426.60 893.00,432.64 917.00,437.11 941.00,438.76 965.00,438.35 989.00,435.84 1013.00,432.97 1037.00,431.77 1061.00,431.64 1085.00,432.82 1109.00,435.21" stroke="#77899B" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="653.00,454.13 677.00,417.27 701.00,428.35 725.00,443.15 749.00,451.19 773.00,447.60 797.00,437.24 821.00,427.89 845.00,424.30 869.00,425.90 893.00,432.73 917.00,437.46 941.00,439.39 965.00,437.86 989.00,435.88 1013.00,433.07 1037.00,431.69 1061.00,432.62 1085.00,432.93 1109.00,435.15" stroke="#374e68" stroke-width="2.7" stroke-dasharray="4 4"/>
+<polyline fill="none" points="653.00,437.29 677.00,407.43 701.00,420.71 725.00,435.82 749.00,441.99 773.00,435.00 797.00,422.52 821.00,413.32 845.00,408.70 869.00,413.06 893.00,421.86 917.00,429.26 941.00,431.54 965.00,429.13 989.00,423.94 1013.00,419.84 1037.00,416.05 1061.00,416.94 1085.00,420.51 1109.00,424.51" stroke="#087f85" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="653.00,437.19 677.00,407.50 701.00,420.39 725.00,435.80 749.00,441.90 773.00,434.90 797.00,422.81 821.00,413.05 845.00,409.37 869.00,413.23 893.00,421.64 917.00,428.42 941.00,430.89 965.00,428.70 989.00,423.70 1013.00,420.27 1037.00,416.96 1061.00,417.53 1085.00,421.17 1109.00,423.04" stroke="#d06534" stroke-width="2.7" stroke-dasharray="none"/>
+<text x="653" y="591" font-size="16" text-anchor="start" font-weight="700">右平移</text>
+<rect x="737" y="605" width="24" height="154" fill="#f6ebd5"/>
+<text x="641" y="764.0" font-size="13" text-anchor="end" font-weight="400">0.00</text>
+<line x1="653" y1="759.0" x2="1109" y2="759.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="733.2" font-size="13" text-anchor="end" font-weight="400">0.02</text>
+<line x1="653" y1="728.2" x2="1109" y2="728.2" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="702.4" font-size="13" text-anchor="end" font-weight="400">0.04</text>
+<line x1="653" y1="697.4" x2="1109" y2="697.4" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="671.6" font-size="13" text-anchor="end" font-weight="400">0.06</text>
+<line x1="653" y1="666.6" x2="1109" y2="666.6" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="640.8" font-size="13" text-anchor="end" font-weight="400">0.08</text>
+<line x1="653" y1="635.8" x2="1109" y2="635.8" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="641" y="610.0" font-size="13" text-anchor="end" font-weight="400">0.10</text>
+<line x1="653" y1="605.0" x2="1109" y2="605.0" stroke="#d7e0e6" stroke-width="1" stroke-dasharray="none"/>
+<text x="653" y="779" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<text x="749" y="779" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<text x="869" y="779" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<text x="989" y="779" font-size="13" text-anchor="middle" font-weight="400">15</text>
+<text x="1109" y="779" font-size="13" text-anchor="middle" font-weight="400">20</text>
+<line x1="653" y1="635.8" x2="1109" y2="635.8" stroke="#875793" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline fill="none" points="653.00,718.53 677.00,655.38 701.00,648.61 725.00,649.11 749.00,646.59 773.00,646.35 797.00,646.22 821.00,645.91 845.00,646.36 869.00,646.52 893.00,647.09 917.00,648.07 941.00,648.32 965.00,647.94 989.00,649.49 1013.00,650.45 1037.00,649.24 1061.00,650.12 1085.00,650.19 1109.00,650.01" stroke="#77899B" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="653.00,718.91 677.00,654.98 701.00,648.43 725.00,648.58 749.00,646.85 773.00,646.14 797.00,645.97 821.00,645.85 845.00,645.60 869.00,645.79 893.00,646.92 917.00,648.26 941.00,647.75 965.00,648.22 989.00,649.59 1013.00,650.47 1037.00,650.12 1061.00,650.56 1085.00,651.08 1109.00,650.40" stroke="#374e68" stroke-width="2.7" stroke-dasharray="4 4"/>
+<polyline fill="none" points="653.00,714.57 677.00,650.21 701.00,639.26 725.00,638.35 749.00,638.08 773.00,637.21 797.00,637.40 821.00,637.07 845.00,637.73 869.00,638.09 893.00,639.26 917.00,639.73 941.00,640.05 965.00,640.65 989.00,641.83 1013.00,642.33 1037.00,641.51 1061.00,641.82 1085.00,641.37 1109.00,641.01" stroke="#087f85" stroke-width="2.7" stroke-dasharray="none"/>
+<polyline fill="none" points="653.00,715.46 677.00,649.81 701.00,637.94 725.00,637.88 749.00,636.53 773.00,636.60 797.00,636.76 821.00,636.66 845.00,637.59 869.00,638.66 893.00,639.91 917.00,640.04 941.00,641.15 965.00,640.65 989.00,641.97 1013.00,642.75 1037.00,642.09 1061.00,641.90 1085.00,640.93 1109.00,640.46" stroke="#d06534" stroke-width="2.7" stroke-dasharray="none"/>
+<text x="32" y="825" font-size="15" text-anchor="start" font-weight="400">横轴为指令发出后的秒数。浅黄色标出第5秒。第6至20秒用于比较稳态误差。各方向分别对照。</text>
+</g></svg>

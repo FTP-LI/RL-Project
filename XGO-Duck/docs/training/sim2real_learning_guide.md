@@ -17,6 +17,35 @@ python scripts/validation/recount_roll_boundary_77.py
 
 看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
 
+### 从一张图分清起步慢和后程慢
+
+打开[20秒速度曲线](../../records/reports/walk-speed-retest/tracking.png)，左上角是首入口前进。虚线标出了目标速度0.15m/s。两条原控制曲线很接近，重叠处像一条线。
+
+1. **看第1秒。** 打开[分项表](../../records/reports/walk-speed-retest/performance.csv)，只看selected-first和forward。原控制甲original-a与单项forward-0135的first都约为0.089m/s。调速从第5秒才开始，所以起步基本相同。
+2. **看看第5秒之后。** 第4秒原控制甲约0.160m/s。第5秒降到0.132m/s，后15秒平均0.124m/s。单项调整只把前进平台输入从0.115改为0.135，后15秒平均升到0.145m/s。这说明这次主要补上了后程速度。
+3. **自己算一行。** 在[逐例速度表](../../records/reports/walk-speed-retest/speeds.csv)中找首入口原控制甲、前进、4号场景。s01约为0.0871m/s，离目标差约0.0629m/s。将每例每秒的差取绝对值后再平均，就能算出整段平均绝对误差。
+4. **最后看有没有摔倒。** [每组完成表](../../records/reports/walk-speed-retest/groups.csv)中，两遍原控制与前进单项的首入口前进组都完成128例。还要看同一行另外六组，以及第二入口的成绩。终端可运行下列命令复算。
+
+```powershell
+python scripts/validation/recount_walk_speed_retest.py
+```
+
+[速度对照报告](../../records/reports/walk-speed-retest/README.md)会解释准入、完成和通过的区别。
+
+### 躯干转正，双脚就接稳了吗
+
+打开[四个例子的逐拍表](../../records/reports/roll-contact-proxy/cases.csv)，找首入口甲625号。第650步倾角只有8.87°，但right为0，右脚还没接触。再往下找到第655步，左右两列都是1。这5拍会改变调整幅度。用[完整复算例子](../../records/reports/roll-contact-proxy/README.md)检查其他编号。
+
+### 为什么把模型文件复制过去，动作也可能不同
+
+在电脑上打开[滚翻切换表](../../records/reports/offline-slot-rehearsal/stand-switch.csv)，找到selected-first、candidate-a、782这一行。用这一行的两个数字做练习。
+
+1. stable_start为97，表示最后一次连续持稳从滚翻开始后的第97拍算起。first_ready为196。把196减97再加1，得到100拍，正好是2秒。
+2. 从滚翻开始算，196乘0.02等于3.92秒。原厂程序从首次提交动作起计时1.7秒。即使模型输出一模一样，退出动作的时刻也可能不同。
+3. 打开[滤波对照表](../../records/reports/offline-slot-rehearsal/switch.csv)，找196号第615步。loaded和active都用原厂默认角，切换滤波后最大目标角差从44.60°变为33.10°。这些数是电脑算出的请求差值。实际舵机响应需要另行测量。
+
+[查看四遍统计与信号清单](../../records/reports/offline-slot-rehearsal/README.md)。这一练习只读表格，不需要连接机器人。
+
 ### 两次都是883例，为什么还要检查编号
 
 打开[628号同步慢放](../../records/reports/roll-stance-amplitude/landing.mp4)。如果视频打不开，先看[第658步](../../records/reports/roll-stance-amplitude/step-658.png)，再看[第709步](../../records/reports/roll-stance-amplitude/step-709.png)。上排统一使用0.30rad，右上角那只小鸭向后翻倒。下排给较晚接稳的小鸭用一半幅度，两次都站住了。

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-stance-amplitude",
+  "current_phase": "walk-speed-retest",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -216,8 +216,9 @@
     {
       "order": 3,
       "goal": "复验前进和左右平移",
-      "status": "paired_retest",
-      "evidence": "records/experiments/walk-speed-retest/protocol.md"
+      "status": "turn_recheck",
+      "evidence": "records/reports/walk-speed-retest/README.md",
+      "next": "复验持续高输入时的左转限幅。"
     },
     {
       "order": 4,
@@ -234,7 +235,12 @@
       "goal": "准备从仿真迁移到实机",
       "status": "offline_replay_checked",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
-      "evidence": "records/reports/offline-slot-rehearsal/README.md"
+      "evidence": "records/reports/offline-slot-rehearsal/README.md",
+      "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
+      "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
+      "hardware_io": false,
+      "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
+      "next": "电脑端复验定时退出和站立接续。"
     },
     {
       "order": 7,
@@ -492,11 +498,37 @@
     "finished": "2026-12-14T00:33:53.039823+08:00"
   },
   "walk_speed_retest": {
-    "status": "evaluating",
+    "status": "paired_review",
     "protocol": "configs/experiments/walk_speed_retest.json",
     "protocol_sha256": "9122fd7b3fbd3a6987871a04b62ce09d5e8082ac1814ec3bf1d6d7bc9ff74e57",
     "started": "2026-12-14T00:33:53.621236+08:00",
     "hardware_io": false,
-    "learning_updates": 0
+    "learning_updates": 0,
+    "decision": "records/reports/walk-speed-retest/decision.json",
+    "decision_sha256": "a167d76efc1050c9c1b55f7a8e59caff0071a396d6d648f9829410ad98227268",
+    "report": "records/reports/walk-speed-retest/README.md",
+    "adopted": false,
+    "finished": "2026-12-14T00:59:22.018175+08:00",
+    "passed": false
+  },
+  "roll_contact_proxy": {
+    "protocol": "records/experiments/roll-contact-proxy/protocol.md",
+    "status": "offline_mismatch",
+    "started": "2026-12-14T00:51:40.127785+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "report": "records/reports/roll-contact-proxy/README.md",
+    "worlds_sha256": "205328e0701d631ca16a1942bdfa1ea7ac341ef9e5d80d4f74b2339952d4ed5f",
+    "adopted": false,
+    "finished": "2026-12-14T00:52:51.098072+08:00"
+  },
+  "turn_left_325": {
+    "status": "single_change",
+    "started": "2026-12-14T00:57:41.620633+08:00",
+    "protocol": "configs/experiments/turn_left_325.json",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "protocol_sha256": "81be5e94cba06f7c53b1433cbc7daef6222aa96ff7e6f7fe524c215f27981493",
+    "hypothesis": "records/experiments/turn-left-325/protocol.md"
   }
 }
