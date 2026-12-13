@@ -1,6 +1,10 @@
 # XGO-Duck 开发与部署报告
 
-**低摩擦开发验收已通过。** [首遍录像、复遍录像与七组成绩](../../records/reports/online-standing-transfer/README.md)使用种子1257，摩擦系数0.8。延后颈部回升、保留原右髋和滚翻控制，完整完成数为865/896和876/896。两遍均跑满42.5秒。第175步重新规划起身，实际延后颈部的场景分别为223号和218、672号。独立种子2247已开启，成绩单列。
+**低摩擦连续路线通过独立验收。** 摩擦系数0.8，每遍896例，每例42.5秒。[开发种子1257的两遍复验](../../records/reports/online-standing-transfer/README.md)分别完成865例和876例。保留原权重、右髋及滚翻控制，延后起身交接时的颈部回升。[独立种子2247](../../records/reports/standing-transfer-independent/README.md)完成869例。分组统计中，左平移125/128，其余六组各124/128。实机暂停。
+
+[整段录像](../../records/reports/standing-transfer-independent/route.mp4)·[七组曲线](../../records/reports/standing-transfer-independent/route.png)·[姿态统计](../../records/reports/standing-transfer-independent/postures.csv)·[模型与恢复点核对](../../records/reports/standing-transfer-independent/model-review.json)
+
+独立验收中，8例在进入滚翻前失分，另19例在滚翻至末段准入之间失分。实际进入末段的869例全部完成。按准入场景计算，前进均速0.1282m/s，左平移均速0.0628m/s，对应指令为0.15和0.08m/s。整段完成率与速度精度分开评价。只有784号实际收到6拍延后回升指令。[速度复算](../../records/reports/standing-transfer-independent/speed-check.csv)·[电机目标](../../records/reports/standing-transfer-independent/neck-delivery.csv)
 
 **此前的开发对照。** 开发种子1257、摩擦系数0.8，首遍42.5秒通过873/896。复遍在22.5秒的左转组准入为121/128，差1例。左转组4例在滚翻前失分，3例在滚翻或落地阶段失分。该次对照只用开发种子。实机暂停。[两遍录像和复算练习](../../records/reports/online-second-dwell-route/README.md)·[当前目标](../current_goal.md)
 
@@ -291,7 +295,7 @@
 
 ![左转有效支撑转角差](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/fixed-release-roll-timing.png)
 
-早段末端接触权重完成两次固定开发复验。种子1257、足底摩擦0.8，第一遍867/896完成42.5秒。第二遍863/896完成滚翻及落地，左转准入117/128，结束于22.5秒。同场景复算发现左转新增8个失分，均因有效支撑转角不足，峰值322.46°至329.56°，门槛330°。另有2个场景恢复准入。独立种子2247保留，下一步核对8例的原承重和转角时间序列。[两次原评分、逐场景读数和原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
+早段末端接触权重完成两次固定开发复验。种子1257、足底摩擦0.8，第一遍867/896完成42.5秒。第二遍863/896完成滚翻及落地，左转准入117/128，结束于22.5秒。同场景复算发现左转新增8个失分，均因有效支撑转角不足，峰值322.46°至329.56°，门槛330°。另有2个场景恢复准入。当时保留独立种子2247，随后核对8例的原承重和转角时间序列。[两次原评分、逐场景读数和原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
 
 成功动作保持训练的原路线评估完成。摩擦0.8、开发种子1257，四路共有886个滚翻入口。成功动作保持权重的前进和左平移准入为126/128和123/128，后退和左转各121/128，结束于22.5秒。续训起始权重逐项通过，以866/896完成42.5秒。上轮聚焦的右转7例和左平移3例本轮四路均准入。后续对通过的起始权重执行两次固定开发复验。[原评分、承重数据和四路原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/README.md)
 
@@ -339,7 +343,7 @@
 
 滚翻扩展测量在摩擦0.8、种子1257的新共同快照上完成。两套续训权重21秒时分别通过864/896和871/896。第627–638步和第639–650步按两组自身的转角失分场景复算，原评分点无接触的正向角度中，实际发生在有载荷1ms区间的比例为84.71%至87.72%。两路各保存560个1ms求解区间，后续用实际头足载荷和髋膝力矩核对仰卧首次交接后的保持。[扩展载荷、曲线和两段21秒原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/extended-load-validation/README.md)
 
-摩擦0.8、开发种子1257的四路评估共用第600步完整快照。父策略两遍、承重转角续训组、早期承重连续性续训组的滚翻落地成绩依次为861、863、856、861/896。候选相对同预算续训对照净增5例滚翻落地，左转准入为117/128，门槛为122/128。四路均在22.5秒结束。第627–638步的885个滚翻场景中，候选相对续训对照的最长连续卸载时长配对中位差为0ms。独立种子2247继续预留。[七指令准入、1ms承重与四段原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/README.md)
+摩擦0.8、开发种子1257的四路评估共用第600步完整快照。父策略两遍、承重转角续训组、早期承重连续性续训组的滚翻落地成绩依次为861、863、856、861/896。候选相对同预算续训对照净增5例滚翻落地，左转准入为117/128，门槛为122/128。四路均在22.5秒结束。第627–638步的885个滚翻场景中，候选相对续训对照的最长连续卸载时长配对中位差为0ms。该阶段未使用独立种子2247。[七指令准入、1ms承重与四段原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/early-support-paired-training/continuous-route/README.md)
 
 <video controls src="../../records/evaluations/duck-roll-early-support-matched-route-friction080-s1257-20261127T163204/early-support-continuity/clip-step-0.mp4"></video>
 
@@ -355,13 +359,13 @@
 
 <video controls src="../../records/evaluations/duck-roll-early-support-preview-e4608-s1264-20261127T161653/clip-step-0.mp4"></video>
 
-联合起身与滚翻策略的两遍开发复验均共用第100步现场快照。两遍按时起身且末段持稳分别888/896和884/896，通过原四姿态。滚翻落地持稳分别868/896和864/896。左转及左平移的准入均为第一遍121/128、第二遍120/128，门槛各122/128。两段实测至22.50秒，独立种子2247预留。[逐指令复验、截图和两段原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md)
+联合起身与滚翻策略的两遍开发复验均共用第100步现场快照。两遍按时起身且末段持稳分别888/896和884/896，通过原四姿态。滚翻落地持稳分别868/896和864/896。左转及左平移的准入均为第一遍121/128、第二遍120/128，门槛各122/128。两段实测至22.50秒，该阶段未使用独立种子2247。[逐指令复验、截图和两段原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md)
 
 按两遍保存轨迹复算，左转与左平移在每遍各有4例滚翻支撑转角失分。左转另有3例和4例实际仰卧起身失分。两遍第600步滚翻入口的根部位置差第95百分位为14.60mm。若在原轨迹补回第627–638步少计的支撑转角，并假定之后均能落地和再站稳，两个指令的四个复验组合准入上界为123至125/128。多个实际起身后入口用于后续验证该承重时段。[两遍与单次整段的差额](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/repeat-gap-readback.json)
 
 <video controls src="../../records/evaluations/duck-selected-actor-repeat-friction080-s1257-20261127T155431/selected-first/clip-step-0.mp4"></video>
 
-低摩擦同释放交叉对照用种子1257的896个场景检验仰卧首次承重时长策略与承重转角滚翻策略。原策略866/896、联合替换870/896完成42.5秒，七指令逐项通过，最弱指令各122/128。单独替换两组在22.50秒准入结束。联合组相对原策略左转和右平移整段通过数净增1和2，左平移净减1。两路第600步的根部位置差第95百分位为20.29mm，净增4例对应同释放的完整配置。联合组进入两遍开发复验，独立种子2247预留。[四路配置、逐指令评分、过程和原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/README.md)
+低摩擦同释放交叉对照用种子1257的896个场景检验仰卧首次承重时长策略与承重转角滚翻策略。原策略866/896、联合替换870/896完成42.5秒，七指令逐项通过，最弱指令各122/128。单独替换两组在22.50秒准入结束。联合组相对原策略左转和右平移整段通过数净增1和2，左平移净减1。两路第600步的根部位置差第95百分位为20.29mm，净增4例对应同释放的完整配置。联合组进入两遍开发复验，该阶段未使用独立种子2247。[四路配置、逐指令评分、过程和原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/README.md)
 
 <video controls src="../../records/evaluations/duck-archived-actor-cross-friction080-s1257-20261127T153248/supine-transfer-and-loaded-roll/clip-step-0.mp4"></video>
 
@@ -389,7 +393,7 @@
 
 原生载荷的时序筛查中，提前4ms或8ms读取均覆盖场景371和458的共同足底支撑窗口，最弱指令组的原接触预估保留率均为74.0%，保护线为95%。局部对照使用实际承重和卸载前姿态，沿用原20ms控制边界评分。[两路七指令保护样本及逐场景时序](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/supine-transfer-pair/native-getup-roll-load/roll-phase-margin-readback.json)
 
-低摩擦固定策略复验中，开发种子1257的两遍原策略各883/896按时起身并末段持稳、865/896通过原滚翻落地和再站稳。两遍均在22.50秒的左转准入结束，左转各120/128，门槛122/128。8个相同的左转失分场景中，5个实际仰卧场景未入滚翻，3个有效支撑转角低于330°。后3例的最大扣角均落在滚翻后0.86秒。原厂及自训练的7个权重和5份自训练保存点已核验。独立种子2247预留给完整路线。[逐场景评分、权重、运行曲线及两段原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#固定策略425秒路线复验)
+低摩擦固定策略复验中，开发种子1257的两遍原策略各883/896按时起身并末段持稳、865/896通过原滚翻落地和再站稳。两遍均在22.50秒的左转准入结束，左转各120/128，门槛122/128。8个相同的左转失分场景中，5个实际仰卧场景未入滚翻，3个有效支撑转角低于330°。后3例的最大扣角均落在滚翻后0.86秒。原厂及自训练的7个权重和5份自训练保存点已核验。该阶段未使用独立种子2247。[逐场景评分、权重、运行曲线及两段原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#固定策略425秒路线复验)
 
 <video controls src="../../records/evaluations/duck-original-route-repeat-friction080-s1257-20261127T134818/original-first/clip-step-0.mp4"></video>
 
@@ -441,7 +445,7 @@
 
 ![场景506滚翻着地对照](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/native-comparison/landing-support-keyframes.jpg)
 
-低摩擦右侧卧原奖励续训在新一批开发种子1257同释放路线中，实际右侧卧按时起身且末段持稳150/151，父策略148/151。两路滚翻落地持稳分别为860和867/896，在22.5秒结束于原七指令准入。续训组后退120/128，父策略左转和左平移各120/128，各指令门槛122/128。两段22.5秒录像均已解码并与原位姿核验，独立确认保留种子2247。[完整逐项评分、归档和原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/README.md)
+低摩擦右侧卧原奖励续训在新一批开发种子1257同释放路线中，实际右侧卧按时起身且末段持稳150/151，父策略148/151。两路滚翻落地持稳分别为860和867/896，在22.5秒结束于原七指令准入。续训组后退120/128，父策略左转和左平移各120/128，各指令门槛122/128。两段22.5秒录像均已解码并与原位姿核验，该阶段未使用独立种子2247。[完整逐项评分、归档和原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/README.md)
 
 续训组8个后退未准入场景中，7个有效支撑转角低于330°，1个未进入滚翻。6个的最大扣角发生在滚翻后0.84–0.88秒，相关左足离地0.003–0.060mm。同场景的父策略在对应时点有4例足底接触。此前1ms载荷中，849个滚翻通过场景的最长整机卸载中位数为4ms，28个转角失分场景为5ms。单一卸载时长的区分有限，后续同状态比较同时检查实际承重、正向转角和落地持稳。[准入归因、角度和足底间隙](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/README.md) · [1ms载荷复算](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/original-reward-route/landing-load-continuity-screen.json)
 
@@ -473,7 +477,7 @@
 
 ![场景428支撑时序](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-hip-knee-load.png)
 
-摩擦0.8、种子2246的独立验收中，873/896个场景按时起身并持稳，855/896达到原滚翻和落地评分。实际右侧卧起身为133/143，原门槛136/143。前进和左转准入分别为117/128和120/128，前进组6例未入滚翻及5例有效支撑转角不足，左转组分别为5例和3例。评估止于22.5秒的原准入条件。后续开发核对实际右侧卧起身和原有效支撑转角，独立确认预留种子2247。[独立结果、逐场景复算与原片](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md)
+摩擦0.8、种子2246的独立验收中，873/896个场景按时起身并持稳，855/896达到原滚翻和落地评分。实际右侧卧起身为133/143，原门槛136/143。前进和左转准入分别为117/128和120/128，前进组6例未入滚翻及5例有效支撑转角不足，左转组分别为5例和3例。评估止于22.5秒的原准入条件。后续开发核对实际右侧卧起身和原有效支撑转角，该阶段未使用独立种子2247。[独立结果、逐场景复算与原片](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md)
 
 <video controls src="../../records/evaluations/duck-roll-independent-friction080-s2246-20261123T010432/independent-low-friction/clip-step-0.mp4"></video>
 

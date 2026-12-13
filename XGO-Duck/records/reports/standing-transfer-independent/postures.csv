@@ -1,0 +1,9 @@
+basis,pose,total,timely,passed
+requested,prone,112,111,True
+requested,supine,224,223,True
+requested,left-side,224,224,True
+requested,right-side,336,330,True
+actual,prone,112,111,True
+actual,supine,538,536,True
+actual,left-side,108,108,True
+actual,right-side,138,133,True

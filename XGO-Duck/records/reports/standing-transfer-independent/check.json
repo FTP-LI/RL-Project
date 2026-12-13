@@ -1,0 +1,17 @@
+{
+  "sha256": "cbe8eecec0e348a6d3644cd87991fbfdbd954b21d6f0cef81a7b06c06b8df950",
+  "frames": 1064,
+  "fps": 25.0,
+  "controls": 2125,
+  "seed": 2247,
+  "seconds": 42.5,
+  "held_commands": 6,
+  "qualifying_postures": true,
+  "landed": 869,
+  "complete": 869,
+  "passed": true,
+  "unchanged_models": true,
+  "unchanged_controller": true,
+  "hardware_io": false,
+  "learning_updates": 0
+}

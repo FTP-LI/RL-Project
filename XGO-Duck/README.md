@@ -1,8 +1,10 @@
 # XGO Duck
 
-第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与待验收条件](docs/current_goal.md)。
+第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与验收结果](docs/current_goal.md)。
 
 ## 2026年12月13日电脑端仿真
+
+**低摩擦独立验收通过。** 开发种子1257两遍分别完成865/896和876/896。独立种子2247完成869/896，七组均达标。实机暂停。[42.5秒录像、逐项成绩与复算](records/reports/standing-transfer-independent/README.md)·[模型与训练恢复点索引](artifacts/delivery/low-friction-simulation.json)
 
 [低摩擦连续路线两遍达标](records/reports/online-standing-transfer/README.md)·[起身交接的颈部时机对照](records/reports/standing-transfer-repeatability/README.md)·[第330步同状态复验](records/reports/online-handoff-snapshot/README.md)·[低摩擦路线两遍评分](records/reports/online-second-dwell-route/README.md)·[起身后配对训练与复算](records/reports/getup-second-dwell-training/README.md)·[第二段等待与站稳时间](records/reports/getup-second-dwell/README.md)·[双膝目标与机身转速](records/reports/getup-standing-knee-carry/README.md)·[滚翻颈部偏移对照](records/reports/roll-midturn-neck-ablation-resume/README.md)
 

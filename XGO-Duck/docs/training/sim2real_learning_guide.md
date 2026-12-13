@@ -2,6 +2,18 @@
 
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
+## 先用5分钟看懂最新验收
+
+打开[42.5秒录像](../../records/reports/standing-transfer-independent/route.mp4)，拖到22.5秒。画面里是左转组的0号场景。其他场景按各自指令行动。在[成绩表](../../records/reports/standing-transfer-independent/commands.csv)中横着读一行，assigned是分到这组的场景数，roll_entry是进入滚翻的数量，admitted是获准执行末段指令的数量，complete是完成整条路线的数量。
+
+**动手算一次。** 找到forward这一行。128例都进入滚翻，124例获得末段准入，最后124例完成。少的4例在哪一段？再把七行相加，应依次得到896、888、869、869。整段完成率用869除以896，约为97%。再看前进的speed列，指令0.15m/s，实际均速约0.128m/s。能走完与走得准可以分别打分。
+
+在VS Code里打开XGO-Duck文件夹，选择“终端→新建终端”，运行下方命令。只需Python标准库，既能检查逐组成绩，也能核对录像文件。末行看到`complete 869 passed True`即复查成功。[查看对照图、答案和模型检查](../../records/reports/standing-transfer-independent/README.md)
+
+~~~powershell
+python scripts/validation/recount_standing_transfer_independent.py
+~~~
+
 ## 第一次打开工程
 
 第一次学习先看一段起身录像，再用同一次实验的评分判断这次修改有没有让更多机器人站起来。准备一台Windows电脑即可。下面按已经会做什么来选课，表里的时间是入门练习的建议时长，安装下载、训练和实体标定另行安排。
@@ -409,6 +421,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|独立验收有9例进入检查，多少例真正改了颈部指令？|打开[筛选表](../../records/reports/standing-transfer-independent/neck-cases.csv)，找neck_packets大于0的行。再数[电机指令表](../../records/reports/standing-transfer-independent/neck-delivery.csv)，只有784号，第344至349步共6拍，乘20ms得到120ms。|
 |879例开始执行指令，为什么最终只算876例？|[跟着复遍左转组算一次](../../records/reports/online-standing-transfer/README.md)。在[七组成绩](../../records/reports/online-standing-transfer/commands.csv)查找selected-repeat和turn-left。127例进入左转，316和677号起身持稳不足3秒，767号左转太慢。127减3等于124。再把复遍七组的complete相加。|
 |为什么第384步和第385步都没改到右髋？|[用677号查一次触发条件](../../records/reports/standing-right-hip-lead/README.md)。在[逐拍表](../../records/reports/standing-right-hip-lead/trace.csv)里查找`hip-lead,677,384,`。下一行的previous_target_rad减这一行的angle_rad得到0.0997rad。再看本行yaw_rate为−0.162rad/s。下一拍转速达标时，领先量只有0.0463rad。两个条件需要在同一拍成立。|
 |怎么区分短暂转身与持续失稳？|[比较677和223号的曲线](../../records/reports/standing-yaw-onset/README.md)。在[逐拍表](../../records/reports/standing-yaw-onset/motion.csv)找到677号候选第384至402步，数出19拍，每拍20ms，合计380ms。再数223号第383至390步，合计160ms。|

@@ -1,0 +1,70 @@
+{
+  "scope": "PC simulation only",
+  "run_id": "standing-transfer-independent-20261213T163953",
+  "hardware_io": false,
+  "development": {
+    "seed": 1257,
+    "complete": [
+      865,
+      876
+    ]
+  },
+  "independent": {
+    "seed": 2247,
+    "complete": 869,
+    "assigned": 896,
+    "seconds": 42.5,
+    "report": "records/reports/standing-transfer-independent/README.md",
+    "video": "records/reports/standing-transfer-independent/route.mp4"
+  },
+  "protocol": "configs/experiments/standing_transfer_independent.json",
+  "validation": "scripts/validation/verify_low_friction_delivery.py",
+  "model_paths_and_checkpoint_hashes": "records/reports/standing-transfer-independent/model-review.json",
+  "routes": {
+    "stand": "base",
+    "forward": "official",
+    "backward": "base",
+    "turn-left": "base",
+    "turn-right": "ppo-candidate",
+    "strafe-left": "base",
+    "strafe-right": "base"
+  },
+  "roll_slot": "trained-solved-load-roll",
+  "supine_slot": "guidance-supine-choice",
+  "official_roll_reference_only": "official-forward-roll",
+  "slot_sha256": {
+    "getup-fallback": "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f",
+    "getup-supine": "21d52e554c25fe3e7c5091c28a68934c59bbf94a65bbc5523dd915066759a5f6",
+    "getup-right-side": "ca87ec3cf277d91f25af52e9634637b8a0deca6f70659a1aad790572c9637489",
+    "stand-and-base": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "forward-official": "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a",
+    "turn-right": "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481",
+    "official-forward-roll": "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97",
+    "getup-supine-transfer-duration-reward": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+    "guidance-supine-choice": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+    "trained-solved-load-roll": "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a"
+  },
+  "text_hashes": "SHA-256 with LF line endings",
+  "evidence_sha256": {
+    "configs/experiments/standing_transfer_independent.json": "0ba994656ebb7035681e7d8a9e3f0a9e2794b8447d0e616d9e5808423ea8cd21",
+    "records/reports/standing-transfer-independent/model-review.json": "3e5b87d6ddda3870e647af2275e77b325793e96d7bfa802f2db24db19aff8e97",
+    "records/reports/standing-transfer-independent/check.json": "54054c2e9996fa49753ed576e73784a373633816f2a39d18fb1fcda76aaa339c",
+    "records/reports/standing-transfer-independent/analysis.json": "1b288b3a3d266066c54de173bf685758239643c1998a8fe8c912b5d04cb2e973",
+    "records/reports/standing-transfer-independent/zero/friction.json": "c66182e350120bb7d5f80a70e2bcb1f635bd7f4821779be2e3c4bb73b0826b56",
+    "records/reports/standing-transfer-independent/commands.csv": "1d43e8be2f3dcfacf2f12ea207e980edfe73fdd262ecc7359a1c8fe88fcc5955",
+    "records/reports/standing-transfer-independent/postures.csv": "457dbb8de85f7a23dea90fda1be732bf1ca15645fb1731b3b8f2ae8bded73b21",
+    "records/reports/standing-transfer-independent/speed-check.csv": "8286533194ad11d6e1de1cae06d9832b75853fc12f2c4f71d955c5b8f055ed9a",
+    "records/reports/standing-transfer-independent/neck-delivery.csv": "2b23b6db8b60a72d7dfb06c79be1c1683211f8c315b9f1f645a96e8a9479469c",
+    "records/reports/online-standing-transfer/repeat-decision.json": "82e24868d4944fb56ecd51d41b22bd73622b1f8f350170826c211edfa9a69247",
+    "records/reports/online-standing-transfer/commands.csv": "6afc94c895b8ed14ca4634af5e069af300d89b0c882b65296eda0886dd067a51",
+    "scripts/validation/confirm_standing_transfer_independent.py": "b8afed2140b69ad00becbfe9efadb558752b7eecd5bd8cb0b36e0edab3f7f2a1",
+    "scripts/validation/run_online_standing_transfer.py": "3a655ac4fc0a51abc5383998a7cd70ec0b9acb1b05a959c69222b90d32e1d706",
+    "records/reports/roll-midturn-neck-ablation-resume/neck-delivery.json": "e9a6d194f09b2f6659451b46df3df94803e9c09de056c638304e858db13c3354",
+    "records/reports/roll-midturn-neck-ablation-resume/comparison.json": "00661444cb5f268891bbec0986860a07810142c2ff3eef80189961dc32b36105",
+    "records/reports/roll-midturn-neck-ablation-resume/world-244-load.csv": "21abaf78379ceb1f856f7d53306487317e86c9aa4414d3e8c19559247bc3d130",
+    "records/reports/getup-second-dwell/gate-review.json": "28f376bcbb11d9d4625b5ecc17ed750207e183917443de1aad9c2ae684b936a2",
+    "records/reports/getup-second-dwell/dwell-delivery.csv": "b6cc9c067ac942ad5d5cc49275fb5b65bc567d931d4c074eb9b6af07ad7834c4",
+    "records/reports/getup-second-dwell-training/decision.json": "e875268b67fe4eccc506cf0be17f40421c5e9fc36682f840b8c66c26e0bca622",
+    "records/reports/getup-second-dwell-training/matched.csv": "e14507c188ffcdf6f55296a24dac511e01bb81ff6dcc856a29df9156a62b45d9"
+  }
+}

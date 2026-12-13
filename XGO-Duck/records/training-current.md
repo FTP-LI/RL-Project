@@ -1,14 +1,16 @@
 # 当前训练记录
 
-两遍开发路线已通过。当前为种子2247的独立验收，使用延后颈部回升与原右髋控制。使用原有权重。VS Code中可直接打开本机日志。以下命令只读，Ctrl+C结束查看。
+电脑端验收结束，当前没有训练任务。工作站的VS Code终端在XGO-Duck目录执行下方命令可查看最后一段日志，末尾应显示INDEPENDENT True 869和SAMPLING_EXIT_CODE=0。GitHub下载者可直接查看下方评分和录像。
 
 ~~~powershell
-Get-Content records/experiments/standing-transfer-independent/run.log -Tail 8 -Wait
+Get-Content records/experiments/standing-transfer-independent/run.log -Tail 8
 ~~~
 
 每行PRE_ROLL_STAND后面依次为本遍名称、本遍步数、累计进度和预算。本次从新的第100步跌倒释放状态开始，第600步检查滚翻准入，第1125步核对七组准入，第2125步才算跑完整段。末尾的roll计数只反映滚翻阶段进度，最终成绩按独立评分表读取。
 
-**低摩擦开发验收已通过。** [首遍录像、复遍录像与七组成绩](reports/online-standing-transfer/README.md)使用种子1257，摩擦系数0.8。延后颈部回升、保留原右髋和滚翻控制，完整完成数为865/896和876/896。两遍均跑满42.5秒。第175步重新规划起身，实际延后颈部的场景分别为223号和218、672号。独立种子2247已开启，成绩单列。
+**低摩擦连续路线通过独立验收。** 摩擦系数0.8，每遍896例，每例42.5秒。[开发种子1257的两遍复验](reports/online-standing-transfer/README.md)分别完成865例和876例。保留原权重、右髋及滚翻控制，延后起身交接时的颈部回升。[独立种子2247](reports/standing-transfer-independent/README.md)完成869例。分组统计中，左平移125/128，其余六组各124/128。实机暂停。
+
+[整段录像](reports/standing-transfer-independent/route.mp4)·[七组曲线](reports/standing-transfer-independent/route.png)·[姿态统计](reports/standing-transfer-independent/postures.csv)·[模型与恢复点核对](reports/standing-transfer-independent/model-review.json)
 
 **此前的开发对照。** 开发种子1257、摩擦系数0.8，首遍42.5秒通过873/896。复遍在22.5秒的左转组准入为121/128，差1例。左转组4例在滚翻前失分，3例在滚翻或落地阶段失分。该次对照只用开发种子。实机暂停。[两遍录像和复算练习](reports/online-second-dwell-route/README.md)·[当前目标](../docs/current_goal.md)
 
@@ -184,7 +186,7 @@ Get-Content records/experiments/standing-transfer-independent/run.log -Tail 8 -W
 
 **已复算两遍固定开发的滚翻承重时序与姿态间隙。** 8例新增失分的有效支撑转角平均少25.79°。22处存在末端接触缺失的记录中，11处末次求解仍有头部承重。基于原姿态测得的颈部微调方向，进入同快照对照。[过程、时序图与几何读数](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
 
-**两次固定开发复验与左转复算已核验。** 摩擦0.8、开发种子1257，第一遍867/896完成整段，第二遍左转117/128并在22.5秒结束。新增8个失分均在原有效支撑转角项，另有2个场景恢复准入。独立种子2247保留。[原评分、逐场景载荷和原片](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
+**两次固定开发复验与左转复算已核验。** 摩擦0.8、开发种子1257，第一遍867/896完成整段，第二遍左转117/128并在22.5秒结束。新增8个失分均在原有效支撑转角项，另有2个场景恢复准入。该阶段未使用独立种子2247。[原评分、逐场景载荷和原片](../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/fixed-development/README.md)
 
 **四路同初态低摩擦原评分已核验。** 开发种子1257、摩擦0.8，续训起始权重完成866/896并逐项达标。成功动作保持组后退和左转各121/128，距准入各差1例。采用本次通过的续训起始权重进入两次固定开发复验。[四路原评分、逐场景承重和42.5秒原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/successful-roll-retention-paired-training/continuous-route/README.md)
 
@@ -216,7 +218,7 @@ Get-Content records/experiments/standing-transfer-independent/run.log -Tail 8 -W
 
 **低摩擦滚翻固定权重预检已通过。** 三批2,647个入口全部访问，2,641个不同入口实际改变早期承重计酬。两次迟段持稳率为94.40%和94.25%，本次学习更新为0。进入同一检查点的两组等预算续训。[样本、预检结果、曲线与原片](reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/README.md)
 
-**联合起身与滚翻策略固定复验完成。** 两遍均在22.50秒结束，左转及左平移各为121/128和120/128。七指令门槛为122/128，独立种子2247预留。VS Code可回看状态、真实仿真帧、曲线和两段原片。[固定复验和留档](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md)
+**联合起身与滚翻策略固定复验完成。** 两遍均在22.50秒结束，左转及左平移各为121/128和120/128。七指令门槛为122/128，该阶段未使用独立种子2247。VS Code可回看状态、真实仿真帧、曲线和两段原片。[固定复验和留档](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/development-repeat/README.md)
 
 **低摩擦连续路线权重交叉对照完成。** 原策略866/896、联合替换870/896完成42.5秒，最弱指令均为122/128。仅替换仰卧或滚翻的分支在22.50秒结束。阶段记录含冻结配置、实际模型读回、运行截图、曲线和四段原片。[四路评分与留档](reports/nominal-skill-composition/low-friction-roll-supported-landing/original-route-repeat/archived-actor-cross/README.md)
 

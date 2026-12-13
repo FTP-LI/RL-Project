@@ -4,7 +4,9 @@
 
 ## 当前进度
 
-**低摩擦开发验收已通过。** [首遍录像、复遍录像与七组成绩](../../records/reports/online-standing-transfer/README.md)使用种子1257，摩擦系数0.8。延后颈部回升、保留原右髋和滚翻控制，完整完成数为865/896和876/896。两遍均跑满42.5秒。第175步重新规划起身，实际延后颈部的场景分别为223号和218、672号。独立种子2247已开启，成绩单列。
+**低摩擦连续路线通过独立验收。** 摩擦系数0.8，每遍896例，每例42.5秒。[开发种子1257的两遍复验](../../records/reports/online-standing-transfer/README.md)分别完成865例和876例。保留原权重、右髋及滚翻控制，延后起身交接时的颈部回升。[独立种子2247](../../records/reports/standing-transfer-independent/README.md)完成869例。分组统计中，左平移125/128，其余六组各124/128。实机暂停。
+
+[整段录像](../../records/reports/standing-transfer-independent/route.mp4)·[七组曲线](../../records/reports/standing-transfer-independent/route.png)·[姿态统计](../../records/reports/standing-transfer-independent/postures.csv)·[模型与恢复点核对](../../records/reports/standing-transfer-independent/model-review.json)
 
 **此前的开发对照。** 开发种子1257、摩擦系数0.8，首遍42.5秒通过873/896。复遍在22.5秒的左转组准入为121/128，差1例。左转组4例在滚翻前失分，3例在滚翻或落地阶段失分。该次对照只用开发种子。实机暂停。[两遍录像和复算练习](../../records/reports/online-second-dwell-route/README.md)·[当前目标](../current_goal.md)
 
@@ -18,24 +20,24 @@
 
 |想知道什么|看这里|
 |---|---|
-|上次停在哪里|从第600步重跑至第1125步，后退和左转各差1例。[滚翻复验与慢放](../../records/reports/roll-midturn-neck-ablation-resume/README.md)·[暂停记录与复验条件](../../records/experiments/roll-midturn-neck-ablation/README.md)|
-|为什么还没续训|右髋位置补偿候选和两遍原控制在固定8例中都通过相同6例。共同新增0例，要求至少2例。[实际指令和慢放](../../records/reports/getup-standing-foot-bearing/README.md)|
-|完整路线还缺什么|低摩擦在线评估两遍都停在22.5秒。预分配的左转组尚差2例和1例完成起身、滚翻与站稳。[两遍逐项评分](../../records/reports/online-route-with-entry-receipts/README.md)|
+|中断的滚翻怎样恢复|从第600步重跑至第1125步，后退和左转各差1例。[滚翻复验与慢放](../../records/reports/roll-midturn-neck-ablation-resume/README.md)·[暂停记录与复验条件](../../records/experiments/roll-midturn-neck-ablation/README.md)|
+|早期右髋对照为何未进入续训|右髋位置补偿候选和两遍原控制在固定8例中都通过相同6例。共同新增0例，要求至少2例。[实际指令和慢放](../../records/reports/getup-standing-foot-bearing/README.md)|
+|此前完整路线在哪里中断|低摩擦在线评估两遍都停在22.5秒。预分配的左转组尚差2例和1例完成起身、滚翻与站稳。[两遍逐项评分](../../records/reports/online-route-with-entry-receipts/README.md)|
 |零基础先看哪个例子|在[三栏慢放](../../records/reports/getup-standing-foot-bearing/matched-pitch.mp4)看第一行176号，再在[逐场响应表](../../records/reports/getup-standing-foot-bearing/fixed-response.csv)查候选第一次改变右髋目标的步号。将它与[站稳条件表](../../records/reports/getup-standing-foot-bearing/terminal-components.csv)的首次失分步比较。|
 
 ## 此前的连续路线记录
 
-摩擦0.8连续路线的三路滚翻落地为857、855及859/896，均在22.5秒七指令准入结束。四次同父权重原控制中有8个场景始终停在起身，优先验证髋膝能否在保持足底支撑的同时完成转正。两遍完整开发达标后使用独立种子2247。[训练总计划](full_training_plan.md) · [三路短对照及原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [VS Code运行记录](../../records/training-current.md)
+摩擦0.8连续路线的三路滚翻落地为857、855及859/896，均在22.5秒七指令准入结束。四次同父权重原控制中有8个场景始终停在起身，优先验证髋膝能否在保持足底支撑的同时完成转正。该阶段未使用独立种子2247。[训练总计划](full_training_plan.md) · [三路短对照及原片](../../records/reports/nominal-skill-composition/low-friction-multi-entry-roll-bank/support-duration-paired-training/continuous-route/guarded-route/bilateral-ankle-and-failed-clearance-screen/README.md) · [VS Code运行记录](../../records/training-current.md)
 
-低摩擦滚翻实时关节偏移的三路同状态对照均为862/896按原330°及连续2秒持稳通过。候选实际触发12个场景，最大相对偏移0.117rad，无新增头部承重，恢复原评分0例。下一阶段核对更早的双足承重窗口。种子2247预留给完整路线的独立确认。[局部评分、关键帧和原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#同状态实测与转角复算)
+低摩擦滚翻实时关节偏移的三路同状态对照均为862/896按原330°及连续2秒持稳通过。候选实际触发12个场景，最大相对偏移0.117rad，无新增头部承重，恢复原评分0例。下一阶段核对更早的双足承重窗口。该阶段未使用独立种子2247。[局部评分、关键帧和原片](../../records/reports/nominal-skill-composition/low-friction-roll-supported-landing/README.md#同状态实测与转角复算)
 
 32ms重新承重两组各完成17次更新，候选105个奖励窗控制步中63步支付代价，累计0.288。种子1257同释放评估中，父策略、原奖励续训和32ms候选的实际右侧卧按时起身且持稳为147、149、147/150。三组均通过原四姿态门槛。原奖励续训右侧卧权重进入完整路线对照。[配对训练、曲线、权重和原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/shorter-reload-dwell/README.md)
 
-低摩擦右侧卧的两次髋膝对照、原生4ms再次承重与局部重置已核验。原生4ms的3个实际右侧卧失分场景全部出现再次承重，151个成功场景均无触发。右侧卧两组各从同一策略、价值网络和Adam状态完成17次更新，候选的新增代价累计为零。续训使用正式PPO随机采样下的实际奖励暴露作为准入，低摩擦完整路线继续沿用原四姿态、滚翻和七指令标准。独立确认预留种子2247。[两次髋膝对照与12秒原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/README.md) · [奖励配对、权重、曲线和原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/README.md)
+低摩擦右侧卧的两次髋膝对照、原生4ms再次承重与局部重置已核验。原生4ms的3个实际右侧卧失分场景全部出现再次承重，151个成功场景均无触发。右侧卧两组各从同一策略、价值网络和Adam状态完成17次更新，候选的新增代价累计为零。续训使用正式PPO随机采样下的实际奖励暴露作为准入，低摩擦完整路线继续沿用原四姿态、滚翻和七指令标准。该阶段未使用独立种子2247。[两次髋膝对照与12秒原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/README.md) · [奖励配对、权重、曲线和原片](../../records/reports/nominal-skill-composition/low-friction-right-side-recovery/right-reloading-ppo/README.md)
 
 七个行走指令、四姿态起身和前滚翻均已有独立动作评分，标称42.5秒路线在独立种子2256通过872/896。摩擦0.8、种子1257的42.5秒前进输入候选通过863/896，前进组121/128和左转组121/128各距122/128的门槛差1个场景。[九类动作训练总计划](full_training_plan.md) · [低摩擦全路线前进输入对照](../../records/reports/nominal-skill-composition/low-friction-forward-input-route/README.md)
 
-训练采集种子1260提供881个足底摩擦0.8的起身后入口。两组各完成30次PPO更新，分别导出原奖励和承重转角奖励的训练权重。种子1257的同入口低摩擦开发对照中，两组训练滚翻落地持稳为860和865/896，原厂第一遍完成整条路线869/896。种子2246的独立验收止于22.5秒准入，实际右侧卧133/143、前进117/128和左转120/128为下一次开发核查的三个门槛。后续独立确认预留2247。[两组训练曲线、权重和完整原片](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/paired-learning/README.md) · [同入口开发结果](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/continuous-route/README.md) · [独立结果与阶段归因](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md) · [VS Code运行记录](../../records/training-current.md)
+训练采集种子1260提供881个足底摩擦0.8的起身后入口。两组各完成30次PPO更新，分别导出原奖励和承重转角奖励的训练权重。种子1257的同入口低摩擦开发对照中，两组训练滚翻落地持稳为860和865/896，原厂第一遍完成整条路线869/896。种子2246的独立验收止于22.5秒准入，实际右侧卧133/143、前进117/128和左转120/128为下一次开发核查的三个门槛。该阶段未使用独立种子2247。[两组训练曲线、权重和完整原片](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/paired-learning/README.md) · [同入口开发结果](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/continuous-route/README.md) · [独立结果与阶段归因](../../records/reports/nominal-skill-composition/low-friction-roll-native-load/independent-route/README.md) · [VS Code运行记录](../../records/training-current.md)
 
 首次双足承重同状态对照已完成，较轻侧和较重侧髋膝调整各有0/4个主观察场景通过续训门槛。后续仰卧起身分析以实际持续头部载荷和卸载后的再承重为依据选择时窗，训练起点沿用足底摩擦分布阶段的权重与检查点。实机进入换模前先完成机械中位、IMU和原厂走停验收。[髋膝支撑交接阶段报告](../../records/reports/getup-first-bilateral-load-transfer/README.md) · [训练权重和恢复点](../../records/reports/getup-friction-exposure-ppo/README.md) · [自训练策略换模与回退](../runbooks/xgo_duck_self_trained_policy_replacement.md) · [真机部署验收表](../runbooks/hardware_acceptance_checklist.md) · [当前目标与历史](../current_goal.md)
 
@@ -69,8 +71,8 @@
 
 ## 后续训练目标可直接引用
 
-滚翻快照复验已完成，后续目标如下。
+电脑端九动作验收已完成。以下是可选的速度跟踪研究方向。
 
-> 对齐176和677号的首次接触分歧，从分歧前同一状态运行两遍原控制和一组单项改动。固定8例共同新增至少2例、请求和实际落地四姿态均达到95%且逐项保持后，再进行等预算续训。开发种子1257的完整路线两遍达标后，再用预留种子2247独立验收。保存可在VS Code查看的日志、配置、曲线、慢放与模型恢复点。
+> 以已验收路线为固定参照，先在开发数据中区分起步慢和稳态速度偏低。按指令检查前进与侧移的速度、脚滑和整段完成数。每次只改一项，复核七组完成数和四姿态，独立测试另留新种子。
 
 启动前先核对实际GPU吞吐。上一轮摩擦0.8的短测在3,072场景得到24,645条转移/秒，两正式训练组分别为13,673和13,611条/秒。新任务沿用实测容量方法，在VS Code验证真实观察入口。若动作朝向、支撑或奖励读回明显偏离协议，按已有异常规则停止并保存当前记录。[容量选择](../../records/reports/nominal-skill-composition/low-friction-early-transfer-authority/loaded-upright-ppo/measured-capacity/selection.json) · [观察与录像规则](../runbooks/pc_training.md)

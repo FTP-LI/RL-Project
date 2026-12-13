@@ -1,6 +1,8 @@
 # XGO-Duck九类动作训练总计划
 
-**低摩擦开发验收已通过。** [首遍录像、复遍录像与七组成绩](../../records/reports/online-standing-transfer/README.md)使用种子1257，摩擦系数0.8。延后颈部回升、保留原右髋和滚翻控制，完整完成数为865/896和876/896。两遍均跑满42.5秒。第175步重新规划起身，实际延后颈部的场景分别为223号和218、672号。独立种子2247已开启，成绩单列。
+**低摩擦连续路线通过独立验收。** 摩擦系数0.8，每遍896例，每例42.5秒。[开发种子1257的两遍复验](../../records/reports/online-standing-transfer/README.md)分别完成865例和876例。保留原权重、右髋及滚翻控制，延后起身交接时的颈部回升。[独立种子2247](../../records/reports/standing-transfer-independent/README.md)完成869例。分组统计中，左平移125/128，其余六组各124/128。实机暂停。
+
+[整段录像](../../records/reports/standing-transfer-independent/route.mp4)·[七组曲线](../../records/reports/standing-transfer-independent/route.png)·[姿态统计](../../records/reports/standing-transfer-independent/postures.csv)·[模型与恢复点核对](../../records/reports/standing-transfer-independent/model-review.json)
 
 **此前的开发对照。** 开发种子1257、摩擦系数0.8，首遍42.5秒通过873/896。复遍在22.5秒的左转组准入为121/128，差1例。左转组4例在滚翻前失分，3例在滚翻或落地阶段失分。该次对照只用开发种子。实机暂停。[两遍录像和复算练习](../../records/reports/online-second-dwell-route/README.md)·[当前目标](../current_goal.md)
 
@@ -20,10 +22,10 @@
 |---|---|---|
 |九动作与标称路线的已有证据|2026年12月7日重新运行证据审计，核对456个来源。独立七指令各32/32，起身2983/3072，官方前滚翻留出117/128，标称路线872/896。|新候选按相同接口和原评分回归；这些数字属于各自已归档的方案。|
 |短训行走与学习手册|已完成0.20m/s六初态复核。偏移提前结束后，1003初态0右脚由第74步提前至第73步承重，确认换脚仍为1/6。5ms重放确认全幅比半幅晚5ms接地。成功例右脚接手15ms后左脚离地，初态0仍与地面接触。新重放中成功例在+10ms离地，初态0在+15ms仍有4点接触。左髋俯仰对照实际仅触发1/6，确认换脚仍为1/6。已从第69步末完成两遍原控制和一组候选；第74步实测角仅差0.000496rad，左脚仍接触。结束该脉冲试验，回到低摩擦起身固定8例准入。[同状态复验](../../records/reports/walk-pitch-fork/README.md)[脚底几何和触发覆盖](../../records/reports/walk-left-clear/README.md)[物理步复核](../../records/reports/walk-substeps/README.md)|每次锁定一个改动，复核接触、两脚高度、实际速度和跌倒；能稳定增加换脚后再评估续训价值。|
-|低摩擦起身与连续路线|固定8例共同新增176、677号。三组等预算训练后保留原权重。首遍873/896，复遍左转组准入121/128。|已定位头脚接触顺序。用交接前同一快照复核316、672、677号，按两遍原控制的共同失分筛选。两遍完整路线都达标后才使用2247。[连续路线](../../records/reports/online-second-dwell-route/README.md)|
-|权重和软件交付|官方、自训练权重、训练恢复点已有索引。|准入新权重后更新导出、动作路由、运行参数、视频与哈希；学习手册和关键证据上传main后远端回读。|
+|低摩擦起身与连续路线|固定8例共同新增176、677号。三对等预算训练后保留父模型。两遍开发达标，独立验收869/896。|[查完成数、速度和录像](../../records/reports/standing-transfer-independent/README.md)。独立种子2247已用，后续新方案另选独立种子。|
+|权重和软件交付|低摩擦路线已核验9份不同模型、7份恢复点及指令分配。|[软件交付索引](../../artifacts/delivery/low-friction-simulation.json)记录实际文件和校验入口。|
 
-起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。固定8例按[正式末段的首个失分项](../../records/reports/getup-braking-moment/README.md)确定下一项干预。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/online-second-dwell-route/README.md)。两项评估使用的策略组合和分母各自独立。
+起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。固定8例按[正式末段的首个失分项](../../records/reports/getup-braking-moment/README.md)确定下一项干预。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/standing-transfer-independent/README.md)。两项评估使用的策略组合和分母各自独立。
 
 <details>
 <summary>查阅低摩擦起身的历次单项对照</summary>
@@ -131,7 +133,7 @@
 
 8份训练检查点在CPU端已严格恢复策略、价值网络与Adam优化器状态，并用各自输入运行一次前向计算。报告保留每份文件的更新记录字段、优化器参数槽与随机状态字段。仰卧起身路由检查点的策略优化器有8个参数槽，其中2个保存了更新后的动量。[逐文件检查点恢复](../../records/reports/full-motion-training-plan/checkpoint-restore.json)
 
-## 当前执行顺序
+## 已执行的电脑端验收顺序
 
 | 顺序 | 执行工作 | 进入下一步的依据 |
 | --- | --- | --- |
