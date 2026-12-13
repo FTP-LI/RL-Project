@@ -1,0 +1,19 @@
+{
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "source": "5d7b025ba6e4cbbb87cb6107cf02df9ce7534254831ccebbebe99da7029504df",
+  "evidence": "7e30b8e063ad33746bf8961e5a5b206fceca193f316dc96fc4b2c169a39d471d",
+  "code": "eec7751c2b82008085c0a1f2a12568d9ec1c8811c5ff929a3aa983fc9aa6e50a",
+  "factor": "contact constraint block order by geometry pair and position",
+  "first": 601,
+  "last": 660,
+  "required_total": 1755,
+  "max_switches": 25,
+  "minimum_roll": 812,
+  "minimum_group": 122,
+  "minimum_whole": 852,
+  "hardware_io": false,
+  "learning_updates": 0
+}

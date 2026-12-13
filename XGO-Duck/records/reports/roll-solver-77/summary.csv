@@ -1,0 +1,5 @@
+arm,enter,landed,ready,eligible,ready77,stand,forward,backward,turn-left,turn-right,strafe-left,strafe-right
+original-a,892,872,872,871,1,125,128,120,122,126,127,124
+original-b,892,878,878,877,1,124,126,125,126,126,126,125
+candidate-a,892,868,868,867,1,124,120,124,122,126,127,125
+candidate-b,892,,,,,,,,,,,

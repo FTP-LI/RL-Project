@@ -1,0 +1,76 @@
+{
+  "role": "selected-first",
+  "source": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+  "guards": {
+    "candidate-b": {
+      "world": 196,
+      "step": 697,
+      "depth_mm": 6.891869939863682
+    }
+  },
+  "summary": {
+    "original": {
+      "total": 1750,
+      "switches": 32,
+      "both": 859,
+      "minimum": 120
+    },
+    "candidate": {
+      "total": null,
+      "switches": null,
+      "both": null,
+      "minimum": null
+    }
+  },
+  "files": {
+    "original-a": {
+      "window.npz": "381d9403e4a5c8bfe3ad56dcd72544f6c24de302a57a8b6e92f008da58f1938d",
+      "landing.npz": "71d93f81e5bf48284ba14106e64dfbd8984389dd507667726a42f2dd9b237c32",
+      "entry-file.json": "2b33e845aad5b05c3b159cc885250a89f6ff2701bc3006b647c712f56f355969",
+      "boundary.npz": "4972cdd211d6b9a613c5fd3464288c619582601aa3e19de4856d737a8ba76898",
+      "solver.npz": "1a920193271e9dd87d3de86a11de1ab6024c17ef946f45588b07dc3c9aa36c4b",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "contacts.json": "fd90f403acf6d8b205d3504ac076dad02c4f6f12eefe015575726be876f52dd1",
+      "settings.json": "ecd3a92c4be0a6e7fcb931290c998c696cdb1ea07d27390db4347dffbeda445f"
+    },
+    "original-b": {
+      "window.npz": "8772c43213c000b0759711d761f345df89d0196c22febc259106a1e3f279edfa",
+      "landing.npz": "eb25245a6266cc5d3fe767062b7c5f98178c53f0c51c5f647f40596a30d8e767",
+      "entry-file.json": "5282d4e8ebbdaac04958acab41273a7264da205de197599539ac77ee95ebcd12",
+      "boundary.npz": "fb101879017aab17c7f6c12b10d95e6fe5d8c173b900d8d83b2009ec573772ce",
+      "solver.npz": "d8bcb37e53e2af64de67027ba0be5bda648cd86e1229b10e2d726104727f9656",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "contacts.json": "1a334119c73be0719846cc278e9493a7bbdb77f41eaab4c234349cb7599c380d",
+      "settings.json": "8112fa153d29b3975dfdd1d69f905668ea712651e6fc08803b63fe4997a7171a"
+    },
+    "candidate-a": {
+      "window.npz": "0547f2dbf015bb5b2a1df1ac7bc3d88104a89b764ca58e017ff88573c792c054",
+      "landing.npz": "5b1ebbd10179454b6cf7c0b25f83e02dcc3a07d02380e0ffcd8fedae8b6c7401",
+      "entry-file.json": "91a0ce301f2d47115204e27810a859531a05bd186984b091e131c5a6e28ca77f",
+      "boundary.npz": "0d4718ca5a4ce6886ef978daa12ed9e98fc0c0ad17286d1549c7cecc9b4589e3",
+      "solver.npz": "9a44004c397595d2f374e04a82c087b25e69594effc59139b7279ccea9922560",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "contacts.json": "fa19e61100acf72b894de2c6bd195de08fbb07d1faa9c2c69c6d04f3ac1c5cfb",
+      "settings.json": "635726c26d97f5e98016982de380b222bc435b70b726ccde99e5a19e1fc6a97a",
+      "permutation.json": "8f312a178db1929a7dcc4806a35a9757215420b6cbc126ef6840f7a794afc9d6"
+    },
+    "candidate-b": {
+      "contacts.json": "e506c7be1002ddc53f37c8ae5884104c7eb08ca3cccb051f3dd166ffe8526c5b",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "9d4a8de3ca2cfde6663259a8ec20e0124a377275819262aa66a2eedd6ea0975e",
+      "solver.npz": "0412aa7d0fa0190b442ea0956d2e4108079277d2d56a3e1b2275d1552ecc41da",
+      "start.json": "acc6fe769d66466d69ae4fde149fc4aea6e5ca525f3b562d81a96e7d898bced0",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "stop.json": "c6bb27b253923b57920badebd485a0aeeb63d6f420f5a66ca13547cc39bb677c",
+      "window.npz": "78e7feb3401b7fc06814caa7528c874e22f32ff11d246fadc029aa020c3b942e",
+      "guard.npz": "d19f821c771aa4687719fa650b8c292d0b966b4a5255eb286d77f425a491a3ea"
+    }
+  },
+  "passed": false,
+  "hardware_io": false,
+  "learning_updates": 0
+}

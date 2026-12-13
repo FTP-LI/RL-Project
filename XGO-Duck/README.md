@@ -2,6 +2,10 @@
 
 第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与验收结果](docs/current_goal.md)。
 
+## 77号首拍求解复验
+
+[77号逐毫秒求解、接触与有效转角](records/reports/roll-solver-77/README.md)
+
 ## 196号滚翻落地复验
 
 [196号落地、分脚载荷和右踝限幅对照](records/reports/roll-landing-196/README.md)

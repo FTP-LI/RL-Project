@@ -2,6 +2,44 @@
 
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
+## 77号练习：同样的指令，为什么转速不同
+
+用时约5分钟。只读已有记录，无需启动训练或连接机器人。打开[四画面慢放](../../records/reports/roll-solver-77/solver.mp4)。上排是原控制甲、乙，下排是把接触行按固定次序排列后的两遍。先看上排。
+
+![第627步接触](../../records/reports/roll-solver-77/step-627.png)
+
+**第一步，找谁先变。** 在VS Code打开XGO-Duck文件夹，选“终端→新建终端”，使用PowerShell。如果已经有终端，直接复用。复制下面的命令。
+
+~~~powershell
+$dir = 'records/reports/roll-solver-77'
+Import-Csv "$dir/differences.csv" |
+    Where-Object { [int]$_.ms -in 1,9,20,21,29,41 } |
+    Format-Table group,ms,target,ctrl,qfrc_constraint,max_omega
+~~~
+
+每一行都是同组两遍的绝对差，0表示相同。target是关节目标，ctrl是实际电机输入，qfrc_constraint是接触等约束产生的广义力差，max_omega是躯干三个方向中最大的角速度差。像3.73E-09这样的数字很小，仍然大于0。
+
+- 看original。第1ms，前两项都是0，后两项已经不同。关节目标到第21ms才出现差异。
+- 看candidate。前20ms四列都是0，第21ms后两项才出现差异。排序让77号多保持了一个控制步的一致性。还要再看其他场景。
+
+**第二步，计算哪一段转角没有计分。** 在同一终端执行下面的命令。
+
+~~~powershell
+Import-Csv records/reports/roll-solver-77/controls.csv |
+    Where-Object { $_.arm -like 'original-*' -and [int]$_.k -in 626,627,628 } |
+    Format-Table arm,k,ground,head,angle,weighted
+~~~
+
+看original-a的第626、627步。angle从178.36°增加到184.94°，实际转了6.58°。ground为0说明第627步末机器人没有接地，所以weighted仍为172.27°。再看original-b，试着找出它在哪一步也出现了这种情况。答案是第628步。
+
+**第三步，决定能不能采用。** 打开[分组表](../../records/reports/roll-solver-77/summary.csv)。candidate-a的forward只有120，要求至少122。candidate-b的准入列为空，因为196号触发了保护。空白表示没有测到，不能填0。运行下面的命令核对归档。
+
+~~~powershell
+python -I scripts/validation/recount_roll_solver_77.py
+~~~
+
+末行的PASS表示归档复算通过，gate False表示本轮改动没有达到采用条件。[完整分析与曲线](../../records/reports/roll-solver-77/README.md) · [196号保护前的关键帧](../../records/reports/roll-solver-77/guard-196.png)
+
 ## 196号练习：先找回转，再检查脚有没有卸力
 
 打开[第650至700步同步慢放](../../records/reports/roll-landing-196/landing.mp4)，暂停在第667步。上排左、中是两遍原控制，右侧是同组成功的861号。下排左侧保留上次中断轨迹，中、右是本次右踝限幅。左下角在第671至699步留空，因为当时没有保存这些帧。
