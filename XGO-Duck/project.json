@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "walk-stance-route",
+  "current_phase": "standing-pitch-brake",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -210,22 +210,21 @@
       "order": 2,
       "goal": "验证滚翻重复性",
       "status": "passed_paired",
-      "evidence": "records/reports/roll-stance-amplitude/README.md",
-      "next": "从两份第1125步快照复验调速。"
+      "evidence": "records/reports/roll-stance-amplitude/README.md"
     },
     {
       "order": 3,
       "goal": "复验前进和左右平移",
       "status": "passed_with_left_yaw_limit",
-      "evidence": "records/reports/turn-left-instant/cap-decision.json",
-      "next": "从跌倒开始复验。"
+      "evidence": "records/reports/turn-left-instant/cap-decision.json"
     },
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
       "status": "review_supine_and_forward",
-      "evidence": "records/reports/walk-stance-route/README.md",
-      "next": "复查439、404、672号起身与94、461号有效转角，优先修复共同的准入缺口。"
+      "evidence": "records/reports/standing-pitch-brake/README.md",
+      "next": "对齐672号第374步求解载荷与接触刷新，查清677号持续偏航和右踝限速时序。复查94、461号转角与325号左转。",
+      "route": "records/reports/walk-stance-route/README.md"
     },
     {
       "order": 5,
@@ -587,5 +586,63 @@
     "hardware_io": false,
     "evidence": "records/reports/walk-stance-nominal/preflight.json",
     "preflight": "2b4491af8520996bf10ceee2cfed79f15c4f91a8567726b8199f6b5ff392f93d"
+  },
+  "rise_stance_handoff": {
+    "status": "reviewed",
+    "protocol": "records/experiments/rise-stance-handoff/protocol.md",
+    "protocol_sha256": "5b5ca4f86147660e597206bcc75991b3176c5315b49af2735cc65e71b3704bdb",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "report": "records/reports/rise-stance-handoff/README.md",
+    "comparison": "records/reports/rise-stance-handoff/summary.json",
+    "comparison_sha256": "42723653287abe0b80dbbcffa52dcc43586ba20ff50ab598f067df31333b87a4",
+    "adopted": false
+  },
+  "standing_pitch_brake": {
+    "status": "reviewed",
+    "run_id": "standing-pitch-brake",
+    "protocol": "configs/experiments/standing_pitch_brake.json",
+    "protocol_sha256": "ecaac6460904cf2440fe69bb80806aeed3ee7c2e866806049afbb4dbf6190156",
+    "collection": "records/evaluations/standing-pitch-brake/collection.json",
+    "collection_sha256": "befa82e1d07cd970009d3e5ff7de9c715be3d734f408d639bfa9c385d8492df1",
+    "report": "records/reports/standing-pitch-brake/README.md",
+    "comparison": "records/reports/standing-pitch-brake/comparison.json",
+    "comparison_sha256": "1ec7c70dd0397aeb2f23327e78c0ad3deeede3367c8a056c3ba4a63a171b0ce9",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "exposed": [
+      672,
+      677
+    ],
+    "fixed_exposed_gains": [],
+    "postures_retained": false,
+    "continue_training": false
+  },
+  "standing_release_state_save": {
+    "status": "reviewed",
+    "run_id": "standing-release-state-save",
+    "protocol": "configs/experiments/standing_release_state_save.json",
+    "protocol_sha256": "30bd372599e222e4614df95ea6561a1e902ac91046704159c5ff177b50c5f5b4",
+    "collection": "records/evaluations/standing-release-state-save/collection.json",
+    "collection_sha256": "e52bef80b23e633b2c45e27f2bb04a57961904298913ef1cda34aabd016944f4",
+    "proof": "records/reports/standing-release-state/save.json",
+    "proof_sha256": "bd691d57232887c3cdac8911061b528adfa0da3bf194a084aa95542ac1711bfc",
+    "hardware_io": false,
+    "learning_updates": 0
+  },
+  "standing_release_state_readback": {
+    "status": "reviewed",
+    "run_id": "standing-release-state-readback",
+    "protocol": "configs/experiments/standing_release_state_readback.json",
+    "protocol_sha256": "65b8e4b108ddec86219bbc4c348e12e6d4812f2130e67886aa388129e2bab502",
+    "collection": "records/evaluations/standing-release-state-readback/collection.json",
+    "collection_sha256": "124163d45209c10a40fbbd5d233daf44eb3c7b6e004c78b902633fd8ad4d5fd1",
+    "proof": "records/reports/standing-release-state/restore.json",
+    "proof_sha256": "2acf6f36cec678addae0caa6f036b7c13444747050be04cc1de38b4f7c5ada10",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "report": "records/reports/standing-release-state/README.md",
+    "post_release_identical": false
   }
 }

@@ -1,5 +1,22 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 为什么想改两只脚，最后只改到一只
+
+打开[三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4)，观察第二排672号。看右边候选从第374步到第379步。黄色字表示状态，`Ankle correction`表示上一拍发生过修正。先猜一猜，两只脚的目标是否都改了。
+
+1. 打开[逐拍下发记录](../../records/reports/standing-pitch-brake/delivery.csv)，查第一行。左踝的原目标`proposed_rad`是0.57659，实际下发`actual_rad`是0.58503，相差约0.00843rad。
+2. 看同一行右踝。上一拍`right_prior`为−0.73878。每拍最多减0.04，所以最小只能到−0.77878。原目标`right_proposed`已经到了这个值，`right_actual`和它相同。改了公式，还得看发到执行器的数。
+3. 打开[第401步画面](../../records/reports/standing-pitch-brake/step401.png)。中间的672号看起来站住了。查[汇总表](../../records/reports/standing-pitch-brake/summary.csv)，它最后连续持稳2300ms，要求3000ms。单帧看起来站直还不够。
+4. 在VS Code终端进入XGO-Duck目录。用下面两条命令复查。第一条末行出现`False`表示这项修改尚未达标。第二条说明即使起点一样，后续轨迹也可能不同，所以要跑两遍原控制。
+
+```powershell
+python scripts/validation/recount_standing_pitch_brake.py
+python scripts/validation/recount_standing_release_state.py
+```
+
+[439号接手分析](../../records/reports/rise-stance-handoff/README.md) · [双踝对照](../../records/reports/standing-pitch-brake/README.md) · [三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4) · [第100步存档与复读](../../records/reports/standing-release-state/README.md)
+
+
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
 ## 从一段慢放读懂两遍复验

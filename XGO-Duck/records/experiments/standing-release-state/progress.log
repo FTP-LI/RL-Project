@@ -1,0 +1,37 @@
+# save.log
+PRE_ROLL_STAND shared 0 0 120 roll 0
+PRE_ROLL_STAND shared 48 48 120 roll 0
+PRE_ROLL_STAND shared 96 96 120 roll 0
+PRE_ROLL_STAND shared 100 100 120 roll 0
+RELEASE_STORE save {'physical': {'state_sha256': '068c651f2ba3987d1897bf3095363648d5cc588080f31a8ec61b9aef54de8e4a', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': 'bf1fef577bceba09b2ba5282774530888b4fb38dba3416a9972c13080adc7133'}
+PRE_ROLL_STAND selected-first 110 110 120 roll 0
+PRE_ROLL_STAND selected-first 110 110 120 roll 0
+PRE_ROLL_STAND selected-repeat 110 120 120 roll 0
+PRE_ROLL_STAND selected-repeat 110 120 120 roll 0
+PASS save two restores, identical release observations, histories and targets
+SAMPLING_EXIT_CODE=0
+# restore.log
+PRE_ROLL_STAND shared 0 0 120 roll 0
+PRE_ROLL_STAND shared 48 48 120 roll 0
+PRE_ROLL_STAND shared 96 96 120 roll 0
+PRE_ROLL_STAND shared 100 100 120 roll 0
+RELEASE_STORE restore {'physical': {'state_sha256': '068c651f2ba3987d1897bf3095363648d5cc588080f31a8ec61b9aef54de8e4a', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': 'bf1fef577bceba09b2ba5282774530888b4fb38dba3416a9972c13080adc7133'}
+PRE_ROLL_STAND selected-first 110 110 120 roll 0
+PRE_ROLL_STAND selected-first 110 110 120 roll 0
+PRE_ROLL_STAND selected-repeat 110 120 120 roll 0
+PRE_ROLL_STAND selected-repeat 110 120 120 roll 0
+NameError: name 'first' is not defined. Did you mean: 'list'?
+SAMPLING_EXIT_CODE=1
+FileExistsError: Observer source/view already exists or report is missing
+SAMPLING_EXIT_CODE=1
+PRE_ROLL_STAND shared 0 0 120 roll 0
+PRE_ROLL_STAND shared 48 48 120 roll 0
+PRE_ROLL_STAND shared 96 96 120 roll 0
+PRE_ROLL_STAND shared 100 100 120 roll 0
+RELEASE_STORE restore {'physical': {'state_sha256': '068c651f2ba3987d1897bf3095363648d5cc588080f31a8ec61b9aef54de8e4a', 'fields': 346, 'warp_bytes': 249227808, 'counters': [100, 500]}, 'controller_sha256': 'bf1fef577bceba09b2ba5282774530888b4fb38dba3416a9972c13080adc7133'}
+PRE_ROLL_STAND selected-first 110 110 120 roll 0
+PRE_ROLL_STAND selected-first 110 110 120 roll 0
+PRE_ROLL_STAND selected-repeat 110 120 120 roll 0
+PRE_ROLL_STAND selected-repeat 110 120 120 roll 0
+PASS restore two restores, identical release observations, histories and targets
+SAMPLING_EXIT_CODE=0

@@ -1,0 +1,41 @@
+{
+  "mode": "restore",
+  "bootstrap": {
+    "physical": {
+      "state_sha256": "aab98e0029a77a25b120443cdabdf9403bc278e403150dbcf48b6d2730bc1217",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        100,
+        500
+      ]
+    },
+    "controller_sha256": "830b8c71b393cba3b182ae6f6b01b97bb9e78e6b6b3f7897d8ade031abcbc932"
+  },
+  "archive_sha256": "ddcab95a025e3effef11662b1895ffe5a74067d4b4131c6d3dcd24b5a5677962",
+  "proof": {
+    "physical": {
+      "state_sha256": "068c651f2ba3987d1897bf3095363648d5cc588080f31a8ec61b9aef54de8e4a",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        100,
+        500
+      ]
+    },
+    "controller_sha256": "bf1fef577bceba09b2ba5282774530888b4fb38dba3416a9972c13080adc7133"
+  },
+  "bytes": 16994126,
+  "archive": "records/evaluations/standing-release-state/release.pt.gz",
+  "release_inputs": {
+    "observed": "b33108dc401090892f5cf97aa29a1bf77fa0d17e9090745029eb3f8d224f81d1",
+    "previous_target": "2d0058278fc3d193156c10a43cc00d6408ba558357b87560e8e7028e2a12077d",
+    "actual_target": "16c543df3da849c7ae4cae70e3394500d865a3e3a89cc8c68cbb6e68828015c7"
+  },
+  "routing": "425bc4eb3f086a052e0908e75348a699ab887254cb429353512d42f2197196d2",
+  "prefix": "7af4e468cd56a36bb6bd2fd5a94f4fb1d10d1aeefe49f4cd2b9f47d1e126eba0",
+  "holdout": false,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "steps_per_branch": 10
+}

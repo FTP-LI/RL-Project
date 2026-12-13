@@ -1,6 +1,10 @@
 # XGO-Duck 开发与部署报告
 
-**九动作整段复验已完成，保留现用权重。** 开发种子1257、摩擦系数0.8。两遍完成880/896、877/896例，前进和左右平移的整段与稳态速度误差都下降。两遍合计，前进完成249例，原方案250例。仰卧按时持稳按请求姿态为438/448，原方案440/448。按实际落地姿态为1060/1070，原方案1063/1072。优先复查两遍都未进入滚翻的前进组439号。
+**站立接手对照已复算。** 从同一份第330步快照恢复，按时持稳、末段持稳和滚翻准入三项均达标的场景数为原控制890/896、890/896，候选887/896。7次修正实际只改变了左踝，右踝已经达到每拍限速。固定8例共同新增0例，保留原控制和权重。
+
+[439号接手分析](../../records/reports/rise-stance-handoff/README.md) · [双踝对照](../../records/reports/standing-pitch-brake/README.md) · [三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4) · [第100步存档与复读](../../records/reports/standing-release-state/README.md)
+
+**九动作整段复验已完成，保留现用权重。** 开发种子1257、摩擦系数0.8。两遍完成880/896、877/896例，前进和左右平移的整段与稳态速度误差都下降。两遍合计，前进完成249例，原方案250例。仰卧按时持稳按请求姿态为438/448，原方案440/448。按实际落地姿态为1060/1070，原方案1063/1072。439号的起身接手已按四条轨迹对齐。
 
 [整段报告](../../records/reports/walk-stance-route/README.md) · [速度曲线](../../records/reports/walk-stance-route/tracking.png) · [439号慢放](../../records/reports/walk-stance-route/rise-439.mp4) · [首遍录像](../../records/reports/walk-stance-route/selected-first.mp4) · [复遍录像](../../records/reports/walk-stance-route/selected-repeat.mp4)
 
