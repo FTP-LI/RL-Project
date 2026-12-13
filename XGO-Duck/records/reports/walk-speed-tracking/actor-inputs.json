@@ -1,0 +1,26 @@
+{
+  "selected-first": [
+    {
+      "control": 1326,
+      "worlds": 123,
+      "actual": 0.2067333459854126
+    },
+    {
+      "control": 1340,
+      "worlds": 123,
+      "actual": 0.16099999845027924
+    }
+  ],
+  "selected-repeat": [
+    {
+      "control": 1326,
+      "worlds": 127,
+      "actual": 0.2067333459854126
+    },
+    {
+      "control": 1340,
+      "worlds": 127,
+      "actual": 0.16099999845027924
+    }
+  ]
+}

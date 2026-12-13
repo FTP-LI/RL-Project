@@ -2,6 +2,10 @@
 
 第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与验收结果](docs/current_goal.md)。
 
+## 前进与左右平移的速度跟踪
+
+[分段速度、单项对照和复查步骤](records/reports/walk-speed-tracking/README.md)·[试验方案](records/experiments/walk-speed-tracking/protocol.md)
+
 ## 2026年12月13日电脑端仿真
 
 **低摩擦独立验收通过。** 开发种子1257两遍分别完成865/896和876/896。独立种子2247完成869/896，七组均达标。实机暂停。[42.5秒录像、逐项成绩与复算](records/reports/standing-transfer-independent/README.md)·[模型与训练恢复点索引](artifacts/delivery/low-friction-simulation.json)

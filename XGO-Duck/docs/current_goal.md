@@ -1,6 +1,10 @@
 # XGO-Duck当前进度与目标
 
-**电脑端九动作仿真验收通过，实机暂停。** 摩擦系数0.8，开发种子1257两遍分别完成865/896和876/896。冻结模型和控制后，独立种子2247完成869/896，七组均达标。每例42.5秒，末段执行预分配的一条指令。下一项可研究前进和侧移的速度误差。[独立验收、录像与复算](../records/reports/standing-transfer-independent/README.md)·[模型、恢复点与控制索引](../artifacts/delivery/low-friction-simulation.json)
+## 速度跟踪任务
+
+两遍开发路线的前进与左右平移均以持续速度不足为主。固定1257、摩擦0.8和原权重，从第1125步分别测试前进内部终值、左右平移共用幅值。两个候选各自对照两遍原控制。逐组保持原通过率、通过原功能评分且整段和稳态误差均下降后再评估采用。独立种子2247已用。实机暂停。[对照条件](../records/experiments/walk-speed-tracking/protocol.md)·[分段速度](../records/reports/walk-speed-tracking/phases.csv)
+
+**电脑端九动作仿真验收通过，实机暂停。** 摩擦系数0.8，开发种子1257两遍分别完成865/896和876/896。冻结模型和控制后，独立种子2247完成869/896，七组均达标。每例42.5秒，末段执行预分配的一条指令。[独立验收、录像与复算](../records/reports/standing-transfer-independent/README.md)·[模型、恢复点与控制索引](../artifacts/delivery/low-friction-simulation.json)
 
 ## 先看已经做到了什么
 

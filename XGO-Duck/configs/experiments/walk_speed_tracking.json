@@ -1,0 +1,41 @@
+{
+  "stage": "walk-speed-tracking",
+  "seed": 1257,
+  "reference": "configs/experiments/online_standing_transfer.json",
+  "reference_sha256": "2f9656f9d6ea0dfe292eeb9ad3b982fe49aaccfcbfbd62194c6a39db2c2a2465",
+  "original_collection_sha256": "52620076f4801c7ca627954fcc7ac391cd987864d2ef24c3417510411363d8cd",
+  "roles": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "worlds": 896,
+  "command_at": 1125,
+  "end": 2125,
+  "roles_and_arms": "each forked after an identical 600..1125 prefix",
+  "arms": {
+    "original-a": {},
+    "original-b": {},
+    "forward-014": {
+      "internal_input_m_s": 0.14
+    },
+    "lateral-022": {
+      "absolute_y_input": 0.22
+    }
+  },
+  "diagnosis_sha256": "d0e32c5d532266fca63267518bc5829e5d63a11d16f6ebdcf039ea2a1391a575",
+  "criteria": {
+    "steady_seconds": [
+      6,
+      20
+    ],
+    "seconds_window": 1,
+    "required_improvement": "Both steady and full mean per-world absolute errors of one-second signed speed must decrease against BOTH originals in every targeted direction, both releases. Retain all group completions and upstream posture rates, original function and protection gates. No change for other motions.",
+    "acceptance_requires_fresh_holdout": true,
+    "learning": "Only consider paired learning after repeatable non-regression and evidence of residual errors not addressed by input mapping.",
+    "no_hardware": true
+  },
+  "learning_updates": 0,
+  "hardware_io": false,
+  "command_steps_per_arm": 1000,
+  "prefix_controls_per_origin": 525
+}

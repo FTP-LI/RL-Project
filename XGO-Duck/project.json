@@ -3,8 +3,8 @@
   "project_id": "xgo-duck",
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
-  "status": "simulation-verified-hardware-deferred",
-  "current_phase": "low-friction-simulation-verified",
+  "status": "simulation-review-hardware-deferred",
+  "current_phase": "walk-speed-tracking",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -158,5 +158,13 @@
     "ppo_updates": 0,
     "training_paused": true,
     "hardware_acceptance": "pending IMU, calibration, and field tests"
+  },
+  "speed_tracking": {
+    "stage": "paired-evaluation",
+    "report": "records/reports/walk-speed-tracking/README.md",
+    "development_seed": 1257,
+    "prior_independent_seed": 2247,
+    "hardware_io": false,
+    "protocol": "configs/experiments/walk_speed_tracking.json"
   }
 }

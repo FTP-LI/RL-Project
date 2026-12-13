@@ -1,5 +1,17 @@
 # 当前训练记录
 
+## 速度跟踪对照
+
+本轮为电脑端固定权重仿真。两个入口分别从第600步重建，第1125步保存指令入口。每50拍更新一次进度。列依次是入口、对照组、当前步、结束步、已用秒数、显存MiB和GPU利用率。
+
+~~~powershell
+Get-Content records/experiments/walk-speed-tracking/run.log -Tail 8 -Wait
+~~~
+
+[速度分段](reports/walk-speed-tracking/phases.csv)·[对照方案](experiments/walk-speed-tracking/protocol.md)
+
+## 上一阶段的独立验收
+
 电脑端验收结束，当前没有训练任务。工作站的VS Code终端在XGO-Duck目录执行下方命令可查看最后一段日志，末尾应显示INDEPENDENT True 869和SAMPLING_EXIT_CODE=0。GitHub下载者可直接查看下方评分和录像。
 
 ~~~powershell

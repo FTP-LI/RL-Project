@@ -2,7 +2,20 @@
 
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
-## 先用5分钟看懂最新验收
+## 先看起步，再看持续速度
+
+![三方向逐秒速度](../../records/reports/walk-speed-tracking/phases.png)
+
+打开[速度分段表](../../records/reports/walk-speed-tracking/phases.csv)，找第一遍前进这一行，标记为`selected-first,forward`。先猜一猜，如果把第1秒就调到目标速度，20秒少走的距离能补回多少？
+
+1. 目标0.15m/s。第1秒平均0.0887m/s，少走约6.1cm。
+2. 第2至4秒均速约0.1605m/s，三秒反而多走约3.2cm。第5秒发生调速，单看这一秒容易误判。
+3. 第6至20秒均速约0.1241m/s。每秒只差约2.6cm，乘15秒就少走约38.9cm。对照表中的s6_20_gap_m和gap_m，算出约89%的净缺口来自这15秒。
+4. 自己换成右平移试一次。方向已转成正值。第一秒少走约5.5cm，最后15秒合计少走约12.2cm。比较每秒偏差时要先除以这段的秒数。
+
+[检查原始数据和修改理由](../../records/reports/walk-speed-tracking/README.md)。这里分析的是机身前后和左右方向的速度。看曲线时，虚线是指令，蓝圈和橙叉来自两次开发试验。浅色区是第5秒，只有前进在这一秒调整了内部指令。
+
+## 先用5分钟看懂上次独立验收
 
 打开[42.5秒录像](../../records/reports/standing-transfer-independent/route.mp4)，拖到22.5秒。画面里是左转组的0号场景。其他场景按各自指令行动。在[成绩表](../../records/reports/standing-transfer-independent/commands.csv)中横着读一行，assigned是分到这组的场景数，roll_entry是进入滚翻的数量，admitted是获准执行末段指令的数量，complete是完成整条路线的数量。
 
