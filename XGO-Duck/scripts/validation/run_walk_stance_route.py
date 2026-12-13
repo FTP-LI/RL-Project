@@ -14,12 +14,17 @@ KEY=STAGE.replace("-","_")
 PLAN=ROOT/"configs/experiments"/(KEY+".json")
 REPORT=ROOT/"records/reports"/STAGE
 speed=REPORT.parent/"walk-speed-retest"/"decision.json"
+adjusted=REPORT.parent/"turn-left-instant"/"cap-decision.json"
 
 def freeze():
     project=dev.read(dev.PROJECT);g=project["goal_execution"];s=project["staged_training_request"]
     assert not s['learning_running'] and not s['simulation_running'] and not s['deployment_authorized_now']
     assert not PLAN.exists() and KEY not in g
-    assert digest(speed)==g["walk_speed_retest"]["decision_sha256"] and read(speed)["passed"]
+    assert digest(speed)==g["walk_speed_retest"]["decision_sha256"] and not read(speed)["passed"]
+    assert digest(adjusted)==g["turn_left_instant"]["decision_sha256"] and read(adjusted)["passed"]
+    for role in ROLES:
+        assert read(adjusted)["results"][role]["passed"] and all(x['passed'] for n,x in read(speed)["results"][role].items() if n!="combined")
+    assert 325 in read(adjusted)["results"]["selected-first"]["affected"]
     cfg=dev.read(prior.PLAN,g[prior.KEY]["protocol_sha256"])
     assert cfg['environment']['seed']==1257 and cfg['composition']['foot_friction']==.8
     assert cfg["forward_input_route"]["internal_input_m_s"]==.135 and cfg['speed_trial']['lateral_magnitude']==.28
@@ -27,12 +32,13 @@ def freeze():
     assert cfg["roll_route"]["roll"]["criteria"]["hold_seconds"]==2
     spec=ROOT/"configs/experiments/roll_stance_amplitude_candidate.json"
     assert digest(spec)==g["roll_stance_amplitude"]["candidate_sha256"]
-    for f in [speed,spec,Path(__file__).resolve(),Path(__file__).with_name("trigger_walk_stance_route.py"),
+    for f in [speed,adjusted,spec,Path(__file__).resolve(),Path(__file__).with_name("trigger_walk_stance_route.py"),
               Path(__file__).with_name("verify_walk_stance_route.py"),ROOT/"records/experiments"/STAGE/"protocol.md"]:
         cfg["references"][dev.rel(f)]=dev.sha(f)
     cfg.update(stage=STAGE,record="records/evaluations/"+STAGE,independent_seed_reserved=None)
     cfg["environment"]["run_id"]=STAGE
     cfg["landing_hip"]=read(spec)
+    cfg["turn_limit"]=dict(first=1175,limit=.8,command="turn-left",paired=digest(adjusted))
     REPORT.mkdir(exist_ok=True,parents=True);dev.write(PLAN,cfg)
     g[KEY]=dict(status="sample-ready",run_id=STAGE,protocol=dev.rel(PLAN),protocol_sha256=dev.sha(PLAN),development_seed=1257,
                 hardware_io=False,learning_updates=0,adopted=False)
@@ -73,11 +79,34 @@ def collect(env,plan,actors,folder,observer,watch,ledger):
             ticks,masks,requested,readback=map(np.stack,zip(*records[role]))
             np.savez(folder/role/'hip.npz',k=ticks,mask=masks,before=requested,actual=readback,onset=self.onset)
             print("HIP",role,k,int(use.sum()),flush=True)
-    with patch.object(dev.release.recorder,"Composition",TimedHip):
+    # Match the new, separately accepted command branch. The prior unbounded branch stays archived.
+    caps={role:[] for role in ROLES}
+    current=[None]
+    class BoundedLeft(prior.controller.SevenCommandTurnFeedbackController):
+        def advance(self,k,sensed):
+            x,bridge=super().advance(k,sensed)
+            if k>=1175:
+                ids=plan["seven_command"]["groups"]["turn-left"]
+                before=x[ids,50].clone()
+                use=(self.mode[ids]==prior.controller.COMMAND)&(before>.8)
+                x[ids,50]=torch.where(use,.8,before)
+                caps[current[0]].append(torch.stack((before,x[ids,50],use.float()),dim=1))
+            return x,bridge
+    class Branch(TimedHip):
+        def action(self,k,sensed,previous):
+            if k>=1175:current[0]=self.saved_role
+            return super().action(k,sensed,previous)
+    with patch.object(dev.release.recorder,"Composition",Branch),patch.object(prior.controller,"SevenCommandTurnFeedbackController",BoundedLeft):
         prior.collect(env,plan,actors,folder,observer,watch,ledger)
     for role,branch in ledger["branches"].items():
         assert [v[0] for v in records[role]]==list(range(650,664))
         branch['hip_sha256']=digest(folder/role/'hip.npz')
+        if branch['controls']==2125:
+            data=torch.stack(caps[role]).cpu().numpy()
+            assert data.shape==(950,128,3)
+            assert np.array_equal(data[:,:,0]!=data[:,:,1],data[:,:,2].astype(bool))
+            np.savez_compressed(folder/role/"yaw-limit.npz",data=data)
+            branch['turn_limit_sha256']=digest(folder/role/"yaw-limit.npz")
 
 def score():
     with patch.multiple(prior,KEY=KEY,REPORT=REPORT):
@@ -105,7 +134,8 @@ if __name__=="__main__":
         if not PLAN.exists():freeze()
         state=dev.read(dev.PROJECT)["goal_execution"][KEY]
         cfg=dev.read(PLAN,state["protocol_sha256"])
-        assert read(speed)["passed"] and cfg["references"][dev.rel(speed)]==digest(speed)
+        assert read(adjusted)["passed"] and cfg["references"][dev.rel(adjusted)]==digest(adjusted)
+        assert cfg["references"][dev.rel(speed)]==digest(speed)
         assert not cfg["hardware_io"] and not cfg["learning_updates"]
         driver=prior.previous.origin.online.previous.live.neck
         with patch.multiple(driver,KEY=KEY,STAGE=STAGE,PLAN=PLAN,REPORT=REPORT,collect=collect),patch.object(dev.reference,"score",score):

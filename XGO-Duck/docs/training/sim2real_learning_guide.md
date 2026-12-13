@@ -17,6 +17,16 @@ python scripts/validation/recount_roll_boundary_77.py
 
 看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
 
+### 动作成功了，怎么知道是不是改动起作用
+
+[325号慢放](../../records/reports/turn-left-instant/turn.mp4)中，先只看上排。两次原控制有一次自行起步。再看下排，左边是合并调速，右边对过高的左转输入加了上限。要判断改动有没有送到，先查输入记录。
+
+1. 打开[触发表](../../records/reports/turn-left-instant/changes.csv)，搜索325。turn-cap那一行changes为0。这次虽然转起来了，改动没有送到该场景。
+2. instant-cap那行first为1185，changes为32。打开[逐拍表](../../records/reports/turn-left-instant/signals.csv)，比较同一步request和actual。前者是反馈算出的输入，后者是策略真正收到的输入。
+3. 用[第1199步截图](../../records/reports/turn-left-instant/step-1199.png)核对脚底接触。再到[结果表](../../records/reports/turn-left-instant/scores.csv)查平均转速yaw_speed和误差yaw_error，判断20秒全段是否合格。
+
+在终端运行`python scripts/validation/recount_turn_left_instant.py`，检查首入口882例、第二入口876例与[报告](../../records/reports/turn-left-instant/README.md)是否相符。
+
 ### 从一张图分清起步慢和后程慢
 
 打开[20秒速度曲线](../../records/reports/walk-speed-retest/tracking.png)，左上角是首入口前进。虚线标出了目标速度0.15m/s。两条原控制曲线很接近，重叠处像一条线。

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "walk-speed-retest",
+  "current_phase": "turn-left-instant",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -216,14 +216,15 @@
     {
       "order": 3,
       "goal": "复验前进和左右平移",
-      "status": "turn_recheck",
-      "evidence": "records/reports/walk-speed-retest/README.md",
-      "next": "复验持续高输入时的左转限幅。"
+      "status": "passed_with_left_yaw_limit",
+      "evidence": "records/reports/turn-left-instant/cap-decision.json",
+      "next": "从跌倒开始复验。"
     },
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "after_speed_screen"
+      "status": "development_route",
+      "evidence": "records/experiments/walk-stance-route/protocol.md"
     },
     {
       "order": 5,
@@ -523,12 +524,32 @@
     "finished": "2026-12-14T00:52:51.098072+08:00"
   },
   "turn_left_325": {
-    "status": "single_change",
+    "status": "reviewed",
     "started": "2026-12-14T00:57:41.620633+08:00",
     "protocol": "configs/experiments/turn_left_325.json",
     "hardware_io": false,
     "learning_updates": 0,
     "protocol_sha256": "81be5e94cba06f7c53b1433cbc7daef6222aa96ff7e6f7fe524c215f27981493",
-    "hypothesis": "records/experiments/turn-left-325/protocol.md"
+    "hypothesis": "records/experiments/turn-left-325/protocol.md",
+    "adopted": false,
+    "decision": "records/reports/turn-left-325/cap-decision.json",
+    "decision_sha256": "570185ee98153a48a9eb3b17c8db2b89349699d7b268ebc4fbe36f4e60905676",
+    "passed": false,
+    "triggered325": false,
+    "finished": "2026-12-14T01:05:00.908916+08:00"
+  },
+  "turn_left_instant": {
+    "status": "passed",
+    "protocol": "configs/experiments/turn_left_instant.json",
+    "protocol_sha256": "8bee29bb413a1ccf34cc41a0111e120ddc31ed1c9fef4183108521cf6f3aacce",
+    "started": "2026-12-14T01:05:01.617493+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "decision": "records/reports/turn-left-instant/cap-decision.json",
+    "decision_sha256": "4c4457a6d0aef1b75ec7139f8d7f2fba9b6a87eec686322fd6b7f9c941c0dd35",
+    "passed": true,
+    "triggered325": true,
+    "finished": "2026-12-14T01:15:01.045960+08:00"
   }
 }

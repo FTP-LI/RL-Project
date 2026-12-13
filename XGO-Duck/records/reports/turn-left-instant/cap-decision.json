@@ -1,0 +1,96 @@
+{
+  "results": {
+    "selected-first": {
+      "passed": true,
+      "affected": [
+        98,
+        108,
+        158,
+        167,
+        171,
+        175,
+        184,
+        226,
+        234,
+        268,
+        301,
+        325,
+        404,
+        470,
+        516,
+        578,
+        587,
+        659,
+        675,
+        697,
+        767,
+        796,
+        820
+      ],
+      "world325": {
+        "world": 325,
+        "valid_controls": 1000,
+        "success": true,
+        "yaw_error": 0.1404270643946471,
+        "signed_speed": 0.43255816650390627,
+        "block_error": 0.010554752813833978,
+        "posture_bad_fraction": 0.0,
+        "close_feet_fraction": 0.0,
+        "failed_checks": []
+      },
+      "complete": 882,
+      "groups": {
+        "stand": 125,
+        "forward": 128,
+        "backward": 127,
+        "turn-left": 125,
+        "turn-right": 125,
+        "strafe-left": 126,
+        "strafe-right": 126
+      },
+      "sha256": "8b4fdef74e406aee812a055db10624abd96e1aac0960099efae2d172895c9474"
+    },
+    "selected-repeat": {
+      "passed": true,
+      "affected": [
+        55,
+        98,
+        108,
+        118,
+        158,
+        167,
+        171,
+        175,
+        184,
+        226,
+        234,
+        268,
+        301,
+        404,
+        470,
+        516,
+        578,
+        659,
+        675,
+        697,
+        767,
+        796,
+        820,
+        844
+      ],
+      "world325": null,
+      "complete": 876,
+      "groups": {
+        "stand": 126,
+        "forward": 126,
+        "backward": 127,
+        "turn-left": 122,
+        "turn-right": 124,
+        "strafe-left": 127,
+        "strafe-right": 124
+      },
+      "sha256": "5d39bcdc0eb438a5148a326e619657e8e5dca686592a8cc1825f05e919fb426d"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,25 @@
+2026-12-14T01:01:01+08:00
+BEGIN selected-first turn-cap
+RESTORE_VERIFIED selected-first turn-cap b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3
+SPEED selected-first turn-cap 1175 2125 5.99 4723.0 64.0
+SPEED selected-first turn-cap 1225 2125 12.1 4723.0 48.0
+SPEED selected-first turn-cap 1275 2125 17.93 4721.0 61.0
+SPEED selected-first turn-cap 1325 2125 23.91 4722.0 41.0
+SPEED selected-first turn-cap 1375 2125 31.0 4721.0 47.0
+SPEED selected-first turn-cap 1425 2125 44.08 4782.0 22.0
+SPEED selected-first turn-cap 1475 2125 55.17 4721.0 45.0
+SPEED selected-first turn-cap 1525 2125 66.42 4751.0 29.0
+SPEED selected-first turn-cap 1575 2125 77.39 4716.0 56.0
+SPEED selected-first turn-cap 1625 2125 87.64 4767.0 15.0
+SPEED selected-first turn-cap 1675 2125 97.37 4728.0 54.0
+SPEED selected-first turn-cap 1725 2125 108.74 4725.0 27.0
+SPEED selected-first turn-cap 1775 2125 120.42 4725.0 53.0
+SPEED selected-first turn-cap 1825 2125 130.97 4755.0 11.0
+SPEED selected-first turn-cap 1875 2125 142.22 4726.0 60.0
+SPEED selected-first turn-cap 1925 2125 152.54 4725.0 52.0
+SPEED selected-first turn-cap 1975 2125 161.73 4723.0 48.0
+SPEED selected-first turn-cap 2025 2125 170.27 4724.0 45.0
+SPEED selected-first turn-cap 2075 2125 179.38 4724.0 48.0
+SPEED selected-first turn-cap 2125 2125 190.94 4721.0 15.0
+SCORED selected-first {'passed': False, 'affected': [820], 'world325': {'world': 325, 'valid_controls': 1000, 'success': True, 'yaw_error': 0.13629279077402234, 'signed_speed': 0.437247802734375, 'block_error': 0.012782601517060456, 'posture_bad_fraction': 0.0, 'close_feet_fraction': 0.0, 'failed_checks': []}, 'complete': 882, 'groups': {'stand': 125, 'forward': 128, 'backward': 127, 'turn-left': 125, 'turn-right': 125, 'strafe-left': 126, 'strafe-right': 126}, 'sha256': 'f91e5105d3f0976680cb86026a53b7ae05b21be8211fce6765c7bc55b6b3d0fb'}
+EXIT_CODE=0

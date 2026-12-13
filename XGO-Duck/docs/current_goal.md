@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**全局目标执行中，第三阶段复查左转325号。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
+**全局目标执行中，第四阶段复验完整九动作路线。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
 |先分清三件事|已有证据|接下来怎样用|
 |---|---|---|
@@ -44,9 +44,9 @@
 
 ### 3．复验前进和左右平移
 
-**前进和左右平移单项通过，合并方案仍需复查左转。** 合并调整后，首入口完成881/896例，第二入口完成876/896例。三个方向的20秒整段和后15秒逐秒速度平均绝对误差都低于各自两遍原控制。首入口左转完成124例，原控制两遍分别为124和125例。按逐组较高值验收，下一项复查325号。 [配对复验报告](../records/reports/walk-speed-retest/README.md) · [同步慢放](../records/reports/walk-speed-retest/comparison.mp4)
+**前进和左右平移单项通过，合并方案仍需复查左转。** 合并调整后，首入口完成881/896例，第二入口完成876/896例。三个方向的20秒整段和后15秒逐秒速度平均绝对误差都低于各自两遍原控制。首入口左转完成124例，原控制两遍分别为124和125例。按逐组较高值验收，325号已完成单项复查。 [配对复验报告](../records/reports/walk-speed-retest/README.md) · [同步慢放](../records/reports/walk-speed-retest/comparison.mp4)
 
-[两入口速度复验](../records/reports/walk-speed-retest/README.md)共10组。首入口325号左转失分，现按[单项方案](../records/experiments/turn-left-325/protocol.md)复查。
+[两入口速度复验](../records/reports/walk-speed-retest/README.md)共10组。首入口325号左转失分，[等待25拍](../records/experiments/turn-left-325/protocol.md)时325号自行起步。[缩短等待时间](../records/experiments/turn-left-instant/protocol.md)后两入口均通过，进入完整路线验收。
 
 已冻结[两个入口的配对方案](../records/experiments/walk-speed-retest/protocol.md)，从第1125步接续。
 

@@ -1,0 +1,33 @@
+{
+  "results": {
+    "selected-first": {
+      "passed": false,
+      "affected": [
+        820
+      ],
+      "world325": {
+        "world": 325,
+        "valid_controls": 1000,
+        "success": true,
+        "yaw_error": 0.13629279077402234,
+        "signed_speed": 0.437247802734375,
+        "block_error": 0.012782601517060456,
+        "posture_bad_fraction": 0.0,
+        "close_feet_fraction": 0.0,
+        "failed_checks": []
+      },
+      "complete": 882,
+      "groups": {
+        "stand": 125,
+        "forward": 128,
+        "backward": 127,
+        "turn-left": 125,
+        "turn-right": 125,
+        "strafe-left": 126,
+        "strafe-right": 126
+      },
+      "sha256": "f91e5105d3f0976680cb86026a53b7ae05b21be8211fce6765c7bc55b6b3d0fb"
+    }
+  },
+  "passed": false
+}
