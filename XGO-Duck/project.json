@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-knee-reversal",
+  "current_phase": "rise-knee-inputs",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "knee_reversal_reviewed",
+      "status": "knee_inputs_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "复查左膝调整退出后的原始策略输出、限速及目标历史，按同一姿态和同一步号对齐。",
+      "next": "复查第19拍前的躯干三轴转动，比较成功与失稳原控制。按共同证据选择单因素。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -235,7 +235,11 @@
       "tracking": "records/reports/rise-tracking-pair/README.md",
       "first_lift": "records/reports/rise-neck-first/README.md",
       "knee_tracking": "records/reports/rise-pair-404/README.md",
-      "knee_reversal": "records/reports/rise-knee-reversal/README.md"
+      "knee_reversal": "records/reports/rise-knee-reversal/README.md",
+      "history_protocol": "records/experiments/rise-knee-history/protocol.md",
+      "history_report": "records/reports/rise-knee-history/README.md",
+      "input_protocol": "records/experiments/rise-knee-inputs/protocol.md",
+      "input_report": "records/reports/rise-knee-inputs/README.md"
     },
     {
       "order": 5,
@@ -1248,5 +1252,43 @@
     "comparison": "records/reports/board-support-audit/source-map.json",
     "comparison_sha256": "13a6f7c4d2deddb88ef274ebde6f3a4244b0c3bdd954fde5c5bf7215ac685113",
     "finished": "2026-12-14T04:24:56.720831+08:00"
+  },
+  "rise_knee_history": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:31:10.630524+08:00",
+    "run_id": "rise-knee-history",
+    "protocol": "configs/experiments/rise_knee_history.json",
+    "protocol_sha256": "abbe319f34697e83caf8498338b2524bb70439a10666762da276f934748e861c",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/rise-knee-history/README.md",
+    "report_sha256": "6412217b7d1c3cd56ba2c4ab163d98057203484f5782a4285763c84aa5c330e7",
+    "comparison": "records/reports/rise-knee-history/summary.json",
+    "comparison_sha256": "2457752c73212fd1246a360e54c0d094bab963053bd0eab257256db0677c9fe7",
+    "finished": "2026-12-14T04:34:22.233057+08:00",
+    "rows": 549,
+    "paired_knee_checks": 333,
+    "memory_changes": 42,
+    "immediate_left_changes": 15,
+    "continue_training": false
+  },
+  "rise_knee_inputs": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:34:53.842004+08:00",
+    "run_id": "rise-knee-inputs",
+    "protocol": "configs/experiments/rise_knee_inputs.json",
+    "protocol_sha256": "e7bfeffbbaf296c9183abdd183bcc96793527643b72f768302aa1df0cd5f53d9",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/rise-knee-inputs/README.md",
+    "report_sha256": "8299e8e4f9b809af4c022310b8d91db5dfcfef5ff5be9caada6b3faec37d12f0",
+    "comparison": "records/reports/rise-knee-inputs/factors.csv",
+    "comparison_sha256": "eb2c3f86ecde979574c86edef80aa2b0f98ed73f9a74d1d7b522050aa690a777",
+    "finished": "2026-12-14T04:37:20.729251+08:00",
+    "windows": 54,
+    "policy_outputs": 1728,
+    "continue_training": false
   }
 }

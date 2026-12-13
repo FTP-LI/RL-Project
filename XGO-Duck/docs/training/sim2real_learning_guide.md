@@ -491,6 +491,24 @@ python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
 
+## 先看蓝柱还是红柱
+
+打开[左膝策略输入图](../../records/reports/rise-knee-inputs/contributions.png)。左边是404号，右边是439号。每组柱子回答同一个问题，哪一项输入让策略想把左膝再调低一些？
+
+1. 看右图第19至20拍。蓝色向下最多，灰色也很接近。再看第22至23拍，红色向下最多。这里红色代表上一拍策略输出的14个动作，包含双腿和头颈。
+2. 打开[五项贡献表](../../records/reports/rise-knee-inputs/factors.csv)，搜索`knee-reversal,439,22,23,`。delta约−0.816rad，memory约−0.588rad。把omega到memory五列相加，就能算出delta。
+3. 到[下发记录](../../records/reports/rise-knee-history/history.csv)查`knee-reversal,439,358,23,`。target减prior约−0.04rad。策略想改变多少、控制器发出多少、膝盖走了多少，要分开看。
+4. 在XGO-Duck目录运行`python scripts/validation/recount_rise_knee_inputs.py`。末行应有`54 windows`和`1728 outputs`。想知道五项怎么分开算，见[左膝为什么在接手后突然回落](../../records/reports/rise-knee-inputs/README.md)。
+
+## 策略改了主意，为什么发出去的角度一样
+
+打开[左膝曲线](../../records/reports/rise-knee-history/commands.png)，看下图439号。蓝线是实际发出去的目标。短竖线表示控制器替换了两膝的记忆，橙圈表示这次替换改变了当拍左膝指令。试着找到第一根短竖线和第一个橙圈。
+
+1. 打开[逐拍数据](../../records/reports/rise-knee-history/history.csv)，搜索`knee-reversal,439,358,32,`。第358步接手，32拍后是第390步。上一拍目标prior约−0.04939rad，每拍最多减少0.04rad。这一拍最低能发多少？相减得到−0.08939rad。
+2. 看left_raw和left_raw_kept。用上次下发的目标替换记忆时，策略想发−0.416rad。保留原记忆时想发−1.094rad。两者都比允许值低，所以limited和limited_kept相同。图上这里只有短竖线。
+3. 搜索`knee-reversal,439,358,52,`。这次limited为−0.03602rad，limited_kept为+0.04398rad，图上出现橙圈。后者是用同一帧另算的结果，只有前者实际用于仿真。
+4. 从XGO-Duck目录运行`python scripts/validation/recount_rise_knee_history.py`。末行应有`333 paired knee commands`、`42 swaps`和`15 left changes`。看[完整解释](../../records/reports/rise-knee-history/README.md)再对照慢放。
+
 ## 指令相差0.08rad，膝盖也动了这么多吗
 
 先看[三栏慢放](../../records/reports/rise-knee-reversal/handoff.mp4)里404号，再打开[左膝逐拍记录](../../records/reports/rise-knee-reversal/delivery.csv)。每行间隔20ms，角度单位是弧度。以站立控制器接手那一拍为第0拍。

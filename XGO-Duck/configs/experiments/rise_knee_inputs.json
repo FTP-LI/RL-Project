@@ -1,0 +1,57 @@
+{
+  "parent": "configs/experiments/rise_knee_history.json",
+  "parent_sha256": "abbe319f34697e83caf8498338b2524bb70439a10666762da276f934748e861c",
+  "history_sha256": "9aa957a8d940bd01b96571fff5b3742c216db94e1d5cba65d20db3780423fd85",
+  "groups": {
+    "omega": [
+      0,
+      3
+    ],
+    "gravity": [
+      3,
+      6
+    ],
+    "position": [
+      6,
+      20
+    ],
+    "velocity": [
+      20,
+      34
+    ],
+    "memory": [
+      34,
+      48
+    ]
+  },
+  "pairs": [
+    [
+      19,
+      24
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      23,
+      24
+    ]
+  ],
+  "combinations": 32,
+  "additivity_rad": 2e-05,
+  "training": false,
+  "hardware_io": false
+}

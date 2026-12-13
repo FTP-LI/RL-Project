@@ -1,0 +1,151 @@
+[
+  {
+    "role": "selected-first",
+    "world": 404,
+    "entry": 343,
+    "raw24": -0.73242897,
+    "target24": 0.24401504,
+    "swaps": [
+      31,
+      32
+    ],
+    "changed_left": []
+  },
+  {
+    "role": "selected-first",
+    "world": 439,
+    "entry": 364,
+    "raw24": -0.841599,
+    "target24": -0.12437319,
+    "swaps": [
+      34,
+      35,
+      38,
+      44,
+      49,
+      54,
+      57,
+      60
+    ],
+    "changed_left": [
+      34,
+      35,
+      38,
+      49
+    ]
+  },
+  {
+    "role": "selected-first",
+    "world": 677,
+    "entry": 345,
+    "raw24": -0.31096047,
+    "target24": -0.08865638,
+    "swaps": [],
+    "changed_left": []
+  },
+  {
+    "role": "selected-repeat",
+    "world": 404,
+    "entry": 344,
+    "raw24": -0.34547117,
+    "target24": 0.3637705,
+    "swaps": [
+      29,
+      34,
+      37,
+      43,
+      46,
+      49,
+      53
+    ],
+    "changed_left": [
+      37,
+      43,
+      46,
+      49
+    ]
+  },
+  {
+    "role": "selected-repeat",
+    "world": 439,
+    "entry": 358,
+    "raw24": -0.53294253,
+    "target24": 0.44781798,
+    "swaps": [
+      32,
+      35,
+      38,
+      41,
+      49,
+      52,
+      55,
+      58
+    ],
+    "changed_left": [
+      38,
+      41,
+      49
+    ]
+  },
+  {
+    "role": "selected-repeat",
+    "world": 677,
+    "entry": 345,
+    "raw24": -0.334064,
+    "target24": -0.088666275,
+    "swaps": [],
+    "changed_left": []
+  },
+  {
+    "role": "knee-reversal",
+    "world": 404,
+    "entry": 343,
+    "raw24": -0.68541217,
+    "target24": 0.2027914,
+    "swaps": [
+      33,
+      34,
+      38,
+      39,
+      49,
+      50,
+      53,
+      56,
+      59
+    ],
+    "changed_left": [
+      34,
+      39,
+      56
+    ]
+  },
+  {
+    "role": "knee-reversal",
+    "world": 439,
+    "entry": 358,
+    "raw24": -0.7454854,
+    "target24": 0.23060551,
+    "swaps": [
+      32,
+      33,
+      35,
+      38,
+      43,
+      46,
+      49,
+      52
+    ],
+    "changed_left": [
+      52
+    ]
+  },
+  {
+    "role": "knee-reversal",
+    "world": 677,
+    "entry": 345,
+    "raw24": -0.28680602,
+    "target24": -0.08864154,
+    "swaps": [],
+    "changed_left": []
+  }
+]

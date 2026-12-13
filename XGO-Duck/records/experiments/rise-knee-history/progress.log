@@ -1,0 +1,11 @@
+selected-first 404 343 replace [31, 32]
+selected-first 439 364 replace [34, 35, 38, 44, 49, 54, 57, 60]
+selected-first 677 345 replace []
+selected-repeat 404 344 replace [29, 34, 37, 43, 46, 49, 53]
+selected-repeat 439 358 replace [32, 35, 38, 41, 49, 52, 55, 58]
+selected-repeat 677 345 replace []
+knee-reversal 404 343 replace [33, 34, 38, 39, 49, 50, 53, 56, 59]
+knee-reversal 439 358 replace [32, 33, 35, 38, 43, 46, 49, 52]
+knee-reversal 677 345 replace []
+OK 549 rows [[-1.5707964  1.5707964]
+EXIT_CODE=0

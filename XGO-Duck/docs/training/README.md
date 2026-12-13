@@ -4,6 +4,10 @@
 
 ## 当前进度
 
+**站立策略输入已复算。** 左膝提前回落候选的404和439号在第19至20拍，躯干角速度对目标下调的贡献最大。第21至22拍两例均转为上拍动作记忆贡献最大。[五组输入与逐拍曲线](../../records/reports/rise-knee-inputs/README.md)
+
+**左膝连续下调的起点已查到。** 404和439号候选在第24拍完全切入站立策略时，目标已经远低于限速允许的下发值。两例首次替换膝关节记忆分别在第33和32拍，影响出现在后段。[逐拍复查与曲线](../../records/reports/rise-knee-history/README.md)
+
 **左膝提前回落对照完成。** 第330步同状态起身、持稳和滚翻准入联合通过数为原控制888/896、887/896，候选885/896。404和439号均触发，固定8例共同恢复0例。沿用已验收方案。电脑端已核对原厂240字节状态包和61维策略输入，均未含直接接触标志。
 
 [四条原控制](../../records/reports/rise-pair-404/README.md) · [左膝提前回落](../../records/reports/rise-knee-reversal/README.md) · [三栏慢放](../../records/reports/rise-knee-reversal/handoff.mp4) · [原厂反馈](../../records/reports/board-support-audit/README.md)
