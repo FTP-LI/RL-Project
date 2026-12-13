@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**起身、左转和滚翻切换复查完成。** 677号左髋在接手后第5拍已有负向偏差，第7或第9拍偏航速度绝对值超过1rad/s。325号两条路线第一秒都未抬脚，第二秒换脚表现不同。电脑端第685步同状态对照中，限制头部偏航后头部转速下降，但躯干前10拍的峰值转速中位数上升。两遍原控制和候选到第815步均持稳882/883例。保留原方案和权重。
+
+[677号起身跟踪](../records/reports/standing-hip-tracking/README.md) · [325号左转](../records/reports/turn-left-launch/README.md) · [左转同步慢放](../records/reports/turn-left-launch/launch.mp4) · [定时退出滚翻](../records/reports/roll-timer-transfer/README.md) · [头部偏航限速](../records/reports/roll-head-slew/README.md) · [切换慢放](../records/reports/roll-head-slew/switch.mp4)
+
 **第四阶段继续用已验收模型。** 站立接手时，验收接触标记与控制器载荷的读取时刻不同。仅调整读取时刻后，三项起身要求全部达标的计数从两遍原控制各888/896例变为889/896例，531号新增通过。请求左侧卧少1例，固定8例共同新增0例。前进组另有5条记录在滚翻转角阶段失分，均在第625步未接地。
 
 [载荷读取时序](../records/reports/standing-support-clock/README.md) · [起身单项对照](../records/reports/standing-load-alignment/README.md) · [站立接手慢放](../records/reports/standing-load-alignment/handoff.mp4) · [滚翻转角分析](../records/reports/roll-forward-shortfall/README.md) · [94与461号同步慢放](../records/reports/roll-forward-shortfall/matched.mp4)
@@ -14,9 +18,10 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. 先对齐677号与稳定接手的同姿态场景，在第404步前核对左髋俯仰目标、实测角、关节转速和偏航。两遍原控制和单项候选从同一状态开始，保留保护与限速。当前已验收两遍合并覆盖固定8例，单独复用原固定挑战集验证起身共同新增，分开报告当前路线的重复性。
-2. 追踪第625步前的头部支撑，先查动作能否真实改变接触。保留330°要求。复查325号左转在完整路线和配对路线起点的差异。
-3. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
+1. 第四阶段先看前进组5次滚翻转角缺口。第625步前对齐接触点、头部受力与执行器余量，找到可实际改变的动作后再做单项验证。沿用原条件切换与保护。
+2. 起身按现用权重复核仰卧重复性。固定8例两遍分别漏439号和677号，相对当前两遍共同新增的上限为0。单独保留历史挑战成绩，续训门槛不变。
+3. 第六阶段电脑端复查782号切换前双脚接触以及关节转动，核对滤波、延迟和扰动。定时切换和单关节限速均未采用，实机暂停。
+4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|
 |---|---|---|

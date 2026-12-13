@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "standing-load-alignment",
+  "current_phase": "roll-head-slew",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,11 +221,12 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "review_hip_tracking_and_roll_support",
-      "evidence": "records/reports/standing-load-alignment/README.md",
-      "next": "先对齐677号左髋俯仰目标、实测角与偏航，分开核对原挑战集准入和当前路线重复性。复查第625步头部支撑及325号左转。",
+      "status": "review_support_before_625",
+      "evidence": "records/reports/standing-hip-tracking/README.md",
+      "next": "优先复查第625步前头部支撑和角速度，聚焦前进组5次滚翻缺口。仰卧起身权重不变，继续核对重复性。",
       "route": "records/reports/walk-stance-route/README.md",
-      "roll": "records/reports/roll-forward-shortfall/README.md"
+      "roll": "records/reports/roll-forward-shortfall/README.md",
+      "turn": "records/reports/turn-left-launch/README.md"
     },
     {
       "order": 5,
@@ -235,14 +236,16 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "offline_replay_checked",
+      "status": "timer_and_head_slew_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "电脑端复验定时退出和站立接续。"
+      "next": "核对782号切换前的双脚支撑和头部轨迹，继续电脑端滤波与扰动验证。",
+      "timer_report": "records/reports/roll-timer-transfer/README.md",
+      "head_report": "records/reports/roll-head-slew/README.md"
     },
     {
       "order": 7,
@@ -691,5 +694,74 @@
     "continue_training": false,
     "postures_retained": false,
     "fixed_exposed_gains": []
+  },
+  "standing_hip_tracking": {
+    "protocol": "records/experiments/standing-hip-tracking/protocol.md",
+    "protocol_sha256": "98b16c9d3a4bdc9d9e49d38167d8cfa325883d723bfafd9d8fccd68fef8ad28a",
+    "run_id": "standing-hip-tracking",
+    "status": "reviewed",
+    "report": "records/reports/standing-hip-tracking/README.md",
+    "report_sha256": "daf0954145eacb3e59dc92764c857d3344431e7d301719285b5da83b85de35ad",
+    "comparison": "records/reports/standing-hip-tracking/challenge.json",
+    "comparison_sha256": "3ba87f1730eb5bb7c27881ca0ffe6f24500174631c17abd57132f7e51ba416d5",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "finished": "2026-12-14T02:42:41.369159+08:00",
+    "current_common_gain_capacity": 0
+  },
+  "turn_left_launch": {
+    "protocol": "records/experiments/turn-left-launch/protocol.md",
+    "protocol_sha256": "2e284b06ec5a08aeb9ca629d543a94d1368b141c105d842f35aed8fb2afdc05a",
+    "run_id": "turn-left-launch",
+    "status": "reviewed",
+    "report": "records/reports/turn-left-launch/README.md",
+    "report_sha256": "6ee855349e74c3236489014f711b2d4a80ae314106937f4f46acb0725ead7c0b",
+    "comparison": "records/reports/turn-left-launch/turns.csv",
+    "comparison_sha256": "c57c2dfdba252e795866580ccf4ed7c630f918501e6efe0d2e3095dce9820b6d",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "finished": "2026-12-14T02:42:41.369159+08:00"
+  },
+  "roll_timer_transfer": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_timer_transfer.json",
+    "protocol_sha256": "eec1a732200f3acd33491d2b9ff89d6510ae89b404bb137c3aa596f024d18f34",
+    "started": "2026-12-14T02:31:32.052657+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "passed": false,
+    "comparison": "records/reports/roll-timer-transfer/decision.json",
+    "comparison_sha256": "c57937f97eec5d3ceea8c0af4181e1ce86b56c10ad5470e70d019d0f05239245",
+    "run_id": "roll-timer-transfer",
+    "report": "records/reports/roll-timer-transfer/README.md",
+    "report_sha256": "3ba7352f686a531674a969ec9a67b0ce6d0d8a9093ede5933fddb92c075fa344",
+    "finished": "2026-12-14T02:42:41.369159+08:00"
+  },
+  "roll_head_slew": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_head_slew.json",
+    "protocol_sha256": "a09f4c12e6372071c7a9b1a116a968c6cfdec71a07facc48c1bca0938c6033b7",
+    "started": "2026-12-14T02:37:43.057344+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "run_id": "roll-head-slew",
+    "report": "records/reports/roll-head-slew/README.md",
+    "report_sha256": "4db22d23c63dffee994a630ddbf714e6ef6339b749de114557cc4cdbcbd55849",
+    "comparison": "records/reports/roll-head-slew/audit.json",
+    "comparison_sha256": "18e517fa7656d32e105c0bb2fba97247b7ba2ad6e874691d97a823879d7bdaa4",
+    "finished": "2026-12-14T02:42:41.369159+08:00",
+    "continue_training": false,
+    "passed": false,
+    "reason": "higher_trunk_angular_speed",
+    "matched_early": 883,
+    "standing_at_815": [
+      882,
+      882,
+      882
+    ]
   }
 }

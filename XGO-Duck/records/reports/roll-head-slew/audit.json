@@ -1,0 +1,56 @@
+{
+  "proof": {
+    "timer-a": {
+      "snapshot": {
+        "physical": {
+          "state_sha256": "4e97ef3b3aad05515b6df7e47a71ae561db1957a49b0d27669f39effa756d7a3",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            685,
+            3425
+          ]
+        },
+        "controller_sha256": "93ae46a66ac003f9a97d129b998eb07561c8276ff0efdc9c02e8c45ce942be9f"
+      },
+      "solver": 1300,
+      "response": "24e620bc871417c3d99b212f3fe57b6823b53c7e6f9aad2cdfa849deef3619a2",
+      "decision": "b23e0af53a7578508ff2afcf878e3669ba39532c03df9acc557952651d30daa8"
+    },
+    "timer-b": {
+      "snapshot": {
+        "physical": {
+          "state_sha256": "4e97ef3b3aad05515b6df7e47a71ae561db1957a49b0d27669f39effa756d7a3",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            685,
+            3425
+          ]
+        },
+        "controller_sha256": "93ae46a66ac003f9a97d129b998eb07561c8276ff0efdc9c02e8c45ce942be9f"
+      },
+      "solver": 1300,
+      "response": "3b493e82e80e962e4e4ec7202f01dffc887686b1b6ae975b58227b15f39da505",
+      "decision": "b23e0af53a7578508ff2afcf878e3669ba39532c03df9acc557952651d30daa8"
+    },
+    "head-slew": {
+      "snapshot": {
+        "physical": {
+          "state_sha256": "4e97ef3b3aad05515b6df7e47a71ae561db1957a49b0d27669f39effa756d7a3",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            685,
+            3425
+          ]
+        },
+        "controller_sha256": "93ae46a66ac003f9a97d129b998eb07561c8276ff0efdc9c02e8c45ce942be9f"
+      },
+      "solver": 1300,
+      "response": "c90aa86ada8e79e42481a37bd4601d57b6e9430e24e62745d0e553a64becde6b",
+      "decision": "7b872f12f3dbb59d6163e568edd8c161863ae589960989bca218bc02a41e703b"
+    }
+  },
+  "example": 92
+}

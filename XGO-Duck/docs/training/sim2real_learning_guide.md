@@ -1,5 +1,25 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 目标角和实测角，先看哪一个
+
+在VS Code打开XGO-Duck目录。先看[三栏慢放](../../records/reports/roll-head-slew/switch.mp4)。左右是同一只仿真小鸭从同一姿势开始，前两栏都用原来的定时切换，右栏只限制头部左右转动的目标变化。
+
+1. 在[92号逐拍记录](../../records/reports/roll-head-slew/signals.csv)找到`head-slew,92,686,`。上一拍目标是1.215rad，模型这一拍想去0.285rad。每秒最多改2rad，每拍0.02秒，所以先减0.04，实际下发约1.175rad。用`angle`列看关节真正转到了哪里。观察[100ms后的截图](../../records/reports/roll-head-slew/step-690.png)，对照图上的Target和angle。
+2. 关节转慢了，身体会不会更稳？打开[曲线](../../records/reports/roll-head-slew/medians.png)。第二行看头部转速，第三行看躯干转速。再看[统计表](../../records/reports/roll-head-slew/README.md)，三组的持稳数量相同，但限速后躯干前10拍的峰值转速中位数更高。这个改法暂时保留为实验。
+3. 打开[325号分屏慢放](../../records/reports/turn-left-launch/launch.mp4)。先按相同步号看，再按脚首次离地的时刻看。左边第1555拍右脚才离开地面，右边第1200拍已经做到。换脚发生的时间不同，只比同一秒的视频会漏掉后面的动作。
+4. 回到起身，打开[677号逐拍数据](../../records/reports/standing-hip-tracking/observations.csv)，搜索`aligned,677,0,358,`。用`lp_prior`减去`lp_angle`，得到约−0.082rad。再看第372步，差值已变成正数。这个顺序解释了为什么只看最后几帧，容易错过最早的偏差。
+
+以下命令只用Python标准库。每条命令最后一行都应出现`PASS`，表示对应记录能复算。是否采用候选看各自报告里的验收条件。
+
+```powershell
+python scripts/validation/recount_standing_hip_tracking.py
+python scripts/validation/recount_turn_left_launch.py
+python scripts/validation/recount_roll_timer_transfer.py
+python scripts/validation/recount_roll_head_slew.py
+```
+
+[677号起身跟踪](../../records/reports/standing-hip-tracking/README.md) · [325号左转](../../records/reports/turn-left-launch/README.md) · [左转同步慢放](../../records/reports/turn-left-launch/launch.mp4) · [定时退出滚翻](../../records/reports/roll-timer-transfer/README.md) · [头部偏航限速](../../records/reports/roll-head-slew/README.md) · [切换慢放](../../records/reports/roll-head-slew/switch.mp4)
+
 ## 两个看起来站稳的画面，怎么判断
 
 从这一节开始练习看结果。电脑只要有Python就能复算下面三组表格。先在VS Code打开XGO-Duck目录，按Ctrl+Shift+V预览这份手册。

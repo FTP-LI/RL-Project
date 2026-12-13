@@ -1,0 +1,5 @@
+arm,entered,early,done,landed,ready,eligible,early_not_ready,late_ready,stand,forward,backward,turn-left,turn-right,strafe-left,strafe-right
+candidate-a,892,883,883,883,883,882,0,0,125,128,127,125,125,127,126
+candidate-b,892,883,883,883,883,882,0,0,126,124,127,126,127,127,126
+timer-a,892,874,874,874,874,873,0,0,127,127,124,118,127,127,124
+timer-b,892,888,888,888,888,887,0,0,126,128,127,124,127,128,128

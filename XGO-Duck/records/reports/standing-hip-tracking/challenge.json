@@ -1,0 +1,83 @@
+{
+  "capture": {
+    "expected": "d417c3b1ad57e1b99fbaf88fe5d616f2dbe5ca6fb093b8f4a835b7a8cce11029",
+    "observed": "d417c3b1ad57e1b99fbaf88fe5d616f2dbe5ca6fb093b8f4a835b7a8cce11029",
+    "step": 175
+  },
+  "historical": {
+    "selected-first": {
+      "entered": 886,
+      "complete": 886,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "entry_without_complete": []
+    },
+    "first-support-a": {
+      "entered": 893,
+      "complete": 891,
+      "fixed": [
+        152,
+        297,
+        428,
+        439
+      ],
+      "entry_without_complete": [
+        176,
+        223
+      ]
+    },
+    "first-support-b": {
+      "entered": 893,
+      "complete": 892,
+      "fixed": [
+        152,
+        297,
+        404,
+        428,
+        439
+      ],
+      "entry_without_complete": [
+        223
+      ]
+    },
+    "second-dwell": {
+      "entered": 894,
+      "complete": 894,
+      "fixed": [
+        152,
+        176,
+        297,
+        404,
+        428,
+        439,
+        677
+      ],
+      "entry_without_complete": []
+    }
+  },
+  "gate_sha256": "28f376bcbb11d9d4625b5ecc17ed750207e183917443de1aad9c2ae684b936a2",
+  "current": [
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      677
+    ],
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439
+    ]
+  ],
+  "comparison_sha256": "9f5b1bf90d0281fdee849a22a6abb667695ed520bd821d254c1fd0ce1c02d673"
+}

@@ -1,0 +1,42 @@
+2026-12-14T02:37:48+08:00
+SPEED selected-first entry 650 1125 11.99 4754.0 47.0
+HIP 650 829
+HIP 651 872
+HIP 652 886
+HIP 653 890
+HIP 654 892
+HIP 655 63
+HIP 656 20
+HIP 657 6
+HIP 658 2
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+FORK {'physical': {'state_sha256': '4e97ef3b3aad05515b6df7e47a71ae561db1957a49b0d27669f39effa756d7a3', 'fields': 346, 'warp_bytes': 249227808, 'counters': [685, 3425]}, 'controller_sha256': '93ae46a66ac003f9a97d129b998eb07561c8276ff0efdc9c02e8c45ce942be9f'}
+RESTORED timer-a 892 883
+SLEW timer-a 710 0 5.08
+SLEW timer-a 735 0 10.18
+SLEW timer-a 760 800 14.63
+SLEW timer-a 785 882 18.85
+SLEW timer-a 810 882 23.79
+SLEW timer-a 815 882 24.73
+VERIFIED timer-a 1300
+RESTORED timer-b 892 883
+SLEW timer-b 710 0 4.36
+SLEW timer-b 735 0 7.99
+SLEW timer-b 760 800 12.1
+SLEW timer-b 785 882 16.39
+SLEW timer-b 810 882 21.17
+SLEW timer-b 815 882 22.11
+VERIFIED timer-b 1300
+RESTORED head-slew 892 883
+SLEW head-slew 710 0 5.43
+SLEW head-slew 735 0 11.3
+SLEW head-slew 760 800 16.57
+SLEW head-slew 785 881 21.26
+SLEW head-slew 810 882 25.84
+SLEW head-slew 815 882 26.59
+VERIFIED head-slew 1300
+EXIT_CODE=0

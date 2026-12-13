@@ -1,0 +1,25 @@
+{
+  "source": "walk_speed_route",
+  "snapshot": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+  "rate": 2,
+  "steps": [
+    685,
+    815
+  ],
+  "arms": [
+    "timer-a",
+    "timer-b",
+    "head-slew"
+  ],
+  "files": {
+    "scripts/validation/run_roll_head_slew.py": "cc6b3bb37d19feca7945f672dae58a13635c9fc8121924142c80a20fe88770fd",
+    "scripts/validation/candidate_roll_stance_amplitude.py": "b017470025501e8be58b4ea9e553b30abfa69298817ff810813855c5cfc98762",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/nominal_skill_composition_controller.py": "836e1342735e065894ead05e3a29ae2ea1442d16d2cefd7d4d152a6cc7b35f47",
+    "scripts/validation/run_continuous_roll_stand_walk.py": "d80b6955e37d9bc1edcf7f6236177e90543533414b9e2b75929e5eca48ea4b00",
+    "records/reports/roll-timer-transfer/decision.json": "c57937f97eec5d3ceea8c0af4181e1ce86b56c10ad5470e70d019d0f05239245",
+    "records/experiments/roll-head-slew/protocol.md": "6cf4cf29c3ef44c2d721594482de08e9152c940c41b6c13d4e1622523eeac668"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

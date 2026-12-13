@@ -1,5 +1,9 @@
 # XGO-Duck 开发与部署报告
 
+**起身、左转和滚翻切换复查完成。** 677号左髋在接手后第5拍已有负向偏差，第7或第9拍偏航速度绝对值超过1rad/s。325号两条路线第一秒都未抬脚，第二秒换脚表现不同。电脑端第685步同状态对照中，限制头部偏航后头部转速下降，但躯干前10拍的峰值转速中位数上升。两遍原控制和候选到第815步均持稳882/883例。保留原方案和权重。
+
+[677号起身跟踪](../../records/reports/standing-hip-tracking/README.md) · [325号左转](../../records/reports/turn-left-launch/README.md) · [左转同步慢放](../../records/reports/turn-left-launch/launch.mp4) · [定时退出滚翻](../../records/reports/roll-timer-transfer/README.md) · [头部偏航限速](../../records/reports/roll-head-slew/README.md) · [切换慢放](../../records/reports/roll-head-slew/switch.mp4)
+
 **第四阶段继续用已验收模型。** 站立接手时，验收接触标记与控制器载荷的读取时刻不同。仅调整读取时刻后，三项起身要求全部达标的计数从两遍原控制各888/896例变为889/896例，531号新增通过。请求左侧卧少1例，固定8例共同新增0例。前进组另有5条记录在滚翻转角阶段失分，均在第625步未接地。
 
 [载荷读取时序](../../records/reports/standing-support-clock/README.md) · [起身单项对照](../../records/reports/standing-load-alignment/README.md) · [站立接手慢放](../../records/reports/standing-load-alignment/handoff.mp4) · [滚翻转角分析](../../records/reports/roll-forward-shortfall/README.md) · [94与461号同步慢放](../../records/reports/roll-forward-shortfall/matched.mp4)
