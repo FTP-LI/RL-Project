@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月13日。起身对照已达到续训门槛。** 提前结束第二段等待后，176和677号共同恢复，候选完整通过894/896例。四种请求姿态和四种实际落地姿态全部达到95%且逐项保持。223号仍未通过。三个种子的配对训练已结束。原奖励组与超速扣分组相比，候选持稳数分别变化−2、+3、−7。保留父模型，下一步核验两遍连续路线。实机暂停。[起身对照、慢放与评分](../records/reports/getup-second-dwell/README.md)·[训练方案](../records/experiments/getup-second-dwell-training/protocol.md)
+**2026年12月13日。低摩擦路线首遍通过，复遍左转组准入差1例。** 先按原评分定位左转组7例失分。对齐316、863号两遍交接时刻，用672、677号复核。保持原有权重，不使用预留种子2247，实机暂停。[连续路线成绩与录像](../records/reports/online-second-dwell-route/README.md)·[配对训练](../records/reports/getup-second-dwell-training/README.md)
 
 ## 先看已经做到了什么
 
@@ -12,7 +12,7 @@
 |跌倒后起身|按姿态选择策略，独立测试中2983/3072按时起身并站稳|[起身模型与姿态分配](../artifacts/delivery/getup-simulation.json)|
 |前滚翻|原厂模型在留出种子2026下通过117/128|[前滚翻独立评分](../records/reports/roll-endpoint-confirmation/analysis.json)|
 |标称连续路线|摩擦系数1.0，独立种子2256，872/896完成42.5秒，七组均达标|[模型和控制参数](../artifacts/delivery/nominal-continuous-simulation.json)|
-|低摩擦连续路线|摩擦系数0.8，开发种子1257，两遍在线评估都在22.5秒结束，后续20秒待验证|[两遍在线评估](../records/reports/online-route-with-entry-receipts/README.md)|
+|低摩擦连续路线|摩擦系数0.8，开发种子1257，首遍42.5秒通过873/896，复遍22.5秒左转组准入121/128|[连续路线评估](../records/reports/online-second-dwell-route/README.md)|
 |模型交付|本次核对456份证据和20份交付文件的SHA-256，全部匹配。交付文件含12份ONNX推理模型和8份训练恢复点|[关键权重与迭代](../artifacts/delivery/key_model_iterations.md)·[九动作证据](../records/reports/full-motion-training-plan/evidence-audit.json)|
 
 **初学者容易混淆的两项成绩。** 上表的七指令使用已验收的策略组合。学习手册中0.20m/s的短训练练习用了另一套权重，6个初态只有1个确认连续换脚。针对1003初态0的左髋短脉冲试验已经结束。[六初态对照](../records/reports/walk-left-clear/README.md)·[同一快照慢放](../records/reports/walk-pitch-fork/README.md)
@@ -32,16 +32,16 @@
 
 最后一组使用单拍修正作为原控制。正式持稳窗口始终为第401至550步。176和677号各缩短440ms等待，分别从第390和393步持续站稳到第550步。四次实验均使用固定权重。随后用独立的6个训练入口做了等预算学习。[续训方案与观察方法](../records/experiments/getup-second-dwell-training/protocol.md)
 
-### 为什么完整路线停在22.5秒
+### 为什么复遍停在22.5秒
 
-两遍在线评估中，滚翻落地分别通过862/896和864/896。预分配到左转的场景只有120/128和121/128完成前置动作，分别差2例和1例。机器人此时尚未收到左转指令。需要先定位起身或滚翻阶段丢掉的场景，再评估转向速度。[七组准入明细](../records/reports/online-route-with-entry-receipts/commands.csv)
+两遍各有873例完成滚翻落地。首遍七组均达到每组122/128且整段达到852/896。复遍左转组有4例未进入滚翻，另有3例进入滚翻后未取得行走准入，余下121例。此时尚未发出左转指令。先检查起身交接和滚翻落地。[按组失分](../records/reports/online-second-dwell-route/admission-losses.csv)·[此前两遍均停在22.5秒的记录](../records/reports/online-route-with-entry-receipts/README.md)
 
 ## 当前执行顺序
 
 1. **滚翻快照复验已完成。** 第600步至第1125步，取消颈部偏移后866/896例获准接续。后退和左转各121/128，分别差1例。[对照与慢放](../records/reports/roll-midturn-neck-ablation-resume/README.md)
 2. **起身准入已通过。** 第317步同一快照、两遍原控制与一组单项改动，固定8例共同新增176和677号，四姿态双口径均保持。
 3. **配对学习已完成。** 每组18432条训练样本，各更新一次。三个种子均未同时改善超速和持稳。完整路线使用原有权重。[训练对照与慢放](../records/reports/getup-second-dwell-training/README.md)
-4. **完成低摩擦整段验收。** 开发种子1257从跌倒释放开始重跑两遍。每遍均须满足原保护和四姿态要求、有效支撑转角≥330°、落地持稳2秒、滚翻落地≥812/896、七指令各≥122/128、42.5秒整段≥852/896。两遍均达标后，再使用预留种子2247独立验收。
+4. **完成低摩擦整段验收。** 下一轮仅依据已记录的分歧选择一项控制改动，先做同一状态对照。通过后在开发种子1257从跌倒释放开始复验两遍。每遍均须满足原保护和四姿态要求、有效支撑转角≥330°、落地持稳2秒、滚翻落地≥812/896、七指令各≥122/128、42.5秒整段≥852/896。两遍均达标后，再使用预留种子2247独立验收。
 5. **整理最终交付。** 核对原厂和自训练模型、训练恢复点、导出结果、关节顺序、动作路由和对应录像。按运行编号把修改与结果写入报告和学习手册，发布关键材料后核验远端文件。[完整训练计划](training/full_training_plan.md)·[学习手册](training/sim2real_learning_guide.md)·[开发与部署报告](reports/development_report.md)
 
 ## 实机与硬件

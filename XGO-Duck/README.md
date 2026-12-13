@@ -4,7 +4,7 @@
 
 ## 2026年12月13日电脑端仿真
 
-[起身后配对训练与复算](records/reports/getup-second-dwell-training/README.md)·[第二段等待与站稳时间](records/reports/getup-second-dwell/README.md)·[双膝目标与机身转速](records/reports/getup-standing-knee-carry/README.md)·[滚翻颈部偏移对照](records/reports/roll-midturn-neck-ablation-resume/README.md)
+[低摩擦路线两遍评分](records/reports/online-second-dwell-route/README.md)·[起身后配对训练与复算](records/reports/getup-second-dwell-training/README.md)·[第二段等待与站稳时间](records/reports/getup-second-dwell/README.md)·[双膝目标与机身转速](records/reports/getup-standing-knee-carry/README.md)·[滚翻颈部偏移对照](records/reports/roll-midturn-neck-ablation-resume/README.md)
 
 在XGO-Duck目录执行`python scripts/validation/review_fixed_getup_gate.py getup-second-dwell`，只用Python标准库和仓库表格即可复核最新起身成绩。完整训练环境和本机仿真缓存另行配置。实机操作暂停。
 

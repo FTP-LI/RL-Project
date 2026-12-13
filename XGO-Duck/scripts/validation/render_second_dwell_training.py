@@ -21,7 +21,7 @@ def movie(labels,names,title):
     cam.elevation=-13
     w,h=320*len(names),448
     file=REPORT/(title+".mp4")
-    encoder=imageio_ffmpeg.write_frames(str(file),(w,h),fps=20,codec="libx264")
+    encoder=imageio_ffmpeg.write_frames(str(file),(w,h),fps=4 if title=="training-samples" else 20,codec="libx264")
     encoder.send(None)
     try:
         with mujoco.Renderer(model,width=304,height=160) as r:
@@ -55,6 +55,9 @@ def movie(labels,names,title):
     print(file,length,"decoded frames")
 if __name__=="__main__":
     if sys.argv[1]=="pilot":movie(["pilot"],["Pilot"],"preview")
+    elif sys.argv[1]=="samples":
+        seeds=["6271","6272","6273"]
+        movie(["sample-"+s for s in seeds],["Seed "+s for s in seeds],"training-samples")
     else:
         seed=sys.argv[1]
         movie(["parent","control-"+seed,"candidate-"+seed],["Parent","Control "+seed,"Candidate "+seed],"comparison-"+seed)

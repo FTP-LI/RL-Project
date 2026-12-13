@@ -1,0 +1,146 @@
+{
+  "scope": "CPU file and tensor check, no physical I/O",
+  "routes": {
+    "stand": "base",
+    "forward": "official",
+    "backward": "base",
+    "turn-left": "base",
+    "turn-right": "ppo-candidate",
+    "strafe-left": "base",
+    "strafe-right": "base"
+  },
+  "supine_slot": "guidance-supine-choice",
+  "roll_slot": "trained-solved-load-roll",
+  "models": {
+    "5c3f9f7df846f9eaf1233b03604313c3fadcb9692dafbb4b8dedbf6b1d60a51f": {
+      "slots": [
+        "getup-fallback"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "4ee97273959d1b99922224d4b5cc40872d6015e5b3c020102d043855854afa27",
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      },
+      "iteration": 17,
+      "max_absolute_action_error": 2.384185791015625e-07
+    },
+    "21d52e554c25fe3e7c5091c28a68934c59bbf94a65bbc5523dd915066759a5f6": {
+      "slots": [
+        "getup-supine"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "fb0521a6c26f8d335b79942b45263f563bbe300350fe414e7a82a9f9918446d1",
+      "optimizers": {
+        "actor_optimizer_state_dict": 2,
+        "critic_optimizer_state_dict": 8
+      },
+      "iteration": 17,
+      "max_absolute_action_error": 2.384185791015625e-07
+    },
+    "ca87ec3cf277d91f25af52e9634637b8a0deca6f70659a1aad790572c9637489": {
+      "slots": [
+        "getup-right-side"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "0636c4e7b69e191238e8482f24f20f09327620de939d0bb80a3a981411350b4a",
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      },
+      "iteration": 17,
+      "max_absolute_action_error": 2.5331974029541016e-07
+    },
+    "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1": {
+      "slots": [
+        "stand-and-base"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "fb56dac88be961546f28971c0b8bb9142dba8ac66986b7016d3e7c3a92878fea",
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      },
+      "iteration": 42,
+      "max_absolute_action_error": 2.682209014892578e-07
+    },
+    "5eaae52c92df20139a779b4656e49ab824bb501fdd219e1241bcda91386fd75a": {
+      "slots": [
+        "forward-official"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "official"
+    },
+    "750c3b8b0f0f8b0cda6f8e17143930f928b7450942a5820b0784a2dd619d3481": {
+      "slots": [
+        "turn-right"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "8cdb1aebf3726715ff76b8e77df1e6b4c2bf4bf622ff5ad7bd21974b8e2cdc68",
+      "optimizers": {
+        "actor_optimizer_state_dict": 8,
+        "critic_optimizer_state_dict": 8
+      },
+      "iteration": 14,
+      "max_absolute_action_error": 2.682209014892578e-07
+    },
+    "8adb1e6bc3f5eef751ce4edbf940f6d5a25fdec3ec4a798e1d9ca135c8248e97": {
+      "slots": [
+        "official-forward-roll"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "official"
+    },
+    "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf": {
+      "slots": [
+        "getup-supine-transfer-duration-reward",
+        "guidance-supine-choice"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "ec9d26ceac4a050c3d7a5ea68bf0d9370ded70c5bfbdc489a74031c0be78a454",
+      "optimizers": {
+        "actor_optimizer_state_dict": 2,
+        "critic_optimizer_state_dict": 8
+      },
+      "iteration": 17,
+      "max_absolute_action_error": 2.384185791015625e-07
+    },
+    "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a": {
+      "slots": [
+        "trained-solved-load-roll"
+      ],
+      "action_width": 14,
+      "probes": 32,
+      "joint_order_verified": true,
+      "origin": "trained",
+      "checkpoint": "507ebbb633f586bf491b07e0c29e4bf8edfc07049a0655a2e198c180190f3936",
+      "optimizers": {
+        "optimizer_state_dict": 17
+      },
+      "iteration": 29,
+      "max_absolute_action_error": 6.407499313354492e-07
+    }
+  }
+}

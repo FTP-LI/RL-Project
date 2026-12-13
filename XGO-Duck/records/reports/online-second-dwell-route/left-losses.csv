@@ -1,0 +1,12 @@
+role,world,phase
+selected-first,244,roll-or-landing
+selected-first,649,roll-or-landing
+selected-first,672,before-roll
+selected-first,677,before-roll
+selected-repeat,208,roll-or-landing
+selected-repeat,316,before-roll
+selected-repeat,371,roll-or-landing
+selected-repeat,423,roll-or-landing
+selected-repeat,672,before-roll
+selected-repeat,677,before-roll
+selected-repeat,863,before-roll

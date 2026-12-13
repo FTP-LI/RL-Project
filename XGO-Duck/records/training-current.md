@@ -1,6 +1,16 @@
 # 当前训练记录
 
-**2026年12月13日。** 接管后240ms内只增加超速扣分。三个种子各做一次配对更新，末尾3秒持稳数分别变化−2、+3、−7，每组1536个副本。继续使用父模型核验完整路线。[超速扣分、三栏慢放与复算](reports/getup-second-dwell-training/README.md)·[当前目标](../docs/current_goal.md)
+低摩擦连续评估使用原有权重。VS Code中可直接打开本机日志。以下命令只读，Ctrl+C结束查看。
+
+~~~powershell
+Get-Content records/experiments/online-second-dwell-route/run.log -Tail 8 -Wait
+~~~
+
+每行PRE_ROLL_STAND后面依次为本遍名称、本遍步数、累计进度和预算。第1125步核对七组准入，第2125步才算跑完整段。末尾的roll计数只反映滚翻阶段进度，最终成绩按独立评分表读取。
+
+**2026年12月13日。** 开发种子1257、摩擦系数0.8，首遍42.5秒通过873/896。复遍在22.5秒的左转组准入为121/128，差1例。左转组4例在滚翻前失分，3例在滚翻或落地阶段失分。预留种子2247仍封存，实机暂停。[两遍录像和复算练习](reports/online-second-dwell-route/README.md)·[当前目标](../docs/current_goal.md)
+
+接管后240ms内只增加超速扣分。三个种子各做一次配对更新，末尾3秒持稳数分别变化−2、+3、−7，每组1536个副本。继续使用父模型核验完整路线。[超速扣分、三栏慢放与复算](reports/getup-second-dwell-training/README.md)
 
 开发种子1257下，提前结束第二段等待后完整通过894/896例，固定8例共同新增176、677号，四姿态双口径保持。随后完成三组配对续训，实机暂停。[第二段等待、三栏慢放与复查](reports/getup-second-dwell/README.md)
 
