@@ -1,0 +1,21 @@
+{
+  "source": {
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "records/reports/rise-early-integral/early.csv": "fbd12866c28957b10424469046b4c1cb0eec073de76456e4828fdbc0f06ee5d7",
+    "records/reports/rise-early-integral/worlds.csv": "85a95fa8c459501e38cd1336f342a245adb8195dbd92831431d6af221c37bf49",
+    "records/reports/rise-outward-turn/turn.csv": "dfdef08c906dd13d497cffc1d723c9d0fd7dd9e798d11feb6a1f75b50617a70f",
+    "records/experiments/rise-entry-motion/protocol.md": "a030afcdd7e2286d1e8c1ff84d518df05128a58fd9886dcc8822b834d1b5bafd"
+  },
+  "offset": [
+    -10,
+    100
+  ],
+  "threshold": 1,
+  "period_ms": 20,
+  "worlds": [
+    297,
+    677,
+    167,
+    465
+  ]
+}

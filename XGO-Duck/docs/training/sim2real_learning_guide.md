@@ -513,6 +513,43 @@ python scripts/validation/recount_route_drive_preflight.py
 
 第一条会列出297号在第361步接手，第409步最后一次转速超限，677号对应第347、391步。两次相减就能得到从接手到最后一次超限用了多少拍。第二条检查[模拟供电和执行延迟](../../records/reports/route-drive-preflight/README.md)。对比供电组和延迟组，确认每组相对原控制只改变一个条件。输出的0个物理步表示只检查了起点。
 
+### 脚离地的标志可信吗
+
+看[脚底接触图](../../records/reports/rise-foot-return/alignment.png)最右下角。蓝色方点表示原来读取的标志是“离地”，同一拍没有橙色点，说明重新计算后仍有接触。
+
+打开[逐拍接触记录](../../records/reports/rise-foot-return/contact.csv)找`early-integral,677,360`。左脚缓存列`left_cached`为0，但即时列`left_fresh`为1，`left_points`有4个约束点，`left_mm`约为−0.060mm。负号表示碰撞网格略低于地面。这一拍仍有接触。要判断脚接了多少重量，还需要足底力数据。
+
+运行`python scripts/validation/recount_rise_foot_return.py`，最后应看到3096次单脚读数，差异121次。[逐例分析](../../records/reports/rise-foot-return/README.md)
+
+### 目标增加不等于关节已经转动
+
+打开[465号右踝对照](../../records/reports/rise-outward-turn/README.md)。建议在纸上画一条数轴，先标出实测角−0.9336rad，再标出目标−1.1470rad。把目标向右移动0.20rad，得到−0.9470rad，仍在原先实测角的左边。再看看图的右下角，这段的实测角变化很小。
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_outward_turn.py`。三组的目标都增加0.20rad，实测角变化却依次为+0.1026、+0.1011、−0.0036rad。下次看到舵机“没跟上”时，先看起始目标和起始实测角分别是多少，再查限制与载荷。
+
+### 自己算一次右踝限速
+
+先看[右踝目标与响应](../../records/reports/rise-ankle-blend/README.md)左半边的虚线。465号候选上一拍下发−1.0691rad，站立策略希望到−1.2667rad。每拍最多改0.04rad，你预计这拍会下发多少？
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_ankle_blend.py`。找到`465 early-integral t 14`。用上一拍减0.04，得到−1.1091rad，和sent一栏一致。最右边的−0.8006rad才是这时的实测角。再看右图167号第32拍，目标往下走，实测角还在上升。用上下两排曲线分开回答“想去哪”和“到了哪”。
+
+### 看懂同一动作的两个时间起点
+
+打开[交接前后的转速图](../../records/reports/rise-entry-motion/README.md)。图上的0表示刚接手，评分从整段仿真的第401步开始。297号第361步才接手，所以它只有40拍可以调整。677号第347步接手，有54拍。
+
+用`python scripts/validation/recount_rise_entry_motion.py`查看结果。297号从第27拍开始连续10拍转速合格，但最后一次超限在第48拍。算一下361+48，得到409。677号算347+44，得到391。这就解释了两者看上去都能站起来，计分却不同。
+
+### 同样没完成左转，怎么知道卡在哪一步
+
+先看[297号的四画面慢放](../../records/reports/route-supply-full/comparison.mp4)，在第401步暂停。下排两只小鸭还没站直。再打开[逐例成绩](../../records/reports/route-supply-full/worlds.csv)，选condition为supply的行，分别查297号和325号。
+
+|场景|滚翻准入roll_entry|末段动作command_ok|怎么看|
+|---|---:|---|---|
+|297号|0|空白|起身阶段就停了，左转没有执行|
+|325号|1|0|进入了滚翻，查admitted为1，确认左转实际执行过|
+
+在XGO-Duck目录运行`python scripts/validation/recount_route_supply_full.py`。看最后的complete行，lost twice后面是297和325。两者最后一列都是0，下一步要分别查起身和左转。再对照[按阶段统计的原始结果](../../records/reports/route-supply-full/README.md)。
+
 ### 亲手量一次电机延迟
 
 [690号左膝曲线](../../records/reports/route-drive-release/motor.png)左图中，灰点线是原控制发出的目标，彩色线表示各组接收到的目标。打开[逐间隔记录](../../records/reports/route-drive-release/trace.csv)找`lag,501`。从第501个间隔的指令发出到第503个间隔收到，相差两个4ms电机间隔。即使仿真器此时每2ms求解一次，电机仍等了8ms。

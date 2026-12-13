@@ -1,0 +1,15 @@
+{
+  "handoffs": 24,
+  "rows": 1464,
+  "full_weight_matches": 888,
+  "mixed_differences": 100,
+  "mixed_rows": 576,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "ankle.csv": "20f01ee3599ba02f28bd8006da5e70aa79db5c4fd200dd48e6f41d3b484d1004",
+    "ankle.png": "c681dcaa43d7e6923b92ce4ef8079e81ce8dae899bd94421b84be0c7fdfdce6e",
+    "README.md": "ddd41eb250bdc9f748ebcc5f48f899b10dd8ad5d3524ecb26d4a1adab0e2b7e0"
+  }
+}

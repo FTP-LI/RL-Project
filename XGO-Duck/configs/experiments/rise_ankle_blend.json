@@ -1,0 +1,25 @@
+{
+  "range": [
+    0,
+    60
+  ],
+  "joint": "right_ankle",
+  "worlds": [
+    167,
+    465
+  ],
+  "parent": "rise_early_integral",
+  "limit": 0.04,
+  "eps": 2e-05,
+  "source": {
+    "records/reports/rise-outward-turn/turn.csv": "dfdef08c906dd13d497cffc1d723c9d0fd7dd9e798d11feb6a1f75b50617a70f",
+    "configs/experiments/rise_early_integral.json": "40d772520b7336a24615d8ffcca9b46e62a6cec0dfc847d0f338df4c64d905e4",
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "records/experiments/rise-ankle-blend/protocol.md": "1571308bf506439539cf9ca9518778eee9842bae7cb9086b657195d590547db8",
+    "scripts/validation/check_getup_early_settled_dwell.py": "a0b909b0a51f4f044fa62707197b296105fb68db52233a9ec7d03003ee4221ba",
+    "scripts/validation/run_online_second_dwell_route.py": "f325c2410c187dcc4da3ad61d44a778aec98064c4a510b44421d330ba2271cfc",
+    "scripts/validation/run_rise_early_integral.py": "e3df985565128c59d025761675e268576ab8cee1a30ff9c13bfb1eb5312a0d2a"
+  },
+  "learning_updates": 0,
+  "hardware_io": false
+}

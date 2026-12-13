@@ -1,0 +1,24 @@
+{
+  "worlds": [
+    167,
+    465,
+    677,
+    439,
+    223,
+    297
+  ],
+  "range": [
+    -5,
+    80
+  ],
+  "entry": "first standing policy handoff",
+  "dt": 0.02,
+  "source": {
+    "configs/experiments/rise_yaw_window.json": "348f1056738c9e6d94094c5f3aaa476f2a696184ccc58f3333b86c894b3d4925",
+    "records/reports/rise-yaw-window/events.csv": "931fef424b4d4fae6cd5fc797df747204e1e70539f319a067d3f3574d6db5a9b",
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "records/experiments/rise-foot-return/protocol.md": "58b486c8bf3649ccdc7c7831c48da5ada804f1a22450432f0afebac23b63296b"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

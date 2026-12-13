@@ -1,0 +1,14 @@
+{
+  "handoffs": 24,
+  "rows": 2664,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "entry.png": "5131c0e9fb38379b10651175bd05ccc3b7d2db08247ce7d21ae85d3d6ba94389",
+    "initial.csv": "f01e24cf79614e18ba64b2c9ac7477b0d2596768cfacaa3031aefd3413e1ac13",
+    "motion.csv": "d432f0592306b9eb407de5268b35a4e92250ac15eb40145f2e1f5c99d0a8cfa5",
+    "README.md": "77a492419f9cff0c4208530c060cd213422f7a7694b859da8770f50f102b0ef9",
+    "timing.csv": "13e91135a989d74f85b58225291a9ac185058fc44928639fa301af7ccb9a243d"
+  }
+}

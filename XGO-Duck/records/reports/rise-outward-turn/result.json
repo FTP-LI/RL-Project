@@ -1,0 +1,16 @@
+{
+  "planned": 30,
+  "handoffs": 24,
+  "tilt_returns": 14,
+  "negative_right_ankle_error_at_return": 12,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "ankle.png": "9b0b0d851353884b86c4a4300452810d0cec5b4463772451fd1ff8e50209dce8",
+    "changes.csv": "cc5b5e257491fe030c573c865855a56fb7cc98a2d787f01eb979c3311d5d96a5",
+    "motion.csv": "e2229b682b008a18ea842135504400ab96783df8bc952075ac1c25719125f84a",
+    "README.md": "92445525a5f8095d09e88fc2088afa59b359722fb22d610998e2fbc612777618",
+    "turn.csv": "dfdef08c906dd13d497cffc1d723c9d0fd7dd9e798d11feb6a1f75b50617a70f"
+  }
+}

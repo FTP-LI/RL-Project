@@ -1,0 +1,37 @@
+{
+  "complete": [
+    883,
+    885
+  ],
+  "both_completed": 876,
+  "reference_both_completed": 849,
+  "repeat_losses": [
+    297,
+    325
+  ],
+  "repeat_gains": [
+    114,
+    155,
+    790
+  ],
+  "readings": 185,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "adopted": false,
+  "files": {
+    "clip.json": "57e4e5bdbc4429d355a6b308a877493473fad8bed557b7db6b14ea387c34914f",
+    "commands.csv": "23f9ce4273256309067955fff5ddbb216cc022e8c6534836cb7bb54d8be72df3",
+    "comparison.mp4": "92b293624c52b6e2c3d56ec23234cf7272aef9fdebb1f8d306f0ad5b52cc7e0e",
+    "excerpt.npz": "0699d5ff04b43894ded321bbb2111205bef73e1d2caddd186767240c83c24da0",
+    "focus.json": "390dfb5953bce506eb856919837c1e7efeddd66d42a2cecd0ef042e6342ffc6c",
+    "keyframe.png": "843272c391576ae96d1d59bfd2f214a1ab39d88a34baf409084a42482248d884",
+    "live.csv": "ccf480f411709d6d90b6320db89f933591e0154cc173f0b1f225c0dd543f074d",
+    "planning.csv": "66f41ff67c7596a9b89f4c32a1e64bf33371ddfffa39aea3b01a187577279f47",
+    "postures.csv": "a59401515e2090d00e0c52cb07c399fa93a62f37ead13735177f988bd116c018",
+    "README.md": "d48852c9252a2c1874b246df41b72a9188667a4a820826df910cd24b95f913f6",
+    "repeat-decision.json": "249253baaf7c210a884d87aa076f8ac58b06261255a2514fa21e0dc813a01c05",
+    "roll.csv": "a9eb673b59302ea0b5b6900386bbdf8916315200d00042f019b34e4837255e2d",
+    "summary.csv": "99a18717fdb6b2878c4627dc49ff42314d5b9657238e2c9cdc4f250456fc5117",
+    "worlds.csv": "ed3738ecb7ca524b9804ce4b4f1f06bc8f98919700533b58ecb6560c25fd1355"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "focus": [
+    167,
+    465
+  ],
+  "anchors": [
+    395,
+    370
+  ],
+  "window": [
+    0,
+    80
+  ],
+  "degrees": 15,
+  "source": {
+    "configs/experiments/rise_foot_return.json": "a746ea92baa3c6a3490f5200353913320b0bb37ca11a928baf6053bf0abcd711",
+    "records/reports/rise-foot-return/events.csv": "fbe0f398dc13eea17fcaa471834c19e3bd6d3ca83cb847308b43245bdda4ef70",
+    "records/experiments/rise-early-integral/protocol.md": "4ef8de266ff7330c18ec5c4eb1a06ee4341474bb8ebe42df9a70f9db66cd7a80",
+    "configs/experiments/rise_early_integral.json": "40d772520b7336a24615d8ffcca9b46e62a6cec0dfc847d0f338df4c64d905e4",
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "records/reports/rise-early-integral/focus.csv": "ca6f31bb85e228045c9e7ea9194130b4dd21f342cea19ff3c1b5706ea8f49d4c",
+    "records/experiments/rise-outward-turn/protocol.md": "bc4bbff364984b9f1c348a2d9aad1d42016c1cfdbd30610d14e8331fe21389b1"
+  },
+  "learning_updates": 0,
+  "hardware_io": false
+}

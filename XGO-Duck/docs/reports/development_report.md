@@ -1,6 +1,14 @@
 # XGO-Duck 开发与部署报告
 
-**297号最后一次转速超限比677号晚18拍。** 其中14拍来自接手较晚，另外4拍来自接手后的调整。电脑端已核对三组GPU初态和[释放时的4ms、8ms执行延迟](../../records/reports/route-drive-release/README.md)。7.4V模拟供电组有831/896例在记录窗口内触及7.0V下限，整段回归另计。
+**7.4V模拟供电下的两遍九动作都达标。** [完整成绩与四画面慢放](../../records/reports/route-supply-full/README.md)显示，低摩擦开发集两遍分别完成883/896和885/896。相对7.7V两遍均通过的场景，297号两遍起身受阻，325号两遍左转未完成。实机暂停。
+
+**起身后转速还会再升高。** [站立交接前后对照](../../records/reports/rise-entry-motion/README.md)显示，补偿减半后297号和677号从接手后第27和26拍起均连续10拍转速合格，随后又超限，最后一次分别在第409和391步。计分从第401步开始。
+
+**465号和167号在不同阶段下调右踝目标。** [逐拍核对站立交接](../../records/reports/rise-ankle-blend/README.md)覆盖24次交接。465号第14拍仍处于交接期，167号第32拍已完全由站立策略控制。两处均能用站立请求和每拍0.04rad限速解释，保留原交接时间。
+
+**677号第360、361步仍有双脚接触。** [即时接触与脚底网格复查](../../records/reports/rise-foot-return/README.md)核对了3096次单脚读数。原缓存标志有121次与即时标志不同。[465号右踝对照](../../records/reports/rise-outward-turn/README.md)显示，目标上调0.20rad后仍比实测角低0.0099rad。167、465号倾角重新超过15°分别早于双脚同时离地200ms和260ms。原评分保持。
+
+**297号最后一次转速超限比677号晚18拍。** 其中14拍来自接手较晚，另外4拍来自接手后的调整。电脑端已核对三组GPU初态和[释放时的4ms、8ms执行延迟](../../records/reports/route-drive-release/README.md)。7.4V模拟供电组有831/896例在记录窗口内触及7.0V下限，整段成绩见供电测试。
 
 [18条轨迹](../../records/reports/rise-yaw-window/README.md) · [供电与延迟预检](../../records/reports/route-drive-preflight/README.md) · [按时间读图](../training/sim2real_learning_guide.md#站直后为什么还会扣分)
 
@@ -1337,10 +1345,10 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| `C:\Users\atlas-win\Desktop\RL-Project\XGO-Duck` | Windows 工程根目录；文档、脚本、协议和记录 |
-| `/mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck` | 同一目录在 WSL 中的路径 |
-| `/home/atlas/XGO-Duck/workspace/xgoduck_rl` | Linux 训练副本、虚拟环境和原始 checkpoint |
-| `/home/atlas/XGO-Duck/cache` | uv、CUDA、Torch、Triton 缓存 |
+| `%USERPROFILE%\Desktop\RL-Project\XGO-Duck` | Windows 工程根目录；文档、脚本、协议和记录 |
+| `/mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck` | 同一目录在 WSL 中的路径 |
+| `${HOME}/XGO-Duck/workspace/xgoduck_rl` | Linux 训练副本、虚拟环境和原始 checkpoint |
+| `${HOME}/XGO-Duck/cache` | uv、CUDA、Torch、Triton 缓存 |
 
 官方源码放在 `official_resources/`，保持原始内容。训练源码固定为 `fa621fc77ad9a05d69da13270e86118bdd3603fe`；原运行程序固定为 `8837d5a3bc7cf3746f6da2b55c7b9191026b9838`。本轮官方行走 ONNX 另固定到 `b401d85d20bb5bfd0237242a8a5ab6847fc962a2`，原归档模型仍保留。ONNX 元数据中的训练目录名不足以还原完整训练配方。来源和逐文件校验见[官方归档说明](../../official_resources/README.md)。
 
@@ -1368,7 +1376,7 @@ Ubuntu 24.04 和 WSL2 是本机选择。归档官方训练说明要求 CUDA GPU�
 以下记录完整安装路线；当前电脑已经安装完成，无需重装。所有安装在单个可见终端顺序执行，保留命令、开始结束时间、输出和退出码。
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\atlas-win\Desktop\RL-Project\XGO-Duck'
+Set-Location -LiteralPath '%USERPROFILE%\Desktop\RL-Project\XGO-Duck'
 .\scripts\setup\install_wsl.ps1
 ```
 
@@ -1403,7 +1411,7 @@ free -h
 
 ### 3.3 网络与镜像源
 
-本机 FlClash 自动切换节点，Windows 的本机代理可用，但 WSL NAT 下下载超时。实际创建的 `C:\Users\atlas-win\.wslconfig` 为：
+本机 FlClash 自动切换节点，Windows 的本机代理可用，但 WSL NAT 下下载超时。实际创建的 `%USERPROFILE%\.wslconfig` 为：
 
 ```ini
 [wsl2]
@@ -1425,8 +1433,8 @@ dnsTunneling=true
 工作副本曾做奖励修改，2026-11-01 正式训练前已撤回补丁并核对官方源码哈希；存在未撤回修改时，首次部署脚本会拒绝覆盖。后续在既有副本中核验依赖即可，不要删除实验来重装。每次进入 Linux 训练终端先加载项目环境：
 
 ```bash
-source /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/setup/project_environment.sh
-cd /home/atlas/XGO-Duck/workspace/xgoduck_rl
+source /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/setup/project_environment.sh
+cd ${HOME}/XGO-Duck/workspace/xgoduck_rl
 uv sync --locked --offline
 ```
 
@@ -1464,13 +1472,13 @@ uv、CUDA、Torch、Triton 等缓存放在 `~/XGO-Duck/cache/`。已有缓存迁
 若自行使用 WSL 终端，先在现有 VS Code PowerShell 终端执行 `wsl -d Ubuntu-24.04`，可用以下命令查看状态：
 
 ```bash
-bash /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/training/training_workflow.sh status
+bash /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/training/training_workflow.sh status
 ```
 
 恢复动态评估后，新建七指令练习的命令为：
 
 ```bash
-bash /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/training/training_workflow.sh practice-walking walk-practice 1101
+bash /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/training/training_workflow.sh practice-walking walk-practice 1101
 ```
 
 导出通过证明 PyTorch 与 ONNX 输出一致；评估脚本通过证明记录计算正确。模型是否会走，还需看分指令数值、失败次数和真实视频。
@@ -1484,7 +1492,7 @@ bash /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/training/trainin
 对应代码为 [practice_walking.py](../../scripts/validation/practice_walking.py) 和[固定控制器](../../scripts/validation/walking_command_controller.py)。恢复动态评估后，若自行从现有 VS Code 的 WSL 终端启动，执行：
 
 ```bash
-bash /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/training/training_workflow.sh practice-walking walk-practice 1101
+bash /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/training/training_workflow.sh practice-walking walk-practice 1101
 ```
 
 每次新实验先写“现象、假设、唯一改动、共同父模型、预算、通过条件”，再按下表定位代码。先做 CPU 配置检查并核对观察入口。结束后复算固定指令结果，再决定是否继续。
@@ -2081,8 +2089,8 @@ critic 单独增加剩余时间，采用完整有限 episode 的折扣回报，g
 复查当前证据可在现有终端执行以下 CPU 命令，不启动新 episode：
 
 ```powershell
-wsl -d Ubuntu-24.04 --exec /home/atlas/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python -B /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/validation/verify_getup_contact_diagnosis.py
-wsl -d Ubuntu-24.04 --exec /home/atlas/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python -B /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/validation/check_getup_model_coordinates.py
+wsl -d Ubuntu-24.04 --exec ${HOME}/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python -B /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/validation/verify_getup_contact_diagnosis.py
+wsl -d Ubuntu-24.04 --exec ${HOME}/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python -B /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/validation/check_getup_model_coordinates.py
 ```
 
 #### 7.7.4 起身策略适配
@@ -2329,10 +2337,10 @@ wsl -d Ubuntu-24.04 --exec /home/atlas/XGO-Duck/workspace/xgoduck_rl/.venv/bin/p
 仅重算分析与图片，可在已配置的WSL环境执行：
 
 ```bash
-cd /home/atlas/XGO-Duck/workspace/xgoduck_rl
-./.venv/bin/python /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/validation/review_getup_neck_home_order.py
-./.venv/bin/python /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/validation/render_getup_coverage_results.py --study neck-home-order
-./.venv/bin/python /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/validation/render_getup_coverage_results.py --study neck-home-order --final-hold
+cd ${HOME}/XGO-Duck/workspace/xgoduck_rl
+./.venv/bin/python /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/validation/review_getup_neck_home_order.py
+./.venv/bin/python /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/validation/render_getup_coverage_results.py --study neck-home-order
+./.venv/bin/python /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/validation/render_getup_coverage_results.py --study neck-home-order --final-hold
 ```
 
 以上读取现有证据，不新增物理步或学习。已结束的动态任务已归入任务历史，入口拒绝覆盖旧记录。下一阶段先检查失败状态的全身请求、可达目标与价值估计，另建有界适配协议；共同接口七指令回归、可靠滚翻、完整连续序列及扰动仍待完成。
@@ -2382,9 +2390,9 @@ cd /home/atlas/XGO-Duck/workspace/xgoduck_rl
 只复核已保存的数据或检查新损失，可在现有WSL环境执行：
 
 ```bash
-cd /home/atlas/XGO-Duck/workspace/xgoduck_rl
-./.venv/bin/python /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/training/recover_getup_interface_value.py --verify
-./.venv/bin/python /mnt/c/Users/atlas-win/Desktop/RL-Project/XGO-Duck/scripts/validation/check_getup_feasibility_loss.py
+cd ${HOME}/XGO-Duck/workspace/xgoduck_rl
+./.venv/bin/python /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/training/recover_getup_interface_value.py --verify
+./.venv/bin/python /mnt/c/Users/${WINDOWS_USER}/Desktop/RL-Project/XGO-Duck/scripts/validation/check_getup_feasibility_loss.py
 ```
 
 第一条只做CPU独立复核，第二条是CPU优化器样例检查，均不产生新物理轨迹。已经结束的价值任务归入历史；下一项学习必须从另行冻结的新协议启动。

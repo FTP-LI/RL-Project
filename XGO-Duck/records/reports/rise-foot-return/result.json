@@ -1,0 +1,15 @@
+{
+  "comparisons": 3096,
+  "cached_disagreements": 121,
+  "mesh_disagreements": 0,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "alignment.png": "5d62ff3617e387bc613f2f722ee31cdeb84189c756b5e50a586a492efc62b570",
+    "contact.csv": "02ffbf1d4e659ae7b5fe0c7e5452677e1305c194a291eef823b24db38573334a",
+    "events.csv": "fbe0f398dc13eea17fcaa471834c19e3bd6d3ca83cb847308b43245bdda4ef70",
+    "geometry.json": "f139525a223b6ccfd7b27832460b15baec2c5361c26d7bffe84625e8e47b7d74",
+    "README.md": "d67c969db055165b61a4296b2107d8e51323d0f374b0b203940ceb68b5206f1c"
+  }
+}
