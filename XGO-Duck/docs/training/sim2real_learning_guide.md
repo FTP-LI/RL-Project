@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|为什么第384步和第385步都没改到右髋？|[用677号查一次触发条件](../../records/reports/standing-right-hip-lead/README.md)。在[逐拍表](../../records/reports/standing-right-hip-lead/trace.csv)里查找`hip-lead,677,384,`。下一行的previous_target_rad减这一行的angle_rad得到0.0997rad。再看本行yaw_rate为−0.162rad/s。下一拍转速达标时，领先量只有0.0463rad。两个条件需要在同一拍成立。|
 |怎么区分短暂转身与持续失稳？|[比较677和223号的曲线](../../records/reports/standing-yaw-onset/README.md)。在[逐拍表](../../records/reports/standing-yaw-onset/motion.csv)找到677号候选第384至402步，数出19拍，每拍20ms，合计380ms。再数223号第383至390步，合计160ms。|
 |双脚都着地，为什么还没站稳？|[跟着677号算一次机身角速度](../../records/reports/standing-transfer-repeatability/README.md)。先看[三栏同步慢放](../../records/reports/standing-transfer-repeatability/handoff.mp4)右下角第401步，再在[逐拍表](../../records/reports/standing-transfer-repeatability/trace.csv)查找`neck-release,677,401,`。把roll_rate、pitch_rate、yaw_rate分别平方，求和后开平方，得到约2.94rad/s。对照持稳要求≤1rad/s。|
 |新增2个成功例，为什么只计1个收到修改？|在[逐例成绩](../../records/reports/standing-transfer-repeatability/worlds.csv)里分别查看316和531号的三行。比较complete是否从两遍0变成1，再查候选的packets。316有4拍，531有0拍。再查固定8例名单，二者均不在其中。打开XGO-Duck目录下的终端，运行`python scripts/validation/recount_standing_transfer.py`核对全部记录。|

@@ -140,9 +140,10 @@
     "repeat_stop_seconds": 22.5,
     "independent_seed_reserved": 2247,
     "independent_seed_used": false,
-    "next": "Compare right hip yaw tracking on matched states. Reserve 2247.",
+    "next": "Recheck the development route after same-state audit. Keep 2247 reserved.",
     "repeat_diagnostic": "records/reports/standing-transfer-repeatability/README.md",
-    "yaw_analysis": "records/reports/standing-yaw-onset/README.md"
+    "yaw_analysis": "records/reports/standing-yaw-onset/README.md",
+    "hip_tracking": "records/reports/standing-right-hip-lead/README.md"
   },
   "handoff_2026_11_28": {
     "date": "2026-11-28",
