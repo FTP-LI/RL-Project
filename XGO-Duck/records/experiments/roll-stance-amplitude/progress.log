@@ -1,0 +1,148 @@
+2026-12-14T00:25:06+08:00
+BEGIN selected-first candidate-a Mon Dec 14 00:25:49 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 3d672140e1520ac417e084a9cba0de0f24f116077d3bdc59ebd4f22d3ff16568
+SPEED selected-first entry 650 1125 31.27 4722.0 54.0
+HIP 650 829
+HIP 651 876
+HIP 652 887
+HIP 653 890
+HIP 654 891
+HIP 655 63
+HIP 656 16
+HIP 657 5
+HIP 658 2
+HIP 659 1
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-first candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 45.01 4729.0 19.0
+WINDOW selected-first candidate-a 740 2000
+SPEED selected-first entry 750 1125 54.2 4754.0 46.0
+SPEED selected-first entry 800 1125 63.27 4722.0 44.0
+SPEED selected-first entry 850 1125 73.89 4753.0 55.0
+SPEED selected-first entry 900 1125 84.63 4772.0 45.0
+SPEED selected-first entry 950 1125 92.69 4757.0 65.0
+SPEED selected-first entry 1000 1125 99.66 4727.0 59.0
+SPEED selected-first entry 1050 1125 106.31 4727.0 45.0
+SPEED selected-first entry 1100 1125 112.86 4767.0 56.0
+SPEED selected-first entry 1125 1125 115.91 4723.0 60.0
+ENTRY selected-first 883 882 {'stand': 125, 'forward': 128, 'backward': 127, 'turn-left': 125, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 126}
+DONE candidate-a selected-first {'stand': 125, 'forward': 128, 'backward': 127, 'turn-left': 125, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 126}
+BEGIN selected-first candidate-b Mon Dec 14 00:28:04 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 44729ecfef1d5f503ca4db3fdcb3e46617837f0322ad1d8e719d5504ffdaeb32
+SPEED selected-first entry 650 1125 14.89 4722.0 58.0
+HIP 650 837
+HIP 651 878
+HIP 652 889
+HIP 653 891
+HIP 654 892
+HIP 655 55
+HIP 656 14
+HIP 657 3
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-first candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-first candidate-b 700 2000
+SPEED selected-first entry 700 1125 24.69 4754.0 21.0
+WINDOW selected-first candidate-b 740 2000
+SPEED selected-first entry 750 1125 30.43 4771.0 49.0
+SPEED selected-first entry 800 1125 36.11 4725.0 53.0
+SPEED selected-first entry 850 1125 41.69 4720.0 56.0
+SPEED selected-first entry 900 1125 47.28 4746.0 57.0
+SPEED selected-first entry 950 1125 53.11 4762.0 59.0
+SPEED selected-first entry 1000 1125 59.43 4754.0 59.0
+SPEED selected-first entry 1050 1125 65.57 4824.0 59.0
+SPEED selected-first entry 1100 1125 70.46 4728.0 59.0
+SPEED selected-first entry 1125 1125 72.75 4727.0 54.0
+ENTRY selected-first 883 882 {'stand': 126, 'forward': 124, 'backward': 127, 'turn-left': 126, 'turn-right': 127, 'strafe-left': 127, 'strafe-right': 126}
+DONE candidate-b selected-first {'stand': 126, 'forward': 124, 'backward': 127, 'turn-left': 126, 'turn-right': 127, 'strafe-left': 127, 'strafe-right': 126}
+EXIT_CODE=0
+2026-12-14T00:30:12+08:00
+BEGIN selected-repeat candidate-a Mon Dec 14 00:30:34 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 9ddca7b4519bbaa0b83c7c57072641359bd28641d440dfe761cb96363361933c
+SPEED selected-repeat entry 650 1125 16.98 4720.0 59.0
+HIP 650 824
+HIP 651 876
+HIP 652 889
+HIP 653 891
+HIP 654 892
+HIP 655 68
+HIP 656 16
+HIP 657 3
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-repeat candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-repeat candidate-a 700 2000
+SPEED selected-repeat entry 700 1125 25.75 4720.0 24.0
+WINDOW selected-repeat candidate-a 740 2000
+SPEED selected-repeat entry 750 1125 31.4 4728.0 48.0
+SPEED selected-repeat entry 800 1125 37.24 4723.0 54.0
+SPEED selected-repeat entry 850 1125 43.1 4723.0 57.0
+SPEED selected-repeat entry 900 1125 48.83 4749.0 51.0
+SPEED selected-repeat entry 950 1125 54.61 4718.0 54.0
+SPEED selected-repeat entry 1000 1125 60.71 4754.0 51.0
+SPEED selected-repeat entry 1050 1125 66.53 4718.0 59.0
+SPEED selected-repeat entry 1100 1125 71.36 4751.0 53.0
+SPEED selected-repeat entry 1125 1125 73.79 4718.0 55.0
+ENTRY selected-repeat 879 876 {'stand': 126, 'forward': 126, 'backward': 127, 'turn-left': 125, 'turn-right': 124, 'strafe-left': 127, 'strafe-right': 124}
+DONE candidate-a selected-repeat {'stand': 126, 'forward': 126, 'backward': 127, 'turn-left': 125, 'turn-right': 124, 'strafe-left': 127, 'strafe-right': 124}
+BEGIN selected-repeat candidate-b Mon Dec 14 00:32:03 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 ffc15cb2310ba7bfa39bc59e2e9538e962fb77288548cd793f8dcc82ed6680c7
+SPEED selected-repeat entry 650 1125 13.79 4722.0 62.0
+HIP 650 833
+HIP 651 875
+HIP 652 887
+HIP 653 890
+HIP 654 892
+HIP 655 59
+HIP 656 17
+HIP 657 5
+HIP 658 2
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-repeat candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-repeat candidate-b 700 2000
+SPEED selected-repeat entry 700 1125 22.46 4766.0 15.0
+WINDOW selected-repeat candidate-b 740 2000
+SPEED selected-repeat entry 750 1125 28.17 4727.0 58.0
+SPEED selected-repeat entry 800 1125 34.06 4755.0 50.0
+SPEED selected-repeat entry 850 1125 40.14 4724.0 50.0
+SPEED selected-repeat entry 900 1125 46.15 4735.0 52.0
+SPEED selected-repeat entry 950 1125 54.96 4735.0 56.0
+SPEED selected-repeat entry 1000 1125 64.73 4735.0 59.0
+SPEED selected-repeat entry 1050 1125 74.8 4724.0 45.0
+SPEED selected-repeat entry 1100 1125 80.96 4719.0 63.0
+SPEED selected-repeat entry 1125 1125 83.46 4719.0 58.0
+ENTRY selected-repeat 880 877 {'stand': 127, 'forward': 127, 'backward': 125, 'turn-left': 123, 'turn-right': 127, 'strafe-left': 128, 'strafe-right': 123}
+DONE candidate-b selected-repeat {'stand': 127, 'forward': 127, 'backward': 125, 'turn-left': 123, 'turn-right': 127, 'strafe-left': 128, 'strafe-right': 123}
+EXIT_CODE=0

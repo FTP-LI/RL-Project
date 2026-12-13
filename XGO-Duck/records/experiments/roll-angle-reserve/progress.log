@@ -1,0 +1,19 @@
+2026-12-14T00:11:58+08:00
+BEGIN selected-first candidate-a Mon Dec 14 00:12:22 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 4cf8ae435f51d1e45eb9b3a9d76f8a3dc2843b1b1379b65c8ea40e0804446465
+SPEED selected-first entry 650 1125 20.37 4852.0 62.0
+HIP 650 826
+HIP 651 826
+HIP 652 826
+HIP 653 826
+HIP 654 826
+WINDOW selected-first candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 31.31 5002.0 21.0
+WINDOW selected-first candidate-a 708 2000
+AssertionError: {'stop': True, 'reason': 'head-penetration-exceeded', 'control': 708}
+EXIT_CODE=1

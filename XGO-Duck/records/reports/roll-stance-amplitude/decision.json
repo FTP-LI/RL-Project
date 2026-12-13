@@ -1,0 +1,90 @@
+{
+  "source": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+  "role": "selected-first",
+  "metrics": {
+    "original": {
+      "total": 1744,
+      "different": 40,
+      "both": 852,
+      "minimum": 122
+    },
+    "candidate": {
+      "total": 1766,
+      "different": 16,
+      "both": 875,
+      "minimum": 124
+    }
+  },
+  "guards": [],
+  "passed": true,
+  "proof": {
+    "original-a": {
+      "boundary-read.npz": "a071e620beded7bfd5dbbcc1550bb7d0be947118bd89262170ae60aff451ceb0",
+      "boundary.npz": "c1fc14f7c8b1b22273b887506f465cf81e57a19aae1f1ad0fa33299017d0f04b",
+      "command-entry.pt": "68dc9b07d911296cfe6ef4f07c58ef84be7ab6b074ab73625fe9490f8c4f3ddb",
+      "entry-file.json": "a48d0bc9fcd03ab834ff4af5b0aa33869b8dcac144323ad4b2c762a6cedce542",
+      "landing.npz": "b13fb3ed3686e3332d2bacc52c813c635193108052486b0139fe6d3ef8fd1b57",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "3d4e01d733ba91a836a1a22b21b318270a0b981d0f40101af2eaeff64e78aaa1",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "ecd3a92c4be0a6e7fcb931290c998c696cdb1ea07d27390db4347dffbeda445f",
+      "solver.npz": "344321201e2ffcfafc6d573ae868643a08cd87d0044cfc1f397c07e53cc0ee2f",
+      "start.json": "66d1f4a6783d878fc5e7c14d15f3b6eafc33ebdc61b63a17cb3440485ab5562c",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "support.npz": "ee5f99b7cd412247b185b4e3e4c6c909ec085cce22ac2fd523908e88c60cde54",
+      "window.npz": "dc60545582055e58648f01bce8c6ba0b3455229f489ea6b34e088130aa1b5244"
+    },
+    "original-b": {
+      "boundary-read.npz": "8788ddc00b852d7fefdf015d43581ed718073ef9e57dc7dc543e07cefedf5567",
+      "boundary.npz": "246c64d67f876da576c0581e56cb9867bc8653dd5aa80bc17909a84458b7f714",
+      "command-entry.pt": "92de380cb17fabe57abe4d585c93c0a30b34e796162df8e1a584c479026115e1",
+      "entry-file.json": "2ae3cc86ab80d4c9ef61fd6bd13deda3b802839ea79b21fb53f75e429d68d12e",
+      "landing.npz": "0d5f5e2eea3d6bbbb1e9916af3961cdee7a858ecf8c1393771d30559e596733b",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "721660d54a8262afdfb1fc8023d281b824e4967531ce97ed612908fc70a0c177",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "8112fa153d29b3975dfdd1d69f905668ea712651e6fc08803b63fe4997a7171a",
+      "solver.npz": "4f73357162103f8a960d108670ae07974422509dea595e9d7a8428537b9b16be",
+      "start.json": "5828246fcbfee4772a7c92b042b9093d65f5299d4176527b78998d6dec54aedf",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "support.npz": "b075ec7d4623ad31f720ae8fe1a121b965478843a815d94dfc9b72449497fe89",
+      "window.npz": "4084ff006f68b070be03791b6e17f539cf57d26f4535e2cba0aa1d904b31a053"
+    },
+    "candidate-a": {
+      "boundary-read.npz": "2dd44c212692c7b0753a56925a9f630e15a83ce91f6e9bdf7d96d7e521e3542f",
+      "boundary.npz": "d36813259d4f2e171dcbc7fdcb77312b6ad8aa2f5eeb53c5817d765d249d5536",
+      "command-entry.pt": "b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3",
+      "entry-file.json": "4e30262ca10958f2b1f76dbd852706c9bdb7ffe15ab68924952b510c69861119",
+      "hip.npz": "cab37965b05ac95ebeb7c8af2cf5c26c172d0e5b330aef73cd68a34abc679d3a",
+      "landing.npz": "9f50575a72cf7f13d6a2440d5d836cf367fd4fa43e4a8c511c2ab2b0c1cb6ba0",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "9acd8f5a68495bb49934da6c127a9d4b68b80562f2af8bc16d048622d54e8f3c",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "635726c26d97f5e98016982de380b222bc435b70b726ccde99e5a19e1fc6a97a",
+      "solver.npz": "eb1a855f95737713cdf8196cf771ccdf339c4cdcdde05a2fba82bba0d11a419e",
+      "start.json": "771dacf20d770612de8bcbef21026fd89b017a7ac0e4c6eb77f77a3990426fbe",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "support.npz": "3d672140e1520ac417e084a9cba0de0f24f116077d3bdc59ebd4f22d3ff16568",
+      "window.npz": "cc1bb0026b0206c5601184ac5b4a4a54d77d7d619a418c0f5bfa9f87960f05e2"
+    },
+    "candidate-b": {
+      "boundary-read.npz": "36d1af57d9be8f2d3182c8ee113dd705b3648791e27801640d53351cae7f38c1",
+      "boundary.npz": "355d8152c79ba4b3bafdcde659e54872cf5c74d838d7217ffd880c9006a6a79c",
+      "command-entry.pt": "982773195e852b27b21f7b3a244ba5e2b8061b09c8ba13b3d3f873118b0c9a0c",
+      "entry-file.json": "8d9bd0faf0a8eb6a2539817a6f0cd83f8b417ad0ef6644dda1ab8820d36e9979",
+      "hip.npz": "4b3d3dfccf1555e9792c00e8ba4a598042e3e167a3427f65947680119cccf5d1",
+      "landing.npz": "0e6bf5e4a3396d7f765f913151589117365740fcbd021b57286b02b5a1e33bbb",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "1ec3098d9cf145b1298d36498e73c24acf98f16d465cb618e7cef3860fc01469",
+      "restored.npz": "5107f90f6833e104846322a1c6dc455ed17acf4c6f25a25b25f23239706fe82e",
+      "settings.json": "9d4a8de3ca2cfde6663259a8ec20e0124a377275819262aa66a2eedd6ea0975e",
+      "solver.npz": "cd8eeeaac92e02ba672e72cc752f63436cc34387d7b6eccc94d5200692de1287",
+      "start.json": "acc6fe769d66466d69ae4fde149fc4aea6e5ca525f3b562d81a96e7d898bced0",
+      "start.npz": "c67594318a03a309885c1ba38c43849176efbdd4d091231fc93a43903b7d572e",
+      "support.npz": "44729ecfef1d5f503ca4db3fdcb3e46617837f0322ad1d8e719d5504ffdaeb32",
+      "window.npz": "5eb9b6697bce84d5eb719a1bc2e9926ae7a29072aed4f039aaa98480a03a6d23"
+    }
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

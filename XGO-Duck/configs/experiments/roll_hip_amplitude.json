@@ -1,0 +1,50 @@
+{
+  "stage": "roll-hip-amplitude",
+  "source": "walk_speed_route",
+  "role": "selected-first",
+  "seed": 1257,
+  "focus": 77,
+  "group": "strafe-left",
+  "arms": [
+    "original-a",
+    "original-b"
+  ],
+  "snapshots": {
+    "walk_speed_route/selected-first": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+    "walk_speed_route/selected-repeat": "59beef898191f8ea70d34f2d1169e13009e501c4e2f472dc5b34e2b12e59abeb"
+  },
+  "steps": [
+    601,
+    700
+  ],
+  "solver_ms": [
+    1,
+    2
+  ],
+  "max_penetration": 0.005,
+  "minimum_roll": 812,
+  "minimum_group": 122,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "minimum_whole": 852,
+  "sites": [
+    77,
+    196,
+    775
+  ],
+  "diagnostic_last": 603,
+  "code": "e315bde6704db007ca8214c289734ccf674ac6178b09c4a28ee05a045ce1342e",
+  "reference": "b17b118c70be7acc9ade8f0a3f7283bac26d8601e8e81da88a963d8fbca49bb1",
+  "minimum_total": 1755,
+  "maximum_discordant": 25,
+  "prior": "e81f1a3801b4f95e53a1ee0c4f048afafee783f6765bfde9f25d9129fffa6be1",
+  "parent": "085d9edc34f24c3f89d02e58c074f46bc39d18a95966910cdd0880f9cb84d245",
+  "capture_ms": [
+    401,
+    940
+  ],
+  "controls": {
+    "selected-first": "e8711be7ddc72bad1101be409dcfe263259fb021d1543c197acc293d3f259cec",
+    "selected-repeat": "a72fc975eb1126e6b04452f8357017ae37fce94a6a1478b2b021ff98b0370536"
+  }
+}

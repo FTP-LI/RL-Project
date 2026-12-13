@@ -1,0 +1,29 @@
+2026-12-14T00:34:01+08:00
+BEGIN selected-first original-a
+RESTORE_VERIFIED selected-first original-a b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3
+SPEED selected-first original-a 1175 2125 5.57 4751.0 57.0
+SPEED selected-first original-a 1225 2125 11.17 4724.0 37.0
+SPEED selected-first original-a 1275 2125 16.46 4748.0 57.0
+SPEED selected-first original-a 1325 2125 22.27 4751.0 56.0
+SPEED selected-first original-a 1375 2125 27.65 4716.0 59.0
+SPEED selected-first original-a 1425 2125 33.44 4716.0 61.0
+SPEED selected-first original-a 1475 2125 38.84 4716.0 52.0
+SPEED selected-first original-a 1525 2125 44.17 4716.0 38.0
+SPEED selected-first original-a 1575 2125 49.51 4716.0 58.0
+SPEED selected-first original-a 1625 2125 55.27 4751.0 42.0
+SPEED selected-first original-a 1675 2125 62.35 4750.0 62.0
+SPEED selected-first original-a 1725 2125 67.75 4759.0 34.0
+SPEED selected-first original-a 1775 2125 73.32 4718.0 54.0
+SPEED selected-first original-a 1825 2125 79.1 4753.0 27.0
+SPEED selected-first original-a 1875 2125 85.11 4752.0 54.0
+SPEED selected-first original-a 1925 2125 90.85 4718.0 51.0
+SPEED selected-first original-a 1975 2125 96.4 4718.0 54.0
+SPEED selected-first original-a 2025 2125 101.75 4718.0 35.0
+SPEED selected-first original-a 2075 2125 107.29 4718.0 50.0
+SPEED selected-first original-a 2125 2125 113.1 4719.0 18.0
+SCORED selected-first original-a {'passed': True, 'complete': 881, 'sha256': '0bf76681b5deefffd698b5449adf13382465411e7f4d21c5a3e6131cf04b18de'}
+BEGIN selected-first original-b
+RESTORE_VERIFIED selected-first original-b b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3
+SPEED selected-first original-b 1175 2125 5.89 4728.0 51.0
+SPEED selected-first original-b 1225 2125 11.81 4729.0 21.0
+SPEED selected-first original-b 1275 2125 18.64 4726.0 56.0

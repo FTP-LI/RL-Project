@@ -1,0 +1,29 @@
+{
+  "first": 650,
+  "stop": 664,
+  "joints": [
+    "left_hip_pitch",
+    "right_hip_pitch"
+  ],
+  "offset_rad": 0.3,
+  "gate": "first valid double contact, upright and positive pitch rate at k650..659, rolling, 5 controls once",
+  "control_pair": [
+    "original-a",
+    "original-b"
+  ],
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "max_switches": 25,
+  "required_total": 1755,
+  "minimum_group": 122,
+  "minimum_roll": 812,
+  "guard": 0.005,
+  "source": "289e4808821f9789353b6003fec5b2a1acdafe4017b79a26a51c39278d6909c2",
+  "code": "b017470025501e8be58b4ea9e553b30abfa69298817ff810813855c5cfc98762",
+  "hardware_io": false,
+  "learning_updates": 0,
+  "trigger_stop": 660,
+  "late_offset_rad": 0.15
+}

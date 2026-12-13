@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**全局目标执行中，第二阶段复验滚翻接地。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
+**全局目标执行中，第三阶段复验速度。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
 |先分清三件事|已有证据|接下来怎样用|
 |---|---|---|
@@ -8,7 +8,15 @@
 |待验证的调速方案|前进与左右平移单项对照均减小速度误差。合并后首遍完成870/896，复遍在22.5秒时左转组只有121/128获准进入末段。|先解决滚翻与落地。此时尚未发出左转指令，不能据此判断左转模型的效果。[调速复验](../records/reports/walk-speed-route/README.md)|
 |已结束的接触行排序对照|77号首次速度差从第1ms延至第21ms。排序甲前进组准入120/128，排序乙因196号在第697步触发保护而停止。|排序设置只用于定位问题。沿用原控制，保留[中断证据](../records/reports/roll-solver-77/README.md)。|
 
-首入口扩展排序两遍合计准入1741例，33例结果不同。原控制分别为1748例和30例。[第640步双踝支撑](../records/experiments/roll-ankle-support/protocol.md)合计准入1738例，40例不同。[头部俯仰对照](../records/experiments/roll-head-load/protocol.md)的[首入口](../records/reports/roll-head-load/decision.json)合计准入1757例，25例不同。[第二入口](../records/reports/roll-head-load/selected-repeat/decision.json)合计1744例，38例不同。保留原控制。[同状态执行器复查](../records/experiments/roll-pitch-response/protocol.md)发现早期电压饱和。[触发延后5拍](../records/reports/roll-pitch-window/README.md)后首入口合计1745例，35例不同。下一项分别复查206号头部卸载与236号脚底接触。[两入口分析与同步慢放](../records/reports/roll-head-load/README.md)
+## 这次滚翻复验得到了什么
+
+**两组快照通过。** [按接稳时刻调整双髋](../records/reports/roll-stance-amplitude/README.md)后，首入口两遍合计准入1766例，16例只有一遍准入。第二入口合计1759例，21例只有一遍准入。保留已验收方案，候选进入末段速度对照。
+
+|复查问题|证据与决定|
+|---|---|
+|初始差异会传到哪里|[求解边界](../records/reports/roll-boundary-77/README.md)定位77号第20至21ms的分歧。[双踝](../records/experiments/roll-ankle-support/protocol.md)与[头部](../records/reports/roll-head-load/README.md)对照均未通过双入口验收。|
+|为什么延后动作也不够|[执行器响应](../records/experiments/roll-pitch-response/protocol.md)显示早期电压饱和。[延后触发](../records/reports/roll-pitch-window/README.md)后，[206号和236号](../records/reports/roll-angle-reserve/README.md)仍会在短暂卸力时损失有效转角。|
+|什么时候该用较小幅度|[按接地触发](../records/reports/roll-stance-event/README.md)使196号两遍都接稳。[统一加大幅度](../records/reports/roll-hip-amplitude/README.md)时628号触发保护。第650步后才接稳的场景恢复到0.15rad，较早接稳的保持0.30rad。[同步慢放](../records/reports/roll-stance-amplitude/landing.mp4)|
 
 ## 接下来按什么顺序做
 
@@ -35,6 +43,8 @@
 [既定重复性协议](../records/experiments/roll-solver-77/protocol.md) · [逐组准入示例](../records/reports/roll-solver-77/summary.csv)。准入只代表可以开始末段，完整通过还要执行后续20秒指令。
 
 ### 3．复验前进和左右平移
+
+已冻结[两个入口的配对方案](../records/experiments/walk-speed-retest/protocol.md)，从第1125步接续。
 
 在两个已通过的入口分别复查前进、左右平移，再验收组合。外部目标为前进0.15m/s、左右平移幅值0.08m/s。此前的0.135和0.28是待验的策略内部输入。按方向分别比较起步、第5秒过渡、后15秒稳态和整段20秒。每个方向的稳态与整段逐秒平均绝对误差都要低于同入口两遍原控制，七组完成数逐项保持。[速度曲线与对照](../records/reports/walk-speed-tracking/README.md)
 

@@ -17,6 +17,33 @@ python scripts/validation/recount_roll_boundary_77.py
 
 看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
 
+### 两次都是883例，为什么还要检查编号
+
+打开[628号同步慢放](../../records/reports/roll-stance-amplitude/landing.mp4)。如果视频打不开，先看[第658步](../../records/reports/roll-stance-amplitude/step-658.png)，再看[第709步](../../records/reports/roll-stance-amplitude/step-709.png)。上排统一使用0.30rad，右上角那只小鸭向后翻倒。下排给较晚接稳的小鸭用一半幅度，两次都站住了。
+
+1. 在[首入口分组表](../../records/reports/roll-stance-amplitude/summary.csv)找candidate-a和candidate-b。ready都是883。这个数只表示可以开始下一段指令。
+2. 到[逐例表](../../records/reports/roll-stance-amplitude/worlds.csv)筛选同一个world，比较这两行的ready。两次都是1的有875例，只有甲通过的有8例，只有乙通过的也有8例。两遍总数完全一样，实际有16例换了结果。
+3. 在VS Code打开XGO-Duck目录，进入终端运行下面的命令。只读取已下载的表格和视频。核对首入口candidate的both为875、different为16。再找第二入口selected-repeat，对应为869和21。最后应显示PASS。
+
+```powershell
+python scripts/validation/recount_roll_stance_amplitude.py
+```
+
+自己试一次。在[第二入口分组表](../../records/reports/roll-stance-amplitude/selected-repeat/summary.csv)用879和880各减去869，再相加，检查能否得到21。想知道哪只脚先离开地面，打开[逐拍读数](../../records/reports/roll-stance-amplitude/response.csv)，筛选world为628，逐行看left与right，1表示该拍末接触。
+
+### 为什么第650步不适合每只小鸭
+
+打开[落地慢放](../../records/reports/roll-stance-event/landing.mp4)，先跳到最后一段196号。上排是原控制两遍。左下每个场景只在第650步检查一次。右下从第650步开始连续检查，符合条件才调整髋关节。
+
+1. 看第650步左下角。196号还向后仰，只有左脚接地。查[固定时刻组的触发记录](../../records/reports/roll-angle-reserve/detail.csv)，搜`candidate-a,196,`。changed为0，说明它根本没收到调整。
+2. 看第654步。右下角的196号已满足双脚接地和姿态条件。查[接地触发组](../../records/reports/roll-stance-event/detail.csv)，同一编号的onset是654，changed是1。把“改了参数”和“这只小鸭真的收到了修改”分开看。
+3. 看第708步左下角。仿真保护已触发，这一遍没有最终成绩。[分组表](../../records/reports/roll-angle-reserve/summary.csv)中的空格表示未测。右下角是另一遍仿真，不能拿来填空。
+4. 在XGO-Duck目录运行下方命令。预期看到原控制70例次未获准接续，其中67例次第650步已有双脚接触。再看新候选，两遍196号的ready都为1。最后的PASS表示记录和视频摘要相符，全组是否达标还要读[分组判定](../../records/reports/roll-stance-event/README.md)。
+
+```powershell
+python scripts/validation/recount_roll_stance_event.py
+```
+
 ### 有目标角，为什么头没跟着转
 
 [头部执行器响应图](../../records/reports/roll-pitch-response/response.png)的横轴有两种单位。上图按控制步读，下图按毫秒读。第600步结束计为0ms，第624步开始就是(624−601)×20=460ms。

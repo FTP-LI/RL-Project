@@ -1,0 +1,42 @@
+{
+  "base_ang_vel": {
+    "func": "base_ang_vel_imu_misaligned",
+    "delay_min": 0,
+    "delay_max": 1,
+    "period": 64,
+    "noise": [
+      -0.06,
+      0.06
+    ]
+  },
+  "projected_gravity": {
+    "func": "projected_gravity_imu_misaligned",
+    "delay_min": 0,
+    "delay_max": 1,
+    "period": 64,
+    "noise": [
+      -0.03,
+      0.03
+    ]
+  },
+  "joint_pos": {
+    "func": "model_relative_joint_pos",
+    "delay_min": 0,
+    "delay_max": 0,
+    "period": 0,
+    "noise": [
+      -0.01,
+      0.01
+    ]
+  },
+  "joint_vel": {
+    "func": "joint_vel_rel",
+    "delay_min": 1,
+    "delay_max": 1,
+    "period": 0,
+    "noise": [
+      -0.25,
+      0.25
+    ]
+  }
+}

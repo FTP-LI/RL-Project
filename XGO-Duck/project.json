@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-pitch-window",
+  "current_phase": "roll-stance-amplitude",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -209,14 +209,15 @@
     {
       "order": 2,
       "goal": "验证滚翻重复性",
-      "status": "repeatability_open",
-      "evidence": "records/reports/roll-pitch-window/README.md",
-      "next": "分开复查206号头部和236号脚底接触持续时间，原保护和门槛保持不变。"
+      "status": "passed_paired",
+      "evidence": "records/reports/roll-stance-amplitude/README.md",
+      "next": "从两份第1125步快照复验调速。"
     },
     {
       "order": 3,
       "goal": "复验前进和左右平移",
-      "status": "after_roll_gate"
+      "status": "paired_retest",
+      "evidence": "records/experiments/walk-speed-retest/protocol.md"
     },
     {
       "order": 4,
@@ -380,5 +381,122 @@
     },
     "report": "records/reports/roll-pitch-window/README.md",
     "adopted": false
+  },
+  "roll_angle_reserve": {
+    "status": "guard_stop",
+    "protocol": "configs/experiments/roll_angle_reserve.json",
+    "started": "2026-12-14T00:09:50.863760+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "protocol_sha256": "b30f580bbeb5197f5750f673d259eadfd0616c1b96ea409a7e71f354af9658bb",
+    "candidate": "configs/experiments/roll_angle_reserve_candidate.json",
+    "candidate_sha256": "8fb42768e8791b85c52cb4e37e3e67b43de56910312c3edc17fdfc2c582cf57d",
+    "adopted": false,
+    "guard": [
+      {
+        "arm": "candidate-a",
+        "world": 196,
+        "k": 708,
+        "depth_mm": 7.747768878936768
+      }
+    ],
+    "report": "records/reports/roll-angle-reserve/README.md"
+  },
+  "roll_stance_event": {
+    "status": "first_entry_gate_closed",
+    "protocol": "configs/experiments/roll_stance_event.json",
+    "protocol_sha256": "1800c310ddc3a14a61d1f81eb2efae68776ac3a4caaa1440aebd2c45278f5e3c",
+    "candidate": "configs/experiments/roll_stance_event_candidate.json",
+    "candidate_sha256": "a4f660e33be0587e3798e12e38eccc18fd44527cba8be6574874e0cbdda57d00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "started": "2026-12-14T00:14:36.050016+08:00",
+    "metrics": {
+      "original": {
+        "total": 1744,
+        "different": 40,
+        "both": 852,
+        "minimum": 122
+      },
+      "candidate": {
+        "total": 1754,
+        "different": 30,
+        "both": 862,
+        "minimum": 123
+      }
+    },
+    "report": "records/reports/roll-stance-event/README.md",
+    "adopted": false
+  },
+  "roll_hip_amplitude": {
+    "status": "guard_stop",
+    "protocol": "configs/experiments/roll_hip_amplitude.json",
+    "protocol_sha256": "b31311f7ac4e79325630e8074969e4b03e8c46f6dde3e2f94d2c182197e851ea",
+    "candidate": "configs/experiments/roll_hip_amplitude_candidate.json",
+    "candidate_sha256": "5534a227f2ffc9001abe4736c8a52a7c760ee48bfbbb2d6143bbcdb4b1bec729",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "started": "2026-12-14T00:20:26.516426+08:00",
+    "adopted": false,
+    "guard": [
+      {
+        "arm": "candidate-b",
+        "world": 628,
+        "k": 709,
+        "depth_mm": 5.981119632720947
+      }
+    ],
+    "report": "records/reports/roll-hip-amplitude/README.md"
+  },
+  "roll_stance_amplitude": {
+    "status": "passed_paired",
+    "protocol": "configs/experiments/roll_stance_amplitude.json",
+    "protocol_sha256": "289e4808821f9789353b6003fec5b2a1acdafe4017b79a26a51c39278d6909c2",
+    "candidate": "configs/experiments/roll_stance_amplitude_candidate.json",
+    "candidate_sha256": "6b292ff4a8d58c99a426a99e6bb078940a11e9bf9ab650814b3a60fdd5e107db",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "started": "2026-12-14T00:25:00.965562+08:00",
+    "first_decision": "21bb9823f079b14d04a517bb82977e80e50bb683de8d5a69baa15a6426771a87",
+    "first_metrics": {
+      "original": {
+        "total": 1744,
+        "different": 40,
+        "both": 852,
+        "minimum": 122
+      },
+      "candidate": {
+        "total": 1766,
+        "different": 16,
+        "both": 875,
+        "minimum": 124
+      }
+    },
+    "repeat_decision": "1e95de20091d29ac626e9d0a1b27abb51bdab4716ad925f8ebba09afc047c980",
+    "repeat_metrics": {
+      "original": {
+        "total": 1754,
+        "different": 22,
+        "both": 866,
+        "minimum": 124
+      },
+      "candidate": {
+        "total": 1759,
+        "different": 21,
+        "both": 869,
+        "minimum": 123
+      }
+    },
+    "report": "records/reports/roll-stance-amplitude/README.md",
+    "adopted": false,
+    "finished": "2026-12-14T00:33:53.039823+08:00"
+  },
+  "walk_speed_retest": {
+    "status": "evaluating",
+    "protocol": "configs/experiments/walk_speed_retest.json",
+    "protocol_sha256": "9122fd7b3fbd3a6987871a04b62ce09d5e8082ac1814ec3bf1d6d7bc9ff74e57",
+    "started": "2026-12-14T00:33:53.621236+08:00",
+    "hardware_io": false,
+    "learning_updates": 0
   }
 }

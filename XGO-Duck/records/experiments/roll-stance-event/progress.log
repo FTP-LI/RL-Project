@@ -1,0 +1,74 @@
+2026-12-14T00:14:49+08:00
+BEGIN selected-first candidate-a Mon Dec 14 00:15:38 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 d6da61d3c54add65d7f0034b65a258c533c0706af90015bbb5a8278b18472e8e
+SPEED selected-first entry 650 1125 29.0 4731.0 53.0
+HIP 650 831
+HIP 651 875
+HIP 652 887
+HIP 653 890
+HIP 654 892
+HIP 655 61
+HIP 656 17
+HIP 657 5
+HIP 658 2
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-first candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 46.61 4735.0 32.0
+WINDOW selected-first candidate-a 740 2000
+SPEED selected-first entry 750 1125 53.88 4734.0 60.0
+SPEED selected-first entry 800 1125 60.62 4734.0 57.0
+SPEED selected-first entry 850 1125 67.65 4737.0 42.0
+SPEED selected-first entry 900 1125 74.18 4805.0 48.0
+SPEED selected-first entry 950 1125 81.19 4805.0 57.0
+SPEED selected-first entry 1000 1125 87.44 4871.0 55.0
+SPEED selected-first entry 1050 1125 93.29 4928.0 67.0
+SPEED selected-first entry 1100 1125 98.9 4963.0 49.0
+SPEED selected-first entry 1125 1125 101.33 4950.0 54.0
+ENTRY selected-first 880 879 {'stand': 125, 'forward': 124, 'backward': 126, 'turn-left': 123, 'turn-right': 127, 'strafe-left': 127, 'strafe-right': 128}
+DONE candidate-a selected-first {'stand': 125, 'forward': 124, 'backward': 126, 'turn-left': 123, 'turn-right': 127, 'strafe-left': 127, 'strafe-right': 128}
+BEGIN selected-first candidate-b Mon Dec 14 00:17:38 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 57e922df2dd303f801ea67a5fe9740b2c14c7bf7225a3bffd5131cf02034bfff
+SPEED selected-first entry 650 1125 14.73 4821.0 56.0
+HIP 650 832
+HIP 651 873
+HIP 652 889
+HIP 653 891
+HIP 654 892
+HIP 655 60
+HIP 656 19
+HIP 657 3
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-first candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-first candidate-b 700 2000
+SPEED selected-first entry 700 1125 26.48 4890.0 15.0
+WINDOW selected-first candidate-b 740 2000
+SPEED selected-first entry 750 1125 34.52 4967.0 57.0
+SPEED selected-first entry 800 1125 41.64 4890.0 39.0
+SPEED selected-first entry 850 1125 47.6 4843.0 54.0
+SPEED selected-first entry 900 1125 53.66 4911.0 54.0
+SPEED selected-first entry 950 1125 59.79 4881.0 45.0
+SPEED selected-first entry 1000 1125 68.43 4918.0 57.0
+SPEED selected-first entry 1050 1125 82.19 4879.0 46.0
+SPEED selected-first entry 1100 1125 92.8 4873.0 37.0
+SPEED selected-first entry 1125 1125 98.01 4895.0 53.0
+ENTRY selected-first 874 873 {'stand': 123, 'forward': 125, 'backward': 126, 'turn-left': 123, 'turn-right': 125, 'strafe-left': 125, 'strafe-right': 127}
+DONE candidate-b selected-first {'stand': 123, 'forward': 125, 'backward': 126, 'turn-left': 123, 'turn-right': 125, 'strafe-left': 125, 'strafe-right': 127}
+EXIT_CODE=0

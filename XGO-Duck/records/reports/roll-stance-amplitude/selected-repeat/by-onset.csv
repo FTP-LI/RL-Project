@@ -1,0 +1,5 @@
+stage,arm,group,n,rad,median_min_pitch_rad_s,mean_lost_double,lost_eight,mean_effective_peak
+roll-stance-amplitude,candidate-a,early,824,0.3,-2.408135,0.29004854368932037,18,354.9032500245289
+roll-stance-amplitude,candidate-a,late,68,0.15,-1.5953234,1.9558823529411764,10,352.023157745434
+roll-stance-amplitude,candidate-b,early,833,0.3,-2.4005852,0.3157262905162065,20,354.9976867927294
+roll-stance-amplitude,candidate-b,late,59,0.15,-1.6127801,2.0677966101694913,9,352.18416484581206

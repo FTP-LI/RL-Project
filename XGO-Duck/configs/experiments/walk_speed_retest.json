@@ -1,0 +1,41 @@
+{
+  "source": "roll-stance-amplitude",
+  "repetition": "candidate-a",
+  "snapshots": {
+    "selected-first": "b27eba9dd1698084409d33497344efc021d09ab560fe7dbea4cb5fd368ef13f3",
+    "selected-repeat": "a9fd340908d77f6c3861c8f95d3bf6807c34b076a07355b4701af58794c33cdc"
+  },
+  "decisions": {
+    "selected-first": {
+      "file": "records/reports/roll-stance-amplitude/decision.json",
+      "sha256": "21bb9823f079b14d04a517bb82977e80e50bb683de8d5a69baa15a6426771a87"
+    },
+    "selected-repeat": {
+      "file": "records/reports/roll-stance-amplitude/selected-repeat/decision.json",
+      "sha256": "1e95de20091d29ac626e9d0a1b27abb51bdab4716ad925f8ebba09afc047c980"
+    }
+  },
+  "code": "e19384080750789444a72abc045eb167e019665b05139a3decd9cf68595a230e",
+  "dependencies": {
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/score_walk_speed_tracking.py": "c17c432432a8b7fbe793deaed68cf29a33cfd7c10383696c15df6814eedc97eb",
+    "scripts/validation/analyze_walk_speed_tracking.py": "9acf0b25fee0b1d243f6d9ec4e1771db9f69a4fd874f9ab2955584244542488a",
+    "scripts/validation/verify_nominal_skill_composition.py": "61f9a0c972a0b7b202af1895f8599e1ea591c0e471ef1b93277692d77f942ae7"
+  },
+  "arms": {
+    "original-a": {},
+    "original-b": {},
+    "forward-0135": {
+      "internal_input_m_s": 0.135
+    },
+    "lateral-028": {
+      "absolute_y_input": 0.28
+    },
+    "combined": {
+      "internal_input_m_s": 0.135,
+      "absolute_y_input": 0.28
+    }
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

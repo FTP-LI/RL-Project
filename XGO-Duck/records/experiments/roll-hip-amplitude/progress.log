@@ -1,0 +1,64 @@
+2026-12-14T00:20:32+08:00
+BEGIN selected-first candidate-a Mon Dec 14 00:21:21 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-a', 'device': 'cuda:0'}
+SOLVED candidate-a 60
+SOLVED candidate-a 920
+SUPPORT candidate-a 940 af9aa166ec035ceb3755f3a7ac066de2550aed35076b204aa16b4c2b6994c6b6
+SPEED selected-first entry 650 1125 38.33 4729.0 51.0
+HIP 650 833
+HIP 651 877
+HIP 652 887
+HIP 653 890
+HIP 654 891
+HIP 655 58
+HIP 656 14
+HIP 657 4
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-first candidate-a 670 1400
+SOLVED candidate-a 2000
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 48.78 4729.0 49.0
+WINDOW selected-first candidate-a 740 2000
+SPEED selected-first entry 750 1125 55.16 4729.0 65.0
+SPEED selected-first entry 800 1125 61.33 4755.0 49.0
+SPEED selected-first entry 850 1125 67.86 4735.0 63.0
+SPEED selected-first entry 900 1125 74.15 4765.0 44.0
+SPEED selected-first entry 950 1125 80.26 4747.0 60.0
+SPEED selected-first entry 1000 1125 86.34 4726.0 58.0
+SPEED selected-first entry 1050 1125 92.47 4726.0 55.0
+SPEED selected-first entry 1100 1125 97.25 4779.0 55.0
+SPEED selected-first entry 1125 1125 99.71 4746.0 61.0
+ENTRY selected-first 884 883 {'stand': 126, 'forward': 127, 'backward': 125, 'turn-left': 126, 'turn-right': 126, 'strafe-left': 128, 'strafe-right': 126}
+DONE candidate-a selected-first {'stand': 126, 'forward': 127, 'backward': 125, 'turn-left': 126, 'turn-right': 126, 'strafe-left': 128, 'strafe-right': 126}
+BEGIN selected-first candidate-b Mon Dec 14 00:23:28 2026
+MODEL {'iterations': 30, 'tolerance': 1e-08, 'solver': 2, 'cone': 0, 'weight': 7.8263068741960105, 'arm': 'candidate-b', 'device': 'cuda:0'}
+SOLVED candidate-b 60
+SOLVED candidate-b 920
+SUPPORT candidate-b 940 82750b945ce8b3b47709bd5f37204c6cf7e348da232305acd0592699eb5a4fbd
+SPEED selected-first entry 650 1125 16.86 4731.0 50.0
+HIP 650 833
+HIP 651 877
+HIP 652 888
+HIP 653 891
+HIP 654 892
+HIP 655 59
+HIP 656 15
+HIP 657 4
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+WINDOW selected-first candidate-b 670 1400
+SOLVED candidate-b 2000
+WINDOW selected-first candidate-b 700 2000
+SPEED selected-first entry 700 1125 27.75 4739.0 11.0
+WINDOW selected-first candidate-b 709 2000
+AssertionError: {'stop': True, 'reason': 'head-penetration-exceeded', 'control': 709}
+EXIT_CODE=1
