@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "rise-route-replay": "5356e37d52b5fdcbf07c964b15ebde66afa72fef8132e2bf6f971d3426562b8e",
+    "rise-neck-first": "fc996416aa93262b9def8f88d699c1b253b9f96bd7969d11750d1273c6978808",
+    "rise-knee-reversal": "e561b7b6d2ace9f761f504f6153b756642326c039e26b4acf6c30902856d8713"
+  },
+  "roles": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "worlds": [
+    404,
+    439,
+    677
+  ],
+  "first": -10,
+  "last": 24,
+  "minimum_rad_s": 0.05,
+  "consecutive": 3,
+  "pre_end": 18,
+  "fit": [
+    "rise-route-replay",
+    "rise-neck-first"
+  ],
+  "check": "rise-knee-reversal",
+  "learning_updates": 0,
+  "hardware_io": false
+}

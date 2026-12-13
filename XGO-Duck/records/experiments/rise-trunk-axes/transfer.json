@@ -1,0 +1,12 @@
+{
+  "base": "247a555fb8fd90025690b70667b35645ca92fff2a7ec28b017184d2ec48ff655",
+  "step": 8,
+  "sensor": "sy",
+  "threshold": -0.092133915,
+  "roots": {
+    "online_standing_transfer": "52620076f4801c7ca627954fcc7ac391cd987864d2ef24c3417510411363d8cd",
+    "walk_stance_route": "36b7e52de4a9521b0f3ca8710027f4f5308791c518f96ace9d34e058987b19cc"
+  },
+  "future": "accepted-route-nominal",
+  "hardware_io": false
+}

@@ -2,6 +2,8 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**第8拍俯仰读数无法可靠预测站稳。** 在两条完整路线的43次在线接手中误报失稳16次，漏报8次。保留原控制。[三轴曲线与逐例结果](../records/reports/rise-trunk-axes/README.md)
+
 **站立策略输入已复算。** 左膝提前回落候选的404和439号在第19至20拍，躯干角速度对目标下调的贡献最大。第21至22拍两例均转为上拍动作记忆贡献最大。[五组输入与逐拍曲线](../records/reports/rise-knee-inputs/README.md)
 
 **左膝连续下调的起点已查到。** 404和439号候选在第24拍完全切入站立策略时，目标已经远低于限速允许的下发值。两例首次替换膝关节记忆分别在第33和32拍，影响出现在后段。[逐拍复查与曲线](../records/reports/rise-knee-history/README.md)
@@ -58,9 +60,9 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. [左膝目标和策略记忆](../records/reports/rise-knee-history/README.md)已逐拍核对。[第19至24拍的策略输入](../records/reports/rise-knee-inputs/README.md)已复算。向前检查第19拍前的躯干三轴转动，比较成功与失稳原控制。
+1. [左膝目标和策略记忆](../records/reports/rise-knee-history/README.md)已逐拍核对。[第19至24拍的策略输入](../records/reports/rise-knee-inputs/README.md)已复算。[三轴角速度对齐](../records/reports/rise-trunk-axes/README.md)已完成。在标称摩擦下也保留第8拍读数作对照，复查连续姿态与支撑时序。
 2. 各实验分别统计。此次两遍共同漏439号。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求，再复验完整九动作。
-3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。下一步检查完整任务的扰动表现。实机暂停。
+3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦完整回归](../records/experiments/accepted-route-nominal/protocol.md)先做两遍原路线。实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|

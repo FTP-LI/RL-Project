@@ -491,6 +491,14 @@ python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
 
+## 只看一拍能猜到439号会不会站稳吗
+
+先看[三轴角速度图](../../records/reports/rise-trunk-axes/rates.png)右下角。第8拍红线有一个尖峰，说明这一拍在原来的三个场景里能区分两组。换到完整路线，试着自己猜两次。
+
+1. 在VS Code打开[跨路线结果](../../records/reports/rise-trunk-axes/transfer.csv)，搜索`online-standing-transfer,selected-repeat,439,`。第344步接手，8拍后是第352步。假设sy小于−0.092rad/s就会失稳。这行约−0.537，所以flag为1。再看最后的complete为1，实际通过了。这是一次误报。
+2. 搜索`walk-stance-route,selected-first,439,`。第358步sy约+0.009，flag为0，complete也是0。算法没提醒，实际未通过。这是一次漏报。对照[四画面慢放](../../records/reports/walk-stance-route/rise-439.mp4)的右上与左下两栏。
+3. 在XGO-Duck目录运行`python scripts/validation/recount_rise_trunk_axes.py`。看输出中带all的行，missed是漏报，false alarms是误报。两个数字都要查。[完整解释](../../records/reports/rise-trunk-axes/README.md)
+
 ## 先看蓝柱还是红柱
 
 打开[左膝策略输入图](../../records/reports/rise-knee-inputs/contributions.png)。左边是404号，右边是439号。每组柱子回答同一个问题，哪一项输入让策略想把左膝再调低一些？

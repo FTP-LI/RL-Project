@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-knee-inputs",
+  "current_phase": "rise-trunk-axes",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "knee_inputs_reviewed",
+      "status": "axes_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "复查第19拍前的躯干三轴转动，比较成功与失稳原控制。按共同证据选择单因素。",
+      "next": "用标称摩擦记录核对第8拍提示，检查连续姿态和双脚支撑信号，不用单拍俯仰读数改动控制。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -239,7 +239,9 @@
       "history_protocol": "records/experiments/rise-knee-history/protocol.md",
       "history_report": "records/reports/rise-knee-history/README.md",
       "input_protocol": "records/experiments/rise-knee-inputs/protocol.md",
-      "input_report": "records/reports/rise-knee-inputs/README.md"
+      "input_report": "records/reports/rise-knee-inputs/README.md",
+      "axes_protocol": "records/experiments/rise-trunk-axes/protocol.md",
+      "axes_report": "records/reports/rise-trunk-axes/README.md"
     },
     {
       "order": 5,
@@ -249,7 +251,7 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "packet_fields_reviewed",
+      "status": "running_accepted_nominal",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
@@ -265,7 +267,8 @@
       "payload_report": "records/reports/roll-center-mass/README.md",
       "signals": "records/reports/roll-support-signals/README.md",
       "gap": "records/reports/roll-sole-gap/README.md",
-      "source_audit": "records/reports/board-support-audit/README.md"
+      "source_audit": "records/reports/board-support-audit/README.md",
+      "nominal_protocol": "records/experiments/accepted-route-nominal/protocol.md"
     },
     {
       "order": 7,
@@ -1289,6 +1292,24 @@
     "finished": "2026-12-14T04:37:20.729251+08:00",
     "windows": 54,
     "policy_outputs": 1728,
+    "continue_training": false
+  },
+  "rise_trunk_axes": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:38:33.013521+08:00",
+    "run_id": "rise-trunk-axes",
+    "protocol": "configs/experiments/rise_trunk_axes.json",
+    "protocol_sha256": "247a555fb8fd90025690b70667b35645ca92fff2a7ec28b017184d2ec48ff655",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/rise-trunk-axes/README.md",
+    "report_sha256": "e653ea13904824c136ea2233e577c65b4988163d7b89130b1de388778965b3e4",
+    "comparison": "records/reports/rise-trunk-axes/transfer.csv",
+    "comparison_sha256": "727528dd7a75a762cc1e130a19e826d46eee0880e78344edef781895c9181ea7",
+    "finished": "2026-12-14T04:46:57.216526+08:00",
+    "rows": 630,
+    "transfer_rows": 43,
     "continue_training": false
   }
 }
