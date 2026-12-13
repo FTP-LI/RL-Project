@@ -1,0 +1,90 @@
+{
+  "arms": [
+    {
+      "role": "selected-first",
+      "timely": 888,
+      "terminal": 888,
+      "roll": 888,
+      "complete": 888,
+      "missing": [
+        439
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "timely": 887,
+      "terminal": 887,
+      "roll": 888,
+      "complete": 887,
+      "missing": [
+        404,
+        439
+      ]
+    },
+    {
+      "role": "knee-reversal",
+      "timely": 885,
+      "terminal": 885,
+      "roll": 887,
+      "complete": 885,
+      "missing": [
+        223,
+        404,
+        439
+      ]
+    }
+  ],
+  "shared_omissions": [
+    439
+  ],
+  "discordant": [
+    404
+  ],
+  "planned": [
+    114,
+    218,
+    223,
+    235,
+    283,
+    316,
+    352,
+    404,
+    439,
+    531,
+    562,
+    672,
+    677,
+    836,
+    863
+  ],
+  "entry_state": "e67e208fb7ba3dfef5e31db6ed0dafe61f5ba9794072b1e58aac0768be880ddd",
+  "memory": "4c5b582fe3ed7840cb80fbe7dcfa0ff06872551e8caf9ce99b7ebe35422bf4d3",
+  "control": 330,
+  "same_observation_and_target": true,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "changed": [
+    404,
+    439
+  ],
+  "gains": [],
+  "posture_losses": [
+    [
+      "requested",
+      "right-side"
+    ],
+    [
+      "requested",
+      "supine"
+    ],
+    [
+      "actual",
+      "right-side"
+    ],
+    [
+      "actual",
+      "supine"
+    ]
+  ],
+  "pass_screen": false
+}

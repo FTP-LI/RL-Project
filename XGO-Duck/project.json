@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-neck-first",
+  "current_phase": "rise-knee-reversal",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "first_lift_reviewed",
+      "status": "knee_reversal_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐404号成功与失稳轨迹，检查439号同期腿部目标、实测跟踪与支撑中断。",
+      "next": "复查左膝调整退出后的原始策略输出、限速及目标历史，按同一姿态和同一步号对齐。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -233,7 +233,9 @@
       "clearance": "records/reports/rise-head-clearance/README.md",
       "repeat_report": "records/reports/rise-route-replay/README.md",
       "tracking": "records/reports/rise-tracking-pair/README.md",
-      "first_lift": "records/reports/rise-neck-first/README.md"
+      "first_lift": "records/reports/rise-neck-first/README.md",
+      "knee_tracking": "records/reports/rise-pair-404/README.md",
+      "knee_reversal": "records/reports/rise-knee-reversal/README.md"
     },
     {
       "order": 5,
@@ -243,14 +245,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "sole_gap_estimate_reviewed",
+      "status": "packet_fields_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "保留原接触判据，核对全身支撑信号来源与采样时刻，执行已验收方案的完整扰动复验。",
+      "next": "用已验收模型复查全程扰动，核对可回退模型包及已知板端差异。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -258,7 +260,8 @@
       "factor_report": "records/reports/roll-factor-check/README.md",
       "payload_report": "records/reports/roll-center-mass/README.md",
       "signals": "records/reports/roll-support-signals/README.md",
-      "gap": "records/reports/roll-sole-gap/README.md"
+      "gap": "records/reports/roll-sole-gap/README.md",
+      "source_audit": "records/reports/board-support-audit/README.md"
     },
     {
       "order": 7,
@@ -1183,5 +1186,67 @@
     "comparison": "records/reports/roll-sole-gap/summary.csv",
     "comparison_sha256": "d4cf09ea62a7ce057613655661dc8b3ae8cd7ad50cc251b8e5228b18683886f1",
     "finished": "2026-12-14T04:14:42.227936+08:00"
+  },
+  "rise_pair_404": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:18:53.773779+08:00",
+    "run_id": "rise-pair-404",
+    "protocol": "configs/experiments/rise_pair_404.json",
+    "protocol_sha256": "b8a25db72967da4f72d7b69412f52fc42cec84bee52f940459647b10c44ebeae",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/rise-pair-404/README.md",
+    "report_sha256": "cdb963500299c549b0dc7630b8b7d9e5d75de968434207279dd166d82012bb1f",
+    "comparison": "records/reports/rise-pair-404/events.csv",
+    "comparison_sha256": "fb49070fe68ca19a6770f37f9a08ed94e10ce9e73f80739eb4233c384a828160",
+    "finished": "2026-12-14T04:24:56.720831+08:00"
+  },
+  "rise_knee_reversal": {
+    "status": "reviewed",
+    "protocol": "records/experiments/rise-knee-reversal/parameters.json",
+    "protocol_sha256": "44cc18e4660739aa3da7b98acd8b9f0c91bce852231f211c5348b1058a60a0b1",
+    "run_id": "rise-knee-reversal",
+    "started": "2026-12-14T04:20:17.569410+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "collection": "records/evaluations/rise-knee-reversal/collection.json",
+    "collection_sha256": "e561b7b6d2ace9f761f504f6153b756642326c039e26b4acf6c30902856d8713",
+    "report": "records/reports/rise-knee-reversal/README.md",
+    "report_sha256": "4cba93a2430c14ecd98896ea0cbf3bcd687d4e27083e88d44562e633ec7cb5ec",
+    "comparison": "records/reports/rise-knee-reversal/comparison.json",
+    "comparison_sha256": "f1cddfe07df5ee5ecac9bc25aa940f88750fcc7771e44a4bc1887488ad3157ea",
+    "finished": "2026-12-14T04:29:58.906417+08:00",
+    "complete_counts": [
+      888,
+      887,
+      885
+    ],
+    "common_misses": [
+      439
+    ],
+    "adjusted": [
+      404,
+      439
+    ],
+    "shared_recovered": [],
+    "continue_training": false,
+    "local_protocol_sha256": "136b4b24830623cd40e05ac2b8b54484fba5b0a950af93b562627506ab9d0fa4"
+  },
+  "board_support_audit": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:21:20.370927+08:00",
+    "run_id": "board-support-audit",
+    "protocol": "configs/experiments/board_support_audit.json",
+    "protocol_sha256": "91bccaef402094590a1fa9c2c8c9fe96f43ac0dfa8f677f4b768b3a7ee2de421",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/board-support-audit/README.md",
+    "report_sha256": "81a73866ebdea8a7fa1a85fe860efdff80e296abd2a53584c33492844d5b0e2e",
+    "comparison": "records/reports/board-support-audit/source-map.json",
+    "comparison_sha256": "13a6f7c4d2deddb88ef274ebde6f3a4244b0c3bdd954fde5c5bf7215ac685113",
+    "finished": "2026-12-14T04:24:56.720831+08:00"
   }
 }

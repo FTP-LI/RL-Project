@@ -2,6 +2,10 @@
 
 ## 滚翻复验与换模检查
 
+**左膝提前回落对照完成。** 第330步同状态起身、持稳和滚翻准入联合通过数为原控制888/896、887/896，候选885/896。404和439号均触发，固定8例共同恢复0例。沿用已验收方案。电脑端已核对原厂240字节状态包和61维策略输入，均未含直接接触标志。
+
+[四条原控制](reports/rise-pair-404/README.md) · [左膝提前回落](reports/rise-knee-reversal/README.md) · [三栏慢放](reports/rise-knee-reversal/handoff.mp4) · [原厂反馈](reports/board-support-audit/README.md)
+
 **颈部首拍回升对照已完成。** 第330步同状态两遍原控制均通过886/896例，候选888/896例。新增的218、404号均未触发，实际调整的223、439、531号通过情况不变。原方案继续保留。另用1778次滚翻准入检查落地信号，仅用理想姿态和角速度会提前切换39次、额外切换34次。
 
 [接手前后关节跟踪](reports/rise-tracking-pair/README.md) · [颈部首拍对照](reports/rise-neck-first/README.md) · [三栏慢放](reports/rise-neck-first/handoff.mp4) · [落地信号](reports/roll-support-signals/README.md) · [脚底高度差](reports/roll-sole-gap/README.md)

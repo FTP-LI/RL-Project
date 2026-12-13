@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**左膝提前回落对照完成。** 第330步同状态起身、持稳和滚翻准入联合通过数为原控制888/896、887/896，候选885/896。404和439号均触发，固定8例共同恢复0例。沿用已验收方案。电脑端已核对原厂240字节状态包和61维策略输入，均未含直接接触标志。
+
+[四条原控制](../records/reports/rise-pair-404/README.md) · [左膝提前回落](../records/reports/rise-knee-reversal/README.md) · [三栏慢放](../records/reports/rise-knee-reversal/handoff.mp4) · [原厂反馈](../records/reports/board-support-audit/README.md)
+
 **颈部首拍回升对照已完成。** 第330步同状态两遍原控制均通过886/896例，候选888/896例。新增的218、404号均未触发，实际调整的223、439、531号通过情况不变。原方案继续保留。另用1778次滚翻准入检查落地信号，仅用理想姿态和角速度会提前切换39次、额外切换34次。
 
 [接手前后关节跟踪](../records/reports/rise-tracking-pair/README.md) · [颈部首拍对照](../records/reports/rise-neck-first/README.md) · [三栏慢放](../records/reports/rise-neck-first/handoff.mp4) · [落地信号](../records/reports/roll-support-signals/README.md) · [脚底高度差](../records/reports/roll-sole-gap/README.md)
@@ -50,9 +54,9 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. 将404号在[颈部首拍对照](../records/reports/rise-neck-first/README.md)中两遍失稳与[快照采集](../records/reports/rise-route-replay/README.md)中的两遍成功按接手时刻对齐。对照439号，核对倾角上升前的腿部目标、实测角度和支撑中断。
-2. 各实验分别统计。首拍对照两遍共同漏404和439号，候选只有404号通过且未实际调整。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求。
-3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。核对全身支撑信号来源与采样时刻，再检查完整任务的扰动表现。实机暂停。
+1. [左膝提前回落](../records/reports/rise-knee-reversal/README.md)退出后，404和439号仍连续17和18拍按限速下调。沿原始策略输出、限速、目标历史和实测角复查，与同姿态的[原控制轨迹](../records/reports/rise-pair-404/README.md)对齐。
+2. 各实验分别统计。此次两遍共同漏439号。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求，再复验完整九动作。
+3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。下一步检查完整任务的扰动表现。实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|

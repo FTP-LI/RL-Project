@@ -458,6 +458,22 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 在XGO-Duck目录运行`python scripts/validation/recount_roll_center_mass.py`。看到PASS以及2688条记录、21个分组统计，就完成了这次复算。这里假设增加原模型总质量的5%，实际装配要用实测质量和安装位置。
 
+## 收到回复就能证明脚踩实了吗
+
+这一练习全程在电脑上进行。脚本使用6帧人工数据，不需要开机或插线。在XGO-Duck目录运行以下命令。
+
+```powershell
+python scripts/validation/recount_board_support_audit.py
+```
+
+输出数字从左到右是消息序号、状态间隔、惯性采样间隔、未回复的舵机编号、序号中断帧数。间隔以微秒计。看第3条数据`0 10000 0 12 0`。
+
+1. 序号从4294967295变成0，计数用完一圈继续。最后一列为0，说明中间没有漏帧。
+2. 状态间隔10000微秒，即10ms。惯性采样间隔为0，说明这一帧沿用了同一份惯性样本。
+3. 12号舵机没有回复。即使表里还留着上一拍角度，也不能把它当成本拍新读数。反过来，所有舵机都回复，也无法据此确定双脚同时踩在地面上。
+
+打开[原厂状态包与策略输入](../../records/reports/board-support-audit/README.md)，检查61个输入里有没有接地标志。再看下一例，试试能不能只靠关节角推测接地。
+
 ## 两脚一样高，能算站稳吗
 
 先在[滚翻后的计数曲线](../../records/reports/roll-support-signals/signals.png)看左图。橙线先数满100拍，蓝线晚了9拍。两条线都来自同一段动作，差别在于是否检查脚有没有接触地面。
@@ -474,6 +490,15 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 指令相差0.08rad，膝盖也动了这么多吗
+
+先看[三栏慢放](../../records/reports/rise-knee-reversal/handoff.mp4)里404号，再打开[左膝逐拍记录](../../records/reports/rise-knee-reversal/delivery.csv)。每行间隔20ms，角度单位是弧度。以站立控制器接手那一拍为第0拍。
+
+1. 在VS Code按Ctrl+F搜索`knee-reversal,404,343,19,`。第343步接手，往后19拍是第362步。上一拍目标0.44279，原控制提议0.48279，实际下发0.40279。相对原提议少0.08，相对上一拍只减少0.04。
+2. 发令前实测0.43391，下一行实测0.43344。相减只变化约−0.00047rad。这样读表能把指令变化和实际运动分开。
+3. 搜索`knee-reversal,404,343,22,`。原提议和下发都等于0.28279。此时规则仍在检查，但没有额外改动。再看[对照报告](../../records/reports/rise-knee-reversal/README.md)中“四拍之后”，后面的17拍由原控制器继续下调。
+4. 在XGO-Duck目录运行`python scripts/validation/recount_rise_knee_reversal.py`。找到`slew_after 404 knee-reversal 17 382`和末行`PASS`。前者说明连续17拍到第382步，后者说明记录核对一致。动作验收看`shared gains []`，本次共同恢复0例。
 
 ## 多通过两例，怎么查是不是修改起效
 

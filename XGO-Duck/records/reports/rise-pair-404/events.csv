@@ -1,0 +1,13 @@
+run,role,world,entry,over20,right_off,left_off,head_on
+rise-route-replay,selected-first,404,343,,,22,
+rise-route-replay,selected-first,439,357,36,42,44,44
+rise-route-replay,selected-first,677,345,,,9,1
+rise-route-replay,selected-repeat,404,343,,,22,
+rise-route-replay,selected-repeat,439,357,37,42,26,45
+rise-route-replay,selected-repeat,677,345,,,9,1
+rise-neck-first,selected-first,404,344,43,36,43,50
+rise-neck-first,selected-first,439,357,36,38,41,43
+rise-neck-first,selected-first,677,345,,,9,1
+rise-neck-first,selected-repeat,404,342,59,51,15,
+rise-neck-first,selected-repeat,439,357,37,43,43,45
+rise-neck-first,selected-repeat,677,345,,,,1

@@ -1,0 +1,350 @@
+{
+  "package": "da76986c0de9f1150103ee1e226ac663602c36947431ef22add971462cae99ed",
+  "sources": {
+    "sketch/protocol.h": {
+      "sha256": "890de77104f9cf43c0d074e6b34161eb428c2afc6e10b67fdeef6368aaa06be5",
+      "source": "xgoduck-ai-0-3-6-unoq/src/sketch/protocol.h",
+      "lines": [
+        [
+          5,
+          5
+        ],
+        [
+          59,
+          67
+        ]
+      ]
+    },
+    "sketch/sketch.ino": {
+      "sha256": "9adc09dde7d81a67dc349f7069229b2e86f91421897f55ad701aa0bd7bcb0c69",
+      "source": "xgoduck-ai-0-3-6-unoq/src/sketch/sketch.ino",
+      "lines": [
+        [
+          86,
+          91
+        ],
+        [
+          700,
+          734
+        ],
+        [
+          763,
+          767
+        ]
+      ]
+    },
+    "sketch/scs_bus.h": {
+      "sha256": "3c07b39036408c27c10447b01fcb56c36233033d6199de9da8455164335fba05",
+      "source": "xgoduck-ai-0-3-6-unoq/src/sketch/scs_bus.h",
+      "lines": [
+        [
+          222,
+          239
+        ]
+      ]
+    },
+    "python/wire.py": {
+      "sha256": "c662d7aa561bbe908d26079646652dfd95eff92fcb51b7a9edc4ca81e4956d89",
+      "source": "xgoduck-ai-0-3-6-unoq/src/python/wire.py",
+      "lines": [
+        [
+          6,
+          6
+        ],
+        [
+          58,
+          75
+        ],
+        [
+          93,
+          103
+        ]
+      ]
+    },
+    "python/controller.py": {
+      "sha256": "fe9a9276b3352eff6b58ba9bd8d4a640dfad1fd6490ea5bff65030d64229dda4",
+      "source": "xgoduck-ai-0-3-6-unoq/src/python/controller.py",
+      "lines": [
+        [
+          21,
+          27
+        ],
+        [
+          365,
+          390
+        ],
+        [
+          759,
+          765
+        ],
+        [
+          1436,
+          1436
+        ]
+      ]
+    },
+    "python/proc.py": {
+      "sha256": "b4d038bb5c9844284fbc6ad500ad907e619e39488ec3714f6c2cddfba7fdf488",
+      "source": "xgoduck-ai-0-3-6-unoq/src/python/proc.py",
+      "lines": [
+        [
+          49,
+          82
+        ]
+      ]
+    },
+    "python/rl_core.py": {
+      "sha256": "11aac0dfba063e9c7d4041e240d0de82ef0b67c2894ca23d3fb35d11416e6270",
+      "source": "xgoduck-ai-0-3-6-unoq/src/python/rl_core.py",
+      "lines": [
+        [
+          12,
+          16
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          46,
+          56
+        ],
+        [
+          112,
+          122
+        ],
+        [
+          163,
+          184
+        ]
+      ]
+    },
+    "python/policy.py": {
+      "sha256": "6c576113c2b545b8aba66e02516dbf785ffcc5174bbe42e9cb72c0a6bc9d6251",
+      "source": "xgoduck-ai-0-3-6-unoq/src/python/policy.py",
+      "lines": [
+        [
+          89,
+          103
+        ]
+      ]
+    }
+  },
+  "wire_format": "<4sBBH10I6h45f",
+  "size": 240,
+  "state_fields": [
+    [
+      "magic",
+      "char",
+      4,
+      0
+    ],
+    [
+      "version",
+      "uint8_t",
+      1,
+      4
+    ],
+    [
+      "flags",
+      "uint8_t",
+      1,
+      5
+    ],
+    [
+      "servoMask",
+      "uint16_t",
+      1,
+      6
+    ],
+    [
+      "seq",
+      "uint32_t",
+      1,
+      8
+    ],
+    [
+      "sampleUs",
+      "uint32_t",
+      1,
+      12
+    ],
+    [
+      "imuUs",
+      "uint32_t",
+      1,
+      16
+    ],
+    [
+      "commandSeq",
+      "uint32_t",
+      1,
+      20
+    ],
+    [
+      "commandAgeUs",
+      "uint32_t",
+      1,
+      24
+    ],
+    [
+      "periodUs",
+      "uint32_t",
+      1,
+      28
+    ],
+    [
+      "workUs",
+      "uint32_t",
+      1,
+      32
+    ],
+    [
+      "overruns",
+      "uint32_t",
+      1,
+      36
+    ],
+    [
+      "reportDrops",
+      "uint32_t",
+      1,
+      40
+    ],
+    [
+      "invalidCommands",
+      "uint32_t",
+      1,
+      44
+    ],
+    [
+      "acc",
+      "int16_t",
+      3,
+      48
+    ],
+    [
+      "gyro",
+      "int16_t",
+      3,
+      54
+    ],
+    [
+      "angle",
+      "float",
+      15,
+      60
+    ],
+    [
+      "velocity",
+      "float",
+      15,
+      120
+    ],
+    [
+      "target",
+      "float",
+      15,
+      180
+    ]
+  ],
+  "feedback": [
+    "flags",
+    "mask",
+    "seq",
+    "sample_us",
+    "imu_us",
+    "command_seq",
+    "command_age_us",
+    "period_us",
+    "work_us",
+    "overruns",
+    "report_drops",
+    "invalid_commands",
+    "acc",
+    "gyro",
+    "angles",
+    "velocities",
+    "targets"
+  ],
+  "motor_ids": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    20,
+    21,
+    22,
+    23,
+    24,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "policy_ids": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    30,
+    31,
+    32,
+    33,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "observation": [
+    [
+      0,
+      3,
+      "st.gyro_rad"
+    ],
+    [
+      3,
+      6,
+      "st.grav"
+    ],
+    [
+      6,
+      20,
+      "policy_from_state(st, home_deg)"
+    ],
+    [
+      20,
+      34,
+      "policy_from_state(st, home_deg)"
+    ],
+    [
+      34,
+      48,
+      "prev_action"
+    ],
+    [
+      48,
+      51,
+      "twist"
+    ],
+    [
+      51,
+      55,
+      "head"
+    ],
+    [
+      55,
+      61,
+      "0.0"
+    ]
+  ],
+  "velocity_alpha": 0.4,
+  "reference_interval_s": 0.01,
+  "control_period_s": 0.02,
+  "hardware_io": false,
+  "physical_measurements": 0
+}
