@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|879例开始执行指令，为什么最终只算876例？|[跟着复遍左转组算一次](../../records/reports/online-standing-transfer/README.md)。在[七组成绩](../../records/reports/online-standing-transfer/commands.csv)查找selected-repeat和turn-left。127例进入左转，316和677号起身持稳不足3秒，767号左转太慢。127减3等于124。再把复遍七组的complete相加。|
 |为什么第384步和第385步都没改到右髋？|[用677号查一次触发条件](../../records/reports/standing-right-hip-lead/README.md)。在[逐拍表](../../records/reports/standing-right-hip-lead/trace.csv)里查找`hip-lead,677,384,`。下一行的previous_target_rad减这一行的angle_rad得到0.0997rad。再看本行yaw_rate为−0.162rad/s。下一拍转速达标时，领先量只有0.0463rad。两个条件需要在同一拍成立。|
 |怎么区分短暂转身与持续失稳？|[比较677和223号的曲线](../../records/reports/standing-yaw-onset/README.md)。在[逐拍表](../../records/reports/standing-yaw-onset/motion.csv)找到677号候选第384至402步，数出19拍，每拍20ms，合计380ms。再数223号第383至390步，合计160ms。|
 |双脚都着地，为什么还没站稳？|[跟着677号算一次机身角速度](../../records/reports/standing-transfer-repeatability/README.md)。先看[三栏同步慢放](../../records/reports/standing-transfer-repeatability/handoff.mp4)右下角第401步，再在[逐拍表](../../records/reports/standing-transfer-repeatability/trace.csv)查找`neck-release,677,401,`。把roll_rate、pitch_rate、yaw_rate分别平方，求和后开平方，得到约2.94rad/s。对照持稳要求≤1rad/s。|

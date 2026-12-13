@@ -1,0 +1,7 @@
+role,world,command,tilt_at_175_deg,selected,skip_control,skip_ms,head_bw_175,left_bw_175,right_bw_175,first_speed_above_1,first_foot_gap,head_return,standing_start,stable_through_550_ms,hold150,roll600,command1125
+second-dwell,176,strafe-left,33.464145351780246,1,322,440,,,,356,,,349,3220,1,1,
+second-dwell,677,turn-left,33.053445065756286,1,318,440,,,,352,,,346,3160,1,1,
+selected-first,176,strafe-left,0.46971198924353996,0,,0,,,,,,,,8240,1,1,1
+selected-first,677,turn-left,32.80867663371318,1,320,440,0.16732566058635712,0.46737009286880493,0.36820515990257263,351,,,345,3260,1,1,1
+selected-repeat,176,strafe-left,0.4140238939807898,0,,0,,,,,,,,8280,1,1,1
+selected-repeat,677,turn-left,32.78413620669937,1,320,460,0.15788014233112335,0.5028729438781738,0.3397897779941559,353,361,,346,2500,0,1,1
