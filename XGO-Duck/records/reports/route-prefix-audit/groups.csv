@@ -1,0 +1,15 @@
+role,command,accepted,candidate,both_complete,gained,lost,neither,common_entry
+selected-first,stand,122,127,122,5,0,1,122
+selected-first,forward,123,125,121,4,2,1,121
+selected-first,backward,122,124,118,6,4,0,118
+selected-first,turn-left,122,123,118,5,4,1,120
+selected-first,turn-right,124,127,124,3,0,1,124
+selected-first,strafe-left,126,127,125,2,1,0,125
+selected-first,strafe-right,126,127,125,2,1,0,125
+selected-repeat,stand,126,127,125,2,1,0,125
+selected-repeat,forward,127,124,123,1,4,0,123
+selected-repeat,backward,125,124,122,2,3,1,122
+selected-repeat,turn-left,124,124,120,4,4,0,123
+selected-repeat,turn-right,126,125,124,1,2,1,124
+selected-repeat,strafe-left,123,127,122,5,1,0,122
+selected-repeat,strafe-right,125,126,124,2,1,1,124

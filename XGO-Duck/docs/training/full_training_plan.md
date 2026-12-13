@@ -1,5 +1,9 @@
 # XGO-Duck九类动作训练总计划
 
+**九动作逐例核对、起身与滚翻切换对照完成。** 前进组两遍合计少完成1次，净差来自滚翻转角不足。两条路线共同进入末段的场景中，三个方向的速度误差均下降。左髋偏航调整后，起身并进入滚翻的联合通过数为887/896，原控制为889和888例。保留原方案。电脑端同一快照对照中，原落地条件比定时切换多2例在第815步前完成连续100拍持稳。
+
+[前进组逐例核对](../../records/reports/route-prefix-audit/README.md) · [站立接手曲线](../../records/reports/rise-pair-transfer/README.md) · [左髋偏航对照](../../records/reports/standing-left-yaw/README.md) · [左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4) · [切换前后支撑](../../records/reports/roll-switch-support/README.md) · [落地慢放](../../records/reports/roll-switch-support/support.mp4)
+
 **第639步双髋调整复验完成，保留原方案。** 两个入口触发组的左髋转速都降低。首入口第643步接地由316和322例增加至328例，第二入口由两遍各329例变成328例。首入口全组到第700步转角达标875/889例，比原控制较高值少1例。
 
 [滚翻转角分解](../../records/reports/roll-landing-balance/README.md) · [双髋单拍对照](../../records/reports/roll-hip-approach/README.md) · [同步慢放](../../records/reports/roll-hip-approach/support.mp4) · [接地与转角曲线](../../records/reports/roll-hip-approach/lost.png)

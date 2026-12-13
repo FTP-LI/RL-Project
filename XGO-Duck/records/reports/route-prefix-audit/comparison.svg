@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460"><rect width="100%" height="100%" fill="#f6f9fb"/>
+<text x="30" y="39" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="22">同一次运行中，两条路线都能进入末段的场景</text>
+<text x="30" y="72" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">20秒逐秒平均绝对误差，单位mm/s。条形越短，实际速度越接近指令。</text>
+<text x="715" y="39" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="16">已验收方案</text>
+<text x="835" y="39" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="16">调速候选</text>
+<text x="30" y="119" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="19">首遍</text>
+<text x="30" y="162" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">前进</text>
+<text x="30" y="189" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">121例</text>
+<rect x="104" y="150" width="299.62" height="16" rx="3" fill="#24486d"/>
+<text x="411.62032" y="164" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="15">24.97</text>
+<rect x="104" y="176" width="103.85" height="16" rx="3" fill="#00775c"/>
+<text x="215.8462" y="190" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="15">8.65</text>
+<text x="30" y="260" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">左平移</text>
+<text x="30" y="287" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">125例</text>
+<rect x="104" y="248" width="207.28" height="16" rx="3" fill="#24486d"/>
+<text x="319.28188" y="262" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="15">17.27</text>
+<rect x="104" y="274" width="139.98" height="16" rx="3" fill="#00775c"/>
+<text x="251.97856000000002" y="288" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="15">11.66</text>
+<text x="30" y="358" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">右平移</text>
+<text x="30" y="385" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">125例</text>
+<rect x="104" y="346" width="127.52" height="16" rx="3" fill="#24486d"/>
+<text x="239.52424" y="360" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="15">10.63</text>
+<rect x="104" y="372" width="81.95" height="16" rx="3" fill="#00775c"/>
+<text x="193.95304" y="386" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="15">6.83</text>
+<text x="510" y="119" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="19">复遍</text>
+<text x="510" y="162" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">前进</text>
+<text x="510" y="189" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">123例</text>
+<rect x="584" y="150" width="299.51" height="16" rx="3" fill="#24486d"/>
+<text x="891.51136" y="164" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="15">24.96</text>
+<rect x="584" y="176" width="103.60" height="16" rx="3" fill="#00775c"/>
+<text x="695.60224" y="190" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="15">8.63</text>
+<text x="510" y="260" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">左平移</text>
+<text x="510" y="287" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">122例</text>
+<rect x="584" y="248" width="207.67" height="16" rx="3" fill="#24486d"/>
+<text x="799.66972" y="262" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="15">17.31</text>
+<rect x="584" y="274" width="139.36" height="16" rx="3" fill="#00775c"/>
+<text x="731.3632" y="288" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="15">11.61</text>
+<text x="510" y="358" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="16">右平移</text>
+<text x="510" y="385" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">124例</text>
+<rect x="584" y="346" width="127.14" height="16" rx="3" fill="#24486d"/>
+<text x="719.13808" y="360" font-family="Microsoft YaHei, sans-serif" fill="#24486d" font-size="15">10.59</text>
+<rect x="584" y="372" width="80.22" height="16" rx="3" fill="#00775c"/>
+<text x="672.217" y="386" font-family="Microsoft YaHei, sans-serif" fill="#00775c" font-size="15">6.68</text>
+<text x="30" y="437" font-family="Microsoft YaHei, sans-serif" fill="#163049" font-size="14">开发种子1257，足底摩擦系数0.8。各方向按同遍同编号匹配，完整路线按全部场景独立验收。</text>
+</svg>

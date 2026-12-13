@@ -1,0 +1,71 @@
+{
+  "proof": {
+    "timer-a": {
+      "snapshot": {
+        "physical": {
+          "state_sha256": "d07dd01d72dd65258e1635895bfe1c0c4bef70cbf2d9bbb3286ba22e3eaade80",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            685,
+            3425
+          ]
+        },
+        "controller_sha256": "a76b0ad9328186d805e5c18fcbc688271913d8c630c6799aeaea21c8bb4e0f5f"
+      },
+      "solver": 1300,
+      "response": "2647729a6fb62c62e04ef9c3bc786686b8332e08a5daa1b1611eeb53b7ad8e76",
+      "decision": "7a6cddb718e4b0de1fea2a483bbdfc0fc0b0aed2740b7800d799232998755a7f"
+    },
+    "timer-b": {
+      "snapshot": {
+        "physical": {
+          "state_sha256": "d07dd01d72dd65258e1635895bfe1c0c4bef70cbf2d9bbb3286ba22e3eaade80",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            685,
+            3425
+          ]
+        },
+        "controller_sha256": "a76b0ad9328186d805e5c18fcbc688271913d8c630c6799aeaea21c8bb4e0f5f"
+      },
+      "solver": 1300,
+      "response": "914320d0a8b0218000188ee2099da0bf2623970ceb6d18b13af166a9050fa17e",
+      "decision": "7a6cddb718e4b0de1fea2a483bbdfc0fc0b0aed2740b7800d799232998755a7f"
+    },
+    "event": {
+      "snapshot": {
+        "physical": {
+          "state_sha256": "d07dd01d72dd65258e1635895bfe1c0c4bef70cbf2d9bbb3286ba22e3eaade80",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            685,
+            3425
+          ]
+        },
+        "controller_sha256": "a76b0ad9328186d805e5c18fcbc688271913d8c630c6799aeaea21c8bb4e0f5f"
+      },
+      "solver": 1300,
+      "response": "cbb23a59702c111546e3125b51a3e29f60f4730406452f3ef537db27ccd01935",
+      "decision": "5e77ee59eb8908b7a1bd57f94fec8d0f7a154235bdd3cdb9616950f12591e524"
+    }
+  },
+  "historical": {
+    "physical": {
+      "state_sha256": "4e97ef3b3aad05515b6df7e47a71ae561db1957a49b0d27669f39effa756d7a3",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        685,
+        3425
+      ]
+    },
+    "controller_sha256": "93ae46a66ac003f9a97d129b998eb07561c8276ff0efdc9c02e8c45ce942be9f"
+  },
+  "approach": "c7f4e5ad260fc5be738a7644a55c63e999295a005c1f9c3e421ef5af025fe5ad",
+  "same_snapshot": false,
+  "hardware_io": false,
+  "learning_updates": 0
+}

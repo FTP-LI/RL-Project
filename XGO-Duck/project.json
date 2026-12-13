@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-hip-approach",
+  "current_phase": "roll-switch-support",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,13 +221,15 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "review_paired_route_eligibility",
-      "evidence": "records/reports/roll-hip-approach/README.md",
-      "next": "核对已验收九动作路线的两次原始快照，按同一场景区分起身入口差异、滚翻未准入和步行指令执行。继续使用原保护和逐项验收门槛。",
+      "status": "review_preintervention_divergence",
+      "evidence": "records/reports/standing-left-yaw/README.md",
+      "next": "以第377步前实测状态为准，查明439号由第345步变为第352步接手时的分歧，核实可恢复场景数。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
-      "support": "records/reports/roll-landing-balance/README.md"
+      "support": "records/reports/roll-landing-balance/README.md",
+      "routes": "records/reports/route-prefix-audit/README.md",
+      "transfer": "records/reports/rise-pair-transfer/README.md"
     },
     {
       "order": 5,
@@ -237,16 +239,17 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "timer_and_head_slew_reviewed",
+      "status": "support_switch_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "核对782号切换前的双脚支撑和头部轨迹，继续电脑端滤波与扰动验证。",
+      "next": "以已验收方案复查关节速度延迟一拍的闭环响应，分开验证摩擦、供电、侧扰和载荷。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
-      "head_report": "records/reports/roll-head-slew/README.md"
+      "head_report": "records/reports/roll-head-slew/README.md",
+      "switch_report": "records/reports/roll-switch-support/README.md"
     },
     {
       "order": 7,
@@ -852,6 +855,96 @@
     "approach": [
       875,
       884
+    ]
+  },
+  "route_prefix_audit": {
+    "status": "reviewed",
+    "protocol": "records/experiments/route-prefix-audit/protocol.md",
+    "protocol_sha256": "42109b3e3460b480f87f1a65684a09b6b16d08f7b2cd0b40a82d80a90cb094f0",
+    "started": "2026-12-14T03:07:25.860761+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "comparison": "records/reports/route-prefix-audit/groups.csv",
+    "comparison_sha256": "05bd9d55286a176e3c6172061ef1631b7f042d2fea47bffb729cde7aa5d06aa1",
+    "report": "records/reports/route-prefix-audit/README.md",
+    "report_sha256": "9370c5ea9cb2ec5b69da769853e4b5e1f054001ffdf2459fc40c60e57bf4e95a",
+    "finished": "2026-12-14T03:22:57.351070+08:00",
+    "complete": [
+      865,
+      876,
+      880,
+      877
+    ],
+    "adopted": false,
+    "run_id": "route-prefix-audit"
+  },
+  "rise_pair_transfer": {
+    "status": "reviewed",
+    "protocol": "records/experiments/rise-pair-transfer/protocol.md",
+    "protocol_sha256": "134c86f158d5e28c1d8fbc6e55e4a465dc6a944162bc6824b8493c4ef0693d06",
+    "started": "2026-12-14T03:10:20.957966+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "run_id": "rise-pair-transfer",
+    "report": "records/reports/rise-pair-transfer/README.md",
+    "report_sha256": "0978ed187c156921e401cbb731c278b0ff08cf6eb963d60aecd74b0fe220aba5",
+    "comparison": "records/reports/rise-pair-transfer/events.csv",
+    "comparison_sha256": "f8f2b4125c144fba728212baf6d0836c4d59a64ed7d22ce1080f32508a6b3f1e",
+    "adopted": false,
+    "finished": "2026-12-14T03:22:57.351070+08:00"
+  },
+  "standing_left_yaw": {
+    "status": "reviewed",
+    "run_id": "standing-left-yaw",
+    "protocol": "configs/experiments/standing_left_yaw.json",
+    "protocol_sha256": "6895a81ab150dcf78e1b219d56d5a6d86434ed1df2fccf83773b1099176cb7a5",
+    "collection": "records/evaluations/standing-left-yaw/collection.json",
+    "collection_sha256": "d4809e6728a2e1dcab62c0709325faad5bb8eaa1594228b43143c996792b5f2b",
+    "report": "records/reports/standing-left-yaw/README.md",
+    "report_sha256": "9bcf9475129b0a9173fbf6851cc13f16b3a143f53606dddd81c7788d8f155762",
+    "comparison": "records/reports/standing-left-yaw/comparison.json",
+    "comparison_sha256": "0f69c20238d8ecb0a509c9fdd4eed9c7c59c0c0ff8e63ab267393f34aad58b50",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "finished": "2026-12-14T03:22:57.351070+08:00",
+    "continue_training": false,
+    "passed": false,
+    "complete": [
+      889,
+      888,
+      887
+    ],
+    "exposed": [
+      439,
+      672
+    ],
+    "fixed_exposed_gains": [],
+    "postures_retained": false
+  },
+  "roll_switch_support": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_switch_support.json",
+    "protocol_sha256": "e754b14911e4a1da1f53c604c2ff36e0f33159289f91eb053821be9d1d567aca",
+    "started": "2026-12-14T03:18:23.258214+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "run_id": "roll-switch-support",
+    "report": "records/reports/roll-switch-support/README.md",
+    "report_sha256": "179cd575bcc4798f9312fdb49411ad1ead4f7ae6e289f215d44f36c8039b4dd1",
+    "comparison": "records/reports/roll-switch-support/receipt.json",
+    "comparison_sha256": "65aac786b017cf9bcbab844abaca556ff4892459972eb238aca105134067197e",
+    "finished": "2026-12-14T03:22:57.351070+08:00",
+    "early": 886,
+    "landed_by_815": [
+      884,
+      884,
+      886
+    ],
+    "restored": [
+      196,
+      750
     ]
   }
 }

@@ -1,5 +1,50 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 目标调小了，为什么关节角还在增大
+
+1. 先看[左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4)。最上面一排是439号，右列Hip yaw correction表示上一拍确实改动了左髋偏航目标。偏航可以想成从上方看机器人向左或向右扭转。
+2. 打开[下发记录](../../records/reports/standing-left-yaw/delivery.csv)，搜索`439,377,`。prior_rad是上一拍目标0.1988rad，proposed_rad是本拍原提议0.2388rad。减去0.02rad后，actual_rad是实际下发的0.2188rad。相对上一拍，它仍增加了0.02rad。
+3. measured_rad是当时的实测角0.1588rad，after_rad是20ms后的0.1643rad。新目标仍高于实测角。自己算一下，调小目标和让关节反向是两个不同的问题。
+4. 查[逐拍记录](../../records/reports/standing-left-yaw/trace.csv)中的`left-yaw,439,366,`，feet已经为0。首次修正还要等11拍，因此不能用这次修正解释第366步的支撑中断。
+
+## 站起来的截图够不够
+
+打开[第815步截图](../../records/reports/roll-switch-support/step-815.png)，看中间一排196号。三个画面都像站住了。左、中两格的Best hold是55，右格是100。仿真每拍20ms，55拍是1.1秒，100拍是连续2秒。只有右格达到这项持稳要求。
+
+看[同步慢放](../../records/reports/roll-switch-support/support.mp4)，再读[支撑表](../../records/reports/roll-switch-support/support.csv)。搜`event,196,690,`。left是拍末左脚接触标记，left_bw是这一整拍左脚平均承担了多少体重。这里left等于0，left_bw约为0.597，说明这20ms内左脚受过力，到拍末已经离地。
+
+在XGO-Duck目录运行下面的命令。第一条应显示共同新增固定场景为空，第二条应显示三条新分支使用同一快照，和历史实验的快照不同。
+
+```powershell
+python scripts/validation/recount_standing_left_yaw.py
+python scripts/validation/recount_roll_switch_support.py
+```
+
+[前进组逐例核对](../../records/reports/route-prefix-audit/README.md) · [站立接手曲线](../../records/reports/rise-pair-transfer/README.md) · [左髋偏航对照](../../records/reports/standing-left-yaw/README.md) · [左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4) · [切换前后支撑](../../records/reports/roll-switch-support/README.md) · [落地慢放](../../records/reports/roll-switch-support/support.mp4)
+
+## 速度改善了，怎么还少完成1例
+
+假设你要决定下一轮继续提高前进速度，还是先改善起身和滚翻。先看每一关能走到哪一步，再读速度。
+
+1. 在VS Code打开[七组统计](../../records/reports/route-prefix-audit/groups.csv)，搜索`forward`。首遍从123到125，多2例。复遍从127到124，少3例。合计从250到249。
+2. 打开[差异场景](../../records/reports/route-prefix-audit/differences.csv)，搜索`selected-repeat,forward,439,`。原方案显示complete，候选显示before_roll，表示这次连滚翻都没有开始。再找725号，angle表示有效转角不足。两次都没机会执行前进指令。
+3. 看[同编号速度图](../../records/reports/route-prefix-audit/comparison.svg)。首遍只有121个编号在两条路线都进入了前进段。蓝条是原方案，绿条是候选，越短表示越接近目标。前进的20秒平均误差从约25.0mm/s降到8.7mm/s。复遍共同进入123例，也能看到改善。比较速度和统计全程完成数要分别看各自的分母。
+
+## 右脚离地是失稳的起点吗
+
+打开[接手曲线](../../records/reports/rise-pair-transfer/handoff.png)，从上到下依次看404、439和672号。只看橙色和紫色两条候选曲线。横轴0代表站立控制器接手，右列的横虚线是20°，圆点标出右脚第一次失去接触的时刻。
+
+- 在[事件表](../../records/reports/rise-pair-transfer/events.csv)搜索`candidate,selected-first,439,`。entry是350，tilt20是42，right_off是48。用350加42得到第392步，用350加48得到第398步。先倾斜，120ms后右脚才失去接触。
+- 换成672号。相对第36拍右脚已经失去接触，第50拍倾角才超过20°，先后顺序反了。接触标记只能告诉你当时有没有碰到地面，承重还要看接触力。
+- 打开[逐拍信号](../../records/reports/rise-pair-transfer/signals.csv)。按编号和绝对步号查找，用relative列核对相对步号。entry空白表示没有记录到这次接手，不能把它当成第0步。
+
+在XGO-Duck目录运行以下命令，无需显卡。第一个脚本核对3584条完整路线记录，第二个脚本核对6412条观测。两个末行都应显示PASS。
+
+```powershell
+python scripts/validation/recount_route_prefix_audit.py
+python scripts/validation/recount_rise_pair_transfer.py
+```
+
 ## 怎样看懂两次相反的接地变化
 
 用VS Code打开XGO-Duck文件夹。先看[第643步截图](../../records/reports/roll-hip-approach/step-643.png)，把每排当作一次小实验。左、中是同一个控制方法重复两次，右侧只改了20ms的双髋目标。Ground旁的ON表示有部位接地，OFF表示离地。
