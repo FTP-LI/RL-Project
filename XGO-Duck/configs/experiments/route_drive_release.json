@@ -1,0 +1,22 @@
+{
+  "stage": "route-drive-release",
+  "controls": 104,
+  "seed": 1257,
+  "worlds": 896,
+  "roles": [
+    "reference",
+    "supply",
+    "lag"
+  ],
+  "source": {
+    "records/experiments/route-drive-release/protocol.md": "9f6092d90159ca2222e1fa68cbb6cdd71c7d2308405363a0860265629cb22f43",
+    "configs/experiments/route_drive_preflight.json": "5eb6e0afdd924f2352f52dee21b5ca2fda691acbd8c4db77883b01d647a40854",
+    "records/reports/route-drive-preflight/result.json": "fe88c581058bf53c81c6dd09f4480c637988a2559c61734ba639499ec0391772",
+    "records/reports/route-drive-preflight/sources.json": "652c182e8903666ea2747d0d0b0e8c7044661ab000484bdea0cf6d6fd303b193",
+    "scripts/validation/matched_route_drive_preflight.py": "f00a636223b78d71bfc6e97185e3b47b832371be0b693282cc5bbe1e7a1c6517"
+  },
+  "physics_steps_per_arm": 540,
+  "motor_intervals_per_arm": 520,
+  "learning_updates": 0,
+  "hardware_io": false
+}

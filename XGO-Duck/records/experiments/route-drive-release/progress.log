@@ -1,0 +1,13 @@
+RELEASE_CHECK reference 50 250
+RELEASE_CHECK reference 100 500
+RELEASE_CHECK reference 104 540
+RECORDED reference {'prone': 112, 'supine': 535, 'left-side': 97, 'right-side': 152, 'other': 0}
+RELEASE_CHECK supply 50 250
+RELEASE_CHECK supply 100 500
+RELEASE_CHECK supply 104 540
+RECORDED supply {'prone': 112, 'supine': 530, 'left-side': 98, 'right-side': 156, 'other': 0}
+RELEASE_CHECK lag 50 250
+RELEASE_CHECK lag 100 500
+RELEASE_CHECK lag 104 540
+RECORDED lag {'prone': 112, 'supine': 525, 'left-side': 103, 'right-side': 156, 'other': 0}
+RELEASE_EXIT_CODE=0

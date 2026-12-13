@@ -1,0 +1,31 @@
+{
+  "controls_per_group": 104,
+  "solves_per_group": 540,
+  "groups": 3,
+  "measured_delay_ms": [
+    4,
+    4,
+    8
+  ],
+  "floor_counts": [
+    0,
+    831,
+    0
+  ],
+  "release_differences": [
+    0,
+    7,
+    32
+  ],
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "evidence.json": "3a44273fff0bed11806b26c52c2b349feb8dc039abe0829f1131310c5375e1f8",
+    "motor.png": "d562de119ae32d1fe1242784080c296ca6a14e97051435516b703e17bc32754c",
+    "README.md": "4d439480ca62aef173c1c457993ef5facb560b8971e5703f54b55abdf399fc9e",
+    "releases.csv": "6e212f9e6221bb9714775754b8a29ad02e0822fa32334a61a69638c5579f3ced",
+    "summary.csv": "688524de3db9e01e77bc9be485a04371c44b073a8561a9a22a147ecc45e7558a",
+    "trace.csv": "1eb18174bc35dda313588aa6d067d12e6d303185fe78515c0084983b06ced70f"
+  }
+}

@@ -1,0 +1,4 @@
+arm,supply,delay_ms,samples,changes_at_release,observed_first_interval,voltage_median,voltage_min,voltage_max,max_residual,prone,supine,left-side,right-side,other
+reference,7.7,4,301056,12544,502,7.368012,7.0803037,7.670564,4.7683716e-07,112,535,97,152,0
+supply,7.4,4,301056,12544,502,7.0815296,7.0,7.3715444,4.7683716e-07,112,530,98,156,0
+lag,7.7,8,288512,12544,503,7.378583,7.0787287,7.667888,4.7683716e-07,112,525,103,156,0

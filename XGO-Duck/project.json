@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "route-drive-preflight",
+  "current_phase": "route-drive-release",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -269,14 +269,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "drive_preflight_verified",
+      "status": "release_checked",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "先核对运动中的供电、延迟与初态，再做低摩擦整段回归。",
+      "next": "分别做7.4V与8ms低摩擦整段回归，原守护及完整九动作门槛保持。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -289,7 +289,9 @@
       "nominal_protocol": "records/experiments/accepted-route-nominal/protocol.md",
       "nominal_report": "records/reports/accepted-route-nominal/README.md",
       "drive_protocol": "records/experiments/route-drive-preflight/protocol.md",
-      "drive_report": "records/reports/route-drive-preflight/README.md"
+      "drive_report": "records/reports/route-drive-preflight/README.md",
+      "release_protocol": "records/experiments/route-drive-release/protocol.md",
+      "drive_release": "records/reports/route-drive-release/README.md"
     },
     {
       "order": 7,
@@ -1662,5 +1664,39 @@
     "arms": 3,
     "worlds": 896,
     "eligible_for_preparation": true
+  },
+  "route_drive_release": {
+    "status": "reviewed",
+    "run_id": "route-drive-release",
+    "started": "2026-12-14T06:27:35.543060+08:00",
+    "protocol": "configs/experiments/route_drive_release.json",
+    "protocol_sha256": "f22dcadb7e404bf24d8ec6c1c1a1527b34ef4abf0379bdb4ec3c150916e35013",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "script_sha256": "224ab80312351150357b4d121b5375e287d60a732d743377c56dba7ed3ee5b1a",
+    "reviewed": "2026-12-14T06:31:12.696771+08:00",
+    "report": "records/reports/route-drive-release/README.md",
+    "report_sha256": "4d439480ca62aef173c1c457993ef5facb560b8971e5703f54b55abdf399fc9e",
+    "result": "records/reports/route-drive-release/result.json",
+    "result_sha256": "c96aa9b95440c303143c8551f93d4aee778c4f35b9e0ab821fc45f974bfafcb4",
+    "controls_per_group": 104,
+    "solves_per_group": 540,
+    "groups": 3,
+    "measured_delay_ms": [
+      4,
+      4,
+      8
+    ],
+    "floor_counts": [
+      0,
+      831,
+      0
+    ],
+    "release_differences": [
+      0,
+      7,
+      32
+    ]
   }
 }

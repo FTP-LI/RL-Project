@@ -513,6 +513,12 @@ python scripts/validation/recount_route_drive_preflight.py
 
 第一条会列出297号在第361步接手，第409步最后一次转速超限，677号对应第347、391步。两次相减就能得到从接手到最后一次超限用了多少拍。第二条检查[模拟供电和执行延迟](../../records/reports/route-drive-preflight/README.md)。对比供电组和延迟组，确认每组相对原控制只改变一个条件。输出的0个物理步表示只检查了起点。
 
+### 亲手量一次电机延迟
+
+[690号左膝曲线](../../records/reports/route-drive-release/motor.png)左图中，灰点线是原控制发出的目标，彩色线表示各组接收到的目标。打开[逐间隔记录](../../records/reports/route-drive-release/trace.csv)找`lag,501`。从第501个间隔的指令发出到第503个间隔收到，相差两个4ms电机间隔。即使仿真器此时每2ms求解一次，电机仍等了8ms。
+
+在XGO-Duck目录运行`python scripts/validation/recount_route_drive_release.py`，对照三组的延迟、落地姿态变化数和触及供电下限的场景数。[测试范围与结果](../../records/reports/route-drive-release/README.md)
+
 ## 自己算一次左膝目标
 
 先打开[三栏同步慢放](../../records/reports/rise-early-integral/rise.mp4)。上排297号，下排677号。左、中两列用的是同一控制方式。右列只减小起身早期的关节角度补偿。观察第401步的颜色，再看能否把青色保持到第550步。

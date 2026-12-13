@@ -2,7 +2,7 @@
 
 ## 滚翻复验与换模检查
 
-**297号最后一次转速超限比677号晚18拍。** 其中14拍来自接手较晚，另外4拍来自接手后的调整。实机迁移准备已核对三组GPU初态，整段模拟供电和执行延迟仍待验证。
+**297号最后一次转速超限比677号晚18拍。** 其中14拍来自接手较晚，另外4拍来自接手后的调整。电脑端已核对三组GPU初态和[释放时的4ms、8ms执行延迟](reports/route-drive-release/README.md)。7.4V模拟供电组有831/896例在记录窗口内触及7.0V下限，整段回归另计。
 
 [18条轨迹](reports/rise-yaw-window/README.md) · [供电与延迟预检](reports/route-drive-preflight/README.md) · [按时间读图](../docs/training/sim2real_learning_guide.md#站直后为什么还会扣分)
 
