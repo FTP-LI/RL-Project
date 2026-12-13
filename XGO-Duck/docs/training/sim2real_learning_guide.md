@@ -458,6 +458,33 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 在XGO-Duck目录运行`python scripts/validation/recount_roll_center_mass.py`。看到PASS以及2688条记录、21个分组统计，就完成了这次复算。这里假设增加原模型总质量的5%，实际装配要用实测质量和安装位置。
 
+## 两脚一样高，能算站稳吗
+
+先在[滚翻后的计数曲线](../../records/reports/roll-support-signals/signals.png)看左图。橙线先数满100拍，蓝线晚了9拍。两条线都来自同一段动作，差别在于是否检查脚有没有接触地面。
+
+1. 打开[893号的脚底高度差](../../records/reports/roll-sole-gap/example.csv)，按Ctrl+F搜索`671,893,`。两脚最低点相差0.247mm，低于这次试验设定的1mm。猜测值guess为1，实际双脚接触值real为0。
+2. 在[原始接触表](../../records/reports/roll-support-signals/examples.csv)搜`893,671,`。left是0，right是1，说明这一拍左脚离地。连续计数从5回到0。
+3. 搜索`893,762,`。只看姿态和转速的计数已到100，原判据只数到91。还要等9拍，每拍20ms，一共180ms。
+
+再看右图的1号。同一张表搜`1,762,`，几何转角约358°，有效转角约322°。后者按接地与侧倾情况计算。能看到身体转了一圈，还要检查它怎样完成这一圈。
+
+在XGO-Duck目录用Python复算。第一条核对1778次滚翻准入，第二条会打印第671步对应的原始读数。
+
+```powershell
+python scripts/validation/recount_roll_support_signals.py
+python scripts/validation/recount_roll_sole_gap.py
+```
+
+## 多通过两例，怎么查是不是修改起效
+
+打开[第401步对比图](../../records/reports/rise-neck-first/step401.png)，看第一排404号。左、中两栏是原控制，右栏是候选。右栏站住了。先猜是不是新指令起了作用，再打开[逐场景表](../../records/reports/rise-neck-first/worlds.csv)。
+
+1. 搜索`,404,supine,`，看changed和complete。三组changed都是0，只有候选complete为1。新指令没有发给404号。
+2. 换成`,439,supine,`。候选changed为1，complete仍是0。再到[关节记录](../../records/reports/rise-neck-first/delivery.csv)搜`neck-first,439,357,0,`。original是控制器原提议，target是实际下发，measured是发令前读到的实测角。下一行才是20ms后的结果。
+3. 在XGO-Duck目录运行`python scripts/validation/recount_rise_neck_first.py`。changed列出223、439、531号，shared gains为空。只有实际调整过、原来两次都失败、这次成功的固定场景才计入共同恢复。
+
+[完整动作慢放](../../records/reports/rise-neck-first/handoff.mp4) · [为什么从颈部开始检查](../../records/reports/rise-tracking-pair/README.md)
+
 ## 同样的程序，为什么要跑两次
 
 打开[两遍原控制慢放](../../records/reports/rise-route-replay/handoff.mp4)，先看最下排的531号。两边运行同一个程序。到[第401步](../../records/reports/rise-route-replay/step401.png)，左边倒下了，右边仍站着。

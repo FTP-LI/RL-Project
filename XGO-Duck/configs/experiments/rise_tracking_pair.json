@@ -1,0 +1,18 @@
+{
+  "source": "rise-route-replay",
+  "collection_sha256": "5356e37d52b5fdcbf07c964b15ebde66afa72fef8132e2bf6f971d3426562b8e",
+  "worlds": [
+    439,
+    404,
+    677,
+    531,
+    672
+  ],
+  "window": [
+    -10,
+    60
+  ],
+  "gate_deg": 20,
+  "hardware_io": false,
+  "learning_updates": 0
+}

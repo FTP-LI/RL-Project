@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-route-replay",
+  "current_phase": "rise-neck-first",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "fresh_entry_repeated",
+      "status": "first_lift_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "按接手时刻对齐439号与404、677号，先复查持续倾斜以前的关节跟踪、头部运动，用531号估计重复波动。",
+      "next": "对齐404号成功与失稳轨迹，检查439号同期腿部目标、实测跟踪与支撑中断。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -231,7 +231,9 @@
       "routes": "records/reports/route-prefix-audit/README.md",
       "transfer": "records/reports/rise-pair-transfer/README.md",
       "clearance": "records/reports/rise-head-clearance/README.md",
-      "repeat_report": "records/reports/rise-route-replay/README.md"
+      "repeat_report": "records/reports/rise-route-replay/README.md",
+      "tracking": "records/reports/rise-tracking-pair/README.md",
+      "first_lift": "records/reports/rise-neck-first/README.md"
     },
     {
       "order": 5,
@@ -241,20 +243,22 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "matched_short_factors_reviewed",
+      "status": "sole_gap_estimate_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "保留原方案，复验支撑信号可观测性和未覆盖的整段扰动，实机暂停。",
+      "next": "保留原接触判据，核对全身支撑信号来源与采样时刻，执行已验收方案的完整扰动复验。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
       "delay_report": "records/reports/roll-velocity-delay/README.md",
       "factor_report": "records/reports/roll-factor-check/README.md",
-      "payload_report": "records/reports/roll-center-mass/README.md"
+      "payload_report": "records/reports/roll-center-mass/README.md",
+      "signals": "records/reports/roll-support-signals/README.md",
+      "gap": "records/reports/roll-sole-gap/README.md"
     },
     {
       "order": 7,
@@ -1100,5 +1104,84 @@
     ],
     "continue_training": false,
     "local_protocol_sha256": "a3abe3e26537cce57dc6be69b80583bfa69fd16dfe530d0881990ce68c15e6cd"
+  },
+  "rise_tracking_pair": {
+    "status": "reviewed",
+    "run_id": "rise-tracking-pair",
+    "started": "2026-12-14T04:05:23.816768+08:00",
+    "protocol": "configs/experiments/rise_tracking_pair.json",
+    "protocol_sha256": "27c80acb72fd4c2397d70765c5dfe3b92712097f9ecb60c922be1b09c00d5ec4",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/rise-tracking-pair/README.md",
+    "report_sha256": "e2983750b56f37f207e20baf81d722026ff93970966a35a4f15cd4f8c95a9c8e",
+    "comparison": "records/reports/rise-tracking-pair/events.csv",
+    "comparison_sha256": "75f66802b9c54073186f1e47a1593f2a019fa71c85d720d7eb8a83928ec374d9",
+    "finished": "2026-12-14T04:12:21.696419+08:00"
+  },
+  "rise_neck_first": {
+    "status": "reviewed",
+    "protocol": "records/experiments/rise-neck-first/parameters.json",
+    "protocol_sha256": "da382a133c3f659b015f841e0151072d2cc3fd3ce1f8c01e73091b356265bd5f",
+    "run_id": "rise-neck-first",
+    "started": "2026-12-14T04:07:02.836310+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "collection": "records/evaluations/rise-neck-first/collection.json",
+    "collection_sha256": "fc996416aa93262b9def8f88d699c1b253b9f96bd7969d11750d1273c6978808",
+    "report": "records/reports/rise-neck-first/README.md",
+    "report_sha256": "74bf51221c32d01989fc19d3eddfa7959c68021e21cf144822f73e2c7bf8c26f",
+    "comparison": "records/reports/rise-neck-first/comparison.json",
+    "comparison_sha256": "340cadfa1a9ac93559687f1397c7e9f170f69d2db9a99469449c1ef683179775",
+    "finished": "2026-12-14T04:17:56.099933+08:00",
+    "complete_counts": [
+      886,
+      886,
+      888
+    ],
+    "common_misses": [
+      404,
+      439
+    ],
+    "adjusted": [
+      223,
+      439,
+      531
+    ],
+    "shared_recovered": [],
+    "continue_training": false,
+    "local_protocol_sha256": "bf2b9d16e83fc2c8d8072b3df07c2e140973ea43f3ebf34b7e5cdab6079976c3"
+  },
+  "roll_support_signals": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:09:42.539928+08:00",
+    "run_id": "roll-support-signals",
+    "protocol": "configs/experiments/roll_support_signals.json",
+    "protocol_sha256": "b767be248e4f62eec183cf5d7cf1a71c3a7487b2ac89e33546853325c2a7a08c",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/roll-support-signals/README.md",
+    "report_sha256": "fc623a7cad6786f25675243e0cf2f96f0bbe72bf257285cdd53488d5a7cdb907",
+    "comparison": "records/reports/roll-support-signals/summary.csv",
+    "comparison_sha256": "429562b543746202c7d560230a52956c58ef083ff429a981957fd9b5ee262ae2",
+    "finished": "2026-12-14T04:12:21.696419+08:00"
+  },
+  "roll_sole_gap": {
+    "status": "reviewed",
+    "started": "2026-12-14T04:12:56.195638+08:00",
+    "run_id": "roll-sole-gap",
+    "protocol": "configs/experiments/roll_sole_gap.json",
+    "protocol_sha256": "6be66d83aafa89c6a5f7ad5f7d0bdbad840c4c107c8c015d7ac16486db4de120",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/roll-sole-gap/README.md",
+    "report_sha256": "f88249e0a14cae83aedea36e108a53cb37fd583536be609c9da4dbbcedc0a410",
+    "comparison": "records/reports/roll-sole-gap/summary.csv",
+    "comparison_sha256": "d4cf09ea62a7ce057613655661dc8b3ae8cd7ad50cc251b8e5228b18683886f1",
+    "finished": "2026-12-14T04:14:42.227936+08:00"
   }
 }

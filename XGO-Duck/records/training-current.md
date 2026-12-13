@@ -2,6 +2,10 @@
 
 ## 滚翻复验与换模检查
 
+**颈部首拍回升对照已完成。** 第330步同状态两遍原控制均通过886/896例，候选888/896例。新增的218、404号均未触发，实际调整的223、439、531号通过情况不变。原方案继续保留。另用1778次滚翻准入检查落地信号，仅用理想姿态和角速度会提前切换39次、额外切换34次。
+
+[接手前后关节跟踪](reports/rise-tracking-pair/README.md) · [颈部首拍对照](reports/rise-neck-first/README.md) · [三栏慢放](reports/rise-neck-first/handoff.mp4) · [落地信号](reports/roll-support-signals/README.md) · [脚底高度差](reports/roll-sole-gap/README.md)
+
 **新快照两遍原控制已经核验。** 从第330步恢复，起身、持稳和滚翻准入分别通过888/896和889/896例。只有531号结果不同。固定8例两遍都只漏439号，保留原权重，继续做轨迹复查。
 
 [第330步同状态重放](reports/rise-route-replay/README.md) · [五组同步慢放](reports/rise-route-replay/handoff.mp4) · [第401步](reports/rise-route-replay/step401.png)

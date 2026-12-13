@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**颈部首拍回升对照已完成。** 第330步同状态两遍原控制均通过886/896例，候选888/896例。新增的218、404号均未触发，实际调整的223、439、531号通过情况不变。原方案继续保留。另用1778次滚翻准入检查落地信号，仅用理想姿态和角速度会提前切换39次、额外切换34次。
+
+[接手前后关节跟踪](../records/reports/rise-tracking-pair/README.md) · [颈部首拍对照](../records/reports/rise-neck-first/README.md) · [三栏慢放](../records/reports/rise-neck-first/handoff.mp4) · [落地信号](../records/reports/roll-support-signals/README.md) · [脚底高度差](../records/reports/roll-sole-gap/README.md)
+
 **新快照两遍原控制已经核验。** 从第330步恢复，起身、持稳和滚翻准入分别通过888/896和889/896例。只有531号结果不同。固定8例两遍都只漏439号，保留原权重，继续做轨迹复查。
 
 [第330步同状态重放](../records/reports/rise-route-replay/README.md) · [五组同步慢放](../records/reports/rise-route-replay/handoff.mp4) · [第401步](../records/reports/rise-route-replay/step401.png)
@@ -46,9 +50,9 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. 按接手时刻对齐新快照的439号与404、677号，复查倾斜以前的关节跟踪、头部运动，用531号估计重复波动。
-2. [新快照](../records/reports/rise-route-replay/README.md)只共同漏439号，[旧快照](../records/reports/standing-left-yaw/README.md)只共同漏677号。两个入口分别计分。保留固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的续训要求。
-3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。接下来核对支撑信号来源和完整任务的扰动表现。实机暂停。
+1. 将404号在[颈部首拍对照](../records/reports/rise-neck-first/README.md)中两遍失稳与[快照采集](../records/reports/rise-route-replay/README.md)中的两遍成功按接手时刻对齐。对照439号，核对倾角上升前的腿部目标、实测角度和支撑中断。
+2. 各实验分别统计。首拍对照两遍共同漏404和439号，候选只有404号通过且未实际调整。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求。
+3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。核对全身支撑信号来源与采样时刻，再检查完整任务的扰动表现。实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|

@@ -1,0 +1,5 @@
+role,method,same,early,extra,absent,neither
+selected-first,gap,856,8,0,1,22
+selected-first,gap_ground,856,8,22,1,0
+selected-repeat,gap,868,11,0,0,12
+selected-repeat,gap_ground,866,13,12,0,0

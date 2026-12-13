@@ -1,0 +1,22 @@
+{'role': 'selected-first', 'method': 'ground', 'entered': 887, 'same': 865, 'early': 0, 'extra': 22, 'absent': 0, 'neither': 0}
+{'role': 'selected-first', 'method': 'feet', 'entered': 887, 'same': 850, 'early': 15, 'extra': 0, 'absent': 0, 'neither': 22}
+{'role': 'selected-first', 'method': 'head', 'entered': 887, 'same': 865, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 22}
+{'role': 'selected-first', 'method': 'height', 'entered': 887, 'same': 865, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 22}
+{'role': 'selected-first', 'method': 'imu', 'entered': 887, 'same': 850, 'early': 15, 'extra': 22, 'absent': 0, 'neither': 0}
+{'role': 'selected-repeat', 'method': 'ground', 'entered': 891, 'same': 877, 'early': 2, 'extra': 12, 'absent': 0, 'neither': 0}
+{'role': 'selected-repeat', 'method': 'feet', 'entered': 891, 'same': 857, 'early': 22, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'head', 'entered': 891, 'same': 879, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'height', 'entered': 891, 'same': 879, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'imu', 'entered': 891, 'same': 855, 'early': 24, 'extra': 12, 'absent': 0, 'neither': 0}
+EXIT_CODE=0
+{'role': 'selected-first', 'method': 'ground', 'entered': 887, 'same': 865, 'early': 0, 'extra': 22, 'absent': 0, 'neither': 0}
+{'role': 'selected-first', 'method': 'feet', 'entered': 887, 'same': 850, 'early': 15, 'extra': 0, 'absent': 0, 'neither': 22}
+{'role': 'selected-first', 'method': 'head', 'entered': 887, 'same': 865, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 22}
+{'role': 'selected-first', 'method': 'height', 'entered': 887, 'same': 865, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 22}
+{'role': 'selected-first', 'method': 'imu', 'entered': 887, 'same': 850, 'early': 15, 'extra': 22, 'absent': 0, 'neither': 0}
+{'role': 'selected-repeat', 'method': 'ground', 'entered': 891, 'same': 877, 'early': 2, 'extra': 12, 'absent': 0, 'neither': 0}
+{'role': 'selected-repeat', 'method': 'feet', 'entered': 891, 'same': 857, 'early': 22, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'head', 'entered': 891, 'same': 879, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'height', 'entered': 891, 'same': 879, 'early': 0, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'imu', 'entered': 891, 'same': 855, 'early': 24, 'extra': 12, 'absent': 0, 'neither': 0}
+EXIT_CODE=0

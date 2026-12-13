@@ -1,0 +1,11 @@
+role,method,entered,same,early,extra,absent,neither
+selected-first,ground,887,865,0,22,0,0
+selected-first,feet,887,850,15,0,0,22
+selected-first,head,887,865,0,0,0,22
+selected-first,height,887,865,0,0,0,22
+selected-first,imu,887,850,15,22,0,0
+selected-repeat,ground,891,877,2,12,0,0
+selected-repeat,feet,891,857,22,0,0,12
+selected-repeat,head,891,879,0,0,0,12
+selected-repeat,height,891,879,0,0,0,12
+selected-repeat,imu,891,855,24,12,0,0

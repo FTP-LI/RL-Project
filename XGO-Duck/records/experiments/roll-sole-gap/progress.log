@@ -1,0 +1,17 @@
+selected-first 600 887
+selected-first 700 89587
+selected-first 800 141465
+selected-first 900 143694
+selected-first 1000 145894
+selected-first 1100 146994
+{'role': 'selected-first', 'method': 'gap', 'same': 856, 'early': 8, 'extra': 0, 'absent': 1, 'neither': 22}
+{'role': 'selected-first', 'method': 'gap_ground', 'same': 856, 'early': 8, 'extra': 22, 'absent': 1, 'neither': 0}
+selected-repeat 600 891
+selected-repeat 700 89991
+selected-repeat 800 141710
+selected-repeat 900 142935
+selected-repeat 1000 144135
+selected-repeat 1100 144735
+{'role': 'selected-repeat', 'method': 'gap', 'same': 868, 'early': 11, 'extra': 0, 'absent': 0, 'neither': 12}
+{'role': 'selected-repeat', 'method': 'gap_ground', 'same': 866, 'early': 13, 'extra': 12, 'absent': 0, 'neither': 0}
+EXIT_CODE=0
