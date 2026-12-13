@@ -1,0 +1,15 @@
+{
+  "source": "walk_stance_route",
+  "snapshots": {
+    "walk_stance_route/selected-first": "ac3d6a7d41def7ed20ee579affbc52c3136dd1fa2a9715e6f9359f1b9c4d5ae0",
+    "walk_stance_route/selected-repeat": "1e2e94a4abff7bb9178f9434957f7b040e75d56722db4458c480587bc19ef3a5"
+  },
+  "arms": [
+    "original-b"
+  ],
+  "code": "861090ebf58c0c9effdfabf427ea6543bb616e8b231209969172f42bc8c23df5",
+  "parent": "085d9edc34f24c3f89d02e58c074f46bc39d18a95966910cdd0880f9cb84d245",
+  "hardware_io": false,
+  "learning_updates": 0,
+  "protocol": "697245ac751133ce9efc5b401530d2b34e3ab2693fb7adaa466b22ad3b889038"
+}

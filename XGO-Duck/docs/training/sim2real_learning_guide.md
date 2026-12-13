@@ -1,5 +1,23 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 一拍接住了，整圈就能转够吗
+
+用VS Code打开XGO-Duck文件夹。在下面的练习中，一拍指20ms。机器人每拍收到一次关节目标，物理引擎在这一段时间里分20次计算运动。这里使用滚翻中段的1ms求解步长。
+
+1. 先看[175号与236号同步慢放](../../records/reports/roll-neck-support-step/support.mp4)。上排175号，下排236号。左、中两栏都用原控制，右栏只在第624步给颈部俯仰目标加0.02rad。看[第625步](../../records/reports/roll-neck-support-step/step-625.png)，六格Ground都显示ON，表示此时有部位接地。
+2. 打开[逐例表格](../../records/reports/roll-neck-support-step/cases.csv)，搜索`selected-first,pulse,236,628,`。这一行contact为0。对照`selected-first,control-a,236,628,`，这里为1。两组从同一个姿势开始，几拍以后接触状态就不同了。
+3. 看[第660步](../../records/reports/roll-neck-support-step/step-660.png)。上排右栏的峰值超过330°，下排右栏只到328.30°。同一个改动让175号转够了，却让236号少转了。再看[全部场景](../../records/reports/roll-neck-support-step/summary.csv)，读每个入口的done列，候选都低于较好的那遍原控制。
+4. 想知道为什么调整颈部，打开[电机表](../../records/reports/roll-contact-margin/actuators.csv)，找`selected-first,625,head_pitch,`和`selected-first,625,neck_pitch,`。看torque_plus列。一个是0，另一个是4445。它们是力矩发生变化的次数。头部俯仰已经达到电压上限，颈部俯仰还能响应。
+
+下面两条命令在XGO-Duck目录执行。预期分别看到1777条滚翻记录和5331条同状态对照记录，末行均显示PASS。完整仿真大文件留在本机，下载工程后的读者可以直接用发布的表格核对这些结论。
+
+```powershell
+python scripts/validation/recount_roll_contact_margin.py
+python scripts/validation/recount_roll_neck_support_step.py
+```
+
+[电机余量和受力](../../records/reports/roll-contact-margin/README.md) · [颈部单拍对照](../../records/reports/roll-neck-support-step/README.md) · [同步慢放](../../records/reports/roll-neck-support-step/support.mp4) · [分组统计](../../records/reports/roll-neck-support-step/summary.csv)
+
 ## 目标角和实测角，先看哪一个
 
 在VS Code打开XGO-Duck目录。先看[三栏慢放](../../records/reports/roll-head-slew/switch.mp4)。左右是同一只仿真小鸭从同一姿势开始，前两栏都用原来的定时切换，右栏只限制头部左右转动的目标变化。

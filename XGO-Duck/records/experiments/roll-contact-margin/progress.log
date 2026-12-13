@@ -1,0 +1,12 @@
+2026-12-14T02:45:09+08:00
+BEGIN selected-first original-a Mon Dec 14 02:45:30 2026
+SPEED selected-first entry 650 1125 17.07 4894.0 59.0
+SPEED selected-first entry 700 1125 26.14 5144.0 18.0
+KeyboardInterrupt
+EXIT_CODE=130
+2026-12-14T02:46:15+08:00
+BEGIN selected-first original-b Mon Dec 14 02:46:31 2026
+SAVED selected-first 627 889 (55, 896, 14, 14) c96236ef95b69e0f4e3ab0e367c730be07471f07197f84e8030ced7c7053ed09
+BEGIN selected-repeat original-b Mon Dec 14 02:46:54 2026
+SAVED selected-repeat 627 888 (55, 896, 14, 14) c175ca41015139dbbececffbc12498391b52a6cb1ef907426f0f580db3c1bf19
+EXIT_CODE=0

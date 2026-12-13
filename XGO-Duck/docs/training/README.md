@@ -4,6 +4,10 @@
 
 ## 当前进度
 
+**第624步颈部单拍对照完成，保留原控制。** 增加0.02rad后，两个入口的前进组在第625步都多了1例接地。首入口到第670步转角达标879/889例，原控制为881和883例。第二入口达标876/888例，原控制为875和880例。两入口都没有保持原控制较高值。
+
+[电机余量和受力](../../records/reports/roll-contact-margin/README.md) · [颈部单拍对照](../../records/reports/roll-neck-support-step/README.md) · [同步慢放](../../records/reports/roll-neck-support-step/support.mp4) · [分组统计](../../records/reports/roll-neck-support-step/summary.csv)
+
 **起身、左转和滚翻切换复查完成。** 677号左髋在接手后第5拍已有负向偏差，第7或第9拍偏航速度绝对值超过1rad/s。325号两条路线第一秒都未抬脚，第二秒换脚表现不同。电脑端第685步同状态对照中，限制头部偏航后头部转速下降，但躯干前10拍的峰值转速中位数上升。两遍原控制和候选到第815步均持稳882/883例。保留原方案和权重。
 
 [677号起身跟踪](../../records/reports/standing-hip-tracking/README.md) · [325号左转](../../records/reports/turn-left-launch/README.md) · [左转同步慢放](../../records/reports/turn-left-launch/launch.mp4) · [定时退出滚翻](../../records/reports/roll-timer-transfer/README.md) · [头部偏航限速](../../records/reports/roll-head-slew/README.md) · [切换慢放](../../records/reports/roll-head-slew/switch.mp4)

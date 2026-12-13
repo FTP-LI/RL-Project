@@ -1,0 +1,29 @@
+{
+  "source": "walk_stance_route",
+  "snapshots": {
+    "selected-first": "ac3d6a7d41def7ed20ee579affbc52c3136dd1fa2a9715e6f9359f1b9c4d5ae0",
+    "selected-repeat": "1e2e94a4abff7bb9178f9434957f7b040e75d56722db4458c480587bc19ef3a5"
+  },
+  "delta": 0.02,
+  "steps": [
+    624,
+    670
+  ],
+  "arms": [
+    "control-a",
+    "control-b",
+    "pulse"
+  ],
+  "files": {
+    "scripts/validation/run_roll_neck_support_step.py": "5b2b9711498dea1b9fb1d77410995c5896f1d3c32e45c1e6852c07265d6c64ab",
+    "scripts/validation/candidate_roll_stance_amplitude.py": "b017470025501e8be58b4ea9e553b30abfa69298817ff810813855c5cfc98762",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/nominal_skill_composition_controller.py": "836e1342735e065894ead05e3a29ae2ea1442d16d2cefd7d4d152a6cc7b35f47",
+    "scripts/validation/run_continuous_roll_stand_walk.py": "d80b6955e37d9bc1edcf7f6236177e90543533414b9e2b75929e5eca48ea4b00",
+    "records/reports/roll-contact-margin/actuators.csv": "3efac3466876adaafed70f7a512b2f3495c7457aa55f451841cfaa7698488eb1",
+    "records/reports/roll-contact-margin/head-groups.csv": "4d59e01c4784b1e0fa79ab8d288dfae32e5364a8de723b1dde6e2581447613e7",
+    "records/experiments/roll-neck-support-step/protocol.md": "3623414e598ff9ad445312b938a2f345da056d0351111221e1724e5256a405b6"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

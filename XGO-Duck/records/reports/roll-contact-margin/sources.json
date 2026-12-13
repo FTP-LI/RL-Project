@@ -1,0 +1,76 @@
+{
+  "selected-first": {
+    "sha256": "c96236ef95b69e0f4e3ab0e367c730be07471f07197f84e8030ced7c7053ed09",
+    "ticks": 135,
+    "ms": 540,
+    "fields": [
+      "target",
+      "pos",
+      "scaled_vel",
+      "prior",
+      "smooth",
+      "voltage",
+      "torque",
+      "limit",
+      "minus_smooth",
+      "minus_voltage",
+      "minus_torque",
+      "plus_smooth",
+      "plus_voltage",
+      "plus_torque"
+    ],
+    "dof_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "selected-repeat": {
+    "sha256": "c175ca41015139dbbececffbc12498391b52a6cb1ef907426f0f580db3c1bf19",
+    "ticks": 135,
+    "ms": 540,
+    "fields": [
+      "target",
+      "pos",
+      "scaled_vel",
+      "prior",
+      "smooth",
+      "voltage",
+      "torque",
+      "limit",
+      "minus_smooth",
+      "minus_voltage",
+      "minus_torque",
+      "plus_smooth",
+      "plus_voltage",
+      "plus_torque"
+    ],
+    "dof_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "results": {
+    "selected-first": {
+      "source": {
+        "control-a": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "5f5c57b41f0c6508beb7f35e70cb66f5bf7e55cba6776e81439b5da48f6e61b1",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                624,
+                3120
+              ]
+            },
+            "controller_sha256": "a219cfba5ab7ee3303a26411068eb2156cafd4adf6753d99aa87fd1b093485cb"
+          },
+          "solver": 820,
+          "response": "8927d05b5662a294f5b293e75913c91c1891838cbad3c5b21ae581643c3883ad",
+          "decision": "c8df1d2d6e6e1308a59c9ff2378a88b429f41b9485efe6fc909f851ca2985458",
+          "hip": "26e97a11d5e359d57b645123b0bf9f140147d9625564a034c284ab0d9f06c3f0"
+        },
+        "control-b": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "5f5c57b41f0c6508beb7f35e70cb66f5bf7e55cba6776e81439b5da48f6e61b1",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                624,
+                3120
+              ]
+            },
+            "controller_sha256": "a219cfba5ab7ee3303a26411068eb2156cafd4adf6753d99aa87fd1b093485cb"
+          },
+          "solver": 820,
+          "response": "27a20edb32acb9a7e0fc744b56081e8d0b24cf8414f24ae6a366c7824c6f261f",
+          "decision": "c8df1d2d6e6e1308a59c9ff2378a88b429f41b9485efe6fc909f851ca2985458",
+          "hip": "9e227e4702bd64ebe2a6415e92ee3a190056eb8454b4b133fc178e0072b7ce80"
+        },
+        "pulse": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "5f5c57b41f0c6508beb7f35e70cb66f5bf7e55cba6776e81439b5da48f6e61b1",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                624,
+                3120
+              ]
+            },
+            "controller_sha256": "a219cfba5ab7ee3303a26411068eb2156cafd4adf6753d99aa87fd1b093485cb"
+          },
+          "solver": 820,
+          "response": "976f37e36a90f83bfcb56ad49d24ef89337cd369403472aec505fa204344db11",
+          "decision": "43048ba608b1a7363ea923e0332d9a2865514ea0edcdce847f65b546d16fa0cf",
+          "hip": "80d230e2264e8d318906fcfb8b4998718256ced2bd164adf8e93d2754fb4fae6"
+        }
+      },
+      "disagree": 2,
+      "gained": [
+        44,
+        333,
+        364,
+        367,
+        418,
+        501,
+        649,
+        751,
+        795,
+        797,
+        800,
+        820
+      ],
+      "lost": [
+        257,
+        311,
+        346,
+        487,
+        527,
+        773,
+        887
+      ],
+      "final_gained": [
+        175,
+        462
+      ],
+      "final_lost": [
+        36,
+        227,
+        236,
+        511,
+        632,
+        774,
+        783,
+        861,
+        891
+      ],
+      "passed": false
+    },
+    "selected-repeat": {
+      "source": {
+        "control-a": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "c6a28872808734b801fcae212c36a0b5d3bf01d703cc6499c61c5485427d0a13",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                624,
+                3120
+              ]
+            },
+            "controller_sha256": "8b1f40455702a5b8e1ff4ef434c165a2e6c6a5acfa39b710afe20947a97e423e"
+          },
+          "solver": 820,
+          "response": "9559308edebe8b9bf73f782e9ab57a89278ba85211cd5fd5419c9813e89dcb27",
+          "decision": "83d131ee4f429c6d6542388cb596224c8a9578b776a2b7eadb32dce6a1e42203",
+          "hip": "4f55f3310335f09281974709f1729106810ebb11b47b11947ad36e71ce62ab1b"
+        },
+        "control-b": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "c6a28872808734b801fcae212c36a0b5d3bf01d703cc6499c61c5485427d0a13",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                624,
+                3120
+              ]
+            },
+            "controller_sha256": "8b1f40455702a5b8e1ff4ef434c165a2e6c6a5acfa39b710afe20947a97e423e"
+          },
+          "solver": 820,
+          "response": "a48f4d7c5033ca1ef02bb2b9dbadab48e99a1fbd401fc4a4351524f5523951d2",
+          "decision": "83d131ee4f429c6d6542388cb596224c8a9578b776a2b7eadb32dce6a1e42203",
+          "hip": "2cbe45b6523e14c69e2a4c6fdba8db6baca68965670b401e421ac6b73d447996"
+        },
+        "pulse": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "c6a28872808734b801fcae212c36a0b5d3bf01d703cc6499c61c5485427d0a13",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                624,
+                3120
+              ]
+            },
+            "controller_sha256": "8b1f40455702a5b8e1ff4ef434c165a2e6c6a5acfa39b710afe20947a97e423e"
+          },
+          "solver": 820,
+          "response": "e450a0ac5e99510a1092ed0c32d6597b7b545ecca7da9f6416b2829f97ec678b",
+          "decision": "f1776fe97f74571052b8f9fa9ee1ca415994704ce1a8c83701b4353707af6c60",
+          "hip": "787094095b5d5838806016df420855810155fd04360ec604beedcd9ae2ad5b40"
+        }
+      },
+      "disagree": 1,
+      "gained": [
+        63,
+        102,
+        175,
+        313,
+        347,
+        400,
+        425,
+        490,
+        543,
+        573,
+        611,
+        792,
+        801,
+        813,
+        814,
+        883
+      ],
+      "lost": [
+        8,
+        15,
+        210,
+        231,
+        340,
+        418,
+        459,
+        483,
+        487,
+        520,
+        585,
+        684,
+        693,
+        751
+      ],
+      "final_gained": [
+        83,
+        743,
+        755,
+        891
+      ],
+      "final_lost": [
+        226,
+        227,
+        236,
+        319,
+        409,
+        459,
+        557,
+        572,
+        613,
+        627,
+        694
+      ],
+      "passed": false
+    }
+  },
+  "passed": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-head-slew",
+  "current_phase": "roll-neck-support-step",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,12 +221,13 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "review_support_before_625",
-      "evidence": "records/reports/standing-hip-tracking/README.md",
-      "next": "优先复查第625步前头部支撑和角速度，聚焦前进组5次滚翻缺口。仰卧起身权重不变，继续核对重复性。",
+      "status": "review_landing_contact_and_rotation",
+      "evidence": "records/reports/roll-neck-support-step/README.md",
+      "next": "复查第642至646步足底支撑与第650步前后的躯干转速，先区分承重断开和落地后过早减速。保留原颈部动作与双髋分时调整。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
-      "turn": "records/reports/turn-left-launch/README.md"
+      "turn": "records/reports/turn-left-launch/README.md",
+      "support": "records/reports/roll-contact-margin/README.md"
     },
     {
       "order": 5,
@@ -762,6 +763,51 @@
       882,
       882,
       882
+    ]
+  },
+  "roll_contact_margin": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_contact_margin.json",
+    "protocol_sha256": "5dd05cfa1d66676db7f8cd0956ad12c4c4934ccf040cc5f758fe3770a392d10c",
+    "started": "2026-12-14T02:46:13.788819+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "run_id": "roll-contact-margin",
+    "report": "records/reports/roll-contact-margin/README.md",
+    "report_sha256": "03d60888da7c4038c4603460469ddb425cc24271efb3eb39e25f3071b4610309",
+    "comparison": "records/reports/roll-contact-margin/actuators.csv",
+    "comparison_sha256": "3efac3466876adaafed70f7a512b2f3495c7457aa55f451841cfaa7698488eb1",
+    "finished": "2026-12-14T02:53:58.401475+08:00"
+  },
+  "roll_neck_support_step": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_neck_support_step.json",
+    "protocol_sha256": "64e08b39af7d60415ad98c627b1d02eccf8c2290e68cc359fc3354112249c59b",
+    "started": "2026-12-14T02:48:23.420566+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "run_id": "roll-neck-support-step",
+    "report": "records/reports/roll-neck-support-step/README.md",
+    "report_sha256": "42b54e4ed4450ed5997726b41a4348bd7c19777cfc7f8f4013d102c58a02f200",
+    "comparison": "records/reports/roll-neck-support-step/decision.json",
+    "comparison_sha256": "bcc14860a44b3ff4d6adbf8aa74d36933188c3340d91db306ae414b5b5411b64",
+    "finished": "2026-12-14T02:53:58.401475+08:00",
+    "continue_training": false,
+    "passed": false,
+    "reason": "reduced_angular_completion_at_670",
+    "control_a": [
+      881,
+      875
+    ],
+    "control_b": [
+      883,
+      880
+    ],
+    "pulse": [
+      879,
+      876
     ]
   }
 }

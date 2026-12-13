@@ -1,0 +1,120 @@
+2026-12-14T02:48:26+08:00
+FORK {'physical': {'state_sha256': '5f5c57b41f0c6508beb7f35e70cb66f5bf7e55cba6776e81439b5da48f6e61b1', 'fields': 346, 'warp_bytes': 249227808, 'counters': [624, 3120]}, 'controller_sha256': 'a219cfba5ab7ee3303a26411068eb2156cafd4adf6753d99aa87fd1b093485cb'}
+RESTORED selected-first control-a 889
+NECK selected-first control-a 625 821 0 0.24
+NECK selected-first control-a 646 869 277 3.47
+HIP 650 825
+HIP 651 870
+HIP 652 883
+HIP 653 888
+HIP 654 889
+HIP 655 64
+HIP 656 19
+HIP 657 6
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+NECK selected-first control-a 670 889 881 6.79
+VERIFIED selected-first control-a 820
+RESTORED selected-first control-b 889
+NECK selected-first control-b 625 819 0 0.25
+NECK selected-first control-b 646 864 257 3.55
+HIP 650 833
+HIP 651 869
+HIP 652 883
+HIP 653 888
+HIP 654 889
+HIP 655 56
+HIP 656 20
+HIP 657 6
+HIP 658 1
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+NECK selected-first control-b 670 889 883 6.81
+VERIFIED selected-first control-b 820
+RESTORED selected-first pulse 889
+NECK selected-first pulse 625 826 0 0.25
+NECK selected-first pulse 646 858 271 3.6
+HIP 650 821
+HIP 651 871
+HIP 652 883
+HIP 653 886
+HIP 654 888
+HIP 655 68
+HIP 656 18
+HIP 657 6
+HIP 658 3
+HIP 659 1
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+NECK selected-first pulse 670 889 879 6.94
+VERIFIED selected-first pulse 820
+EXIT_CODE=0
+2026-12-14T02:49:28+08:00
+FORK {'physical': {'state_sha256': 'c6a28872808734b801fcae212c36a0b5d3bf01d703cc6499c61c5485427d0a13', 'fields': 346, 'warp_bytes': 249227808, 'counters': [624, 3120]}, 'controller_sha256': '8b1f40455702a5b8e1ff4ef434c165a2e6c6a5acfa39b710afe20947a97e423e'}
+RESTORED selected-repeat control-a 888
+NECK selected-repeat control-a 625 826 0 0.81
+NECK selected-repeat control-a 646 862 275 7.91
+HIP 650 832
+HIP 651 872
+HIP 652 882
+HIP 653 884
+HIP 654 886
+HIP 655 56
+HIP 656 16
+HIP 657 6
+HIP 658 4
+HIP 659 2
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+NECK selected-repeat control-a 670 888 875 14.14
+VERIFIED selected-repeat control-a 820
+RESTORED selected-repeat control-b 888
+NECK selected-repeat control-b 625 825 0 0.61
+NECK selected-repeat control-b 646 867 281 6.14
+HIP 650 827
+HIP 651 875
+HIP 652 884
+HIP 653 885
+HIP 654 887
+HIP 655 60
+HIP 656 12
+HIP 657 3
+HIP 658 2
+HIP 659 0
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+NECK selected-repeat control-b 670 887 880 10.88
+VERIFIED selected-repeat control-b 820
+RESTORED selected-repeat pulse 888
+NECK selected-repeat pulse 625 827 0 0.36
+NECK selected-repeat pulse 646 856 286 5.45
+HIP 650 825
+HIP 651 872
+HIP 652 883
+HIP 653 883
+HIP 654 885
+HIP 655 61
+HIP 656 14
+HIP 657 3
+HIP 658 3
+HIP 659 1
+HIP 660 0
+HIP 661 0
+HIP 662 0
+HIP 663 0
+NECK selected-repeat pulse 670 888 876 10.15
+VERIFIED selected-repeat pulse 820
+EXIT_CODE=0
