@@ -1,0 +1,41 @@
+{
+  "physical": "9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1",
+  "planner": "e78de531378a4020df83dbd70f2d5387a8ec0e1799c5b56d7f67db8b53120ad8",
+  "coverage": [
+    218,
+    223,
+    283,
+    302,
+    316,
+    352,
+    402,
+    439,
+    531,
+    672,
+    677
+  ],
+  "initial_target_delta": 0.0,
+  "initial_obs_delta": 0.0,
+  "first_target_delta_above_1e_5": 331,
+  "first_joint_delta_above_1e_5": 331,
+  "hold150": [
+    885,
+    888
+  ],
+  "both_hold": 885,
+  "hold_disagree": [
+    283,
+    302,
+    531
+  ],
+  "roll": [
+    885,
+    888
+  ],
+  "both_roll": 885,
+  "roll_disagree": [
+    283,
+    302,
+    531
+  ]
+}

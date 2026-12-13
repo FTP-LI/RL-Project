@@ -1,0 +1,31 @@
+{
+  "control": 330,
+  "proof": {
+    "physical": {
+      "state_sha256": "9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1",
+      "fields": 346,
+      "warp_bytes": 249227808,
+      "counters": [
+        330,
+        1650
+      ]
+    },
+    "controller_sha256": "d73021331a39c25d6bf678a63d6c9addb61e8e5449a76af613e7e4be4f229212"
+  },
+  "sha256": "210ff38ea3c5eb10a28fcd64062433d24b676d82a16f2e304ed1b651a71c940c",
+  "paths_sha256": "c08c8b86b76dc3ec2c6e41516e52210aab71915e6096e349dae097325ceb0b9f",
+  "memory": "e78de531378a4020df83dbd70f2d5387a8ec0e1799c5b56d7f67db8b53120ad8",
+  "worlds": [
+    218,
+    223,
+    283,
+    302,
+    316,
+    352,
+    402,
+    439,
+    531,
+    672,
+    677
+  ]
+}

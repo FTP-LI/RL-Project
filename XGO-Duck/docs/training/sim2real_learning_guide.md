@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|两遍站稳数相差3例，可以算改进吗？|[第330步同状态复验](../../records/reports/online-handoff-snapshot/README.md)，先筛选672号，再比较第330步的指令和第331步的实测角。|
 |两遍都落地873例，为什么只有一遍能走？|[左转组的7个缺口](../../records/reports/online-second-dwell-route/README.md)，先算128−4−3，再运行复算命令。|
 |同一编号为什么有时不用规划起身？|[比较第175步](../../records/reports/online-second-dwell-route/step-175.png)，看176号的姿态，再看[677号同步慢放](../../records/reports/online-second-dwell-route/focus.mp4)的第375步。|
 |明明倾角合格，为什么还没站稳？|[超速扣分、三栏慢放与复算](../../records/reports/getup-second-dwell-training/README.md)，先看+240ms两排的转速，再算末尾150拍持稳数量。|

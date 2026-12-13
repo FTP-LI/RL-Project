@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月13日。低摩擦路线首遍通过，复遍左转组准入差1例。** 先按原评分定位左转组7例失分。对齐316、863号两遍交接时刻，用672、677号复核。保持原有权重，不使用预留种子2247，实机暂停。[连续路线成绩与录像](../records/reports/online-second-dwell-route/README.md)·[配对训练](../records/reports/getup-second-dwell-training/README.md)
+**2026年12月13日。低摩擦路线首遍通过，复遍左转组准入差1例。** 左转组7个缺口已经定位。316号复遍先出现头部接触，863号先出现脚部接触中断。[第330步同状态复验](../records/reports/online-handoff-snapshot/README.md)中两遍原控制分别通过885和888例的连续3秒站稳检查，3例只在复遍通过。固定电机目标复验也观察到约束响应先变化。下一步从交接前快照复查316、672、677号支撑中断，在多次释放上复核同一个控制改动。保持原有权重，不使用预留种子2247，实机暂停。[连续路线成绩与录像](../records/reports/online-second-dwell-route/README.md)·[配对训练](../records/reports/getup-second-dwell-training/README.md)
 
 ## 先看已经做到了什么
 

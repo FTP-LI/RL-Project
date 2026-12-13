@@ -2,6 +2,8 @@
 
 **2026年12月13日。** 开发种子1257、摩擦系数0.8，首遍42.5秒通过873/896。复遍在22.5秒的左转组准入为121/128，差1例。左转组4例在滚翻前失分，3例在滚翻或落地阶段失分。预留种子2247仍封存，实机暂停。[两遍录像和复算练习](../../records/reports/online-second-dwell-route/README.md)·[当前目标](../current_goal.md)
 
+[第330步同状态复验与4ms逐步检查](../../records/reports/online-handoff-snapshot/README.md)显示，首拍观测与目标相同，两遍原控制的末尾3秒站稳数仍为885/896和888/896。283、302、531号仅复遍通过。316、672、677号两遍均未通过。新候选须逐例对比两遍原控制，并检查不同释放下的效果。
+
 接管后240ms内只增加超速扣分。三个种子各做一次配对更新，末尾3秒持稳数分别变化−2、+3、−7，每组1536个副本。继续使用父模型核验完整路线。[超速扣分、三栏慢放与复算](../../records/reports/getup-second-dwell-training/README.md)
 
 ## 全局任务与当前接续点
@@ -12,10 +14,10 @@
 |---|---|---|
 |九动作与标称路线的已有证据|2026年12月7日重新运行证据审计，核对456个来源。独立七指令各32/32，起身2983/3072，官方前滚翻留出117/128，标称路线872/896。|新候选按相同接口和原评分回归；这些数字属于各自已归档的方案。|
 |短训行走与学习手册|已完成0.20m/s六初态复核。偏移提前结束后，1003初态0右脚由第74步提前至第73步承重，确认换脚仍为1/6。5ms重放确认全幅比半幅晚5ms接地。成功例右脚接手15ms后左脚离地，初态0仍与地面接触。新重放中成功例在+10ms离地，初态0在+15ms仍有4点接触。左髋俯仰对照实际仅触发1/6，确认换脚仍为1/6。已从第69步末完成两遍原控制和一组候选；第74步实测角仅差0.000496rad，左脚仍接触。结束该脉冲试验，回到低摩擦起身固定8例准入。[同状态复验](../../records/reports/walk-pitch-fork/README.md)[脚底几何和触发覆盖](../../records/reports/walk-left-clear/README.md)[物理步复核](../../records/reports/walk-substeps/README.md)|每次锁定一个改动，复核接触、两脚高度、实际速度和跌倒；能稳定增加换脚后再评估续训价值。|
-|低摩擦起身与连续路线|固定8例共同新增176、677号。三组等预算训练后保留原权重。首遍873/896，复遍左转组准入121/128。|对齐两遍316、863号和重复失分的672、677号，定位头脚接触先后。两遍完整路线都达标后才使用2247。[连续路线](../../records/reports/online-second-dwell-route/README.md)|
+|低摩擦起身与连续路线|固定8例共同新增176、677号。三组等预算训练后保留原权重。首遍873/896，复遍左转组准入121/128。|已定位头脚接触顺序。用交接前同一快照复核316、672、677号，按两遍原控制的共同失分筛选。两遍完整路线都达标后才使用2247。[连续路线](../../records/reports/online-second-dwell-route/README.md)|
 |权重和软件交付|官方、自训练权重、训练恢复点已有索引。|准入新权重后更新导出、动作路由、运行参数、视频与哈希；学习手册和关键证据上传main后远端回读。|
 
-起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。固定8例按[正式末段的首个失分项](../../records/reports/getup-braking-moment/README.md)确定下一项干预。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/measured-rise-live-planning-route/README.md)。两项评估使用的策略组合和分母各自独立。
+起身交接的训练入口先对照[压力位置](../../records/reports/getup-pressure-patch/README.md)和[头部卸载后的地面反力](../../records/reports/getup-ground-reaction/README.md)，再用[接管时机对照](../../records/reports/getup-path-window/README.md)检验因果关系。水平制动与脚底载荷分别按[平移及倾倒力矩](../../records/reports/getup-outward-force/README.md)复核。固定8例按[正式末段的首个失分项](../../records/reports/getup-braking-moment/README.md)确定下一项干预。整条路线按[各指令共同漏掉的场景](../../records/reports/roll-entry-gravity-comparison/repeatable-command-losses.csv)复查。当前先读[阶段目标与验收条件](../current_goal.md)。复查行走起步时使用[六初态步态对照](../../records/reports/walk-delay/README.md)，复查九动作接续时使用[连续路线评估](../../records/reports/online-second-dwell-route/README.md)。两项评估使用的策略组合和分母各自独立。
 
 <details>
 <summary>查阅低摩擦起身的历次单项对照</summary>
