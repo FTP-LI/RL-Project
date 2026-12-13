@@ -17,7 +17,7 @@ LABELS = ["Original A", "Original B", "Earlier blend"]
 OUT = ROOT/"records/reports"/STAGE
 
 
-def collect():
+def collect(first_plot=355):
     node=json.loads((ROOT/"project.json").read_bytes())["goal_execution"][STAGE.replace("-","_")]
     path=checked(ROOT/node["collection"],node["collection_sha256"])
     meta=json.loads(path.read_bytes())
@@ -42,9 +42,9 @@ def collect():
         for i,w in enumerate(WORLDS):
             q=tr["qpos"][:,i]
             tilt=np.degrees(np.arccos(np.clip(1-2*(q[:,4]**2+q[:,5]**2),-1,1)))
-            for k in range(355,550):
+            for k in range(first_plot,550):
                 packet=loads[roles[0] if k<fork else role,k,w]
-                rows.append(dict(role=role,world=w,control=k,relative_ms=20*(k-fork),blend_start=onset[role,w],
+                rows.append(dict(role=role,world=w,control=k,relative_ms=20*(k-fork),blend_start=onset.get((role,w)),
                                  tilt_deg=tilt[k-175],speed_rad_s=np.linalg.norm(tr["angular_velocity"][k-175,i]),
                                  head_bw=packet["head_bw"],left_bw=packet["foot_load_bw"][0],right_bw=packet["foot_load_bw"][1]))
     with (OUT/"blend-response.csv").open("w",newline="") as f:
@@ -86,13 +86,13 @@ def draw(roles,rows):
     plt.close(fig)
 
 
-def render(cfg,roles,onset,traces,delivery=None):
+def render(cfg,roles,onset,traces,delivery=None,slow_start=355):
     model=Scene(configured(cfg).scene,device="cpu").compile()
     data=mujoco.MjData(model)
     cam=mujoco.MjvCamera()
     cam.distance=.53
     cam.elevation=-15
-    steps=[*range(175,355,5),*range(355,426),*range(426,550,4),*range(550,601,5)]
+    steps=[*range(175,slow_start,5),*range(slow_start,426),*range(426,550,4),*range(550,601,5)]
     path=OUT/"same-start.mp4"
     encoder=imageio_ffmpeg.write_frames(str(path),(960,416),fps=15,codec="libx264")
     encoder.send(None)
@@ -118,7 +118,7 @@ def render(cfg,roles,onset,traces,delivery=None):
                         head=int(tr["head_contact"][k-175,i])
                         feet=int(tr["original_feet"][k-175,i].sum())
                         draw.text((x,y+170),f"Head {head}  Feet {feet}  Speed {speed:.2f} rad/s",fill="white")
-                        start=onset[role,w]
+                        start=onset.get((role,w),601)
                         caption=f"Blend starts at {start}   {20*(k-start):+d} ms"
                         color="#ffda76" if k>=start else "#b5c7da"
                         if delivery is not None:

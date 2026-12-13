@@ -1,0 +1,153 @@
+{
+  "stage": "getup-second-dwell",
+  "roles": {
+    "selected-first": {
+      "entered": 886,
+      "complete": 886,
+      "fixed": [
+        152,
+        297,
+        439
+      ],
+      "entry_without_complete": []
+    },
+    "first-support-a": {
+      "entered": 893,
+      "complete": 891,
+      "fixed": [
+        152,
+        297,
+        428,
+        439
+      ],
+      "entry_without_complete": [
+        176,
+        223
+      ]
+    },
+    "first-support-b": {
+      "entered": 893,
+      "complete": 892,
+      "fixed": [
+        152,
+        297,
+        404,
+        428,
+        439
+      ],
+      "entry_without_complete": [
+        223
+      ]
+    },
+    "second-dwell": {
+      "entered": 894,
+      "complete": 894,
+      "fixed": [
+        152,
+        176,
+        297,
+        404,
+        428,
+        439,
+        677
+      ],
+      "entry_without_complete": []
+    }
+  },
+  "postures": {
+    "requested": {
+      "prone": {
+        "total": 112,
+        "timely": {
+          "selected-first": 112,
+          "first-support-a": 112,
+          "first-support-b": 112,
+          "second-dwell": 112
+        }
+      },
+      "supine": {
+        "total": 224,
+        "timely": {
+          "selected-first": 218,
+          "first-support-a": 220,
+          "first-support-b": 221,
+          "second-dwell": 223
+        }
+      },
+      "left-side": {
+        "total": 224,
+        "timely": {
+          "selected-first": 224,
+          "first-support-a": 224,
+          "first-support-b": 224,
+          "second-dwell": 224
+        }
+      },
+      "right-side": {
+        "total": 336,
+        "timely": {
+          "selected-first": 332,
+          "first-support-a": 335,
+          "first-support-b": 335,
+          "second-dwell": 335
+        }
+      }
+    },
+    "actual": {
+      "prone": {
+        "total": 112,
+        "timely": {
+          "selected-first": 112,
+          "first-support-a": 112,
+          "first-support-b": 112,
+          "second-dwell": 112
+        }
+      },
+      "supine": {
+        "total": 533,
+        "timely": {
+          "selected-first": 527,
+          "first-support-a": 529,
+          "first-support-b": 530,
+          "second-dwell": 532
+        }
+      },
+      "left-side": {
+        "total": 98,
+        "timely": {
+          "selected-first": 98,
+          "first-support-a": 98,
+          "first-support-b": 98,
+          "second-dwell": 98
+        }
+      },
+      "right-side": {
+        "total": 153,
+        "timely": {
+          "selected-first": 149,
+          "first-support-a": 152,
+          "first-support-b": 152,
+          "second-dwell": 152
+        }
+      }
+    }
+  },
+  "eligible": true,
+  "coverage": true,
+  "maintained": true,
+  "changed": [
+    145,
+    176,
+    218,
+    223,
+    235,
+    404,
+    419,
+    428,
+    677
+  ],
+  "common_gains": [
+    176,
+    677
+  ]
+}

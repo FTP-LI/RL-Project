@@ -3,8 +3,8 @@
   "project_id": "xgo-duck",
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
-  "status": "assembled-software-deployed-imu-unresolved",
-  "current_phase": "board-bringup-imu-initialization-blocked",
+  "status": "simulation-evaluation-hardware-deferred",
+  "current_phase": "low-friction-simulation-recovery",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -26,7 +26,8 @@
     "linux_environment": "Ubuntu-24.04 on WSL2",
     "gpu_visible_in_wsl": true,
     "training_dependencies_installed_by_this_task": false,
-    "training_run_verified": false
+    "training_run_verified": false,
+    "scope": "Historical setup observations on the original workstation."
   },
   "related_projects": [],
   "design_authority": {
@@ -115,6 +116,18 @@
     "last_verified_torque_enabled": false
   },
   "latest_handoff": {
+    "date": "2026-12-13",
+    "results": "records/reports/getup-second-dwell/README.md",
+    "learning_guide": "docs/training/sim2real_learning_guide.md",
+    "acceptance": "docs/current_goal.md",
+    "common_recovered": 2,
+    "fixed_cases": 8,
+    "ppo_updates": 0,
+    "training_paused": true,
+    "eligible_for_learning": true,
+    "hardware_acceptance": "pending IMU, calibration, and field tests"
+  },
+  "handoff_2026_11_28": {
     "date": "2026-11-28",
     "results": "records/handoff/2026-11-28/README.md",
     "learning_guide": "docs/training/sim2real_learning_guide.md",

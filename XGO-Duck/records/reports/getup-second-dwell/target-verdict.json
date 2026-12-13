@@ -1,0 +1,38 @@
+{
+  "triggered": [
+    145,
+    176,
+    218,
+    223,
+    235,
+    404,
+    419,
+    428,
+    677
+  ],
+  "delivery_worlds": [
+    145,
+    176,
+    218,
+    223,
+    235,
+    404,
+    419,
+    428,
+    677
+  ],
+  "verified_common_fixed_gains": [
+    176,
+    677
+  ],
+  "maintained": true,
+  "coverage": true,
+  "eligible": true,
+  "geometry": {
+    "hits": 30,
+    "misses": 10,
+    "solve_seconds": 15.852997442999822
+  },
+  "learning_updates": 0,
+  "reserved_seed_used": false
+}

@@ -49,6 +49,10 @@ def check(stage):
                        float(r["tilt_deg"])>15 and abs(float(r["difference_rad"]))>3e-5}
         delivered={w for w in delivered if all(any(int(r["world"])==w and r["reference"]==role and
                    int(r["advance_ms"])>0 for r in timing) for role in [a,b])}
+    elif stage=="getup-second-dwell":
+        with (directory/"dwell-delivery.csv").open(encoding="utf8") as f:
+            delivered={int(r["world"]) for r in csv.DictReader(f) if r["first_changed"] and
+                       int(r["step"])<=int(r["first_changed"])<400 and abs(float(r["delta_rad"]))>3e-5}
     else:
         with (directory/"history-delivery.csv").open(encoding="utf8") as f:
             packets=[r for r in csv.DictReader(f) if r["role"]==candidate and int(r["delivered"])]
