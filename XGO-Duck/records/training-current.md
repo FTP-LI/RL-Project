@@ -2,6 +2,10 @@
 
 ## 滚翻复验与换模检查
 
+**已验收模型的滚翻短段扰动复核完成。** 分别测试左右侧扰、供电、摩擦和躯干附加质量。以进入滚翻的887例为分母，第815步前连续持稳100拍的场景数在附加39.89g时为870例，同快照两遍空载为867和866例。站立和右平移分组各少于空载较高值。附加质量是仿真假设，完整九动作仍按原条件验收。
+
+[侧扰、供电与摩擦](reports/roll-factor-check/README.md) · [六画面慢放](reports/roll-factor-check/factors.mp4) · [躯干附加质量](reports/roll-center-mass/README.md) · [46号三栏慢放](reports/roll-center-mass/mass.mp4)
+
 **起身接手时序和关节速度延迟已复查。** 439号候选第345至351步头部持续接地，第352步接手，第377步才首次改变左髋偏航目标。已验收方案的首入口闭环测试中，关节速度总延迟40ms时873例获准进入末段，原20ms两遍为867和876例。维持原方案。
 
 [接手前逐拍复查](reports/rise-before-yaw/README.md) · [关节速度延迟](reports/roll-velocity-delay/README.md) · [同步慢放](reports/roll-velocity-delay/delay.mp4) · [时序曲线](reports/roll-velocity-delay/signals.png)

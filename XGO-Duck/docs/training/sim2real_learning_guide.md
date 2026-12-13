@@ -1,430 +1,10 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
-## 查一拍数据的来源
-
-一拍是机器人更新一次控制指令的时间，本例为20ms。先看[滚翻慢放](../../records/reports/roll-velocity-delay/delay.mp4)，下排是196号。再打开[关节速度输入表](../../records/reports/roll-velocity-delay/packets.csv)。
-
-1. 搜索`selected-first,extra,601,`。v196_in是第601步收到的左髋俯仰速度，约−0.211rad/s。v196_sent是模型用到的速度，约−0.161rad/s。
-2. 往上一行看第600步的v196_in，应该和第601步的v196_sent一样。原观测已经延迟20ms，这一次又多等了20ms。
-3. 在[站立接手表](../../records/reports/rise-before-yaw/pairs.csv)中搜索`left-yaw,439,345,`。points等于2，表示头部还有两个接触点。读到第352步时才变成0。再找672号第348步，接触点已经为0，但tilt约19.48°，高于接手条件19°。同样是晚7拍接手，过程有区别。
-
-在XGO-Duck目录运行以下命令。第一个输出首入口七组准入数，第二个输出每拍的头部接触点数。看到PASS即可与表格交叉核对。
-
-```powershell
-python scripts/validation/recount_roll_velocity_delay.py
-python scripts/validation/recount_rise_before_yaw.py
-```
-
-[接手前逐拍复查](../../records/reports/rise-before-yaw/README.md) · [关节速度延迟](../../records/reports/roll-velocity-delay/README.md) · [同步慢放](../../records/reports/roll-velocity-delay/delay.mp4) · [时序曲线](../../records/reports/roll-velocity-delay/signals.png)
-
-## 目标调小了，为什么关节角还在增大
-
-1. 先看[左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4)。最上面一排是439号，右列Hip yaw correction表示上一拍确实改动了左髋偏航目标。偏航可以想成从上方看机器人向左或向右扭转。
-2. 打开[下发记录](../../records/reports/standing-left-yaw/delivery.csv)，搜索`439,377,`。prior_rad是上一拍目标0.1988rad，proposed_rad是本拍原提议0.2388rad。减去0.02rad后，actual_rad是实际下发的0.2188rad。相对上一拍，它仍增加了0.02rad。
-3. measured_rad是当时的实测角0.1588rad，after_rad是20ms后的0.1643rad。新目标仍高于实测角。自己算一下，调小目标和让关节反向是两个不同的问题。
-4. 查[逐拍记录](../../records/reports/standing-left-yaw/trace.csv)中的`left-yaw,439,366,`，feet已经为0。首次修正还要等11拍，因此不能用这次修正解释第366步的支撑中断。
-
-## 站起来的截图够不够
-
-打开[第815步截图](../../records/reports/roll-switch-support/step-815.png)，看中间一排196号。三个画面都像站住了。左、中两格的Best hold是55，右格是100。仿真每拍20ms，55拍是1.1秒，100拍是连续2秒。只有右格达到这项持稳要求。
-
-看[同步慢放](../../records/reports/roll-switch-support/support.mp4)，再读[支撑表](../../records/reports/roll-switch-support/support.csv)。搜`event,196,690,`。left是拍末左脚接触标记，left_bw是这一整拍左脚平均承担了多少体重。这里left等于0，left_bw约为0.597，说明这20ms内左脚受过力，到拍末已经离地。
-
-在XGO-Duck目录运行下面的命令。第一条应显示共同新增固定场景为空，第二条应显示三条新分支使用同一快照，和历史实验的快照不同。
-
-```powershell
-python scripts/validation/recount_standing_left_yaw.py
-python scripts/validation/recount_roll_switch_support.py
-```
-
-[前进组逐例核对](../../records/reports/route-prefix-audit/README.md) · [站立接手曲线](../../records/reports/rise-pair-transfer/README.md) · [左髋偏航对照](../../records/reports/standing-left-yaw/README.md) · [左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4) · [切换前后支撑](../../records/reports/roll-switch-support/README.md) · [落地慢放](../../records/reports/roll-switch-support/support.mp4)
-
-## 速度改善了，怎么还少完成1例
-
-假设你要决定下一轮继续提高前进速度，还是先改善起身和滚翻。先看每一关能走到哪一步，再读速度。
-
-1. 在VS Code打开[七组统计](../../records/reports/route-prefix-audit/groups.csv)，搜索`forward`。首遍从123到125，多2例。复遍从127到124，少3例。合计从250到249。
-2. 打开[差异场景](../../records/reports/route-prefix-audit/differences.csv)，搜索`selected-repeat,forward,439,`。原方案显示complete，候选显示before_roll，表示这次连滚翻都没有开始。再找725号，angle表示有效转角不足。两次都没机会执行前进指令。
-3. 看[同编号速度图](../../records/reports/route-prefix-audit/comparison.svg)。首遍只有121个编号在两条路线都进入了前进段。蓝条是原方案，绿条是候选，越短表示越接近目标。前进的20秒平均误差从约25.0mm/s降到8.7mm/s。复遍共同进入123例，也能看到改善。比较速度和统计全程完成数要分别看各自的分母。
-
-## 右脚离地是失稳的起点吗
-
-打开[接手曲线](../../records/reports/rise-pair-transfer/handoff.png)，从上到下依次看404、439和672号。只看橙色和紫色两条候选曲线。横轴0代表站立控制器接手，右列的横虚线是20°，圆点标出右脚第一次失去接触的时刻。
-
-- 在[事件表](../../records/reports/rise-pair-transfer/events.csv)搜索`candidate,selected-first,439,`。entry是350，tilt20是42，right_off是48。用350加42得到第392步，用350加48得到第398步。先倾斜，120ms后右脚才失去接触。
-- 换成672号。相对第36拍右脚已经失去接触，第50拍倾角才超过20°，先后顺序反了。接触标记只能告诉你当时有没有碰到地面，承重还要看接触力。
-- 打开[逐拍信号](../../records/reports/rise-pair-transfer/signals.csv)。按编号和绝对步号查找，用relative列核对相对步号。entry空白表示没有记录到这次接手，不能把它当成第0步。
-
-在XGO-Duck目录运行以下命令，无需显卡。第一个脚本核对3584条完整路线记录，第二个脚本核对6412条观测。两个末行都应显示PASS。
-
-```powershell
-python scripts/validation/recount_route_prefix_audit.py
-python scripts/validation/recount_rise_pair_transfer.py
-```
-
-## 怎样看懂两次相反的接地变化
-
-用VS Code打开XGO-Duck文件夹。先看[第643步截图](../../records/reports/roll-hip-approach/step-643.png)，把每排当作一次小实验。左、中是同一个控制方法重复两次，右侧只改了20ms的双髋目标。Ground旁的ON表示有部位接地，OFF表示离地。
-
-1. [慢放](../../records/reports/roll-hip-approach/support.mp4)从第639步开始。第643步上排右栏从OFF变为ON，下排右栏从ON变为OFF。动作相差很小，读画面下方的接触标记比目测脚底缝隙更可靠。
-2. 在[逐拍表](../../records/reports/roll-hip-approach/cases.csv)里搜索`selected-first,approach,10,643,`，再搜`selected-repeat,approach,134,643,`。看ground列，应该分别读到1和0。把approach换成control-a或control-b，原控制的两行分别是0和1。
-3. 打开[分组统计](../../records/reports/roll-hip-approach/summary.csv)，找group等于exposed的行。speed640是改动后一拍的左髋平均转速，contact643是三拍后接地的例数。两个入口的转速都下降，只有首入口接地增加。再看group等于all的done列，首入口候选875例，原控制较好的一遍876例。因此保留原控制。
-4. 在终端执行下面两条命令。第一条告诉你哪些转角缺口在落地前就已出现。第二条从逐例结果重新计数。看到PASS表示表格复算一致，是否采用要看[预先写好的比较条件](../../records/experiments/roll-hip-approach/protocol.md)。
-
-```powershell
-python scripts/validation/recount_roll_landing_balance.py
-python scripts/validation/recount_roll_hip_approach.py
-```
-
-[滚翻转角分解](../../records/reports/roll-landing-balance/README.md) · [双髋单拍对照](../../records/reports/roll-hip-approach/README.md) · [同步慢放](../../records/reports/roll-hip-approach/support.mp4) · [接地与转角曲线](../../records/reports/roll-hip-approach/lost.png)
-
-## 一拍接住了，整圈就能转够吗
-
-用VS Code打开XGO-Duck文件夹。在下面的练习中，一拍指20ms。机器人每拍收到一次关节目标，物理引擎在这一段时间里分20次计算运动。这里使用滚翻中段的1ms求解步长。
-
-1. 先看[175号与236号同步慢放](../../records/reports/roll-neck-support-step/support.mp4)。上排175号，下排236号。左、中两栏都用原控制，右栏只在第624步给颈部俯仰目标加0.02rad。看[第625步](../../records/reports/roll-neck-support-step/step-625.png)，六格Ground都显示ON，表示此时有部位接地。
-2. 打开[逐例表格](../../records/reports/roll-neck-support-step/cases.csv)，搜索`selected-first,pulse,236,628,`。这一行contact为0。对照`selected-first,control-a,236,628,`，这里为1。两组从同一个姿势开始，几拍以后接触状态就不同了。
-3. 看[第660步](../../records/reports/roll-neck-support-step/step-660.png)。上排右栏的峰值超过330°，下排右栏只到328.30°。同一个改动让175号转够了，却让236号少转了。再看[全部场景](../../records/reports/roll-neck-support-step/summary.csv)，读每个入口的done列，候选都低于较好的那遍原控制。
-4. 想知道为什么调整颈部，打开[电机表](../../records/reports/roll-contact-margin/actuators.csv)，找`selected-first,625,head_pitch,`和`selected-first,625,neck_pitch,`。看torque_plus列。一个是0，另一个是4445。它们是力矩发生变化的次数。头部俯仰已经达到电压上限，颈部俯仰还能响应。
-
-下面两条命令在XGO-Duck目录执行。预期分别看到1777条滚翻记录和5331条同状态对照记录，末行均显示PASS。完整仿真大文件留在本机，下载工程后的读者可以直接用发布的表格核对这些结论。
-
-```powershell
-python scripts/validation/recount_roll_contact_margin.py
-python scripts/validation/recount_roll_neck_support_step.py
-```
-
-[电机余量和受力](../../records/reports/roll-contact-margin/README.md) · [颈部单拍对照](../../records/reports/roll-neck-support-step/README.md) · [同步慢放](../../records/reports/roll-neck-support-step/support.mp4) · [分组统计](../../records/reports/roll-neck-support-step/summary.csv)
-
-## 目标角和实测角，先看哪一个
-
-在VS Code打开XGO-Duck目录。先看[三栏慢放](../../records/reports/roll-head-slew/switch.mp4)。左右是同一只仿真小鸭从同一姿势开始，前两栏都用原来的定时切换，右栏只限制头部左右转动的目标变化。
-
-1. 在[92号逐拍记录](../../records/reports/roll-head-slew/signals.csv)找到`head-slew,92,686,`。上一拍目标是1.215rad，模型这一拍想去0.285rad。每秒最多改2rad，每拍0.02秒，所以先减0.04，实际下发约1.175rad。用`angle`列看关节真正转到了哪里。观察[100ms后的截图](../../records/reports/roll-head-slew/step-690.png)，对照图上的Target和angle。
-2. 关节转慢了，身体会不会更稳？打开[曲线](../../records/reports/roll-head-slew/medians.png)。第二行看头部转速，第三行看躯干转速。再看[统计表](../../records/reports/roll-head-slew/README.md)，三组的持稳数量相同，但限速后躯干前10拍的峰值转速中位数更高。这个改法暂时保留为实验。
-3. 打开[325号分屏慢放](../../records/reports/turn-left-launch/launch.mp4)。先按相同步号看，再按脚首次离地的时刻看。左边第1555拍右脚才离开地面，右边第1200拍已经做到。换脚发生的时间不同，只比同一秒的视频会漏掉后面的动作。
-4. 回到起身，打开[677号逐拍数据](../../records/reports/standing-hip-tracking/observations.csv)，搜索`aligned,677,0,358,`。用`lp_prior`减去`lp_angle`，得到约−0.082rad。再看第372步，差值已变成正数。这个顺序解释了为什么只看最后几帧，容易错过最早的偏差。
-
-以下命令只用Python标准库。每条命令最后一行都应出现`PASS`，表示对应记录能复算。是否采用候选看各自报告里的验收条件。
-
-```powershell
-python scripts/validation/recount_standing_hip_tracking.py
-python scripts/validation/recount_turn_left_launch.py
-python scripts/validation/recount_roll_timer_transfer.py
-python scripts/validation/recount_roll_head_slew.py
-```
-
-[677号起身跟踪](../../records/reports/standing-hip-tracking/README.md) · [325号左转](../../records/reports/turn-left-launch/README.md) · [左转同步慢放](../../records/reports/turn-left-launch/launch.mp4) · [定时退出滚翻](../../records/reports/roll-timer-transfer/README.md) · [头部偏航限速](../../records/reports/roll-head-slew/README.md) · [切换慢放](../../records/reports/roll-head-slew/switch.mp4)
-
-## 两个看起来站稳的画面，怎么判断
-
-从这一节开始练习看结果。电脑只要有Python就能复算下面三组表格。先在VS Code打开XGO-Duck目录，按Ctrl+Shift+V预览这份手册。
-
-1. 打开[第401步画面](../../records/reports/standing-load-alignment/step401.png)，第三排右边是677号，最下面右边是531号。两只都能站住这一拍。打开[逐步记录](../../records/reports/standing-load-alignment/trace.csv)，搜索`aligned,677,404,`，看`speed`。它是机身三轴角速度大小，约1.014rad/s，超过1rad/s的要求。即使两脚还着地，也要重新累计持稳时间。531号从第392步一直稳到第550步，覆盖了要求的第401至550步。
-2. 打开[载荷表](../../records/reports/standing-support-clock/timing.csv)，搜`selected-first,672,375,`。左脚接触标志`left`为0，物理求解后载荷`left_pre`也是0。刷新后`left_post`变成约0.577倍体重。把同一时刻的读数放在一起，才知道哪个标志对应哪次受力。
-3. 看[滚翻第625步](../../records/reports/roll-forward-shortfall/step-625.png)。四格姿态相近，左上角94号首遍的6.56°没有计入有效转角。对照[第654步](../../records/reports/roll-forward-shortfall/step-654.png)，329.956°仍低于330°。判断时用原始数值，显示时才四舍五入。
-
-```powershell
-python scripts/validation/recount_standing_support_clock.py
-python scripts/validation/recount_standing_load_alignment.py
-python scripts/validation/recount_roll_forward_shortfall.py
-```
-
-第一条核对179次单脚接触标志差异，第二条核对2688条起身记录和24项姿态计数，第三条核对10条详细轨迹和1777次滚翻起步。三条末行都应出现`PASS`。第二条的`Training gate: False`指候选仍不满足续训门槛。
-
-[载荷读取时序](../../records/reports/standing-support-clock/README.md) · [起身单项对照](../../records/reports/standing-load-alignment/README.md) · [站立接手慢放](../../records/reports/standing-load-alignment/handoff.mp4) · [滚翻转角分析](../../records/reports/roll-forward-shortfall/README.md) · [94与461号同步慢放](../../records/reports/roll-forward-shortfall/matched.mp4)
-
-## 为什么想改两只脚，最后只改到一只
-
-打开[三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4)，观察第二排672号。看右边候选从第374步到第379步。黄色字表示状态，`Ankle correction`表示上一拍发生过修正。先猜一猜，两只脚的目标是否都改了。
-
-1. 打开[逐拍下发记录](../../records/reports/standing-pitch-brake/delivery.csv)，查第一行。左踝的原目标`proposed_rad`是0.57659，实际下发`actual_rad`是0.58503，相差约0.00843rad。
-2. 看同一行右踝。上一拍`right_prior`为−0.73878。每拍最多减0.04，所以最小只能到−0.77878。原目标`right_proposed`已经到了这个值，`right_actual`和它相同。改了公式，还得看发到执行器的数。
-3. 打开[第401步画面](../../records/reports/standing-pitch-brake/step401.png)。中间的672号看起来站住了。查[汇总表](../../records/reports/standing-pitch-brake/summary.csv)，它最后连续持稳2300ms，要求3000ms。单帧看起来站直还不够。
-4. 在VS Code终端进入XGO-Duck目录。用下面两条命令复查。第一条末行出现`False`表示这项修改尚未达标。第二条说明即使起点一样，后续轨迹也可能不同，所以要跑两遍原控制。
-
-```powershell
-python scripts/validation/recount_standing_pitch_brake.py
-python scripts/validation/recount_standing_release_state.py
-```
-
-[439号接手分析](../../records/reports/rise-stance-handoff/README.md) · [双踝对照](../../records/reports/standing-pitch-brake/README.md) · [三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4) · [第100步存档与复读](../../records/reports/standing-release-state/README.md)
-
-
-刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
-
-## 从一段慢放读懂两遍复验
-
-先在VS Code打开XGO-Duck文件夹。用5分钟完成下面的练习，电脑无需安装仿真器，也无需连接机器人。
-
-1. 打开[第642步截图](../../records/reports/roll-boundary-77/step-642.png)。上排两只小鸭姿态很像。读图下方，左边写着“左脚”，右边写着“未接地”。一次控制步持续20ms，右边只说明这一拍结束时没有接触。[同步慢放](../../records/reports/roll-boundary-77/boundary.mp4)中关键画面停留得更久，时间以画面上的步号为准。
-2. 打开[逐次求解记录](../../records/reports/roll-boundary-77/probe.csv)，搜`before_refresh20`和`after_refresh20`。它们都在第20ms，刷新后`changed_blocks`从0变为6，`constraint`从0变成极小的数。再搜`post21`，此时躯干转速差`omega`才大于0。先找变化次序，再推测原因。
-3. 打开[双踝对照](../../records/reports/roll-ankle-support/contacts.csv)，只看`subset=all`的四行。把前两行和后两行各自的`lost642`相加，得到212和198。再看`lost642_646`，得到716和720。第642步离地少了，连续五拍累计却多了4拍。[双踝与头部对照慢放](../../records/reports/roll-head-load/examples.mp4)依次选取236号、649号，画面上下排是不同控制，左右列是同一控制跑两遍。
-4. 在VS Code终端确认当前位置是XGO-Duck。运行下面的命令复算。它只读仓库里的表和视频摘要，使用Python标准库。
-
-```powershell
-python scripts/validation/recount_roll_boundary_77.py
-```
-
-看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
-
-### 前进走得更准，为什么还差1例
-
-这次只需要看两张表和一段录像。
-
-1. 在[七组成绩](../../records/reports/walk-stance-route/commands.csv)筛选forward。首遍admitted和complete都是125，复遍都是124。说明进入这20秒前进测试的小鸭全部完成。再把baseline_complete两行相加，123加127等于250。候选125加124等于249。差距出现在前进开始之前。
-2. 在[分段记录](../../records/reports/walk-stance-route/admission.csv)只看source为trial、command为forward的两行。before_ids两行都有439，表示它两遍都没进入滚翻。after_ids里的编号已经进入滚翻，但没进入前进。
-3. 打开[439号慢放](../../records/reports/walk-stance-route/rise-439.mp4)。上排为原方案两遍，下排为新路线两遍。先看[第271步](../../records/reports/walk-stance-route/rise-271.png)，四格都是双脚接地。再看[第499步](../../records/reports/walk-stance-route/rise-499.png)，只有右上角仍站稳。一个时刻双脚接地无法证明它可以连续站稳。
-
-用终端运行`python scripts/validation/recount_walk_stance_route.py`。如果同时看到Low friction False和PASS，说明复算与存档一致，而候选仍需改进。[九动作完整路线复验](../../records/reports/walk-stance-route/README.md)列出了所有验收条件和后续步骤。
-
-### 动作成功了，怎么知道是不是改动起作用
-
-[325号慢放](../../records/reports/turn-left-instant/turn.mp4)中，先只看上排。两次原控制有一次自行起步。再看下排，左边是合并调速，右边对过高的左转输入加了上限。要判断改动有没有送到，先查输入记录。
-
-1. 打开[触发表](../../records/reports/turn-left-instant/changes.csv)，搜索325。turn-cap那一行changes为0。这次虽然转起来了，改动没有送到该场景。
-2. instant-cap那行first为1185，changes为32。打开[逐拍表](../../records/reports/turn-left-instant/signals.csv)，比较同一步request和actual。前者是反馈算出的输入，后者是策略真正收到的输入。
-3. 用[第1199步截图](../../records/reports/turn-left-instant/step-1199.png)核对脚底接触。再到[结果表](../../records/reports/turn-left-instant/scores.csv)查平均转速yaw_speed和误差yaw_error，判断20秒全段是否合格。
-
-在终端运行`python scripts/validation/recount_turn_left_instant.py`，检查首入口882例、第二入口876例与[报告](../../records/reports/turn-left-instant/README.md)是否相符。
-
-### 从一张图分清起步慢和后程慢
-
-打开[20秒速度曲线](../../records/reports/walk-speed-retest/tracking.png)，左上角是首入口前进。虚线标出了目标速度0.15m/s。两条原控制曲线很接近，重叠处像一条线。
-
-1. **看第1秒。** 打开[分项表](../../records/reports/walk-speed-retest/performance.csv)，只看selected-first和forward。原控制甲original-a与单项forward-0135的first都约为0.089m/s。调速从第5秒才开始，所以起步基本相同。
-2. **看看第5秒之后。** 第4秒原控制甲约0.160m/s。第5秒降到0.132m/s，后15秒平均0.124m/s。单项调整只把前进平台输入从0.115改为0.135，后15秒平均升到0.145m/s。这说明这次主要补上了后程速度。
-3. **自己算一行。** 在[逐例速度表](../../records/reports/walk-speed-retest/speeds.csv)中找首入口原控制甲、前进、4号场景。s01约为0.0871m/s，离目标差约0.0629m/s。将每例每秒的差取绝对值后再平均，就能算出整段平均绝对误差。
-4. **最后看有没有摔倒。** [每组完成表](../../records/reports/walk-speed-retest/groups.csv)中，两遍原控制与前进单项的首入口前进组都完成128例。还要看同一行另外六组，以及第二入口的成绩。终端可运行下列命令复算。
-
-```powershell
-python scripts/validation/recount_walk_speed_retest.py
-```
-
-[速度对照报告](../../records/reports/walk-speed-retest/README.md)会解释准入、完成和通过的区别。
-
-### 躯干转正，双脚就接稳了吗
-
-打开[四个例子的逐拍表](../../records/reports/roll-contact-proxy/cases.csv)，找首入口甲625号。第650步倾角只有8.87°，但right为0，右脚还没接触。再往下找到第655步，左右两列都是1。这5拍会改变调整幅度。用[完整复算例子](../../records/reports/roll-contact-proxy/README.md)检查其他编号。
-
-### 为什么把模型文件复制过去，动作也可能不同
-
-在电脑上打开[滚翻切换表](../../records/reports/offline-slot-rehearsal/stand-switch.csv)，找到selected-first、candidate-a、782这一行。用这一行的两个数字做练习。
-
-1. stable_start为97，表示最后一次连续持稳从滚翻开始后的第97拍算起。first_ready为196。把196减97再加1，得到100拍，正好是2秒。
-2. 从滚翻开始算，196乘0.02等于3.92秒。原厂程序从首次提交动作起计时1.7秒。即使模型输出一模一样，退出动作的时刻也可能不同。
-3. 打开[滤波对照表](../../records/reports/offline-slot-rehearsal/switch.csv)，找196号第615步。loaded和active都用原厂默认角，切换滤波后最大目标角差从44.60°变为33.10°。这些数是电脑算出的请求差值。实际舵机响应需要另行测量。
-
-[查看四遍统计与信号清单](../../records/reports/offline-slot-rehearsal/README.md)。这一练习只读表格，不需要连接机器人。
-
-### 两次都是883例，为什么还要检查编号
-
-打开[628号同步慢放](../../records/reports/roll-stance-amplitude/landing.mp4)。如果视频打不开，先看[第658步](../../records/reports/roll-stance-amplitude/step-658.png)，再看[第709步](../../records/reports/roll-stance-amplitude/step-709.png)。上排统一使用0.30rad，右上角那只小鸭向后翻倒。下排给较晚接稳的小鸭用一半幅度，两次都站住了。
-
-1. 在[首入口分组表](../../records/reports/roll-stance-amplitude/summary.csv)找candidate-a和candidate-b。ready都是883。这个数只表示可以开始下一段指令。
-2. 到[逐例表](../../records/reports/roll-stance-amplitude/worlds.csv)筛选同一个world，比较这两行的ready。两次都是1的有875例，只有甲通过的有8例，只有乙通过的也有8例。两遍总数完全一样，实际有16例换了结果。
-3. 在VS Code打开XGO-Duck目录，进入终端运行下面的命令。只读取已下载的表格和视频。核对首入口candidate的both为875、different为16。再找第二入口selected-repeat，对应为869和21。最后应显示PASS。
-
-```powershell
-python scripts/validation/recount_roll_stance_amplitude.py
-```
-
-自己试一次。在[第二入口分组表](../../records/reports/roll-stance-amplitude/selected-repeat/summary.csv)用879和880各减去869，再相加，检查能否得到21。想知道哪只脚先离开地面，打开[逐拍读数](../../records/reports/roll-stance-amplitude/response.csv)，筛选world为628，逐行看left与right，1表示该拍末接触。
-
-### 为什么第650步不适合每只小鸭
-
-打开[落地慢放](../../records/reports/roll-stance-event/landing.mp4)，先跳到最后一段196号。上排是原控制两遍。左下每个场景只在第650步检查一次。右下从第650步开始连续检查，符合条件才调整髋关节。
-
-1. 看第650步左下角。196号还向后仰，只有左脚接地。查[固定时刻组的触发记录](../../records/reports/roll-angle-reserve/detail.csv)，搜`candidate-a,196,`。changed为0，说明它根本没收到调整。
-2. 看第654步。右下角的196号已满足双脚接地和姿态条件。查[接地触发组](../../records/reports/roll-stance-event/detail.csv)，同一编号的onset是654，changed是1。把“改了参数”和“这只小鸭真的收到了修改”分开看。
-3. 看第708步左下角。仿真保护已触发，这一遍没有最终成绩。[分组表](../../records/reports/roll-angle-reserve/summary.csv)中的空格表示未测。右下角是另一遍仿真，不能拿来填空。
-4. 在XGO-Duck目录运行下方命令。预期看到原控制70例次未获准接续，其中67例次第650步已有双脚接触。再看新候选，两遍196号的ready都为1。最后的PASS表示记录和视频摘要相符，全组是否达标还要读[分组判定](../../records/reports/roll-stance-event/README.md)。
-
-```powershell
-python scripts/validation/recount_roll_stance_event.py
-```
-
-### 有目标角，为什么头没跟着转
-
-[头部执行器响应图](../../records/reports/roll-pitch-response/response.png)的横轴有两种单位。上图按控制步读，下图按毫秒读。第600步结束计为0ms，第624步开始就是(624−601)×20=460ms。
-
-打开[电机记录](../../records/reports/roll-pitch-response/examples.csv)，用Ctrl+F找`649,624,460`。先看`smooth`和`smooth_offset`，目标确实变了。再看`voltage`和`voltage_offset`，两列完全相同。最后看`torque`和`torque_offset`，力矩也相同。原因是原控制已经用到了当时的电压上限。再找`649,629,568`，这一次电压和力矩都变了。
-
-现在回到[延后触发对照](../../records/reports/roll-pitch-window/README.md)。先看实际角速度，再看两遍准入。一次控制能改变电机输出，最终动作仍需分别验收。
-
-### 电脑上换模型时先看哪两列
-
-打开[模型加载与恢复记录](../../records/reports/offline-slot-rehearsal/comparison.csv)，找到`trained-solved-load-roll`。先看`rollback`确认临时副本恢复，再看`home_deg`了解两套默认角的最大偏差。到[滚翻请求对照](../../records/reports/offline-slot-rehearsal/roll.csv)找编号196、状态665，右踝目标约为−2.25°和−12.61°。二者相差10.36°。这是电脑程序发出的请求值。按[换模演练](../../records/reports/offline-slot-rehearsal/README.md)继续核对输入、滤波和限位。
-
-## 77号练习：同样的指令，为什么转速不同
-
-用时约5分钟。只读已有记录，无需启动训练或连接机器人。打开[四画面慢放](../../records/reports/roll-solver-77/solver.mp4)。上排是原控制甲、乙，下排是把接触行按固定次序排列后的两遍。先看上排。
-
-![第627步接触](../../records/reports/roll-solver-77/step-627.png)
-
-**第一步，找谁先变。** 在VS Code打开XGO-Duck文件夹，选“终端→新建终端”，使用PowerShell。如果已经有终端，直接复用。复制下面的命令。
-
-~~~powershell
-$dir = 'records/reports/roll-solver-77'
-Import-Csv "$dir/differences.csv" |
-    Where-Object { [int]$_.ms -in 1,9,20,21,29,41 } |
-    Format-Table group,ms,target,ctrl,qfrc_constraint,max_omega
-~~~
-
-每一行都是同组两遍的绝对差，0表示相同。target是关节目标，ctrl是实际电机输入，qfrc_constraint是接触等约束产生的广义力差，max_omega是躯干三个方向中最大的角速度差。像3.73E-09这样的数字很小，仍然大于0。
-
-- 看original。第1ms，前两项都是0，后两项已经不同。关节目标到第21ms才出现差异。
-- 看candidate。前20ms四列都是0，第21ms后两项才出现差异。排序让77号多保持了一个控制步的一致性。还要再看其他场景。
-
-**第二步，计算哪一段转角没有计分。** 在同一终端执行下面的命令。
-
-~~~powershell
-Import-Csv records/reports/roll-solver-77/controls.csv |
-    Where-Object { $_.arm -like 'original-*' -and [int]$_.k -in 626,627,628 } |
-    Format-Table arm,k,ground,head,angle,weighted
-~~~
-
-看original-a的第626、627步。angle从178.36°增加到184.94°，实际转了6.58°。ground为0说明第627步末机器人没有接地，所以weighted仍为172.27°。再看original-b，试着找出它在哪一步也出现了这种情况。答案是第628步。
-
-**第三步，决定能不能采用。** 打开[分组表](../../records/reports/roll-solver-77/summary.csv)。candidate-a的forward只有120，要求至少122。candidate-b的准入列为空，因为196号触发了保护。空白表示没有测到，不能填0。运行下面的命令核对归档。
-
-~~~powershell
-python -I scripts/validation/recount_roll_solver_77.py
-~~~
-
-末行的PASS表示归档复算通过，gate False表示本轮改动没有达到采用条件。[完整分析与曲线](../../records/reports/roll-solver-77/README.md) · [196号保护前的关键帧](../../records/reports/roll-solver-77/guard-196.png)
-
-## 196号练习：先找回转，再检查脚有没有卸力
-
-打开[第650至700步同步慢放](../../records/reports/roll-landing-196/landing.mp4)，暂停在第667步。上排左、中是两遍原控制，右侧是同组成功的861号。下排左侧保留上次中断轨迹，中、右是本次右踝限幅。左下角在第671至699步留空，因为当时没有保存这些帧。
-
-![第667步落地](../../records/reports/roll-landing-196/step-667.png)
-
-**练习一。** 先读上次中断记录。在VS Code打开XGO-Duck目录，在PowerShell终端执行下面三行。
-
-~~~powershell
-$old = Import-Csv records/reports/roll-landing-196/archived.csv
-$case = $old | Where-Object { $_.arm -eq 'candidate-b' -and [int]$_.k -ge 662 }
-$case | Format-Table k,left,right,pitch_rate,omega,head_mm
-~~~
-
-- 从上往下看pitch_rate。俯仰角速度在第663步从正值变成负值，意味着开始往回转。omega是三轴合成角速度，始终为非负值。第667至670步连续超过原站稳要求的1rad/s。
-- 同时看left和right。这两列的1只表示拍末接触。到第670步两列仍是1，头部高度head_mm还在升高。第700步右脚已经离地，头部触地。中间的空白无法精确定位卸载时刻。
-- 再打开[本次补录](../../records/reports/roll-landing-196/series.csv)。用history筛选旧设置重放，candidate-b在这份表里指本次右踝限幅乙。两份表来自不同阶段。看196号第667步，history的left_bw约0.541，right_bw约0.424，分别表示前20ms内左、右脚平均法向力相当于整机重量的54.1%和42.4%。重放能补充观察，无法替代上次未保存的原始记录。
-
-**练习二。** 检查77号两次结果不同的原因。试着先回答，改动从第660步才生效，第659步时两遍的有效转角是否已经达到330°？
-
-~~~powershell
-Import-Csv records/reports/roll-landing-196/before.csv |
-    Where-Object { $_.group -eq 'candidate' -and $_.world -eq '77' } |
-    Format-List world,changed,missing_a,missing_b,peak_a,peak_b
-~~~
-
-changed为0，表示两遍都没触发限幅。甲的有效转角峰值约343.79°，乙约328.53°。对照missing_a和missing_b可以看到未接地的步号不同。到第659步，差异已经存在。
-
-打开[77号逐拍对照](../../records/reports/roll-landing-196/early-77.csv)，找到第646步。先用angle_a减去angle_b，两遍机身实际转过的角度只差约0.22°。再用weighted_a减去weighted_b，计入验收的角度却相差15.69°。回到第642步看ground_contact_b，这一格是0。对比上一行，乙的angle_b增加了，weighted_b却没变。这样就能看懂接地怎样影响计分。
-
-运行`python scripts/validation/recount_roll_landing_196.py`即可批量复算，无需显卡或机器人。预期末行是`gate False PASS 510 force windows 213 frames`，表示候选没有达到重复性要求，复算文件与视频核对通过。[实验报告及结论](../../records/reports/roll-landing-196/README.md)
-
-## 用第624步看懂接地和受力的区别
-
-先看[滚翻同步慢放](../../records/reports/roll-contact-775/slow-motion.mp4)，暂停在第624步。上排两个775号使用原控制，下排左侧是相近的成功例62号，中间和右侧是775号的两遍候选。只有候选的头部俯仰目标降低了0.002rad，约0.11°。
-
-![第624步接地对照](../../records/reports/roll-contact-775/frame-624.png)
-
-**先猜一次。** 前20次力的采样都有载荷，是不是意味着第624步末一定接地？在VS Code中打开XGO-Duck目录，选择“终端→新建终端”，使用PowerShell粘贴下方命令。只读公开表格，无需机器人或仿真环境。
-
-~~~powershell
-$rows = Import-Csv records/reports/roll-contact-775/events.csv
-$rows | Where-Object { $_.world -eq '775' -and $_.k -eq '624' } |
-    Format-Table arm,ground,load_ms,before,next_load,delay,lost
-~~~
-
-1. 找到original-a。load_ms为20，表示这20个1ms求解区间都有明显载荷。ground却为0，表示这一拍结束时已经分开。before约为0.751，即前一段的法向力约为整机重量的75.1%。next_load为0，下一段求解开始时没有载荷，delay为1，表示1ms后恢复。
-2. 看candidate-a。前20次受力计数为19，但在第624步末已重新接地。lost约为0°，而原控制甲这一拍少计约6.68°。关键是短暂卸载发生在什么时候。
-3. 再看candidate-b，第624步仍少计约6.68°。把命令里的624改成636，观察四行delay是否都为3。一次改善还需要重复复核。
-
-继续运行`python scripts/validation/recount_roll_contact_775.py`。看到`gate False`表示候选没有达到验收条件，末行`PASS 3584 world records 372 contact rows 215 frames`表示复算所用记录和视频通过核验。答案和下一步见[775号滚翻接地复验](../../records/reports/roll-contact-775/README.md)。196号触发保护后第二遍停止，因此[汇总表](../../records/reports/roll-contact-775/summary.csv)中该遍的准入数留空。
-
-## 先看起步，再看持续速度
-
-![三方向逐秒速度](../../records/reports/walk-speed-tracking/phases.png)
-
-打开[速度分段表](../../records/reports/walk-speed-tracking/phases.csv)，找第一遍前进这一行，标记为`selected-first,forward`。先猜一猜，如果把第1秒就调到目标速度，20秒少走的距离能补回多少？
-
-1. 目标0.15m/s。第1秒平均0.0887m/s，少走约6.1cm。
-2. 第2至4秒均速约0.1605m/s，三秒反而多走约3.2cm。第5秒发生调速，单看这一秒容易误判。
-3. 第6至20秒均速约0.1241m/s。每秒只差约2.6cm，乘15秒就少走约38.9cm。对照表中的s6_20_gap_m和gap_m，算出约89%的净缺口来自这15秒。
-4. 自己换成右平移试一次。方向已转成正值。第一秒少走约5.5cm，最后15秒合计少走约12.2cm。比较每秒偏差时要先除以这段的秒数。
-
-[检查原始数据和修改理由](../../records/reports/walk-speed-tracking/README.md)。这里分析的是机身前后和左右方向的速度。看曲线时，虚线是指令，蓝圈和橙叉来自两次开发试验。浅色区是第5秒，只有前进在这一秒调整了内部指令。
-
-### 为什么前进速度对了，801号仍然失分
-
-![801号直行与偏航](../../records/reports/walk-speed-tracking/yaw-801.png)
-
-先看下图最右端。紫线代表0.135，绿线代表0.140。虚线为判据上限，图中的中间点只显示截至当时的累计均值。801号在0.135时的最终均值为0.18523rad/s，恢复通过。
-
-在[801号分段读数](../../records/reports/walk-speed-tracking/yaw-801.csv)中查找`forward-014`。这是前进终值0.140的试验。找到from_s为0、to_s为20的行，mean_abs_yaw表示每一拍先取偏航角速度的绝对值，再对1000拍求平均。它衡量直行时机身左右转动的程度。
-
-- 这次801号前进均速约0.1462m/s，接近0.15m/s。平均绝对偏航却为0.201286rad/s，高于0.20rad/s。保留小数再判断，先四舍五入会漏掉这次超限。
-- 同行mean_signed_yaw只有约0.0486rad/s。向左和向右转动可以互相抵消，原判据逐拍取绝对值，两边的摆动都会计入。
-- 在[逐拍表](../../records/reports/walk-speed-tracking/yaw-801-trace.csv)里筛选同一组，自己把yaw列取绝对值再求平均。也可在XGO-Duck目录的PowerShell执行下面三行。预期显示约0.201286。只有第0至20秒这一整段用来决定本项是否通过。
-
-~~~powershell
-$trace = Import-Csv records/reports/walk-speed-tracking/yaw-801-trace.csv
-$trial = $trace | Where-Object arm -eq 'forward-014'
-($trial | ForEach-Object { [math]::Abs([double]$_.yaw) } | Measure-Object -Average).Average
-~~~
-
-### 自己检验调速后有没有走得更准
-
-先看[三方向同步回放](../../records/reports/walk-speed-tracking/comparison.mp4)。暂停在画面时钟的第4秒，上下排都在执行相同的外部指令。左列前进组从这一刻开始调整输入，中、右列平移组从起步就改了幅值。上下比较同一列，横着看是不同的场景。
-
-1. 打开[逐组对照](../../records/reports/walk-speed-tracking/matched.csv)，搜索`selected-repeat,original-a,forward`和`selected-repeat,forward-0135,forward`。两行的entered和complete都是125，表示同一批进入前进的场景都通过了。
-2. 找到steady_mae。它把最后15秒里每一秒的速度误差都取正再平均。原来约0.02584m/s，改后约0.00530m/s。用两者的差除以原值，误差减少约79.5%。把yaw_error一起读出来，你会发现机身左右偏转反而变大。
-3. 换成`strafe-left`和`lateral-028`试一次。左平移目标是0.08m/s，稳态均速从0.06360升到0.07152m/s。再看右平移，第一秒仍然只到约0.027m/s。起步还有改善空间。
-
-从XGO-Duck目录执行以下命令，只用Python标准库。
-
-~~~powershell
-python scripts/validation/recount_walk_speed_tracking.py
-~~~
-
-末行应为`PASS 84 groups 36 speed panels 287 frames`。其中`paired True`说明同一起点比较时误差减小、通过人数保持。这里的`full gates False`提醒你，入口一只有121例右平移能开始，原要求至少122例。再从跌倒释放开始验收，首遍通过870例。复遍在22.5秒停止，左转组仅121例获准进入末段。下面的例子演示如何找到调速前已经出现的差异。
-
-### 右平移少了6例，先查哪一段
-
-打开[完整路线分组表](../../records/reports/walk-speed-route/admission.csv)，找到`trial,selected-first,strafe-right`。首遍给右平移分了128例，128例都开始滚翻，只有122例获准右平移。少掉的6例在after_ids列。这时左、右平移的输入都还没有发出。
-
-![775号滚翻对照](../../records/reports/walk-speed-route/landing-775.png)
-
-以775号为例，分别打开[原路线](../../records/reports/walk-speed-route/775-original.csv)和[本轮路线](../../records/reports/walk-speed-route/775-trial.csv)。先读下图第624至646步的柱子，再看上图第657步的两个点。图中每一步为20ms。
-
-1. 查第630步。ground表示这一拍是否检测到接地。值为0时，哪怕机身在向前翻，本拍增加的角度也不计入有效进度。后翻则会扣除角度。
-2. 查第657步。两次实际都转了约365°。本轮有约35.42°发生在未接地的采样点上，原来约21.06°。这一例的侧倾折减为0。原路线累计计入344.327°，本轮只有329.911°。
-3. 规定要先达到330°，之后还要连续站稳100拍。对照两份表的credited和hold列。本轮还没开始累计站稳拍数。按整数显示会把329.911°看成330°，判断时请保留原始精度。
-
-自己用PowerShell查出本轮计入角度最大的那一行。
-
-~~~powershell
-$rows = Import-Csv records/reports/walk-speed-route/775-trial.csv
-$rows | Sort-Object { [double]$_.weighted_deg } -Descending | Select-Object -First 1 control, angle_deg, weighted_deg, hold
-~~~
-
-预期显示第657步，weighted_deg约为329.911，hold为0。两次完整运行的场景编号相同，接触轨迹已经有差异。要判断调速造成的变化，回到上节的同一快照比较。[完整路线成绩和录像](../../records/reports/walk-speed-route/README.md)
-
-## 先用5分钟看懂上次独立验收
-
-打开[42.5秒录像](../../records/reports/standing-transfer-independent/route.mp4)，拖到22.5秒。画面里是左转组的0号场景。其他场景按各自指令行动。在[成绩表](../../records/reports/standing-transfer-independent/commands.csv)中横着读一行，assigned是分到这组的场景数，roll_entry是进入滚翻的数量，admitted是获准执行末段指令的数量，complete是完成整条路线的数量。
-
-**动手算一次。** 找到forward这一行。128例都进入滚翻，124例获得末段准入，最后124例完成。少的4例在哪一段？再把七行相加，应依次得到896、888、869、869。整段完成率用869除以896，约为97%。再看前进的speed列，指令0.15m/s，实际均速约0.128m/s。能走完与走得准可以分别打分。
-
-在VS Code里打开XGO-Duck文件夹，选择“终端→新建终端”，运行下方命令。只需Python标准库，既能检查逐组成绩，也能核对录像文件。末行看到`complete 869 passed True`即复查成功。[查看对照图、答案和模型检查](../../records/reports/standing-transfer-independent/README.md)
-
-~~~powershell
-python scripts/validation/recount_standing_transfer_independent.py
-~~~
+从下面的入门练习开始。前6课可以在电脑上完成，第7、8课留作实机准备。当前只做仿真，实机继续暂停。
+
+- **先看结果**　[已经验收的九动作方案](../../records/reports/standing-transfer-independent/README.md)和[七阶段目标](../current_goal.md)。
+- **自己跑一遍**　[从下载、短训练到评估和导出](../../records/reports/pc-first-run/README.md)，建议边看截图边操作。
+- **练习找原因**　先选[按问题选择实测案例](#按问题选择实测案例)中的一项。若还不熟悉术语，先看每个例子的慢放，再看表格和复查命令。
 
 ## 第一次打开工程
 
@@ -859,6 +439,450 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |一拍的改动怎样对应到最后3秒？|在慢放中找出第一个改动，再核对逐拍站稳判据。[起身接管首拍](../../records/reports/getup-blend-one-packet/README.md) · [接管速度与双脚载荷](../../records/reports/getup-outward-rate/README.md)|
 |脚底的力怎样让机身旋转？|先看两脚的水平力箭头，再比较转速的先后和方向。[接触点示意与逐拍复算](../../records/reports/getup-standing-yaw-wrench/README.md)|
 |一个场景改好了，整组是否通过？|在244号六栏慢放中读40ms的头部角度，再到第二个入口的七指令表找到前进组。对照每组122/128的要求，写出还差几例。[滚翻首拍与整组准入](../../records/reports/roll-entry-lateral-median/README.md)|
+
+## 如何读一次扰动试验
+
+**先猜，再核对。** 如果一组机器人大多能站住，能否断定这组比原方案更稳？打开[六画面滚翻慢放](../../records/reports/roll-factor-check/factors.mp4)，观察同一个7号。左上和中上是两次原控制，左下只给一次向右的速度变化。看最后一帧Angle和Best hold，前者记录转角是否足够，后者记录已经连续站稳多少拍。
+
+1. 在[分组表](../../records/reports/roll-factor-check/groups.csv)找forward。两遍原控制分别有122和124例完成滚翻持稳，向右扰动组121例。这里的forward说明下一项分配的是前进，机器人此时还没有开始执行前进指令。
+2. 再看[汇总表](../../records/reports/roll-factor-check/summary.csv)。模拟供电7.4V的试验共有881例站稳，超过两遍原控制。回到分组表搜`supply,turn-right,`，该组125例，原控制乙126例。总数增加和每个分组都保持，是两项不同的要求。
+3. 在XGO-Duck目录执行`python scripts/validation/recount_roll_factor_check.py`，核对5376条记录与42行分组统计。程序里的PASS表示数字和录像核对一致，是否通过逐组验收要看每项对照结果。
+
+## 总数增加，46号为什么还要单独看
+
+先打开[三栏慢放](../../records/reports/roll-center-mass/mass.mp4)。三栏都是同一只仿真小鸭从同一个姿势出发，前两栏空载，第三栏在躯干质心加了约40g。先猜哪一栏能完成滚翻，再用表格核对。
+
+1. 在VS Code打开[逐场景结果](../../records/reports/roll-center-mass/worlds.csv)，按Ctrl+F搜索`,46,strafe-left,`。应有三行。左右两个逗号能帮你排除146号等其他编号。
+2. 看表头中的angle和hold，分别表示转角是否达标、是否完成持稳。1表示通过，0表示未通过。两次空载都是1和1，附加质量后是0和0。这个例子要先查滚翻转角。
+3. 再看[分组结果](../../records/reports/roll-center-mass/groups.csv)，搜索strafe-left。附加质量组持稳总数和较好的空载组相同，可46号的结果变了。只看总数会漏掉具体场景的变化。这里的左平移是随后计划执行的动作，本段只看到滚翻落地。
+
+在XGO-Duck目录运行`python scripts/validation/recount_roll_center_mass.py`。看到PASS以及2688条记录、21个分组统计，就完成了这次复算。这里假设增加原模型总质量的5%，实际装配要用实测质量和安装位置。
+
+## 查一拍数据的来源
+
+一拍是机器人更新一次控制指令的时间，本例为20ms。先看[滚翻慢放](../../records/reports/roll-velocity-delay/delay.mp4)，下排是196号。再打开[关节速度输入表](../../records/reports/roll-velocity-delay/packets.csv)。
+
+1. 搜索`selected-first,extra,601,`。v196_in是第601步收到的左髋俯仰速度，约−0.211rad/s。v196_sent是模型用到的速度，约−0.161rad/s。
+2. 往上一行看第600步的v196_in，应该和第601步的v196_sent一样。原观测已经延迟20ms，这一次又多等了20ms。
+3. 在[站立接手表](../../records/reports/rise-before-yaw/pairs.csv)中搜索`left-yaw,439,345,`。points等于2，表示头部还有两个接触点。读到第352步时才变成0。再找672号第348步，接触点已经为0，但tilt约19.48°，高于接手条件19°。同样是晚7拍接手，过程有区别。
+
+在XGO-Duck目录运行以下命令。第一个输出首入口七组准入数，第二个输出每拍的头部接触点数。看到PASS即可与表格交叉核对。
+
+```powershell
+python scripts/validation/recount_roll_velocity_delay.py
+python scripts/validation/recount_rise_before_yaw.py
+```
+
+[接手前逐拍复查](../../records/reports/rise-before-yaw/README.md) · [关节速度延迟](../../records/reports/roll-velocity-delay/README.md) · [同步慢放](../../records/reports/roll-velocity-delay/delay.mp4) · [时序曲线](../../records/reports/roll-velocity-delay/signals.png)
+
+## 目标调小了，为什么关节角还在增大
+
+1. 先看[左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4)。最上面一排是439号，右列Hip yaw correction表示上一拍确实改动了左髋偏航目标。偏航可以想成从上方看机器人向左或向右扭转。
+2. 打开[下发记录](../../records/reports/standing-left-yaw/delivery.csv)，搜索`439,377,`。prior_rad是上一拍目标0.1988rad，proposed_rad是本拍原提议0.2388rad。减去0.02rad后，actual_rad是实际下发的0.2188rad。相对上一拍，它仍增加了0.02rad。
+3. measured_rad是当时的实测角0.1588rad，after_rad是20ms后的0.1643rad。新目标仍高于实测角。自己算一下，调小目标和让关节反向是两个不同的问题。
+4. 查[逐拍记录](../../records/reports/standing-left-yaw/trace.csv)中的`left-yaw,439,366,`，feet已经为0。首次修正还要等11拍，因此不能用这次修正解释第366步的支撑中断。
+
+## 站起来的截图够不够
+
+打开[第815步截图](../../records/reports/roll-switch-support/step-815.png)，看中间一排196号。三个画面都像站住了。左、中两格的Best hold是55，右格是100。仿真每拍20ms，55拍是1.1秒，100拍是连续2秒。只有右格达到这项持稳要求。
+
+看[同步慢放](../../records/reports/roll-switch-support/support.mp4)，再读[支撑表](../../records/reports/roll-switch-support/support.csv)。搜`event,196,690,`。left是拍末左脚接触标记，left_bw是这一整拍左脚平均承担了多少体重。这里left等于0，left_bw约为0.597，说明这20ms内左脚受过力，到拍末已经离地。
+
+在XGO-Duck目录运行下面的命令。第一条应显示共同新增固定场景为空，第二条应显示三条新分支使用同一快照，和历史实验的快照不同。
+
+```powershell
+python scripts/validation/recount_standing_left_yaw.py
+python scripts/validation/recount_roll_switch_support.py
+```
+
+[前进组逐例核对](../../records/reports/route-prefix-audit/README.md) · [站立接手曲线](../../records/reports/rise-pair-transfer/README.md) · [左髋偏航对照](../../records/reports/standing-left-yaw/README.md) · [左髋慢放](../../records/reports/standing-left-yaw/handoff.mp4) · [切换前后支撑](../../records/reports/roll-switch-support/README.md) · [落地慢放](../../records/reports/roll-switch-support/support.mp4)
+
+## 速度改善了，怎么还少完成1例
+
+假设你要决定下一轮继续提高前进速度，还是先改善起身和滚翻。先看每一关能走到哪一步，再读速度。
+
+1. 在VS Code打开[七组统计](../../records/reports/route-prefix-audit/groups.csv)，搜索`forward`。首遍从123到125，多2例。复遍从127到124，少3例。合计从250到249。
+2. 打开[差异场景](../../records/reports/route-prefix-audit/differences.csv)，搜索`selected-repeat,forward,439,`。原方案显示complete，候选显示before_roll，表示这次连滚翻都没有开始。再找725号，angle表示有效转角不足。两次都没机会执行前进指令。
+3. 看[同编号速度图](../../records/reports/route-prefix-audit/comparison.svg)。首遍只有121个编号在两条路线都进入了前进段。蓝条是原方案，绿条是候选，越短表示越接近目标。前进的20秒平均误差从约25.0mm/s降到8.7mm/s。复遍共同进入123例，也能看到改善。比较速度和统计全程完成数要分别看各自的分母。
+
+## 右脚离地是失稳的起点吗
+
+打开[接手曲线](../../records/reports/rise-pair-transfer/handoff.png)，从上到下依次看404、439和672号。只看橙色和紫色两条候选曲线。横轴0代表站立控制器接手，右列的横虚线是20°，圆点标出右脚第一次失去接触的时刻。
+
+- 在[事件表](../../records/reports/rise-pair-transfer/events.csv)搜索`candidate,selected-first,439,`。entry是350，tilt20是42，right_off是48。用350加42得到第392步，用350加48得到第398步。先倾斜，120ms后右脚才失去接触。
+- 换成672号。相对第36拍右脚已经失去接触，第50拍倾角才超过20°，先后顺序反了。接触标记只能告诉你当时有没有碰到地面，承重还要看接触力。
+- 打开[逐拍信号](../../records/reports/rise-pair-transfer/signals.csv)。按编号和绝对步号查找，用relative列核对相对步号。entry空白表示没有记录到这次接手，不能把它当成第0步。
+
+在XGO-Duck目录运行以下命令，无需显卡。第一个脚本核对3584条完整路线记录，第二个脚本核对6412条观测。两个末行都应显示PASS。
+
+```powershell
+python scripts/validation/recount_route_prefix_audit.py
+python scripts/validation/recount_rise_pair_transfer.py
+```
+
+## 怎样看懂两次相反的接地变化
+
+用VS Code打开XGO-Duck文件夹。先看[第643步截图](../../records/reports/roll-hip-approach/step-643.png)，把每排当作一次小实验。左、中是同一个控制方法重复两次，右侧只改了20ms的双髋目标。Ground旁的ON表示有部位接地，OFF表示离地。
+
+1. [慢放](../../records/reports/roll-hip-approach/support.mp4)从第639步开始。第643步上排右栏从OFF变为ON，下排右栏从ON变为OFF。动作相差很小，读画面下方的接触标记比目测脚底缝隙更可靠。
+2. 在[逐拍表](../../records/reports/roll-hip-approach/cases.csv)里搜索`selected-first,approach,10,643,`，再搜`selected-repeat,approach,134,643,`。看ground列，应该分别读到1和0。把approach换成control-a或control-b，原控制的两行分别是0和1。
+3. 打开[分组统计](../../records/reports/roll-hip-approach/summary.csv)，找group等于exposed的行。speed640是改动后一拍的左髋平均转速，contact643是三拍后接地的例数。两个入口的转速都下降，只有首入口接地增加。再看group等于all的done列，首入口候选875例，原控制较好的一遍876例。因此保留原控制。
+4. 在终端执行下面两条命令。第一条告诉你哪些转角缺口在落地前就已出现。第二条从逐例结果重新计数。看到PASS表示表格复算一致，是否采用要看[预先写好的比较条件](../../records/experiments/roll-hip-approach/protocol.md)。
+
+```powershell
+python scripts/validation/recount_roll_landing_balance.py
+python scripts/validation/recount_roll_hip_approach.py
+```
+
+[滚翻转角分解](../../records/reports/roll-landing-balance/README.md) · [双髋单拍对照](../../records/reports/roll-hip-approach/README.md) · [同步慢放](../../records/reports/roll-hip-approach/support.mp4) · [接地与转角曲线](../../records/reports/roll-hip-approach/lost.png)
+
+## 一拍接住了，整圈就能转够吗
+
+用VS Code打开XGO-Duck文件夹。在下面的练习中，一拍指20ms。机器人每拍收到一次关节目标，物理引擎在这一段时间里分20次计算运动。这里使用滚翻中段的1ms求解步长。
+
+1. 先看[175号与236号同步慢放](../../records/reports/roll-neck-support-step/support.mp4)。上排175号，下排236号。左、中两栏都用原控制，右栏只在第624步给颈部俯仰目标加0.02rad。看[第625步](../../records/reports/roll-neck-support-step/step-625.png)，六格Ground都显示ON，表示此时有部位接地。
+2. 打开[逐例表格](../../records/reports/roll-neck-support-step/cases.csv)，搜索`selected-first,pulse,236,628,`。这一行contact为0。对照`selected-first,control-a,236,628,`，这里为1。两组从同一个姿势开始，几拍以后接触状态就不同了。
+3. 看[第660步](../../records/reports/roll-neck-support-step/step-660.png)。上排右栏的峰值超过330°，下排右栏只到328.30°。同一个改动让175号转够了，却让236号少转了。再看[全部场景](../../records/reports/roll-neck-support-step/summary.csv)，读每个入口的done列，候选都低于较好的那遍原控制。
+4. 想知道为什么调整颈部，打开[电机表](../../records/reports/roll-contact-margin/actuators.csv)，找`selected-first,625,head_pitch,`和`selected-first,625,neck_pitch,`。看torque_plus列。一个是0，另一个是4445。它们是力矩发生变化的次数。头部俯仰已经达到电压上限，颈部俯仰还能响应。
+
+下面两条命令在XGO-Duck目录执行。预期分别看到1777条滚翻记录和5331条同状态对照记录，末行均显示PASS。完整仿真大文件留在本机，下载工程后的读者可以直接用发布的表格核对这些结论。
+
+```powershell
+python scripts/validation/recount_roll_contact_margin.py
+python scripts/validation/recount_roll_neck_support_step.py
+```
+
+[电机余量和受力](../../records/reports/roll-contact-margin/README.md) · [颈部单拍对照](../../records/reports/roll-neck-support-step/README.md) · [同步慢放](../../records/reports/roll-neck-support-step/support.mp4) · [分组统计](../../records/reports/roll-neck-support-step/summary.csv)
+
+## 目标角和实测角，先看哪一个
+
+在VS Code打开XGO-Duck目录。先看[三栏慢放](../../records/reports/roll-head-slew/switch.mp4)。左右是同一只仿真小鸭从同一姿势开始，前两栏都用原来的定时切换，右栏只限制头部左右转动的目标变化。
+
+1. 在[92号逐拍记录](../../records/reports/roll-head-slew/signals.csv)找到`head-slew,92,686,`。上一拍目标是1.215rad，模型这一拍想去0.285rad。每秒最多改2rad，每拍0.02秒，所以先减0.04，实际下发约1.175rad。用`angle`列看关节真正转到了哪里。观察[100ms后的截图](../../records/reports/roll-head-slew/step-690.png)，对照图上的Target和angle。
+2. 关节转慢了，身体会不会更稳？打开[曲线](../../records/reports/roll-head-slew/medians.png)。第二行看头部转速，第三行看躯干转速。再看[统计表](../../records/reports/roll-head-slew/README.md)，三组的持稳数量相同，但限速后躯干前10拍的峰值转速中位数更高。这个改法暂时保留为实验。
+3. 打开[325号分屏慢放](../../records/reports/turn-left-launch/launch.mp4)。先按相同步号看，再按脚首次离地的时刻看。左边第1555拍右脚才离开地面，右边第1200拍已经做到。换脚发生的时间不同，只比同一秒的视频会漏掉后面的动作。
+4. 回到起身，打开[677号逐拍数据](../../records/reports/standing-hip-tracking/observations.csv)，搜索`aligned,677,0,358,`。用`lp_prior`减去`lp_angle`，得到约−0.082rad。再看第372步，差值已变成正数。这个顺序解释了为什么只看最后几帧，容易错过最早的偏差。
+
+以下命令只用Python标准库。每条命令最后一行都应出现`PASS`，表示对应记录能复算。是否采用候选看各自报告里的验收条件。
+
+```powershell
+python scripts/validation/recount_standing_hip_tracking.py
+python scripts/validation/recount_turn_left_launch.py
+python scripts/validation/recount_roll_timer_transfer.py
+python scripts/validation/recount_roll_head_slew.py
+```
+
+[677号起身跟踪](../../records/reports/standing-hip-tracking/README.md) · [325号左转](../../records/reports/turn-left-launch/README.md) · [左转同步慢放](../../records/reports/turn-left-launch/launch.mp4) · [定时退出滚翻](../../records/reports/roll-timer-transfer/README.md) · [头部偏航限速](../../records/reports/roll-head-slew/README.md) · [切换慢放](../../records/reports/roll-head-slew/switch.mp4)
+
+## 两个看起来站稳的画面，怎么判断
+
+从这一节开始练习看结果。电脑只要有Python就能复算下面三组表格。先在VS Code打开XGO-Duck目录，按Ctrl+Shift+V预览这份手册。
+
+1. 打开[第401步画面](../../records/reports/standing-load-alignment/step401.png)，第三排右边是677号，最下面右边是531号。两只都能站住这一拍。打开[逐步记录](../../records/reports/standing-load-alignment/trace.csv)，搜索`aligned,677,404,`，看`speed`。它是机身三轴角速度大小，约1.014rad/s，超过1rad/s的要求。即使两脚还着地，也要重新累计持稳时间。531号从第392步一直稳到第550步，覆盖了要求的第401至550步。
+2. 打开[载荷表](../../records/reports/standing-support-clock/timing.csv)，搜`selected-first,672,375,`。左脚接触标志`left`为0，物理求解后载荷`left_pre`也是0。刷新后`left_post`变成约0.577倍体重。把同一时刻的读数放在一起，才知道哪个标志对应哪次受力。
+3. 看[滚翻第625步](../../records/reports/roll-forward-shortfall/step-625.png)。四格姿态相近，左上角94号首遍的6.56°没有计入有效转角。对照[第654步](../../records/reports/roll-forward-shortfall/step-654.png)，329.956°仍低于330°。判断时用原始数值，显示时才四舍五入。
+
+```powershell
+python scripts/validation/recount_standing_support_clock.py
+python scripts/validation/recount_standing_load_alignment.py
+python scripts/validation/recount_roll_forward_shortfall.py
+```
+
+第一条核对179次单脚接触标志差异，第二条核对2688条起身记录和24项姿态计数，第三条核对10条详细轨迹和1777次滚翻起步。三条末行都应出现`PASS`。第二条的`Training gate: False`指候选仍不满足续训门槛。
+
+[载荷读取时序](../../records/reports/standing-support-clock/README.md) · [起身单项对照](../../records/reports/standing-load-alignment/README.md) · [站立接手慢放](../../records/reports/standing-load-alignment/handoff.mp4) · [滚翻转角分析](../../records/reports/roll-forward-shortfall/README.md) · [94与461号同步慢放](../../records/reports/roll-forward-shortfall/matched.mp4)
+
+## 为什么想改两只脚，最后只改到一只
+
+打开[三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4)，观察第二排672号。看右边候选从第374步到第379步。黄色字表示状态，`Ankle correction`表示上一拍发生过修正。先猜一猜，两只脚的目标是否都改了。
+
+1. 打开[逐拍下发记录](../../records/reports/standing-pitch-brake/delivery.csv)，查第一行。左踝的原目标`proposed_rad`是0.57659，实际下发`actual_rad`是0.58503，相差约0.00843rad。
+2. 看同一行右踝。上一拍`right_prior`为−0.73878。每拍最多减0.04，所以最小只能到−0.77878。原目标`right_proposed`已经到了这个值，`right_actual`和它相同。改了公式，还得看发到执行器的数。
+3. 打开[第401步画面](../../records/reports/standing-pitch-brake/step401.png)。中间的672号看起来站住了。查[汇总表](../../records/reports/standing-pitch-brake/summary.csv)，它最后连续持稳2300ms，要求3000ms。单帧看起来站直还不够。
+4. 在VS Code终端进入XGO-Duck目录。用下面两条命令复查。第一条末行出现`False`表示这项修改尚未达标。第二条说明即使起点一样，后续轨迹也可能不同，所以要跑两遍原控制。
+
+```powershell
+python scripts/validation/recount_standing_pitch_brake.py
+python scripts/validation/recount_standing_release_state.py
+```
+
+[439号接手分析](../../records/reports/rise-stance-handoff/README.md) · [双踝对照](../../records/reports/standing-pitch-brake/README.md) · [三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4) · [第100步存档与复读](../../records/reports/standing-release-state/README.md)
+
+
+刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
+
+## 从一段慢放读懂两遍复验
+
+先在VS Code打开XGO-Duck文件夹。用5分钟完成下面的练习，电脑无需安装仿真器，也无需连接机器人。
+
+1. 打开[第642步截图](../../records/reports/roll-boundary-77/step-642.png)。上排两只小鸭姿态很像。读图下方，左边写着“左脚”，右边写着“未接地”。一次控制步持续20ms，右边只说明这一拍结束时没有接触。[同步慢放](../../records/reports/roll-boundary-77/boundary.mp4)中关键画面停留得更久，时间以画面上的步号为准。
+2. 打开[逐次求解记录](../../records/reports/roll-boundary-77/probe.csv)，搜`before_refresh20`和`after_refresh20`。它们都在第20ms，刷新后`changed_blocks`从0变为6，`constraint`从0变成极小的数。再搜`post21`，此时躯干转速差`omega`才大于0。先找变化次序，再推测原因。
+3. 打开[双踝对照](../../records/reports/roll-ankle-support/contacts.csv)，只看`subset=all`的四行。把前两行和后两行各自的`lost642`相加，得到212和198。再看`lost642_646`，得到716和720。第642步离地少了，连续五拍累计却多了4拍。[双踝与头部对照慢放](../../records/reports/roll-head-load/examples.mp4)依次选取236号、649号，画面上下排是不同控制，左右列是同一控制跑两遍。
+4. 在VS Code终端确认当前位置是XGO-Duck。运行下面的命令复算。它只读仓库里的表和视频摘要，使用Python标准库。
+
+```powershell
+python scripts/validation/recount_roll_boundary_77.py
+```
+
+看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
+
+### 前进走得更准，为什么还差1例
+
+这次只需要看两张表和一段录像。
+
+1. 在[七组成绩](../../records/reports/walk-stance-route/commands.csv)筛选forward。首遍admitted和complete都是125，复遍都是124。说明进入这20秒前进测试的小鸭全部完成。再把baseline_complete两行相加，123加127等于250。候选125加124等于249。差距出现在前进开始之前。
+2. 在[分段记录](../../records/reports/walk-stance-route/admission.csv)只看source为trial、command为forward的两行。before_ids两行都有439，表示它两遍都没进入滚翻。after_ids里的编号已经进入滚翻，但没进入前进。
+3. 打开[439号慢放](../../records/reports/walk-stance-route/rise-439.mp4)。上排为原方案两遍，下排为新路线两遍。先看[第271步](../../records/reports/walk-stance-route/rise-271.png)，四格都是双脚接地。再看[第499步](../../records/reports/walk-stance-route/rise-499.png)，只有右上角仍站稳。一个时刻双脚接地无法证明它可以连续站稳。
+
+用终端运行`python scripts/validation/recount_walk_stance_route.py`。如果同时看到Low friction False和PASS，说明复算与存档一致，而候选仍需改进。[九动作完整路线复验](../../records/reports/walk-stance-route/README.md)列出了所有验收条件和后续步骤。
+
+### 动作成功了，怎么知道是不是改动起作用
+
+[325号慢放](../../records/reports/turn-left-instant/turn.mp4)中，先只看上排。两次原控制有一次自行起步。再看下排，左边是合并调速，右边对过高的左转输入加了上限。要判断改动有没有送到，先查输入记录。
+
+1. 打开[触发表](../../records/reports/turn-left-instant/changes.csv)，搜索325。turn-cap那一行changes为0。这次虽然转起来了，改动没有送到该场景。
+2. instant-cap那行first为1185，changes为32。打开[逐拍表](../../records/reports/turn-left-instant/signals.csv)，比较同一步request和actual。前者是反馈算出的输入，后者是策略真正收到的输入。
+3. 用[第1199步截图](../../records/reports/turn-left-instant/step-1199.png)核对脚底接触。再到[结果表](../../records/reports/turn-left-instant/scores.csv)查平均转速yaw_speed和误差yaw_error，判断20秒全段是否合格。
+
+在终端运行`python scripts/validation/recount_turn_left_instant.py`，检查首入口882例、第二入口876例与[报告](../../records/reports/turn-left-instant/README.md)是否相符。
+
+### 从一张图分清起步慢和后程慢
+
+打开[20秒速度曲线](../../records/reports/walk-speed-retest/tracking.png)，左上角是首入口前进。虚线标出了目标速度0.15m/s。两条原控制曲线很接近，重叠处像一条线。
+
+1. **看第1秒。** 打开[分项表](../../records/reports/walk-speed-retest/performance.csv)，只看selected-first和forward。原控制甲original-a与单项forward-0135的first都约为0.089m/s。调速从第5秒才开始，所以起步基本相同。
+2. **看看第5秒之后。** 第4秒原控制甲约0.160m/s。第5秒降到0.132m/s，后15秒平均0.124m/s。单项调整只把前进平台输入从0.115改为0.135，后15秒平均升到0.145m/s。这说明这次主要补上了后程速度。
+3. **自己算一行。** 在[逐例速度表](../../records/reports/walk-speed-retest/speeds.csv)中找首入口原控制甲、前进、4号场景。s01约为0.0871m/s，离目标差约0.0629m/s。将每例每秒的差取绝对值后再平均，就能算出整段平均绝对误差。
+4. **最后看有没有摔倒。** [每组完成表](../../records/reports/walk-speed-retest/groups.csv)中，两遍原控制与前进单项的首入口前进组都完成128例。还要看同一行另外六组，以及第二入口的成绩。终端可运行下列命令复算。
+
+```powershell
+python scripts/validation/recount_walk_speed_retest.py
+```
+
+[速度对照报告](../../records/reports/walk-speed-retest/README.md)会解释准入、完成和通过的区别。
+
+### 躯干转正，双脚就接稳了吗
+
+打开[四个例子的逐拍表](../../records/reports/roll-contact-proxy/cases.csv)，找首入口甲625号。第650步倾角只有8.87°，但right为0，右脚还没接触。再往下找到第655步，左右两列都是1。这5拍会改变调整幅度。用[完整复算例子](../../records/reports/roll-contact-proxy/README.md)检查其他编号。
+
+### 为什么把模型文件复制过去，动作也可能不同
+
+在电脑上打开[滚翻切换表](../../records/reports/offline-slot-rehearsal/stand-switch.csv)，找到selected-first、candidate-a、782这一行。用这一行的两个数字做练习。
+
+1. stable_start为97，表示最后一次连续持稳从滚翻开始后的第97拍算起。first_ready为196。把196减97再加1，得到100拍，正好是2秒。
+2. 从滚翻开始算，196乘0.02等于3.92秒。原厂程序从首次提交动作起计时1.7秒。即使模型输出一模一样，退出动作的时刻也可能不同。
+3. 打开[滤波对照表](../../records/reports/offline-slot-rehearsal/switch.csv)，找196号第615步。loaded和active都用原厂默认角，切换滤波后最大目标角差从44.60°变为33.10°。这些数是电脑算出的请求差值。实际舵机响应需要另行测量。
+
+[查看四遍统计与信号清单](../../records/reports/offline-slot-rehearsal/README.md)。这一练习只读表格，不需要连接机器人。
+
+### 两次都是883例，为什么还要检查编号
+
+打开[628号同步慢放](../../records/reports/roll-stance-amplitude/landing.mp4)。如果视频打不开，先看[第658步](../../records/reports/roll-stance-amplitude/step-658.png)，再看[第709步](../../records/reports/roll-stance-amplitude/step-709.png)。上排统一使用0.30rad，右上角那只小鸭向后翻倒。下排给较晚接稳的小鸭用一半幅度，两次都站住了。
+
+1. 在[首入口分组表](../../records/reports/roll-stance-amplitude/summary.csv)找candidate-a和candidate-b。ready都是883。这个数只表示可以开始下一段指令。
+2. 到[逐例表](../../records/reports/roll-stance-amplitude/worlds.csv)筛选同一个world，比较这两行的ready。两次都是1的有875例，只有甲通过的有8例，只有乙通过的也有8例。两遍总数完全一样，实际有16例换了结果。
+3. 在VS Code打开XGO-Duck目录，进入终端运行下面的命令。只读取已下载的表格和视频。核对首入口candidate的both为875、different为16。再找第二入口selected-repeat，对应为869和21。最后应显示PASS。
+
+```powershell
+python scripts/validation/recount_roll_stance_amplitude.py
+```
+
+自己试一次。在[第二入口分组表](../../records/reports/roll-stance-amplitude/selected-repeat/summary.csv)用879和880各减去869，再相加，检查能否得到21。想知道哪只脚先离开地面，打开[逐拍读数](../../records/reports/roll-stance-amplitude/response.csv)，筛选world为628，逐行看left与right，1表示该拍末接触。
+
+### 为什么第650步不适合每只小鸭
+
+打开[落地慢放](../../records/reports/roll-stance-event/landing.mp4)，先跳到最后一段196号。上排是原控制两遍。左下每个场景只在第650步检查一次。右下从第650步开始连续检查，符合条件才调整髋关节。
+
+1. 看第650步左下角。196号还向后仰，只有左脚接地。查[固定时刻组的触发记录](../../records/reports/roll-angle-reserve/detail.csv)，搜`candidate-a,196,`。changed为0，说明它根本没收到调整。
+2. 看第654步。右下角的196号已满足双脚接地和姿态条件。查[接地触发组](../../records/reports/roll-stance-event/detail.csv)，同一编号的onset是654，changed是1。把“改了参数”和“这只小鸭真的收到了修改”分开看。
+3. 看第708步左下角。仿真保护已触发，这一遍没有最终成绩。[分组表](../../records/reports/roll-angle-reserve/summary.csv)中的空格表示未测。右下角是另一遍仿真，不能拿来填空。
+4. 在XGO-Duck目录运行下方命令。预期看到原控制70例次未获准接续，其中67例次第650步已有双脚接触。再看新候选，两遍196号的ready都为1。最后的PASS表示记录和视频摘要相符，全组是否达标还要读[分组判定](../../records/reports/roll-stance-event/README.md)。
+
+```powershell
+python scripts/validation/recount_roll_stance_event.py
+```
+
+### 有目标角，为什么头没跟着转
+
+[头部执行器响应图](../../records/reports/roll-pitch-response/response.png)的横轴有两种单位。上图按控制步读，下图按毫秒读。第600步结束计为0ms，第624步开始就是(624−601)×20=460ms。
+
+打开[电机记录](../../records/reports/roll-pitch-response/examples.csv)，用Ctrl+F找`649,624,460`。先看`smooth`和`smooth_offset`，目标确实变了。再看`voltage`和`voltage_offset`，两列完全相同。最后看`torque`和`torque_offset`，力矩也相同。原因是原控制已经用到了当时的电压上限。再找`649,629,568`，这一次电压和力矩都变了。
+
+现在回到[延后触发对照](../../records/reports/roll-pitch-window/README.md)。先看实际角速度，再看两遍准入。一次控制能改变电机输出，最终动作仍需分别验收。
+
+### 电脑上换模型时先看哪两列
+
+打开[模型加载与恢复记录](../../records/reports/offline-slot-rehearsal/comparison.csv)，找到`trained-solved-load-roll`。先看`rollback`确认临时副本恢复，再看`home_deg`了解两套默认角的最大偏差。到[滚翻请求对照](../../records/reports/offline-slot-rehearsal/roll.csv)找编号196、状态665，右踝目标约为−2.25°和−12.61°。二者相差10.36°。这是电脑程序发出的请求值。按[换模演练](../../records/reports/offline-slot-rehearsal/README.md)继续核对输入、滤波和限位。
+
+## 77号练习：同样的指令，为什么转速不同
+
+用时约5分钟。只读已有记录，无需启动训练或连接机器人。打开[四画面慢放](../../records/reports/roll-solver-77/solver.mp4)。上排是原控制甲、乙，下排是把接触行按固定次序排列后的两遍。先看上排。
+
+![第627步接触](../../records/reports/roll-solver-77/step-627.png)
+
+**第一步，找谁先变。** 在VS Code打开XGO-Duck文件夹，选“终端→新建终端”，使用PowerShell。如果已经有终端，直接复用。复制下面的命令。
+
+~~~powershell
+$dir = 'records/reports/roll-solver-77'
+Import-Csv "$dir/differences.csv" |
+    Where-Object { [int]$_.ms -in 1,9,20,21,29,41 } |
+    Format-Table group,ms,target,ctrl,qfrc_constraint,max_omega
+~~~
+
+每一行都是同组两遍的绝对差，0表示相同。target是关节目标，ctrl是实际电机输入，qfrc_constraint是接触等约束产生的广义力差，max_omega是躯干三个方向中最大的角速度差。像3.73E-09这样的数字很小，仍然大于0。
+
+- 看original。第1ms，前两项都是0，后两项已经不同。关节目标到第21ms才出现差异。
+- 看candidate。前20ms四列都是0，第21ms后两项才出现差异。排序让77号多保持了一个控制步的一致性。还要再看其他场景。
+
+**第二步，计算哪一段转角没有计分。** 在同一终端执行下面的命令。
+
+~~~powershell
+Import-Csv records/reports/roll-solver-77/controls.csv |
+    Where-Object { $_.arm -like 'original-*' -and [int]$_.k -in 626,627,628 } |
+    Format-Table arm,k,ground,head,angle,weighted
+~~~
+
+看original-a的第626、627步。angle从178.36°增加到184.94°，实际转了6.58°。ground为0说明第627步末机器人没有接地，所以weighted仍为172.27°。再看original-b，试着找出它在哪一步也出现了这种情况。答案是第628步。
+
+**第三步，决定能不能采用。** 打开[分组表](../../records/reports/roll-solver-77/summary.csv)。candidate-a的forward只有120，要求至少122。candidate-b的准入列为空，因为196号触发了保护。空白表示没有测到，不能填0。运行下面的命令核对归档。
+
+~~~powershell
+python -I scripts/validation/recount_roll_solver_77.py
+~~~
+
+末行的PASS表示归档复算通过，gate False表示本轮改动没有达到采用条件。[完整分析与曲线](../../records/reports/roll-solver-77/README.md) · [196号保护前的关键帧](../../records/reports/roll-solver-77/guard-196.png)
+
+## 196号练习：先找回转，再检查脚有没有卸力
+
+打开[第650至700步同步慢放](../../records/reports/roll-landing-196/landing.mp4)，暂停在第667步。上排左、中是两遍原控制，右侧是同组成功的861号。下排左侧保留上次中断轨迹，中、右是本次右踝限幅。左下角在第671至699步留空，因为当时没有保存这些帧。
+
+![第667步落地](../../records/reports/roll-landing-196/step-667.png)
+
+**练习一。** 先读上次中断记录。在VS Code打开XGO-Duck目录，在PowerShell终端执行下面三行。
+
+~~~powershell
+$old = Import-Csv records/reports/roll-landing-196/archived.csv
+$case = $old | Where-Object { $_.arm -eq 'candidate-b' -and [int]$_.k -ge 662 }
+$case | Format-Table k,left,right,pitch_rate,omega,head_mm
+~~~
+
+- 从上往下看pitch_rate。俯仰角速度在第663步从正值变成负值，意味着开始往回转。omega是三轴合成角速度，始终为非负值。第667至670步连续超过原站稳要求的1rad/s。
+- 同时看left和right。这两列的1只表示拍末接触。到第670步两列仍是1，头部高度head_mm还在升高。第700步右脚已经离地，头部触地。中间的空白无法精确定位卸载时刻。
+- 再打开[本次补录](../../records/reports/roll-landing-196/series.csv)。用history筛选旧设置重放，candidate-b在这份表里指本次右踝限幅乙。两份表来自不同阶段。看196号第667步，history的left_bw约0.541，right_bw约0.424，分别表示前20ms内左、右脚平均法向力相当于整机重量的54.1%和42.4%。重放能补充观察，无法替代上次未保存的原始记录。
+
+**练习二。** 检查77号两次结果不同的原因。试着先回答，改动从第660步才生效，第659步时两遍的有效转角是否已经达到330°？
+
+~~~powershell
+Import-Csv records/reports/roll-landing-196/before.csv |
+    Where-Object { $_.group -eq 'candidate' -and $_.world -eq '77' } |
+    Format-List world,changed,missing_a,missing_b,peak_a,peak_b
+~~~
+
+changed为0，表示两遍都没触发限幅。甲的有效转角峰值约343.79°，乙约328.53°。对照missing_a和missing_b可以看到未接地的步号不同。到第659步，差异已经存在。
+
+打开[77号逐拍对照](../../records/reports/roll-landing-196/early-77.csv)，找到第646步。先用angle_a减去angle_b，两遍机身实际转过的角度只差约0.22°。再用weighted_a减去weighted_b，计入验收的角度却相差15.69°。回到第642步看ground_contact_b，这一格是0。对比上一行，乙的angle_b增加了，weighted_b却没变。这样就能看懂接地怎样影响计分。
+
+运行`python scripts/validation/recount_roll_landing_196.py`即可批量复算，无需显卡或机器人。预期末行是`gate False PASS 510 force windows 213 frames`，表示候选没有达到重复性要求，复算文件与视频核对通过。[实验报告及结论](../../records/reports/roll-landing-196/README.md)
+
+## 用第624步看懂接地和受力的区别
+
+先看[滚翻同步慢放](../../records/reports/roll-contact-775/slow-motion.mp4)，暂停在第624步。上排两个775号使用原控制，下排左侧是相近的成功例62号，中间和右侧是775号的两遍候选。只有候选的头部俯仰目标降低了0.002rad，约0.11°。
+
+![第624步接地对照](../../records/reports/roll-contact-775/frame-624.png)
+
+**先猜一次。** 前20次力的采样都有载荷，是不是意味着第624步末一定接地？在VS Code中打开XGO-Duck目录，选择“终端→新建终端”，使用PowerShell粘贴下方命令。只读公开表格，无需机器人或仿真环境。
+
+~~~powershell
+$rows = Import-Csv records/reports/roll-contact-775/events.csv
+$rows | Where-Object { $_.world -eq '775' -and $_.k -eq '624' } |
+    Format-Table arm,ground,load_ms,before,next_load,delay,lost
+~~~
+
+1. 找到original-a。load_ms为20，表示这20个1ms求解区间都有明显载荷。ground却为0，表示这一拍结束时已经分开。before约为0.751，即前一段的法向力约为整机重量的75.1%。next_load为0，下一段求解开始时没有载荷，delay为1，表示1ms后恢复。
+2. 看candidate-a。前20次受力计数为19，但在第624步末已重新接地。lost约为0°，而原控制甲这一拍少计约6.68°。关键是短暂卸载发生在什么时候。
+3. 再看candidate-b，第624步仍少计约6.68°。把命令里的624改成636，观察四行delay是否都为3。一次改善还需要重复复核。
+
+继续运行`python scripts/validation/recount_roll_contact_775.py`。看到`gate False`表示候选没有达到验收条件，末行`PASS 3584 world records 372 contact rows 215 frames`表示复算所用记录和视频通过核验。答案和下一步见[775号滚翻接地复验](../../records/reports/roll-contact-775/README.md)。196号触发保护后第二遍停止，因此[汇总表](../../records/reports/roll-contact-775/summary.csv)中该遍的准入数留空。
+
+## 先看起步，再看持续速度
+
+![三方向逐秒速度](../../records/reports/walk-speed-tracking/phases.png)
+
+打开[速度分段表](../../records/reports/walk-speed-tracking/phases.csv)，找第一遍前进这一行，标记为`selected-first,forward`。先猜一猜，如果把第1秒就调到目标速度，20秒少走的距离能补回多少？
+
+1. 目标0.15m/s。第1秒平均0.0887m/s，少走约6.1cm。
+2. 第2至4秒均速约0.1605m/s，三秒反而多走约3.2cm。第5秒发生调速，单看这一秒容易误判。
+3. 第6至20秒均速约0.1241m/s。每秒只差约2.6cm，乘15秒就少走约38.9cm。对照表中的s6_20_gap_m和gap_m，算出约89%的净缺口来自这15秒。
+4. 自己换成右平移试一次。方向已转成正值。第一秒少走约5.5cm，最后15秒合计少走约12.2cm。比较每秒偏差时要先除以这段的秒数。
+
+[检查原始数据和修改理由](../../records/reports/walk-speed-tracking/README.md)。这里分析的是机身前后和左右方向的速度。看曲线时，虚线是指令，蓝圈和橙叉来自两次开发试验。浅色区是第5秒，只有前进在这一秒调整了内部指令。
+
+### 为什么前进速度对了，801号仍然失分
+
+![801号直行与偏航](../../records/reports/walk-speed-tracking/yaw-801.png)
+
+先看下图最右端。紫线代表0.135，绿线代表0.140。虚线为判据上限，图中的中间点只显示截至当时的累计均值。801号在0.135时的最终均值为0.18523rad/s，恢复通过。
+
+在[801号分段读数](../../records/reports/walk-speed-tracking/yaw-801.csv)中查找`forward-014`。这是前进终值0.140的试验。找到from_s为0、to_s为20的行，mean_abs_yaw表示每一拍先取偏航角速度的绝对值，再对1000拍求平均。它衡量直行时机身左右转动的程度。
+
+- 这次801号前进均速约0.1462m/s，接近0.15m/s。平均绝对偏航却为0.201286rad/s，高于0.20rad/s。保留小数再判断，先四舍五入会漏掉这次超限。
+- 同行mean_signed_yaw只有约0.0486rad/s。向左和向右转动可以互相抵消，原判据逐拍取绝对值，两边的摆动都会计入。
+- 在[逐拍表](../../records/reports/walk-speed-tracking/yaw-801-trace.csv)里筛选同一组，自己把yaw列取绝对值再求平均。也可在XGO-Duck目录的PowerShell执行下面三行。预期显示约0.201286。只有第0至20秒这一整段用来决定本项是否通过。
+
+~~~powershell
+$trace = Import-Csv records/reports/walk-speed-tracking/yaw-801-trace.csv
+$trial = $trace | Where-Object arm -eq 'forward-014'
+($trial | ForEach-Object { [math]::Abs([double]$_.yaw) } | Measure-Object -Average).Average
+~~~
+
+### 自己检验调速后有没有走得更准
+
+先看[三方向同步回放](../../records/reports/walk-speed-tracking/comparison.mp4)。暂停在画面时钟的第4秒，上下排都在执行相同的外部指令。左列前进组从这一刻开始调整输入，中、右列平移组从起步就改了幅值。上下比较同一列，横着看是不同的场景。
+
+1. 打开[逐组对照](../../records/reports/walk-speed-tracking/matched.csv)，搜索`selected-repeat,original-a,forward`和`selected-repeat,forward-0135,forward`。两行的entered和complete都是125，表示同一批进入前进的场景都通过了。
+2. 找到steady_mae。它把最后15秒里每一秒的速度误差都取正再平均。原来约0.02584m/s，改后约0.00530m/s。用两者的差除以原值，误差减少约79.5%。把yaw_error一起读出来，你会发现机身左右偏转反而变大。
+3. 换成`strafe-left`和`lateral-028`试一次。左平移目标是0.08m/s，稳态均速从0.06360升到0.07152m/s。再看右平移，第一秒仍然只到约0.027m/s。起步还有改善空间。
+
+从XGO-Duck目录执行以下命令，只用Python标准库。
+
+~~~powershell
+python scripts/validation/recount_walk_speed_tracking.py
+~~~
+
+末行应为`PASS 84 groups 36 speed panels 287 frames`。其中`paired True`说明同一起点比较时误差减小、通过人数保持。这里的`full gates False`提醒你，入口一只有121例右平移能开始，原要求至少122例。再从跌倒释放开始验收，首遍通过870例。复遍在22.5秒停止，左转组仅121例获准进入末段。下面的例子演示如何找到调速前已经出现的差异。
+
+### 右平移少了6例，先查哪一段
+
+打开[完整路线分组表](../../records/reports/walk-speed-route/admission.csv)，找到`trial,selected-first,strafe-right`。首遍给右平移分了128例，128例都开始滚翻，只有122例获准右平移。少掉的6例在after_ids列。这时左、右平移的输入都还没有发出。
+
+![775号滚翻对照](../../records/reports/walk-speed-route/landing-775.png)
+
+以775号为例，分别打开[原路线](../../records/reports/walk-speed-route/775-original.csv)和[本轮路线](../../records/reports/walk-speed-route/775-trial.csv)。先读下图第624至646步的柱子，再看上图第657步的两个点。图中每一步为20ms。
+
+1. 查第630步。ground表示这一拍是否检测到接地。值为0时，哪怕机身在向前翻，本拍增加的角度也不计入有效进度。后翻则会扣除角度。
+2. 查第657步。两次实际都转了约365°。本轮有约35.42°发生在未接地的采样点上，原来约21.06°。这一例的侧倾折减为0。原路线累计计入344.327°，本轮只有329.911°。
+3. 规定要先达到330°，之后还要连续站稳100拍。对照两份表的credited和hold列。本轮还没开始累计站稳拍数。按整数显示会把329.911°看成330°，判断时请保留原始精度。
+
+自己用PowerShell查出本轮计入角度最大的那一行。
+
+~~~powershell
+$rows = Import-Csv records/reports/walk-speed-route/775-trial.csv
+$rows | Sort-Object { [double]$_.weighted_deg } -Descending | Select-Object -First 1 control, angle_deg, weighted_deg, hold
+~~~
+
+预期显示第657步，weighted_deg约为329.911，hold为0。两次完整运行的场景编号相同，接触轨迹已经有差异。要判断调速造成的变化，回到上节的同一快照比较。[完整路线成绩和录像](../../records/reports/walk-speed-route/README.md)
+
+## 先用5分钟看懂上次独立验收
+
+打开[42.5秒录像](../../records/reports/standing-transfer-independent/route.mp4)，拖到22.5秒。画面里是左转组的0号场景。其他场景按各自指令行动。在[成绩表](../../records/reports/standing-transfer-independent/commands.csv)中横着读一行，assigned是分到这组的场景数，roll_entry是进入滚翻的数量，admitted是获准执行末段指令的数量，complete是完成整条路线的数量。
+
+**动手算一次。** 找到forward这一行。128例都进入滚翻，124例获得末段准入，最后124例完成。少的4例在哪一段？再把七行相加，应依次得到896、888、869、869。整段完成率用869除以896，约为97%。再看前进的speed列，指令0.15m/s，实际均速约0.128m/s。能走完与走得准可以分别打分。
+
+在VS Code里打开XGO-Duck文件夹，选择“终端→新建终端”，运行下方命令。只需Python标准库，既能检查逐组成绩，也能核对录像文件。末行看到`complete 869 passed True`即复查成功。[查看对照图、答案和模型检查](../../records/reports/standing-transfer-independent/README.md)
+
+~~~powershell
+python scripts/validation/recount_standing_transfer_independent.py
+~~~
 
 ## 自己看懂一次起身对照
 

@@ -1,0 +1,45 @@
+2026-12-14T03:37:44+08:00
+FORK {'physical': {'state_sha256': '67a235346010129da62e502f885b38b94cdbbaf60fa64cf36cc9ef31cfbbf16f', 'fields': 346, 'warp_bytes': 249227808, 'counters': [608, 3040]}, 'controller_sha256': 'fe021b2a8c7a45693a45fa476ef3b8fb285ffac0a9ce2849995a6982317eeddc'}
+RESTORED original-a 887 887 0.0 7.7 0.8
+FACTOR original-a 625 0 0 2.55
+FACTOR original-a 646 273 0 5.41
+FACTOR original-a 700 863 0 11.4
+FACTOR original-a 755 863 134 16.8
+FACTOR original-a 815 863 862 23.22
+VERIFIED original-a complete 2590
+RESTORED original-b 887 887 0.0 7.7 0.8
+FACTOR original-b 625 0 0 2.48
+FACTOR original-b 646 291 0 5.34
+FACTOR original-b 700 867 0 11.23
+FACTOR original-b 755 867 131 16.8
+FACTOR original-b 815 867 867 23.56
+VERIFIED original-b complete 2590
+RESTORED left 887 887 0.08 7.7 0.8
+FACTOR left 625 0 0 2.54
+FACTOR left 646 270 0 5.38
+FACTOR left 700 876 0 11.41
+FACTOR left 755 876 135 17.16
+FACTOR left 815 876 876 23.93
+VERIFIED left complete 2590
+RESTORED right 887 887 -0.08 7.7 0.8
+FACTOR right 625 0 0 2.52
+FACTOR right 646 299 0 5.42
+FACTOR right 700 866 0 11.61
+FACTOR right 755 866 132 17.18
+FACTOR right 815 866 866 23.96
+VERIFIED right complete 2590
+RESTORED supply 887 887 0.0 7.4 0.8
+FACTOR supply 625 0 0 2.53
+FACTOR supply 646 209 0 5.5
+FACTOR supply 700 881 0 11.41
+FACTOR supply 755 881 112 17.08
+FACTOR supply 815 881 881 23.63
+VERIFIED supply complete 2590
+RESTORED floor 887 887 0.0 7.7 1.0
+FACTOR floor 625 0 0 2.39
+FACTOR floor 646 282 0 5.37
+FACTOR floor 700 874 0 11.36
+FACTOR floor 755 874 121 16.76
+FACTOR floor 815 874 873 23.5
+VERIFIED floor complete 2590
+EXIT_CODE=0

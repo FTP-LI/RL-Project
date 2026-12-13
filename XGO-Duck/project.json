@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-velocity-delay",
+  "current_phase": "roll-center-mass",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -239,18 +239,20 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "joint_velocity_delay_reviewed",
+      "status": "matched_short_factors_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "核对已验收模型的供电、摩擦、侧扰和新增载荷测试覆盖，先复查已有试验与当前模型是否一致。",
+      "next": "保留原方案，复验支撑信号可观测性和未覆盖的整段扰动，实机暂停。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
-      "delay_report": "records/reports/roll-velocity-delay/README.md"
+      "delay_report": "records/reports/roll-velocity-delay/README.md",
+      "factor_report": "records/reports/roll-factor-check/README.md",
+      "payload_report": "records/reports/roll-center-mass/README.md"
     },
     {
       "order": 7,
@@ -995,5 +997,58 @@
       352
     ],
     "first_correction": 377
+  },
+  "roll_factor_check": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_factor_check.json",
+    "protocol_sha256": "50444fcbc5bf42bb9871d81c8d54bb8b897a011d82fbdc4dd11baf74aaef3a9e",
+    "started": "2026-12-14T03:36:37.408789+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "preflight": "first attempt stopped before first scored step: corrected action term binding",
+    "run_id": "roll-factor-check",
+    "report": "records/reports/roll-factor-check/README.md",
+    "report_sha256": "30e2cb86b16e3199e37ae8eb2a1d025d079cfedd6771455872ccfb7c72f15bde",
+    "comparison": "records/reports/roll-factor-check/evidence.json",
+    "comparison_sha256": "8e72b4f648ec152eb2296f3520f92e555c51b52d383eec9d017e1b8dbd8ac281",
+    "finished": "2026-12-14T03:47:52.021159+08:00",
+    "entered": 887,
+    "controls": [
+      862,
+      867
+    ],
+    "held": {
+      "left": 876,
+      "right": 866,
+      "supply": 881,
+      "floor": 873
+    },
+    "last_step": 815
+  },
+  "roll_center_mass": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_center_mass.json",
+    "protocol_sha256": "7917d9c053c37a8a113520b4065f55868f01589eef5e542a206a661b75507cb0",
+    "started": "2026-12-14T03:40:42.156729+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "preflight": "before first scored step the body mass array was broadcast. Allocated per-world arrays for mass and derived fields.",
+    "restore_check": "initial trial restored mass together with state; reapply only mass and recomputed model constants after restoring 608, then repeat both originals.",
+    "run_id": "roll-center-mass",
+    "report": "records/reports/roll-center-mass/README.md",
+    "report_sha256": "b01ce3cbb55bd6e620c697336ec0c006f7f0f9078d1141f22b3f72e639c3946d",
+    "comparison": "records/reports/roll-center-mass/evidence.json",
+    "comparison_sha256": "e575802e24b2d84c9621c6914e9907463a26dc97c7843993533a9c3bead29b71",
+    "finished": "2026-12-14T03:47:52.021159+08:00",
+    "entered": 887,
+    "controls": [
+      867,
+      866
+    ],
+    "payload_held": 870,
+    "simulated_added_mass_fraction": 0.05,
+    "last_step": 815
   }
 }

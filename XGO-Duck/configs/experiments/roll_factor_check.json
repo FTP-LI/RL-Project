@@ -1,0 +1,22 @@
+{
+  "source": "online_standing_transfer",
+  "snapshot": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+  "arms": [
+    "original-a",
+    "original-b",
+    "left",
+    "right",
+    "supply",
+    "floor"
+  ],
+  "learning_updates": 0,
+  "hardware_io": false,
+  "files": {
+    "scripts/validation/run_roll_factor_check.py": "2814d0e8a6d654ac4f49a6e405796450fda0041d2bbeb8d3d6ac3dfb45c577ae",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/check_roll_active_lateral_writer.py": "d1ae0964148866b20a5e6fb43109f8d33af2ad373e4870c869d954d5c82ca941",
+    "scripts/validation/run_nominal_roll_support_transfer.py": "b4c1aa8c0c859469afb33e77255d8b9ceaba376e37bdbe08f059eaf2de661195",
+    "records/experiments/roll-factor-check/protocol.md": "99fa740491c94ca0a775b6ef06ef08875c204235b98c41955b4c870873b53468",
+    "records/reports/roll-factor-check/models.csv": "5ee26af3b4339341224a2949a719ad5dd557fdfdf19ea2e54930fdaccfec7c0f"
+  }
+}

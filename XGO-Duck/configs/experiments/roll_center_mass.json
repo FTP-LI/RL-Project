@@ -1,0 +1,18 @@
+{
+  "source": "online_standing_transfer",
+  "snapshot": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+  "arms": [
+    "original-a",
+    "original-b",
+    "payload"
+  ],
+  "fraction": 0.05,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "files": {
+    "scripts/validation/run_roll_center_mass.py": "4073877bfdbe4092b4ac8d927c8378468b5c3cd78a0fc2373bb2bc921abecddb",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/run_nominal_roll_support_transfer.py": "b4c1aa8c0c859469afb33e77255d8b9ceaba376e37bdbe08f059eaf2de661195",
+    "records/experiments/roll-center-mass/protocol.md": "a30564502ab2985e3166e98af4a4658c5a970e98ad2ab711b80b8a505144a930"
+  }
+}

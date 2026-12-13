@@ -1,0 +1,65 @@
+{
+  "original-a": {
+    "snapshot": {
+      "physical": {
+        "state_sha256": "1d77700b45817f9dddb44e20c70825250f284b50ddfeacfe688845e120404ba6",
+        "fields": 352,
+        "warp_bytes": 249543200,
+        "counters": [
+          608,
+          3040
+        ]
+      },
+      "controller_sha256": "d721eabfa45416e7e409de9d9cbd38b47f3dd9004f619678d61bb02f68ef42ff"
+    },
+    "status": "complete",
+    "solver": 2590,
+    "files": {
+      "first.npz": "6c3163bdc7f118e8da74ff679e377ca9dc053a347e13f589704951b9223eecd2",
+      "mass.npz": "023128306dcf5a7e4e67cdeac90773f7a4ff8d8b758cf15eec48cdcfc513d136",
+      "response.npz": "ed7b5a09287fc3f80ac7f5bb4b1342789fe7ebdb41b53191d66294247a5ba877"
+    }
+  },
+  "original-b": {
+    "snapshot": {
+      "physical": {
+        "state_sha256": "1d77700b45817f9dddb44e20c70825250f284b50ddfeacfe688845e120404ba6",
+        "fields": 352,
+        "warp_bytes": 249543200,
+        "counters": [
+          608,
+          3040
+        ]
+      },
+      "controller_sha256": "d721eabfa45416e7e409de9d9cbd38b47f3dd9004f619678d61bb02f68ef42ff"
+    },
+    "status": "complete",
+    "solver": 2590,
+    "files": {
+      "first.npz": "6c3163bdc7f118e8da74ff679e377ca9dc053a347e13f589704951b9223eecd2",
+      "mass.npz": "023128306dcf5a7e4e67cdeac90773f7a4ff8d8b758cf15eec48cdcfc513d136",
+      "response.npz": "9c40ef2b612b0364df0f83ba8d150c4e5b6b1367d94d2cbda517c3c896692899"
+    }
+  },
+  "payload": {
+    "snapshot": {
+      "physical": {
+        "state_sha256": "1d77700b45817f9dddb44e20c70825250f284b50ddfeacfe688845e120404ba6",
+        "fields": 352,
+        "warp_bytes": 249543200,
+        "counters": [
+          608,
+          3040
+        ]
+      },
+      "controller_sha256": "d721eabfa45416e7e409de9d9cbd38b47f3dd9004f619678d61bb02f68ef42ff"
+    },
+    "status": "complete",
+    "solver": 2590,
+    "files": {
+      "first.npz": "6c3163bdc7f118e8da74ff679e377ca9dc053a347e13f589704951b9223eecd2",
+      "mass.npz": "a3db853a1eb3a03c3fe78c70fca62948bbba2955a575fcd10d0568aae5a35ae1",
+      "response.npz": "5fd687d84a3f6388187447f41f9aa62137a555cfee7c246844eda5c159d1b0bb"
+    }
+  }
+}

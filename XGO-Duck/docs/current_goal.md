@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**已验收模型的滚翻短段扰动复核完成。** 分别测试左右侧扰、供电、摩擦和躯干附加质量。以进入滚翻的887例为分母，第815步前连续持稳100拍的场景数在附加39.89g时为870例，同快照两遍空载为867和866例。站立和右平移分组各少于空载较高值。附加质量是仿真假设，完整九动作仍按原条件验收。
+
+[侧扰、供电与摩擦](../records/reports/roll-factor-check/README.md) · [六画面慢放](../records/reports/roll-factor-check/factors.mp4) · [躯干附加质量](../records/reports/roll-center-mass/README.md) · [46号三栏慢放](../records/reports/roll-center-mass/mass.mp4)
+
 **起身接手时序和关节速度延迟已复查。** 439号候选第345至351步头部持续接地，第352步接手，第377步才首次改变左髋偏航目标。已验收方案的首入口闭环测试中，关节速度总延迟40ms时873例获准进入末段，原20ms两遍为867和876例。维持原方案。
 
 [接手前逐拍复查](../records/reports/rise-before-yaw/README.md) · [关节速度延迟](../records/reports/roll-velocity-delay/README.md) · [同步慢放](../records/reports/roll-velocity-delay/delay.mp4) · [时序曲线](../records/reports/roll-velocity-delay/signals.png)
@@ -36,7 +40,7 @@
 
 1. 复查第345步前的头部接触余量和双脚实际载荷。使用相同控制器历史，优先检查接手前就能观察到的差异。
 2. 本轮第330步起身对照中，固定8例两遍原控制都只漏677号，至多能共同恢复1例。完整路线两遍漏掉的编号与此不同。保留共同恢复至少2例、请求与实际姿态四组均保持的续训要求。优先核对已有挑战集和本轮现场状态的区别。
-3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。核对既有试验与已验收模型的对应关系，再分别验证摩擦、供电、侧扰和新增载荷。实机暂停。
+3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。接下来核对支撑信号来源和完整任务的扰动表现。实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 
 |先分清三件事|已有证据|接下来怎样用|
