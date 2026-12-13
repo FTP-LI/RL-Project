@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "turn-left-instant",
+  "current_phase": "walk-stance-route",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,8 +223,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "development_route",
-      "evidence": "records/experiments/walk-stance-route/protocol.md"
+      "status": "review_supine_and_forward",
+      "evidence": "records/reports/walk-stance-route/README.md",
+      "next": "复查439、404、672号起身与94、461号有效转角，优先修复共同的准入缺口。"
     },
     {
       "order": 5,
@@ -551,5 +552,40 @@
     "passed": true,
     "triggered325": true,
     "finished": "2026-12-14T01:15:01.045960+08:00"
+  },
+  "walk_stance_route": {
+    "status": "reviewed",
+    "run_id": "walk-stance-route",
+    "protocol": "configs/experiments/walk_stance_route.json",
+    "protocol_sha256": "f2d681c0d8fd8a37d03345e3aa43dda816700b9e1fd617412984dd49eb282a8f",
+    "development_seed": 1257,
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "collection": "records/evaluations/walk-stance-route/collection.json",
+    "collection_sha256": "36b7e52de4a9521b0f3ca8710027f4f5308791c518f96ace9d34e058987b19cc",
+    "result": "records/reports/walk-stance-route/analysis.json",
+    "result_sha256": "8700f9ce02cbe1f335307670d645db4dc921145dfdcbe7ea0e70d123ac5dd106",
+    "passing_roles": [
+      "selected-first",
+      "selected-repeat"
+    ],
+    "both_repeats_passed": true,
+    "maintained": false,
+    "decision": "records/reports/walk-stance-route/repeat-decision.json",
+    "decision_sha256": "206da48bc3313e042c0a899801fb51841c3035ebc16f5bc5c963aa2912c471dc",
+    "gate": "records/reports/walk-stance-route/joint-decision.json",
+    "gate_sha256": "07bc7e579a58db2b55db03c6af20d41b2032198733c320972597b197c7213b1d",
+    "route_passed": false,
+    "qualification": "records/reports/walk-stance-route/qualification.json",
+    "qualification_sha256": "4b1ed3e99d65fd95dc82c7246cf682781bb1534a3393ddb0cd2b7ff085b8992a",
+    "report": "records/reports/walk-stance-route/README.md"
+  },
+  "walk_stance_nominal": {
+    "status": "preflight_only",
+    "physical_steps": 0,
+    "hardware_io": false,
+    "evidence": "records/reports/walk-stance-nominal/preflight.json",
+    "preflight": "2b4491af8520996bf10ceee2cfed79f15c4f91a8567726b8199f6b5ff392f93d"
   }
 }

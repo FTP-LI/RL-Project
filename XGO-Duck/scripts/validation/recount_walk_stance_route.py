@@ -78,6 +78,19 @@ def verify(stage):
         assert all(verdict)==proof["passed_both"] and kept==proof["retained"]
         assert proof["improved"]==(len(gains)==12 and all(gains))
         decision=data("joint-decision.json")
+        if stage=="walk-stance-route":
+            clip=data("rise-clip.json")
+            assert clip["frames"]==len(clip["controls"])==363
+            for name,key in [("rise-439.mp4","sha256"),("rise-439.npz","source")]:
+                assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==clip[key]
+            rise=rows("rise.csv")
+            assert len(rise)==len(set((r["source"],r["role"],r["world"]) for r in rise))==3584
+            for src,totals in [("online_standing_transfer",a),("walk_stance_route",b)]:
+                for basis,groups in totals["poses"].items():
+                    for pose,score in groups.items():
+                        batch=[r for r in rise if r["source"]==src and r[basis]==pose]
+                        assert [sum(int(r["passed"]) for r in batch),len(batch)]==score
+            print("PASS 439 slow motion and 3584 individual rise records")
         accepted=True
         for basis in ("requested","actual"):
             for pose,(hits,count) in a["poses"][basis].items():

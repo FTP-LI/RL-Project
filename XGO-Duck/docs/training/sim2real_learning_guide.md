@@ -17,6 +17,16 @@ python scripts/validation/recount_roll_boundary_77.py
 
 看输出中的`both`和`different`。举例说，原控制两遍分别准入875和873例，859例两遍都准入。只通过一遍的场景有875+873−2×859=30例。程序最终打印`PASS`表示原始表与报告一致。一个新控制能否采用，还要看[两份快照的结果](../../records/reports/roll-head-load/README.md)和[全程条件](../current_goal.md)。
 
+### 前进走得更准，为什么还差1例
+
+这次只需要看两张表和一段录像。
+
+1. 在[七组成绩](../../records/reports/walk-stance-route/commands.csv)筛选forward。首遍admitted和complete都是125，复遍都是124。说明进入这20秒前进测试的小鸭全部完成。再把baseline_complete两行相加，123加127等于250。候选125加124等于249。差距出现在前进开始之前。
+2. 在[分段记录](../../records/reports/walk-stance-route/admission.csv)只看source为trial、command为forward的两行。before_ids两行都有439，表示它两遍都没进入滚翻。after_ids里的编号已经进入滚翻，但没进入前进。
+3. 打开[439号慢放](../../records/reports/walk-stance-route/rise-439.mp4)。上排为原方案两遍，下排为新路线两遍。先看[第271步](../../records/reports/walk-stance-route/rise-271.png)，四格都是双脚接地。再看[第499步](../../records/reports/walk-stance-route/rise-499.png)，只有右上角仍站稳。一个时刻双脚接地无法证明它可以连续站稳。
+
+用终端运行`python scripts/validation/recount_walk_stance_route.py`。如果同时看到Low friction False和PASS，说明复算与存档一致，而候选仍需改进。[九动作完整路线复验](../../records/reports/walk-stance-route/README.md)列出了所有验收条件和后续步骤。
+
 ### 动作成功了，怎么知道是不是改动起作用
 
 [325号慢放](../../records/reports/turn-left-instant/turn.mp4)中，先只看上排。两次原控制有一次自行起步。再看下排，左边是合并调速，右边对过高的左转输入加了上限。要判断改动有没有送到，先查输入记录。

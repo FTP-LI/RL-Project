@@ -1,6 +1,10 @@
 # XGO-Duck 开发与部署报告
 
-**限制左转反馈输入后，两入口通过末段对照。** 第一秒后首次超过0.80就限幅。首入口325号实际改变32拍，完成左转。两入口分别完成882/896、876/896例。第二入口左转122例，刚好达到门槛。已经进入从跌倒开始的完整路线复验，现用权重与实机状态保持不变。
+**九动作整段复验已完成，保留现用权重。** 开发种子1257、摩擦系数0.8。两遍完成880/896、877/896例，前进和左右平移的整段与稳态速度误差都下降。两遍合计，前进完成249例，原方案250例。仰卧按时持稳按请求姿态为438/448，原方案440/448。按实际落地姿态为1060/1070，原方案1063/1072。优先复查两遍都未进入滚翻的前进组439号。
+
+[整段报告](../../records/reports/walk-stance-route/README.md) · [速度曲线](../../records/reports/walk-stance-route/tracking.png) · [439号慢放](../../records/reports/walk-stance-route/rise-439.mp4) · [首遍录像](../../records/reports/walk-stance-route/selected-first.mp4) · [复遍录像](../../records/reports/walk-stance-route/selected-repeat.mp4)
+
+**限制左转反馈输入后，两入口通过末段对照。** 第一秒后首次超过0.80就限幅。首入口325号实际改变32拍，完成左转。两入口分别完成882/896、876/896例。第二入口左转122例，刚好达到门槛。上述成绩取自第1125步快照。
 
 [325号同步慢放](../../records/reports/turn-left-instant/turn.mp4) · [分组结果与复查](../../records/reports/turn-left-instant/README.md) · [整段协议](../../records/experiments/walk-stance-route/protocol.md)
 

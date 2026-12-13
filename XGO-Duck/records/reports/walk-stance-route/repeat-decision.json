@@ -1,0 +1,161 @@
+{
+  "both_passed": true,
+  "retained": false,
+  "comparison": {
+    "original": {
+      "roll": 1744,
+      "poses": {
+        "requested": {
+          "prone": [
+            224,
+            224
+          ],
+          "supine": [
+            440,
+            448
+          ],
+          "left-side": [
+            448,
+            448
+          ],
+          "right-side": [
+            664,
+            672
+          ]
+        },
+        "actual": {
+          "prone": [
+            224,
+            224
+          ],
+          "supine": [
+            1063,
+            1072
+          ],
+          "left-side": [
+            194,
+            194
+          ],
+          "right-side": [
+            295,
+            302
+          ]
+        }
+      },
+      "groups": {
+        "stand": 248,
+        "forward": 250,
+        "backward": 247,
+        "turn-left": 246,
+        "turn-right": 250,
+        "strafe-left": 249,
+        "strafe-right": 251
+      }
+    },
+    "trial": {
+      "roll": 1759,
+      "poses": {
+        "requested": {
+          "prone": [
+            224,
+            224
+          ],
+          "supine": [
+            438,
+            448
+          ],
+          "left-side": [
+            448,
+            448
+          ],
+          "right-side": [
+            666,
+            672
+          ]
+        },
+        "actual": {
+          "prone": [
+            224,
+            224
+          ],
+          "supine": [
+            1060,
+            1070
+          ],
+          "left-side": [
+            192,
+            192
+          ],
+          "right-side": [
+            300,
+            306
+          ]
+        }
+      },
+      "groups": {
+        "stand": 254,
+        "forward": 249,
+        "backward": 248,
+        "turn-left": 247,
+        "turn-right": 252,
+        "strafe-left": 254,
+        "strafe-right": 253
+      }
+    }
+  },
+  "source": "8700f9ce02cbe1f335307670d645db4dc921145dfdcbe7ea0e70d123ac5dd106",
+  "development_seed": 1257,
+  "roles": {
+    "selected-first": {
+      "controls": 2125,
+      "roll_complete": 882,
+      "complete": 880,
+      "command_admission": {
+        "stand": 127,
+        "forward": 125,
+        "backward": 124,
+        "turn-left": 125,
+        "turn-right": 127,
+        "strafe-left": 127,
+        "strafe-right": 127
+      },
+      "passed_development_gate": true,
+      "video": {
+        "path": "records/evaluations/walk-stance-route/selected-first/clip-step-0.mp4",
+        "sha256": "e05116cd12e494c5215b103e725ecac5b3cb46e737ecfd7dd4e68f564b333876",
+        "frames": 1064,
+        "actual_seconds": 42.5,
+        "full_route_duration": true,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    },
+    "selected-repeat": {
+      "controls": 2125,
+      "roll_complete": 877,
+      "complete": 877,
+      "command_admission": {
+        "stand": 127,
+        "forward": 124,
+        "backward": 124,
+        "turn-left": 124,
+        "turn-right": 125,
+        "strafe-left": 127,
+        "strafe-right": 126
+      },
+      "passed_development_gate": true,
+      "video": {
+        "path": "records/evaluations/walk-stance-route/selected-repeat/clip-step-0.mp4",
+        "sha256": "9b32d558965b51ec2a5c643e105d2aec2643964a027569ab600e27ed1861486b",
+        "frames": 1064,
+        "actual_seconds": 42.5,
+        "full_route_duration": true,
+        "camera_command": "strafe-left",
+        "camera_world": 0
+      }
+    }
+  },
+  "learning_updates": 0,
+  "hardware_io": false,
+  "holdout_used": false
+}
