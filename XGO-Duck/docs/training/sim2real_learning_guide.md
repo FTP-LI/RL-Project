@@ -413,6 +413,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|想自己复算一组结果？|[检查脚底高度和滚翻转角](#如何复查脚底高度和滚翻转角)|
 |已经滚翻，起身怎么没通过？|[跟着297号区分150拍和25拍](#为什么已经滚翻起身还会被扣分)|
 |只看一拍能猜到439号会不会站稳吗？|[用两行数据认出误报和漏报](#只看一拍能猜到439号会不会站稳吗)|
 |指令差0.08rad，为什么膝盖几乎没动？|[从下发目标读到实测角](#指令相差008rad膝盖也动了这么多吗)|
@@ -494,6 +495,27 @@ python scripts/validation/recount_board_support_audit.py
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 如何复查脚底高度和滚翻转角
+
+在VS Code打开XGO-Duck文件夹。从“终端”菜单打开终端，运行下面两行。脚本只读取仓库中的表格，不需要显卡或机器人。
+
+```powershell
+python scripts/validation/recount_rise_tail_balance.py
+python scripts/validation/recount_roll_nominal_pair.py
+```
+
+**练习一。脚下有力，为什么规划还会中断？**
+
+1. 打开[脚底高度图](../../records/reports/rise-tail-balance/sole.png)左上角的316号首遍。橙线是原路径，点线是检查下限。负值表示模型脚底低于地面。
+2. 在[逐拍表](../../records/reports/rise-tail-balance/tail.csv)查找`selected-first,316,original,382,`。右脚最低点约−0.501mm，低于−0.5mm。此时`static_ok`为1，表示电机在静止时有能力支撑。几何检查`support_ok`为0，表示姿态不符合限制。
+3. 搜索`selected-first,316,reserve,382,`。检查两列是否都为1。第一条命令的三行输出中，`plans`依次为1、1、7，每组共7份。这里的7表示7份规划可以通过检查。再看[595号首遍原仿真](../../records/reports/accepted-route-nominal/planning.csv)，它虽然有路径，起身列`rise`却为0。
+
+**练习二。已经转过一圈，为什么滚翻没通过？**
+
+1. 打开[滚翻接地图](../../records/reports/roll-nominal-pair/contacts.png)，找到140号黑框。第623步，首遍A为橙色，复遍B为蓝绿色。对应[逐拍表](../../records/reports/roll-nominal-pair/contacts.csv)中的`ground`从0变为1，接地的是头。
+2. 查[左转组表格](../../records/reports/roll-nominal-pair/left-turn.csv)的`selected-first,140,`。几何转角365.79°，第624至646步未计入30.24°，窗口外还要扣去6.63°，侧倾损失为0°。手算365.79−30.24−6.63＝328.92°。
+3. 第二条命令的140号一行应显示`140 623 328.924 350.341`。依次是场景、首次接地差异步号、首遍和复遍的有效转角峰值。330°是角度下限，完成滚翻还需检查落地和持稳。
 
 ## 为什么已经滚翻，起身还会被扣分
 

@@ -1,0 +1,19 @@
+{
+  "planned": [
+    1,
+    1,
+    7
+  ],
+  "inputs": 7,
+  "tail_frames_per_branch": 815,
+  "physical_validation": false,
+  "files": {
+    "plans.csv": "18c545e841f7e7611d89928e8c23d763731fb98ec8c2c43ae1a61e4ff4a1f68f",
+    "README.md": "b125d6ded1d458a94c932e59d8d61f1ba51e5058ba57c488a37c1e4b505e0b92",
+    "sole.png": "876f795a36a707e54ee085f64e97c3ee5c12fde2aeddd5ab84978c078fe2085a",
+    "tail.csv": "960c69058b4f753ad117348a6e148ba3be2c52e3db73f1da4d2d5f63ee576182"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "accepted-route-nominal",
+  "current_phase": "roll-nominal-pair",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "axes_reviewed",
+      "status": "tail_and_contacts_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先对照316号和595号第175步规划尾段，再复查标称摩擦下第624至646步接地中断。",
+      "next": "从标称首遍第600步同一快照复算滚翻接地，再按证据选择单一改动。单独复核脚底余量方案的动态起身。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -241,7 +241,11 @@
       "input_protocol": "records/experiments/rise-knee-inputs/protocol.md",
       "input_report": "records/reports/rise-knee-inputs/README.md",
       "axes_protocol": "records/experiments/rise-trunk-axes/protocol.md",
-      "axes_report": "records/reports/rise-trunk-axes/README.md"
+      "axes_report": "records/reports/rise-trunk-axes/README.md",
+      "tail_protocol": "records/experiments/rise-tail-balance/protocol.md",
+      "roll_pair_protocol": "records/experiments/roll-nominal-pair/protocol.md",
+      "tail": "records/reports/rise-tail-balance/README.md",
+      "roll_pair": "records/reports/roll-nominal-pair/README.md"
     },
     {
       "order": 5,
@@ -1352,5 +1356,58 @@
     "local_protocol_sha256": "1c875b3822242a55345cc634d9e6dd531079e1b4971f43df9526af1541d8b250",
     "local_result": "records/reports/accepted-route-nominal/analysis.json",
     "local_collection": "records/evaluations/accepted-route-nominal/collection.json"
+  },
+  "rise_tail_balance": {
+    "status": "offline_reviewed",
+    "started": "2026-12-14T05:12:40.277378+08:00",
+    "run_id": "rise-tail-balance",
+    "protocol": "configs/experiments/rise_tail_balance.json",
+    "protocol_sha256": "f13dda165bfe84d9a9f47fbb3b1409835bb16f7ea1c9d45f37f5430a8c14b723",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "test": "records/experiments/rise-tail-balance/test.json",
+    "test_sha256": "59a3e6e2e434cd517192a2df2e7fe2936e59e0881fcaf4c9bbdd79d2a0d65ef1",
+    "reviewed": "2026-12-14T05:21:08.277744+08:00",
+    "report": "records/reports/rise-tail-balance/README.md",
+    "report_sha256": "b125d6ded1d458a94c932e59d8d61f1ba51e5058ba57c488a37c1e4b505e0b92",
+    "result": "records/reports/rise-tail-balance/result.json",
+    "result_sha256": "5a915767da94791ba2dfe3c71962369efcbbfeeec27360905e8dabe0c83c0a9d",
+    "planned": [
+      1,
+      1,
+      7
+    ],
+    "inputs": 7,
+    "tail_frames_per_branch": 815,
+    "physical_validation": false
+  },
+  "roll_nominal_pair": {
+    "status": "offline_reviewed",
+    "started": "2026-12-14T05:17:03.885971+08:00",
+    "protocol": "configs/experiments/roll_nominal_pair.json",
+    "protocol_sha256": "0ec716c72dd53e2e7888da6efb2908dbedabb0534b0f081897912d9336c8ac5d",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-14T05:21:08.277744+08:00",
+    "report": "records/reports/roll-nominal-pair/README.md",
+    "report_sha256": "6b6cda113f34df2ee4ceed636cd6adeee8f52f8063e5512253cdf0cee1914635",
+    "result": "records/reports/roll-nominal-pair/result.json",
+    "result_sha256": "74b75d7e1d27c8e8d69dcb3baab40bf4f3789e1aa1c5ced36b41bb49d04459c8",
+    "worlds": [
+      85,
+      140,
+      450,
+      649
+    ],
+    "first_contact_difference": [
+      625,
+      623,
+      624,
+      624
+    ],
+    "matched_snapshot": false,
+    "group_entries": 248
   }
 }

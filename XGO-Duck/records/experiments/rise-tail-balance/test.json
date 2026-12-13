@@ -1,0 +1,24 @@
+{
+  "source": {
+    "records/evaluations/rise-tail-balance/selected-first-316.npz": "69805f3921fc21acc00ac191175d79a9b77e0fbc98ffb059aeb1873e5cb72e89",
+    "records/evaluations/rise-tail-balance/selected-first-595.npz": "bf645258f29b27eb0eff14ba4df45406d98a7faf6c97f13fe91fd3b5cd4293e4",
+    "records/evaluations/rise-tail-balance/selected-first-836.npz": "2da36975727f0c50b405eb0dcc309b61db726224fde9937be219e6c17dc9c0d2",
+    "records/evaluations/rise-tail-balance/selected-repeat-316.npz": "8d773b198463cc2b8ae975b73466065863e51ede4d63526097c7c210278c071a",
+    "records/evaluations/rise-tail-balance/selected-repeat-481.npz": "65172a8980e598b598a06fe375d70c81b6f572ca4ecbcc393b8b89b5b7f02043",
+    "records/evaluations/rise-tail-balance/selected-repeat-574.npz": "81e01f8aa17927615320cc9f307e50e777ac4da1442952ab820b2cdab3a5f126",
+    "records/evaluations/rise-tail-balance/selected-repeat-595.npz": "206bbb67d458c8b1a932ff366a636d285dfc67c1a8908eb767fdf186c03915fe",
+    "scripts/validation/trace_rise_tail_balance.py": "94359027356c3792433235a2cd6465d4c6762a52af52d536a908c4a993d07154",
+    "scripts/validation/compare_rise_tail_balance.py": "a230782c0b90ef5128c1a271a37c09d5a5995dfac2e99a0d25f70f9b46ea1e27",
+    "scripts/validation/screen_getup_terminal_tilt.py": "49c24f449c24644277f0b64578dc681095c68cf208ea4f02d7315f2db28fab09",
+    "scripts/validation/finish_getup_stance_height.py": "09f24225ec003b94481ae44244c271dc598585eb18a400bc5a675c665294ed27",
+    "scripts/validation/screen_getup_head_release_balance.py": "4be35ff5707a4db9eee86082d3a2f8057d5360c8318c1169994087b4a44b9304",
+    "scripts/validation/plan_getup_supported_neck_return.py": "a33fc1074fd0830db3bc433661659e02b4623701f8364dd5c00f08cf83738d92"
+  },
+  "target_mm": -0.35,
+  "scale_mm": 0.05,
+  "condition": "path-check-incomplete",
+  "changed": "only add sole-height penalty to final upright solve",
+  "entry_control": 175,
+  "hardware_io": false,
+  "learning_updates": 0
+}

@@ -2,6 +2,10 @@
 
 **第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**起身规划与滚翻接地已分开核对。** 同一批7份输入，两次原规划各通过1份，增加脚底余量后通过7份。动态起身待验证。标称摩擦下，左转组4例滚翻的首次接地差异在第623至625步。现用方案、验收线和训练状态保持不变。
+
+[起身规划与曲线](../records/reports/rise-tail-balance/README.md) · [滚翻接地图](../records/reports/roll-nominal-pair/README.md) · [自己复算](training/sim2real_learning_guide.md#如何复查脚底高度和滚翻转角)
+
 **标称摩擦回归完成，左转组未达到全程要求。** 已验收方案在摩擦系数1.0下首遍左转组只有120例准入，按规则停在第1125步。复遍总完成876/896例，左转组完成121/128例，297号在起身阶段失分。保留现用权重和原门槛。
 
 [标称摩擦回归](../records/reports/accepted-route-nominal/README.md) · [三栏起身慢放](../records/reports/accepted-route-nominal/rise.mp4) · [当前使用的方案](../records/reports/online-standing-transfer/README.md) · [调速候选全程结果](../records/reports/walk-stance-route/README.md) · [起身三轴复查](../records/reports/rise-trunk-axes/README.md) · [七阶段验收条件](#接下来按什么顺序做)
@@ -69,7 +73,7 @@
 
 </details>
 
-1. 先复算316号第175步进入的[规划路径尾段](../records/reports/accepted-route-nominal/planning.csv)，区分静态和支撑条件，拿595号复核。滚翻另从第600步快照对照85、140、450和649号第624至646步的[接地及有效转角](../records/reports/accepted-route-nominal/angles.csv)。每次只改一项。
+1. 先从标称摩擦首遍第600步完整快照恢复两遍原控制，核对第621至631步头部载荷、最低点、颈部响应与躯干转速。依照[接地差异](../records/reports/roll-nominal-pair/README.md)选择单项对照。[脚底余量](../records/reports/rise-tail-balance/README.md)另从起身前的共同完整状态做动态验证。
 2. 起身对照独立计分。[左膝提前回落试验](../records/reports/rise-knee-reversal/README.md)两遍原控制只共同遗漏439号。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求，再复验完整九动作。
 3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

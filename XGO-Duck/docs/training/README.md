@@ -4,6 +4,10 @@
 
 ## 当前进度
 
+**起身规划与滚翻接地已分开核对。** 同一批7份输入，两次原规划各通过1份，增加脚底余量后通过7份。动态起身待验证。标称摩擦下，左转组4例滚翻的首次接地差异在第623至625步。现用方案、验收线和训练状态保持不变。
+
+[起身规划与曲线](../../records/reports/rise-tail-balance/README.md) · [滚翻接地图](../../records/reports/roll-nominal-pair/README.md) · [自己复算](sim2real_learning_guide.md#如何复查脚底高度和滚翻转角)
+
 **标称摩擦回归完成，左转组未达到全程要求。** 已验收方案在摩擦系数1.0下首遍左转组只有120例准入，按规则停在第1125步。复遍总完成876/896例，左转组完成121/128例，297号在起身阶段失分。保留现用权重和原门槛。
 
 [标称摩擦回归](../../records/reports/accepted-route-nominal/README.md) · [三栏起身慢放](../../records/reports/accepted-route-nominal/rise.mp4) · [当前使用的方案](../../records/reports/online-standing-transfer/README.md) · [调速候选全程结果](../../records/reports/walk-stance-route/README.md) · [起身三轴复查](../../records/reports/rise-trunk-axes/README.md) · [七阶段目标](../current_goal.md)

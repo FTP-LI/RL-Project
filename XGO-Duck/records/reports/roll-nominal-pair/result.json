@@ -1,0 +1,25 @@
+{
+  "worlds": [
+    85,
+    140,
+    450,
+    649
+  ],
+  "first_contact_difference": [
+    625,
+    623,
+    624,
+    624
+  ],
+  "matched_snapshot": false,
+  "group_entries": 248,
+  "files": {
+    "contacts.csv": "b09f63ffc9f894c5ae46bfe2cdcd1e7a71cf989c76efa1f78fdce35459743a35",
+    "contacts.png": "5bf36a96fd8978a565ac5e559adb1d97c27afa5e26c16e6493216e3ecd43fb26",
+    "left-turn.csv": "8087bed61bc09b540088af1894562784c18bac635b5b7d6f871d25f9864e908a",
+    "README.md": "6b6cda113f34df2ee4ceed636cd6adeee8f52f8063e5512253cdf0cee1914635"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}

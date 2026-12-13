@@ -1,0 +1,35 @@
+2026-12-14T05:13:18+08:00
++ $HOME/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python -u scripts/validation/trace_rise_tail_balance.py
+[mdp] Patches 1-2 active: NaN-safe reward/advantage
+[mdp] Patch 4 active: ONNX export filters passive_* joints
+2026-12-14 05:13:39.256538994 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"
+selected-repeat-316 116 geometry 91 LP 116 static 116 minimum margin 8.826654502811948
+selected-first-595 117 geometry 117 LP 117 static 117 minimum margin 8.893938253928368
+selected-repeat-574 116 geometry 0 LP 116 static 116 minimum margin 8.865237412342353
+selected-first-316 117 geometry 7 LP 117 static 117 minimum margin 8.850433901297805
+selected-first-836 116 geometry 0 LP 116 static 116 minimum margin 8.90598201068471
+selected-repeat-481 117 geometry 0 LP 117 static 117 minimum margin 8.897646871479203
+selected-repeat-595 116 geometry 44 LP 116 static 116 minimum margin 8.885104133712574
++ echo EXIT_CODE=0
+EXIT_CODE=0
+2026-12-14T05:15:58+08:00
++ $HOME/XGO-Duck/workspace/xgoduck_rl/.venv/bin/python -u scripts/validation/compare_rise_tail_balance.py
+[mdp] Patches 1-2 active: NaN-safe reward/advantage
+[mdp] Patch 4 active: ONNX export filters passive_* joints
+2026-12-14 05:16:16.753945843 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"
+selected-repeat-316-repeat path-check-incomplete 91 116 delta rad 0.0
+selected-first-595-reserve planned 117 117 delta rad 0.0
+selected-first-595-repeat planned 117 117 delta rad 0.0
+selected-first-316-reserve planned 117 117 delta rad 0.0035150585558441083
+selected-first-316-repeat path-check-incomplete 7 117 delta rad 0.0
+selected-first-836-repeat path-check-incomplete 0 116 delta rad 0.0
+selected-first-836-reserve planned 116 116 delta rad 0.00408023090552756
+selected-repeat-316-reserve planned 116 116 delta rad 0.0024166294533827792
+selected-repeat-595-repeat path-check-incomplete 44 116 delta rad 0.0
+selected-repeat-574-repeat path-check-incomplete 0 116 delta rad 0.0
+selected-repeat-574-reserve planned 116 116 delta rad 0.003974160350578404
+selected-repeat-595-reserve planned 116 116 delta rad 0.003152570797763321
+selected-repeat-481-reserve planned 117 117 delta rad 0.0035310595429374203
+selected-repeat-481-repeat path-check-incomplete 0 117 delta rad 0.0
++ echo EXIT_CODE=0
+EXIT_CODE=0

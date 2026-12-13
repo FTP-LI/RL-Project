@@ -1,0 +1,32 @@
+{
+  "source": {
+    "records/reports/accepted-route-nominal/roll.csv": "d88eb70e683286a34dd22a06fde6d061b31c8b061f4ec256a02f98a4052ceaa9",
+    "records/reports/accepted-route-nominal/angles.csv": "7fc19f6fab035e7985ab2c6e74ded4b4ec15f849fef2f04cfe0d95030f80cd53",
+    "records/evaluations/accepted-route-nominal/collection.json": "b79b423a78b5b46600f1704a316bff141f581c3b1aa0fa5e68777781f0d6fd1b",
+    "configs/experiments/accepted_route_nominal.json": "1c875b3822242a55345cc634d9e6dd531079e1b4971f43df9526af1541d8b250",
+    "scripts/validation/roll_landing_latch.py": "7747abdae82127e745836ad522fd993d124b50d95e88a2772efa5b483c3bab9b",
+    "records/evaluations/accepted-route-nominal/selected-first/roll-entry-state.pt": "5ac522d3fff7a1f9c64a910bcd6c5258a7d388df64b6ba8c2263a7121ee9701a",
+    "records/evaluations/accepted-route-nominal/selected-first/entry-file.json": "5fcbefcbf9c4ee3ea08d9df7fe858f07f3c797a2933884b1880d348d8d4589f2",
+    "records/evaluations/accepted-route-nominal/selected-first/trace-0501-0600.npz": "bd8bf0ffc2b10f126e1b53d15f75e0790deeec0a213616037707236d63e1cde0",
+    "records/evaluations/accepted-route-nominal/selected-first/trace-0601-0700.npz": "f6ffc99a5acb795d9827799367eb5c414928ceb44b1cd11bdf6db48bb352a7b1",
+    "records/evaluations/accepted-route-nominal/selected-repeat/roll-entry-state.pt": "5a6f9fe903adc8282a1da4a00ef52e80c05888f27b981b99250cdd0d612a2d4f",
+    "records/evaluations/accepted-route-nominal/selected-repeat/entry-file.json": "3a3198979b5993cc592152c66bfbf5da681eaf7e95fb83ae853806f5f3c3e3e0",
+    "records/evaluations/accepted-route-nominal/selected-repeat/trace-0501-0600.npz": "fcfde458cbc5021cdba5641faec0673c7538c50ae1f738a9400e48ab07a63685",
+    "records/evaluations/accepted-route-nominal/selected-repeat/trace-0601-0700.npz": "1a364408a5decb59e94b2e74e661aecef617f331727ebc5da878c18c44fbe6c3"
+  },
+  "ids": [
+    85,
+    140,
+    450,
+    649
+  ],
+  "window": [
+    624,
+    646
+  ],
+  "friction": 1.0,
+  "entry": 600,
+  "dayscope": "archived trajectories only",
+  "hardware_io": false,
+  "learning_updates": 0
+}
