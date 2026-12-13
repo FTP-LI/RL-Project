@@ -1,6 +1,8 @@
 # 当前训练记录
 
-**2026年12月13日归纳。** 电脑端评估已恢复。取消颈部偏移后866/896例获准接续，后退与左转组分别为121/128。[三组实测、慢放和复查方法](reports/roll-midturn-neck-ablation-resume/README.md)·[查看已核实的成绩、恢复位置和后续验收条件](../docs/current_goal.md)
+**2026年12月13日。** 开发种子1257下，站立交接上限调整到19°后893/896例完成起身并进入滚翻，固定8例共同新增223号。四姿态两种统计均保持，续训还差1例。[起身慢放与复查](reports/getup-standing-early-blend/README.md)·[当前目标](../docs/current_goal.md)
+
+取消颈部偏移后866/896例获准接续，后退与左转组分别为121/128。[三组实测、慢放和复查方法](reports/roll-midturn-neck-ablation-resume/README.md)
 
 ## 阶段记录
 

@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|明明站起来了，为什么仍然差1例才能续训？|[看677号的三栏慢放](../../records/reports/getup-standing-early-blend/README.md)，在第401步暂停，找出超速的那一格。复制两条只读命令，核对提前540ms和360ms后，最长连续站稳仍为2260ms。|
 |总通过数提高了，为什么还要看每个编号？|先用244号复算三组头部承重时长，再查原控制两遍都通过、候选却失分的18例。[取消颈部偏移与同步慢放](../../records/reports/roll-midturn-neck-ablation-resume/README.md)|
 |滚翻在慢放里一直贴地，为什么一拍能少计近8°？|筛选600ms的17对记录，比较拍末接触标志和整拍实际承重毫秒数。[读懂逐帧接触与评分](../../records/reports/roll-midturn-solved-loads/README.md)|
 |如何判断一条指令确实送到了电机，最后又站了多久？|跟着176号，对照实际目标、前倾角和站稳时长。[质心前移与右髋补偿](../../records/reports/getup-standing-foot-bearing/README.md)|

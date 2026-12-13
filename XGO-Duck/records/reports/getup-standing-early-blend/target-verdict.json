@@ -1,0 +1,21 @@
+{
+  "verified_packets": 4835,
+  "changed_on_entry": [
+    223,
+    419,
+    677
+  ],
+  "earlier_than_both": [
+    223,
+    419,
+    677
+  ],
+  "verified_common_fixed_gains": [
+    223
+  ],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "independent_seed_used": false
+}
