@@ -1,5 +1,23 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 两个看起来站稳的画面，怎么判断
+
+从这一节开始练习看结果。电脑只要有Python就能复算下面三组表格。先在VS Code打开XGO-Duck目录，按Ctrl+Shift+V预览这份手册。
+
+1. 打开[第401步画面](../../records/reports/standing-load-alignment/step401.png)，第三排右边是677号，最下面右边是531号。两只都能站住这一拍。打开[逐步记录](../../records/reports/standing-load-alignment/trace.csv)，搜索`aligned,677,404,`，看`speed`。它是机身三轴角速度大小，约1.014rad/s，超过1rad/s的要求。即使两脚还着地，也要重新累计持稳时间。531号从第392步一直稳到第550步，覆盖了要求的第401至550步。
+2. 打开[载荷表](../../records/reports/standing-support-clock/timing.csv)，搜`selected-first,672,375,`。左脚接触标志`left`为0，物理求解后载荷`left_pre`也是0。刷新后`left_post`变成约0.577倍体重。把同一时刻的读数放在一起，才知道哪个标志对应哪次受力。
+3. 看[滚翻第625步](../../records/reports/roll-forward-shortfall/step-625.png)。四格姿态相近，左上角94号首遍的6.56°没有计入有效转角。对照[第654步](../../records/reports/roll-forward-shortfall/step-654.png)，329.956°仍低于330°。判断时用原始数值，显示时才四舍五入。
+
+```powershell
+python scripts/validation/recount_standing_support_clock.py
+python scripts/validation/recount_standing_load_alignment.py
+python scripts/validation/recount_roll_forward_shortfall.py
+```
+
+第一条核对179次单脚接触标志差异，第二条核对2688条起身记录和24项姿态计数，第三条核对10条详细轨迹和1777次滚翻起步。三条末行都应出现`PASS`。第二条的`Training gate: False`指候选仍不满足续训门槛。
+
+[载荷读取时序](../../records/reports/standing-support-clock/README.md) · [起身单项对照](../../records/reports/standing-load-alignment/README.md) · [站立接手慢放](../../records/reports/standing-load-alignment/handoff.mp4) · [滚翻转角分析](../../records/reports/roll-forward-shortfall/README.md) · [94与461号同步慢放](../../records/reports/roll-forward-shortfall/matched.mp4)
+
 ## 为什么想改两只脚，最后只改到一只
 
 打开[三栏慢放](../../records/reports/standing-pitch-brake/handoff.mp4)，观察第二排672号。看右边候选从第374步到第379步。黄色字表示状态，`Ankle correction`表示上一拍发生过修正。先猜一猜，两只脚的目标是否都改了。

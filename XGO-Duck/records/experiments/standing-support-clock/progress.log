@@ -1,0 +1,36 @@
+PRE_ROLL_STAND shared 0 0 1042 roll 0
+PRE_ROLL_STAND shared 48 48 1042 roll 0
+PRE_ROLL_STAND shared 96 96 1042 roll 0
+PRE_ROLL_STAND shared 100 100 1042 roll 0
+PRE_ROLL_STAND selected-first 144 144 1042 roll 0
+PRE_ROLL_STAND selected-first 192 192 1042 roll 0
+PRE_ROLL_STAND selected-first 240 240 1042 roll 0
+PRE_ROLL_STAND selected-first 288 288 1042 roll 0
+RESTORED_HANDOFF selected-first [218, 223, 283, 302, 316, 352, 402, 439, 531, 672, 677] 9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1
+PRE_ROLL_STAND selected-first 336 336 1042 roll 0
+PRE_ROLL_STAND selected-first 384 384 1042 roll 0
+PRE_ROLL_STAND selected-first 414 414 1042 roll 0
+PRE_ROLL_STAND selected-first 414 414 1042 roll 0
+PRE_ROLL_STAND selected-repeat 144 458 1042 roll 0
+PRE_ROLL_STAND selected-repeat 192 506 1042 roll 0
+PRE_ROLL_STAND selected-repeat 240 554 1042 roll 0
+PRE_ROLL_STAND selected-repeat 288 602 1042 roll 0
+RESTORED_HANDOFF selected-repeat [218, 223, 283, 302, 316, 352, 402, 439, 531, 672, 677] 9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1
+PRE_ROLL_STAND selected-repeat 336 650 1042 roll 0
+PRE_ROLL_STAND selected-repeat 384 698 1042 roll 0
+PRE_ROLL_STAND selected-repeat 414 728 1042 roll 0
+PRE_ROLL_STAND selected-repeat 414 728 1042 roll 0
+PRE_ROLL_STAND pitch-brake 144 772 1042 roll 0
+PRE_ROLL_STAND pitch-brake 192 820 1042 roll 0
+PRE_ROLL_STAND pitch-brake 240 868 1042 roll 0
+PRE_ROLL_STAND pitch-brake 288 916 1042 roll 0
+RESTORED_HANDOFF pitch-brake [218, 223, 283, 302, 316, 352, 402, 439, 531, 672, 677] 9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1
+PRE_ROLL_STAND pitch-brake 336 964 1042 roll 0
+PRE_ROLL_STAND pitch-brake 384 1012 1042 roll 0
+PRE_ROLL_STAND pitch-brake 414 1042 1042 roll 0
+PRE_ROLL_STAND pitch-brake 414 1042 1042 roll 0
+MATCHED_HANDOFF_RECEIPTS
+CLOCK_ROWS selected-first {'decision_loads': 84, 'decision_sensor': 84, 'found': 84, 'read': 84, 'solve_loads': 420, 'solve_sensor': 420, 'velocity': 420, 'before_loads': 84, 'before_sensor': 84, 'after_loads': 84, 'after_sensor': 84}
+CLOCK_ROWS selected-repeat {'decision_loads': 84, 'decision_sensor': 84, 'found': 84, 'read': 84, 'solve_loads': 420, 'solve_sensor': 420, 'velocity': 420, 'before_loads': 84, 'before_sensor': 84, 'after_loads': 84, 'after_sensor': 84}
+CLOCK_ROWS pitch-brake {'decision_loads': 84, 'decision_sensor': 84, 'found': 84, 'read': 84, 'solve_loads': 420, 'solve_sensor': 420, 'velocity': 420, 'before_loads': 84, 'before_sensor': 84, 'after_loads': 84, 'after_sensor': 84}
+SAMPLING_EXIT_CODE=0

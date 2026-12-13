@@ -1,0 +1,7 @@
+role,group,foot_samples,flags_different,marked_off_load_ge_010,marked_on_load_lt_0001,marked_off_solved_ge_010,dual_threshold_changed
+selected-first,all,148736,55,28,27,0,44
+selected-first,planned,1826,34,18,16,0,28
+selected-repeat,all,148736,61,34,27,0,44
+selected-repeat,planned,1826,40,24,16,0,31
+pitch-brake,all,148736,63,34,29,0,34
+pitch-brake,planned,1826,38,16,22,0,22

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "standing-pitch-brake",
+  "current_phase": "standing-load-alignment",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,10 +221,11 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "review_supine_and_forward",
-      "evidence": "records/reports/standing-pitch-brake/README.md",
-      "next": "对齐672号第374步求解载荷与接触刷新，查清677号持续偏航和右踝限速时序。复查94、461号转角与325号左转。",
-      "route": "records/reports/walk-stance-route/README.md"
+      "status": "review_hip_tracking_and_roll_support",
+      "evidence": "records/reports/standing-load-alignment/README.md",
+      "next": "先对齐677号左髋俯仰目标、实测角与偏航，分开核对原挑战集准入和当前路线重复性。复查第625步头部支撑及325号左转。",
+      "route": "records/reports/walk-stance-route/README.md",
+      "roll": "records/reports/roll-forward-shortfall/README.md"
     },
     {
       "order": 5,
@@ -644,5 +645,51 @@
     "learning_updates": 0,
     "report": "records/reports/standing-release-state/README.md",
     "post_release_identical": false
+  },
+  "standing_support_clock": {
+    "status": "reviewed",
+    "run_id": "standing-support-clock",
+    "protocol": "configs/experiments/standing_support_clock.json",
+    "protocol_sha256": "6d7f289187755f1d912e7816a424a579ee192263aafa44f8da0ef5b9580632bf",
+    "collection": "records/evaluations/standing-support-clock/collection.json",
+    "collection_sha256": "6214867cc1e25277921c237fa20a2eb9148e6d8ab9c7e837612764017f300f72",
+    "report": "records/reports/standing-support-clock/README.md",
+    "report_sha256": "041e17a0a97dfc3b27ae374fefed18afa5a4adb61808073bc5997ce6ea64fefe",
+    "comparison": "records/reports/standing-support-clock/population.csv",
+    "comparison_sha256": "9fca0ae74e18c094e6ec761d75e3e45272339435b160bdb3e1bf771b0bcdcff3",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false
+  },
+  "roll_forward_shortfall": {
+    "protocol": "records/experiments/roll-forward-shortfall/protocol.md",
+    "protocol_sha256": "338c5b778ef63b241e3ef029977cdd241bc4737857a380d4ff9501f13d518b4f",
+    "run_id": "roll-forward-shortfall",
+    "status": "reviewed",
+    "report": "records/reports/roll-forward-shortfall/README.md",
+    "report_sha256": "6e47aecd4e34defb3abf92b3252bdb5bbf1d9651d0aae945362c0a3a4a239b22",
+    "comparison": "records/reports/roll-forward-shortfall/summary.csv",
+    "comparison_sha256": "d32b21b4f61b9a6ad89d365cc2659f78b16e783efeb6bc7175d61d2e8db5c7d1",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false
+  },
+  "standing_load_alignment": {
+    "status": "reviewed",
+    "run_id": "standing-load-alignment",
+    "protocol": "configs/experiments/standing_load_alignment.json",
+    "protocol_sha256": "3d1ab5f82532b60b3359b11ab272fdf261aa236ccbc6e6c61d20d3241f25195a",
+    "collection": "records/evaluations/standing-load-alignment/collection.json",
+    "collection_sha256": "677e74e9273d513f530aeffa5408d1bf1c1a8b3cce64e5a23aff86fb52e5b3eb",
+    "report": "records/reports/standing-load-alignment/README.md",
+    "report_sha256": "df8d7bd77ece87e3535d79700b99a4749111a0d6c7a0936213edbe66c94899bc",
+    "comparison": "records/reports/standing-load-alignment/comparison.json",
+    "comparison_sha256": "9f5b1bf90d0281fdee849a22a6abb667695ed520bd821d254c1fd0ce1c02d673",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "continue_training": false,
+    "postures_retained": false,
+    "fixed_exposed_gains": []
   }
 }

@@ -1,0 +1,128 @@
+{
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "aligned"
+  ],
+  "source": "9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1",
+  "overview": [
+    {
+      "role": "selected-first",
+      "plans": 11,
+      "packets": 2409,
+      "foot_gate_changes": 168,
+      "changed_worlds": [
+        223,
+        283,
+        302,
+        402,
+        531,
+        672,
+        677
+      ],
+      "target_changes": 16,
+      "handoff_changes": 0,
+      "complete": 888,
+      "fixed": [
+        152,
+        176,
+        297,
+        404,
+        428,
+        439
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "plans": 11,
+      "packets": 2409,
+      "foot_gate_changes": 161,
+      "changed_worlds": [
+        218,
+        223,
+        302,
+        402,
+        531,
+        672,
+        677
+      ],
+      "target_changes": 14,
+      "handoff_changes": 0,
+      "complete": 888,
+      "fixed": [
+        152,
+        176,
+        223,
+        297,
+        404,
+        428,
+        439
+      ]
+    },
+    {
+      "role": "aligned",
+      "plans": 11,
+      "packets": 2409,
+      "foot_gate_changes": 107,
+      "changed_worlds": [
+        223,
+        283,
+        302,
+        531,
+        672,
+        677
+      ],
+      "target_changes": 14,
+      "handoff_changes": 0,
+      "complete": 889,
+      "fixed": [
+        152,
+        176,
+        223,
+        297,
+        404,
+        428,
+        439
+      ]
+    }
+  ],
+  "current_fixed": [
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      677
+    ],
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439
+    ]
+  ],
+  "fixed_available": [],
+  "fixed_gains": [],
+  "gains": [
+    531
+  ],
+  "losses": [],
+  "exposed_gains": [
+    531
+  ],
+  "exposed_losses": [],
+  "original_disagreement": [
+    223,
+    302
+  ],
+  "retained": false,
+  "coverage": true,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "diagnostic_gate": false
+}
