@@ -1,0 +1,41 @@
+[
+  {
+    "label": "sample-6271",
+    "step_count": 12,
+    "worlds": 1536,
+    "first_joint_difference": 0.003685981035232544,
+    "first_delta": 2.384185791015625e-07,
+    "motor_error": 5.960464477539063e-08,
+    "over_count": 11425,
+    "over_mean": 0.869666337966919,
+    "stable_fraction": 0.3162434995174408,
+    "tilt_max": 27.14504623413086,
+    "peak_memory_mib": 75.8447265625
+  },
+  {
+    "label": "sample-6272",
+    "step_count": 12,
+    "worlds": 1536,
+    "first_joint_difference": 0.0036554932594299316,
+    "first_delta": 2.384185791015625e-07,
+    "motor_error": 5.960464477539063e-08,
+    "over_count": 11460,
+    "over_mean": 0.8782795667648315,
+    "stable_fraction": 0.3163520097732544,
+    "tilt_max": 26.766185760498047,
+    "peak_memory_mib": 126.61279296875
+  },
+  {
+    "label": "sample-6273",
+    "step_count": 12,
+    "worlds": 1536,
+    "first_joint_difference": 0.0033260583877563477,
+    "first_delta": 2.384185791015625e-07,
+    "motor_error": 5.960464477539063e-08,
+    "over_count": 11392,
+    "over_mean": 0.8679080009460449,
+    "stable_fraction": 0.3166775107383728,
+    "tilt_max": 27.067405700683594,
+    "peak_memory_mib": 126.61279296875
+  }
+]

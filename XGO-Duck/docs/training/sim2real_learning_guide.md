@@ -409,6 +409,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|明明倾角合格，为什么还没站稳？|[超速扣分、三栏慢放与复算](../../records/reports/getup-second-dwell-training/README.md)，先看+240ms两排的转速，再算末尾150拍持稳数量。|
 |省下440ms，机器人究竟多早站稳？|[第二段等待、三栏慢放与复查](../../records/reports/getup-second-dwell/README.md)，先查176号第322步结束等待，再查第323步真正下发变化和第390步开始持续站稳。|
 |为什么进入滚翻的有893例，完整通过的只有890例？|[指令差与三轴转速复查](../../records/reports/getup-standing-knee-carry/README.md)，用一条命令找出218、223、677号，再看第401步677号左膝指令差与偏航速度。|
 |两脚都踩着地，为什么还没有站稳？|[第401步截图、三栏慢放与逐拍复查](../../records/reports/getup-standing-knee-history/README.md)，把677号的第401步和402步连起来看。确认两脚载荷仍大于零，机身转速从0.792升至1.087rad/s。|

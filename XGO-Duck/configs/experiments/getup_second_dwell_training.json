@@ -1,0 +1,39 @@
+{
+  "stage": "getup-second-dwell-training",
+  "seeds": [
+    6271,
+    6272,
+    6273
+  ],
+  "worlds": 1536,
+  "steps": 12,
+  "eval_steps": 156,
+  "check_seed": 6270,
+  "replay_seed": 6280,
+  "epochs": 2,
+  "minibatches": 8,
+  "actor_lr": 2e-06,
+  "critic_lr": 0.0001,
+  "sigma": 0.02,
+  "penalty": 0.04,
+  "clip": 0.2,
+  "max_kl": 0.05,
+  "entries": {
+    "repeat-1262-109.npz": "1069dbeb2ea8bbfcc4577821a7008805359c3271f55ff6620224d0afef56ff6e",
+    "repeat-1262-133.npz": "2da1e6f794caf11f1445638e73e74d49228a8593ed1faa64810c46dc0d348954",
+    "repeat-1262-47.npz": "6c8bf6130e239c55b9d46688fd4e1b1655a7d452a50bf8283f6e570bd40fed92",
+    "repeat-1263-121.npz": "da4dbf0e4bbf8c77987a307957041f2e9006d2210e0f88de26725a0f2b9057fa",
+    "repeat-1263-174.npz": "a2516ef3a1e2631392efebc18ce666f90426ec88788910fbff1d4d825be3ef90",
+    "repeat-1263-406.npz": "9f4c314749ed334f3fd25a37a3171617472e395f4300fced4d72f126788268be"
+  },
+  "parent": "5aff65db17cc7d75226cedac52ee3240cf5b82c84d9ba96447121e424f631f6f",
+  "gate": "28f376bcbb11d9d4625b5ecc17ed750207e183917443de1aad9c2ae684b936a2",
+  "motor": {
+    "motor-1262-109.npz": "aa88af8e81ae03fe6b906a76ec08e19bd0d54fd076e67a734a7fa710ee777c55",
+    "motor-1262-133.npz": "9a006935df375fcbcce319d8e592089fca10242ab67e26ac8134fa39570696fe",
+    "motor-1262-47.npz": "aef538500ee5e6969dbfa5821dd7f3b591c6da29d9562d51d32bf084ff371dbc",
+    "motor-1263-121.npz": "51d4efe90a69c7b21a7b762c16f42e87734983b03094e3374e7b10490eadcd23",
+    "motor-1263-174.npz": "65e7c3de2ca2d144f7b59b9b72a2dbdb3ae7366eaaa01e0133cb6bf4133ce655",
+    "motor-1263-406.npz": "43cb4c8be97aed099283371d027ea3f05531f760a77aed914e132c932e84055d"
+  }
+}

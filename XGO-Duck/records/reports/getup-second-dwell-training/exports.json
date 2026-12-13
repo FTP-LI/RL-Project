@@ -1,0 +1,50 @@
+{
+  "candidate-6271": {
+    "model_sha256": "316592a67da9836b48d391a83c9f3907fc125628e1eea980c0fcb79e84abb89c",
+    "maximum_action_error": 7.152557373046875e-07,
+    "observations": 128,
+    "checkpoint_sha256": "7fb2218adce53a1eda7863894c68d4042059ab08aeca82e4116d9058703c8eff",
+    "minibatches": 16,
+    "kl": 0.005527015309780836
+  },
+  "candidate-6272": {
+    "model_sha256": "a800268033c4592e1941c9d49522b90929107886f80cb93450373c8d829b6d07",
+    "maximum_action_error": 8.344650268554688e-07,
+    "observations": 128,
+    "checkpoint_sha256": "3028439bed1ee5f46bd7702240fdf7584874c2af80da7e771df31a3639dc8291",
+    "minibatches": 16,
+    "kl": 0.00640499871224165
+  },
+  "candidate-6273": {
+    "model_sha256": "3bba0807d005abf342f7ebffd99d2d2c1e4c62b58f54cea6112e124f1345720c",
+    "maximum_action_error": 6.556510925292969e-07,
+    "observations": 128,
+    "checkpoint_sha256": "7a75624018b64548e1a999a5cd0aebee72a22e11034d615af75267f2c23f56fd",
+    "minibatches": 16,
+    "kl": 0.006887577008455992
+  },
+  "control-6271": {
+    "model_sha256": "9c77a33e3e8de771dcd32f13006147fdccf9408505e356f1840a609793fe09c8",
+    "maximum_action_error": 7.152557373046875e-07,
+    "observations": 128,
+    "checkpoint_sha256": "e827aa6f5a2b0cc1332e0fe14de92daca8500649b3d80485545999ec738be502",
+    "minibatches": 16,
+    "kl": 0.007925846613943577
+  },
+  "control-6272": {
+    "model_sha256": "f23d02929c1b5625e85e7cfaa7e7908a8dae0b4064dbde7254e027a7a6d92661",
+    "maximum_action_error": 8.344650268554688e-07,
+    "observations": 128,
+    "checkpoint_sha256": "bed4efa5ced4944aa1206ce1fd6ac0dc5dabf1834d92cabb79128236579c1137",
+    "minibatches": 16,
+    "kl": 0.007520054932683706
+  },
+  "control-6273": {
+    "model_sha256": "e40ce67ba8c9e21579d923aef7b83b08990d8e54b0140edd52593fa9f4956605",
+    "maximum_action_error": 6.854534149169922e-07,
+    "observations": 128,
+    "checkpoint_sha256": "dc31e8766c83d034cfdf4dbad589689bfc0c098937024675b5acd39ced12f406",
+    "minibatches": 16,
+    "kl": 0.006160908378660679
+  }
+}

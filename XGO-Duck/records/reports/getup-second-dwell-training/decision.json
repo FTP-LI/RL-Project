@@ -1,0 +1,24 @@
+{
+  "best_parent": 416,
+  "results": [
+    {
+      "seed": 6271,
+      "hold_change": -2,
+      "overspeed_change": 0.0009233951568603516,
+      "passed": false
+    },
+    {
+      "seed": 6272,
+      "hold_change": 3,
+      "overspeed_change": 0.0032038092613220215,
+      "passed": false
+    },
+    {
+      "seed": 6273,
+      "hold_change": -7,
+      "overspeed_change": -0.003207981586456299,
+      "passed": false
+    }
+  ],
+  "replace": false
+}

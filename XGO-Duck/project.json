@@ -117,15 +117,22 @@
   },
   "latest_handoff": {
     "date": "2026-12-13",
-    "results": "records/reports/getup-second-dwell/README.md",
+    "results": "records/reports/getup-second-dwell-training/README.md",
     "learning_guide": "docs/training/sim2real_learning_guide.md",
     "acceptance": "docs/current_goal.md",
     "common_recovered": 2,
     "fixed_cases": 8,
-    "ppo_updates": 0,
+    "ppo_updates": 6,
     "training_paused": true,
     "eligible_for_learning": true,
-    "hardware_acceptance": "pending IMU, calibration, and field tests"
+    "hardware_acceptance": "pending IMU, calibration, and field tests",
+    "training_seeds": [
+      6271,
+      6272,
+      6273
+    ],
+    "replace_parent": false,
+    "stage": "paired update complete, live route under review"
   },
   "handoff_2026_11_28": {
     "date": "2026-11-28",
