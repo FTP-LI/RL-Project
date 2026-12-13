@@ -4,6 +4,10 @@
 
 ## 当前进度
 
+**新快照两遍原控制已经核验。** 从第330步恢复，起身、持稳和滚翻准入分别通过888/896和889/896例。只有531号结果不同。固定8例两遍都只漏439号，保留原权重，继续做轨迹复查。
+
+[第330步同状态重放](../../records/reports/rise-route-replay/README.md) · [五组同步慢放](../../records/reports/rise-route-replay/handoff.mp4) · [第401步](../../records/reports/rise-route-replay/step401.png)
+
 **起身接手时刻已逐拍核对。** 439号和672号最早在第344和345步允许接手。支撑复测中672号原控制首遍先等路径进度，再等头部离地和倾角达标，第349步接手。完整调速路线两遍都漏了404号和439号，现有第330步快照的两遍原控制只共同漏了677号。保留原门槛和权重。
 
 [头部间隙与载荷复查](../../records/reports/rise-head-clearance/README.md) · [接手曲线](../../records/reports/rise-head-clearance/timing.png) · [完整路线接手对照](../../records/reports/rise-pair-transfer/README.md)

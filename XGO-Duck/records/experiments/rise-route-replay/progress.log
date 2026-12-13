@@ -1,0 +1,38 @@
+Setting seed: 1257
+Setting seed: 1257
+PRE_ROLL_STAND shared 0 0 1100 roll 0
+PRE_ROLL_STAND shared 48 48 1100 roll 0
+PRE_ROLL_STAND shared 96 96 1100 roll 0
+PRE_ROLL_STAND shared 100 100 1100 roll 0
+ROLL_TIMESTEP_CLOCK_VERIFIED selected-first 103 d29cc1c3259fddf32a9237fb469e227cbde1064d2a3c485e09b59a8a88d3b2ee
+PRE_ROLL_STAND selected-first 144 144 1100 roll 0
+PRE_ROLL_STAND selected-first 192 192 1100 roll 0
+PRE_ROLL_STAND selected-first 240 240 1100 roll 0
+PRE_ROLL_STAND selected-first 288 288 1100 roll 0
+RESTORED_HANDOFF selected-first [114, 218, 223, 235, 283, 316, 352, 404, 439, 531, 562, 672, 677, 836, 863] e67e208fb7ba3dfef5e31db6ed0dafe61f5ba9794072b1e58aac0768be880ddd
+PRE_ROLL_STAND selected-first 336 336 1100 roll 0
+PRE_ROLL_STAND selected-first 384 384 1100 roll 0
+PRE_ROLL_STAND selected-first 432 432 1100 roll 0
+PRE_ROLL_STAND selected-first 480 480 1100 roll 0
+PRE_ROLL_STAND selected-first 528 528 1100 roll 0
+PRE_ROLL_STAND selected-first 576 576 1100 roll 0
+PRE_ROLL_STAND selected-first 600 600 1100 roll 0
+PRE_ROLL_STAND selected-first 600 600 1100 roll 0
+ROLL_TIMESTEP_CLOCK_VERIFIED selected-repeat 103 c26cbcdbad10a5e59078286e0b8ad0b4b578f90221283ddbff39865cbadee07c
+PRE_ROLL_STAND selected-repeat 144 644 1100 roll 0
+PRE_ROLL_STAND selected-repeat 192 692 1100 roll 0
+PRE_ROLL_STAND selected-repeat 240 740 1100 roll 0
+PRE_ROLL_STAND selected-repeat 288 788 1100 roll 0
+RESTORED_HANDOFF selected-repeat [114, 218, 223, 235, 283, 316, 352, 404, 439, 531, 562, 672, 677, 836, 863] e67e208fb7ba3dfef5e31db6ed0dafe61f5ba9794072b1e58aac0768be880ddd
+PRE_ROLL_STAND selected-repeat 336 836 1100 roll 0
+PRE_ROLL_STAND selected-repeat 384 884 1100 roll 0
+PRE_ROLL_STAND selected-repeat 432 932 1100 roll 0
+PRE_ROLL_STAND selected-repeat 480 980 1100 roll 0
+PRE_ROLL_STAND selected-repeat 528 1028 1100 roll 0
+PRE_ROLL_STAND selected-repeat 576 1076 1100 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1100 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1100 roll 0
+MATCHED_HANDOFF_RECEIPTS
+SAMPLING_EXIT_CODE=0
+132 decoded frames
+EXIT_CODE=0

@@ -1,0 +1,53 @@
+{
+  "arms": [
+    {
+      "role": "selected-first",
+      "timely": 888,
+      "terminal": 888,
+      "roll": 888,
+      "complete": 888,
+      "missing": [
+        439
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "timely": 889,
+      "terminal": 889,
+      "roll": 889,
+      "complete": 889,
+      "missing": [
+        439
+      ]
+    }
+  ],
+  "shared_omissions": [
+    439
+  ],
+  "discordant": [
+    531
+  ],
+  "planned": [
+    114,
+    218,
+    223,
+    235,
+    283,
+    316,
+    352,
+    404,
+    439,
+    531,
+    562,
+    672,
+    677,
+    836,
+    863
+  ],
+  "entry_state": "e67e208fb7ba3dfef5e31db6ed0dafe61f5ba9794072b1e58aac0768be880ddd",
+  "memory": "4c5b582fe3ed7840cb80fbe7dcfa0ff06872551e8caf9ce99b7ebe35422bf4d3",
+  "control": 330,
+  "same_observation_and_target": true,
+  "learning_updates": 0,
+  "hardware_io": false
+}

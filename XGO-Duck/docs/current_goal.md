@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**新快照两遍原控制已经核验。** 从第330步恢复，起身、持稳和滚翻准入分别通过888/896和889/896例。只有531号结果不同。固定8例两遍都只漏439号，保留原权重，继续做轨迹复查。
+
+[第330步同状态重放](../records/reports/rise-route-replay/README.md) · [五组同步慢放](../records/reports/rise-route-replay/handoff.mp4) · [第401步](../records/reports/rise-route-replay/step401.png)
+
 **起身接手时刻已逐拍核对。** 439号和672号最早在第344和345步允许接手。支撑复测中672号原控制首遍先等路径进度，再等头部离地和倾角达标，第349步接手。完整调速路线两遍都漏了404号和439号，现有第330步快照的两遍原控制只共同漏了677号。保留原门槛和权重。
 
 [头部间隙与载荷复查](../records/reports/rise-head-clearance/README.md) · [接手曲线](../records/reports/rise-head-clearance/timing.png) · [完整路线接手对照](../records/reports/rise-pair-transfer/README.md)
@@ -42,8 +46,8 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. 核对完整调速路线404号与439号共同进入起身规划的时刻，检查是否保存了可恢复的物理状态和控制器历史，再从同一状态复查两遍原控制。
-2. 本轮第330步起身对照中，固定8例两遍原控制都只漏677号，至多能共同恢复1例。完整路线两遍漏掉的编号与此不同。保留共同恢复至少2例、请求与实际姿态四组均保持的续训要求。优先核对已有挑战集和本轮现场状态的区别。
+1. 按接手时刻对齐新快照的439号与404、677号，复查倾斜以前的关节跟踪、头部运动，用531号估计重复波动。
+2. [新快照](../records/reports/rise-route-replay/README.md)只共同漏439号，[旧快照](../records/reports/standing-left-yaw/README.md)只共同漏677号。两个入口分别计分。保留固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的续训要求。
 3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。接下来核对支撑信号来源和完整任务的扰动表现。实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。
 

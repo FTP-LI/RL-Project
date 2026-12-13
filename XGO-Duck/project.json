@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-head-clearance",
+  "current_phase": "rise-route-replay",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,16 +221,17 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "entry_clock_checked",
+      "status": "fresh_entry_repeated",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "核对完整路线404号与439号共同进入起身规划的快照和历史，在同一状态复查两遍原控制。",
+      "next": "按接手时刻对齐439号与404、677号，先复查持续倾斜以前的关节跟踪、头部运动，用531号估计重复波动。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
       "support": "records/reports/roll-landing-balance/README.md",
       "routes": "records/reports/route-prefix-audit/README.md",
       "transfer": "records/reports/rise-pair-transfer/README.md",
-      "clearance": "records/reports/rise-head-clearance/README.md"
+      "clearance": "records/reports/rise-head-clearance/README.md",
+      "repeat_report": "records/reports/rise-route-replay/README.md"
     },
     {
       "order": 5,
@@ -1070,5 +1071,34 @@
       "672": 345
     },
     "finished": "2026-12-14T03:52:45.460307+08:00"
+  },
+  "rise_route_replay": {
+    "status": "reviewed",
+    "protocol": "records/experiments/rise-route-replay/parameters.json",
+    "protocol_sha256": "393ece55f1307f9a92c05fa40d3fedb7ec138eacfbddb1e4d8983db3e82ecef2",
+    "run_id": "rise-route-replay",
+    "started": "2026-12-14T03:54:06.292089+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "collection": "records/evaluations/rise-route-replay/collection.json",
+    "collection_sha256": "5356e37d52b5fdcbf07c964b15ebde66afa72fef8132e2bf6f971d3426562b8e",
+    "report": "records/reports/rise-route-replay/README.md",
+    "report_sha256": "ea0cfe6f7db9dc1d04be2bbd00b1cc2e1b6ee02f6555819d3dbd9d3442df8552",
+    "comparison": "records/reports/rise-route-replay/comparison.json",
+    "comparison_sha256": "2cdd69a4b30f7dbb5c0bb855e1295bb4881194094060be3131b33501415c90fe",
+    "finished": "2026-12-14T04:03:44.643148+08:00",
+    "complete_counts": [
+      888,
+      889
+    ],
+    "common_misses": [
+      439
+    ],
+    "discordant": [
+      531
+    ],
+    "continue_training": false,
+    "local_protocol_sha256": "a3abe3e26537cce57dc6be69b80583bfa69fd16dfe530d0881990ce68c15e6cd"
   }
 }

@@ -458,6 +458,16 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 在XGO-Duck目录运行`python scripts/validation/recount_roll_center_mass.py`。看到PASS以及2688条记录、21个分组统计，就完成了这次复算。这里假设增加原模型总质量的5%，实际装配要用实测质量和安装位置。
 
+## 同样的程序，为什么要跑两次
+
+打开[两遍原控制慢放](../../records/reports/rise-route-replay/handoff.mp4)，先看最下排的531号。两边运行同一个程序。到[第401步](../../records/reports/rise-route-replay/step401.png)，左边倒下了，右边仍站着。
+
+1. 在[头部接触表](../../records/reports/rise-route-replay/contact.csv)中搜索`,531,344,`。points代表头部接地点数，start等于1代表这一拍开始接手。首遍接地点数为0，复遍还有1个。
+2. 搜索`,531,350,`。复遍这时才接手。相差6拍，每拍20ms，合计120ms。
+3. 打开[逐场景判定](../../records/reports/rise-route-replay/worlds.csv)搜`,531,`。最后一列complete在首遍为0、复遍为1。同样的程序本身就可能差1例。评估新改动时，先看两遍原程序是否反复在同一例失误，再检查新方法是否解决了同一例。
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_route_replay.py`。看到共同遗漏编号439后，可以对照[固定8例名单](../../records/reports/rise-route-replay/README.md)，检查为什么531号没有计入。
+
 ## 头部离地了，为什么还要等
 
 打开[接手曲线](../../records/reports/rise-head-clearance/timing.png)，先看下排。左图红线是头部载荷，右图蓝线是机身倾角。每拍20ms。先猜第344、348、349步中哪一步能站起来，再去[逐拍记录](../../records/reports/rise-head-clearance/standing-support-clock.csv)搜`672,selected-first,344,`。
