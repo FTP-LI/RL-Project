@@ -140,8 +140,9 @@
     "repeat_stop_seconds": 22.5,
     "independent_seed_reserved": 2247,
     "independent_seed_used": false,
-    "next": "Check hold and foot support changes before further full-route trials. Reserve 2247.",
-    "repeat_diagnostic": "records/reports/standing-transfer-repeatability/README.md"
+    "next": "Compare right hip yaw tracking on matched states. Reserve 2247.",
+    "repeat_diagnostic": "records/reports/standing-transfer-repeatability/README.md",
+    "yaw_analysis": "records/reports/standing-yaw-onset/README.md"
   },
   "handoff_2026_11_28": {
     "date": "2026-11-28",

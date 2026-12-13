@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**低摩擦路线首遍通过，复遍左转组准入差1例。** [第330步颈部回升时机对照](../records/reports/standing-transfer-repeatability/README.md)已完成。316号延后4拍后站稳3500ms。677号延后2拍后，第401步双脚仍接触，但机身角速度已达2.94rad/s。三组固定8例均通过7例，保持现有权重。下一步对齐677和316号在第380至403步的偏航、髋部动作与足底接触，向前核对转速拉开前的分歧，并用672号复核。保留开发种子1257的双遍要求。预留种子2247和实机暂停。[连续路线成绩与录像](../records/reports/online-second-dwell-route/README.md)·[配对训练](../records/reports/getup-second-dwell-training/README.md)
+**低摩擦路线首遍通过，复遍左转组准入差1例。** [第330步颈部回升时机对照](../records/reports/standing-transfer-repeatability/README.md)已完成。316号延后4拍后站稳3500ms。677号延后2拍后，第401步双脚仍接触，但机身角速度已达2.94rad/s。三组固定8例均通过7例，保持现有权重。[偏航与接触复查](../records/reports/standing-yaw-onset/README.md)显示，677号持续快速偏航比持续失去双脚接触早380ms。下一项只检查右髋偏航目标追赶过快的影响，复核316、223号能否保持、677号能否恢复，并分开观察672号的俯仰变化。保留开发种子1257的双遍要求。预留种子2247和实机暂停。[连续路线成绩与录像](../records/reports/online-second-dwell-route/README.md)·[配对训练](../records/reports/getup-second-dwell-training/README.md)
 
 ## 先看已经做到了什么
 
