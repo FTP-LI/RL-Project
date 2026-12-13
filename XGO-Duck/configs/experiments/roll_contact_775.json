@@ -1,0 +1,24 @@
+{
+  "stage": "roll-contact-775",
+  "source": "walk_speed_route",
+  "snapshots": {
+    "walk_speed_route/selected-first": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+    "walk_speed_route/selected-repeat": "59beef898191f8ea70d34f2d1169e13009e501c4e2f472dc5b34e2b12e59abeb",
+    "online_standing_transfer/selected-first": "6193e8d6b97025fa27a804bd007095208babdc9a22550238ec34804a2aa7f2f1",
+    "online_standing_transfer/selected-repeat": "63c7131cbd0f60a380296e8e188b1fcc7ffe348e73d8217ab719c19b015fadc2"
+  },
+  "seed": 1257,
+  "arms": [
+    "original-a",
+    "original-b"
+  ],
+  "worlds": 896,
+  "focus": 775,
+  "window": [
+    624,
+    646
+  ],
+  "gate": "Original roll, landing hold and admission. Compare repeats from a fixed state. Preserve original full route gates.",
+  "hardware_io": false,
+  "learning_updates": 0
+}

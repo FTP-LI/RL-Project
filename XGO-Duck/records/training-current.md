@@ -1,5 +1,9 @@
 # 当前训练记录
 
+## 第600步滚翻接地复验
+
+**保留已验收的原方案。** 从同一第600步快照重放，原控制两遍准入876、878例。只将第622至629步头部俯仰目标降低0.002rad，首遍准入867例，复遍196号在第700步触发5mm头部保护。775号短暂卸载的时机依旧影响有效转角。暂不重验调速方案或续训，实机暂停。[复验方案](experiments/roll-contact-775/protocol.md)·[进度和退出码](experiments/roll-contact-775/progress.log)·[逐例复算与视频](reports/roll-contact-775/README.md)。本机完整日志位于`records/experiments/roll-contact-775/run.log`。原控制退出码0，候选退出码1，保护触发后未重启。
+
 ## 速度跟踪完整路线
 
 **调速方案完成复核，沿用原方案。** 前进内部终值0.135和平移幅值0.28分别在两个入口降低速度误差并保持七组完成数。合并后首遍完成870/896。复遍左转组仅121/128获准开始，少1例，在22.5秒结束。滚翻时未接地的采样点影响有效转角。保留已验收的模型和控制参数，未续训，未使用新独立种子，实机暂停。[完整路线](reports/walk-speed-route/README.md)·[分组准入与中断场景编号](reports/walk-speed-route/admission.csv)·[同步回放](reports/walk-speed-tracking/comparison.mp4)·[运行进度](experiments/walk-speed-route/progress.log)

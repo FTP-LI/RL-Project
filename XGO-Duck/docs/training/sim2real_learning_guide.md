@@ -2,6 +2,26 @@
 
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
+## 用第624步看懂接地和受力的区别
+
+先看[滚翻同步慢放](../../records/reports/roll-contact-775/slow-motion.mp4)，暂停在第624步。上排两个775号使用原控制，下排左侧是相近的成功例62号，中间和右侧是775号的两遍候选。只有候选的头部俯仰目标降低了0.002rad，约0.11°。
+
+![第624步接地对照](../../records/reports/roll-contact-775/frame-624.png)
+
+**先猜一次。** 前20次力的采样都有载荷，是不是意味着第624步末一定接地？在VS Code中打开XGO-Duck目录，选择“终端→新建终端”，使用PowerShell粘贴下方命令。只读公开表格，无需机器人或仿真环境。
+
+~~~powershell
+$rows = Import-Csv records/reports/roll-contact-775/events.csv
+$rows | Where-Object { $_.world -eq '775' -and $_.k -eq '624' } |
+    Format-Table arm,ground,load_ms,before,next_load,delay,lost
+~~~
+
+1. 找到original-a。load_ms为20，表示这20个1ms求解区间都有明显载荷。ground却为0，表示这一拍结束时已经分开。before约为0.751，即前一段的法向力约为整机重量的75.1%。next_load为0，下一段求解开始时没有载荷，delay为1，表示1ms后恢复。
+2. 看candidate-a。前20次受力计数为19，但在第624步末已重新接地。lost约为0°，而原控制甲这一拍少计约6.68°。关键是短暂卸载发生在什么时候。
+3. 再看candidate-b，第624步仍少计约6.68°。把命令里的624改成636，观察四行delay是否都为3。一次改善还需要重复复核。
+
+继续运行`python scripts/validation/recount_roll_contact_775.py`。看到`gate False`表示候选没有达到验收条件，末行`PASS 3584 world records 372 contact rows 215 frames`表示复算所用记录和视频通过核验。答案和下一步见[775号滚翻接地复验](../../records/reports/roll-contact-775/README.md)。196号触发保护后第二遍停止，因此[汇总表](../../records/reports/roll-contact-775/summary.csv)中该遍的准入数留空。
+
 ## 先看起步，再看持续速度
 
 ![三方向逐秒速度](../../records/reports/walk-speed-tracking/phases.png)

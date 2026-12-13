@@ -2,6 +2,10 @@
 
 第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与验收结果](docs/current_goal.md)。
 
+## 第600步滚翻复验
+
+[775号接地、同步慢放和四组对照](records/reports/roll-contact-775/README.md)
+
 ## 前进与左右平移的速度跟踪
 
 [从跌倒释放开始的九动作复核](records/reports/walk-speed-route/README.md)

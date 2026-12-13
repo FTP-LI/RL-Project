@@ -1,0 +1,36 @@
+{
+  "restore": {
+    "file": "roll-entry-state.pt",
+    "sha256": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+    "restore": {
+      "physical": {
+        "state_sha256": "b5cf81dd135fa5651247123518a3fd2303dc25ebf5b84f154f74425d90b5f6f4",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          600,
+          3000
+        ]
+      },
+      "controller_sha256": "a4e53cf69320397fec438072bfec3f23cd2f77a84cef9b6c7963112c8bcbbdfe"
+    }
+  },
+  "reference": 62,
+  "files": {
+    "original-a": {
+      "window.npz": "c1736e38b8889b9576d095ec4e6c833e9811e2865d1440bfaacd850557ea7821",
+      "landing.npz": "aa0c87460696065a977813749b2b80c8869f81f491118c6f8a34d7025a973c32",
+      "entry-file.json": "0b14365bf7e8e2318495ab4f3c5fc8b9c85773d2d3cf01baf1dc034cd62a20e6",
+      "boundary.npz": "70fc7fa8e90dd4125a8ee8f21a55e6458b6d9dd014ac815cdd41eda9c403c36c"
+    },
+    "original-b": {
+      "window.npz": "0384b54bd4b0b0773a90435de8f88fba5d6d5e3edfa33891659d4c8cc31e63a4",
+      "landing.npz": "051110618855a6e0c649434fb0045d1acb37fb9ca2190eca51e3d5dd3a41fd33",
+      "entry-file.json": "3cac635ecebb159a8e1d98385862a9e6b45fc2cacf981c67f307238e4dab1c75",
+      "boundary.npz": "e5c76f78eb237a6bc956f435cd358c6d8975d35f63cd147bce55d23c38c32bf0"
+    }
+  },
+  "seed": 1257,
+  "learning_updates": 0,
+  "hardware_io": false
+}

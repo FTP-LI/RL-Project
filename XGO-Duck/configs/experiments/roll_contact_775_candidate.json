@@ -1,0 +1,28 @@
+{
+  "joint": "head_pitch",
+  "change_rad": -0.002,
+  "start": 622,
+  "stop": 630,
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "comparison": [
+    "original-a",
+    "original-b"
+  ],
+  "original_ready": [
+    876,
+    878
+  ],
+  "original_switches": 30,
+  "thresholds": {
+    "roll_minimum": 812,
+    "per_command": 122,
+    "combined_ready": 1754,
+    "flips_at_most": 30
+  },
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0
+}
