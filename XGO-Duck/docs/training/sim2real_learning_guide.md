@@ -2,6 +2,38 @@
 
 刚下载工程，从下面的“第一次打开工程”开始。已有训练环境，可以直接从第3课做短训练。想复核一项改动，在第8课后按问题选择实测案例。[当前阶段与验收条件](../current_goal.md)
 
+## 196号练习：先找回转，再检查脚有没有卸力
+
+打开[第650至700步同步慢放](../../records/reports/roll-landing-196/landing.mp4)，暂停在第667步。上排左、中是两遍原控制，右侧是同组成功的861号。下排左侧保留上次中断轨迹，中、右是本次右踝限幅。左下角在第671至699步留空，因为当时没有保存这些帧。
+
+![第667步落地](../../records/reports/roll-landing-196/step-667.png)
+
+**练习一。** 先读上次中断记录。在VS Code打开XGO-Duck目录，在PowerShell终端执行下面三行。
+
+~~~powershell
+$old = Import-Csv records/reports/roll-landing-196/archived.csv
+$case = $old | Where-Object { $_.arm -eq 'candidate-b' -and [int]$_.k -ge 662 }
+$case | Format-Table k,left,right,pitch_rate,omega,head_mm
+~~~
+
+- 从上往下看pitch_rate。俯仰角速度在第663步从正值变成负值，意味着开始往回转。omega是三轴合成角速度，始终为非负值。第667至670步连续超过原站稳要求的1rad/s。
+- 同时看left和right。这两列的1只表示拍末接触。到第670步两列仍是1，头部高度head_mm还在升高。第700步右脚已经离地，头部触地。中间的空白无法精确定位卸载时刻。
+- 再打开[本次补录](../../records/reports/roll-landing-196/series.csv)。用history筛选旧设置重放，candidate-b在这份表里指本次右踝限幅乙。两份表来自不同阶段。看196号第667步，history的left_bw约0.541，right_bw约0.424，分别表示前20ms内左、右脚平均法向力相当于整机重量的54.1%和42.4%。重放能补充观察，无法替代上次未保存的原始记录。
+
+**练习二。** 检查77号两次结果不同的原因。试着先回答，改动从第660步才生效，第659步时两遍的有效转角是否已经达到330°？
+
+~~~powershell
+Import-Csv records/reports/roll-landing-196/before.csv |
+    Where-Object { $_.group -eq 'candidate' -and $_.world -eq '77' } |
+    Format-List world,changed,missing_a,missing_b,peak_a,peak_b
+~~~
+
+changed为0，表示两遍都没触发限幅。甲的有效转角峰值约343.79°，乙约328.53°。对照missing_a和missing_b可以看到未接地的步号不同。到第659步，差异已经存在。
+
+打开[77号逐拍对照](../../records/reports/roll-landing-196/early-77.csv)，找到第646步。先用angle_a减去angle_b，两遍机身实际转过的角度只差约0.22°。再用weighted_a减去weighted_b，计入验收的角度却相差15.69°。回到第642步看ground_contact_b，这一格是0。对比上一行，乙的angle_b增加了，weighted_b却没变。这样就能看懂接地怎样影响计分。
+
+运行`python scripts/validation/recount_roll_landing_196.py`即可批量复算，无需显卡或机器人。预期末行是`gate False PASS 510 force windows 213 frames`，表示候选没有达到重复性要求，复算文件与视频核对通过。[实验报告及结论](../../records/reports/roll-landing-196/README.md)
+
 ## 用第624步看懂接地和受力的区别
 
 先看[滚翻同步慢放](../../records/reports/roll-contact-775/slow-motion.mp4)，暂停在第624步。上排两个775号使用原控制，下排左侧是相近的成功例62号，中间和右侧是775号的两遍候选。只有候选的头部俯仰目标降低了0.002rad，约0.11°。

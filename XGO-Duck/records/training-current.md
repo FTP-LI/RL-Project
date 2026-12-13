@@ -1,5 +1,9 @@
 # 当前训练记录
 
+## 196号滚翻落地复验
+
+**196号补录和右踝对照已完成，沿用原方案。** 上次第663步出现回转，第667步开始连续4拍超过1rad/s，双脚仍接地。本轮五次仿真均取得196号准入。只限制右踝目标后，两遍全组准入合计由1755变为1748，准入不一致的场景由25例增至34例，差异已在限幅前出现。滚翻重复性条件尚未满足，速度复验、续训与实机操作暂停。[报告和视频](reports/roll-landing-196/README.md)·[进度与退出码](experiments/roll-landing-196/progress.log)·[逐步载荷](reports/roll-landing-196/series.csv)。完整运行日志见本机`records/experiments/roll-landing-196/run.log`。
+
 ## 第600步滚翻接地复验
 
 **保留已验收的原方案。** 从同一第600步快照重放，原控制两遍准入876、878例。只将第622至629步头部俯仰目标降低0.002rad，首遍准入867例，复遍196号在第700步触发5mm头部保护。775号短暂卸载的时机依旧影响有效转角。暂不重验调速方案或续训，实机暂停。[复验方案](experiments/roll-contact-775/protocol.md)·[进度和退出码](experiments/roll-contact-775/progress.log)·[逐例复算与视频](reports/roll-contact-775/README.md)。本机完整日志位于`records/experiments/roll-contact-775/run.log`。原控制退出码0，候选退出码1，保护触发后未重启。

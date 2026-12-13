@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "simulation-reviewed-hardware-deferred",
-  "current_phase": "roll-contact-775",
+  "current_phase": "roll-landing-196",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -180,5 +180,14 @@
     "hardware_io": false,
     "report": "records/reports/roll-contact-775/README.md",
     "evidence": "records/reports/roll-contact-775/decision.json"
+  },
+  "roll_landing_196": {
+    "status": "reviewed",
+    "passed": false,
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "report": "records/reports/roll-landing-196/README.md",
+    "evidence": "records/reports/roll-landing-196/decision.json"
   }
 }

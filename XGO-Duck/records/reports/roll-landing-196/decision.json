@@ -1,0 +1,77 @@
+{
+  "source": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf",
+  "geometry": "060794374136cc232764ad32f31e7e64d57e803a74ce35ccbb8cb78f37954ee6",
+  "arms": [
+    "original-a",
+    "original-b",
+    "history",
+    "candidate-a",
+    "candidate-b"
+  ],
+  "reference": 861,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "inputs": {
+    "original-a": {
+      "boundary.npz": "437b50d40e1145de51312a3d0fbacbe9e8da1bd220e5ee1ef7e6585ed300756c",
+      "command-entry.pt": "5a9411c5ec17867820bf0d7d635795ebf6792dc95d6531c4987266ee06365635",
+      "entry-file.json": "b260b7588e7be8207cc5ddd6960bfedf7dae3df4dd932572de0a4fb119712cd6",
+      "landing.npz": "308f3c26c7c06248287744bf867d4f882f98ed9e629d980bf9d19e00d67bf350",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "db2dcbd665340455d640434d5053ba18684fa9da00a93cd2a4cadcbf1b02cb7c",
+      "start.json": "66d1f4a6783d878fc5e7c14d15f3b6eafc33ebdc61b63a17cb3440485ab5562c",
+      "window.npz": "e8812cc60492b7fb806a5fe20972885365e9d74d1e2f50c607347e9716c235e1"
+    },
+    "original-b": {
+      "boundary.npz": "bed9db130ada72bb6436a24124347f5c23069fe354e4d208f15b250bee1bde82",
+      "command-entry.pt": "922759ee14648597b1b7bec6710479e447a77f65733389e05f0ac642625e8207",
+      "entry-file.json": "bb5ace2b0a9284531f3f4886660cf129592e60a002b2fa49664d5e9786c01922",
+      "landing.npz": "3647f95a84f6bde289019d4f7c589767a5189d07d079f9d888cd281b356851f1",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "669aea6ae6769dd576bc6e1e162ee99a6cc10fcb011e1aae2bb17f29a61eb847",
+      "start.json": "5828246fcbfee4772a7c92b042b9093d65f5299d4176527b78998d6dec54aedf",
+      "window.npz": "819a4be93d6bad7580084ca6ff8d15a8a00c94f54c4e997ed4daf42f47098cf8"
+    },
+    "history": {
+      "boundary.npz": "a640382b0ca477c262189cb5a66af7f354fed5d47de77c5a0b213d0e8230992f",
+      "command-entry.pt": "9ee069f2f6cd6c1848d005f15c67b875436e770016373c23aa253f8b568c9761",
+      "entry-file.json": "72b8762fec1b2da0bcd17b15ab3128f36dfa4c1028be76009c6f0c900fd93403",
+      "landing.npz": "3a261bda892061362a29f3b645296959ee954a76831ce6a15084e4d9b9a874be",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "caebe3af2abd4f10cea84cebf1f7256c8649eb745fcacbf3f67bc60ca87e197e",
+      "start.json": "e59d4db378e04d7e5092c72e12a446d695db10305156e51f16a320dcd77c26ec",
+      "targets.npz": "df2c75edeb08c61161d42620add08f69c014c05f82a02951de8298b084f2f57a",
+      "window.npz": "07dad637dc87dc2857ea8be45e34eabe0f5fcfc8eea9e68ace9d6d413fafe94e"
+    },
+    "candidate-a": {
+      "ankle.npz": "af777d592c4e79d8fe4aefc7bbf0ee602615439715043761bae01e74da02b042",
+      "boundary.npz": "d57bf67db3c3122fdcdd8be7c4eb6353e98772b9e9eaced2acad350d880e674c",
+      "command-entry.pt": "feb5d587bd125afe8d69d3322acb919480c9e772c455a2d60d615e27b73394f8",
+      "entry-file.json": "8e60b8487e9391df36971ebc94d3cc0a838a986b146998157af286bede1ca00b",
+      "landing.npz": "9065d386f54471f4fef7a439c32b7371ab8a445277d4a3d88d30cdded062315a",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "c92864d3078cc0e942ecb7cface36c10b61c5290512fbad21da07e8c37b90233",
+      "start.json": "771dacf20d770612de8bcbef21026fd89b017a7ac0e4c6eb77f77a3990426fbe",
+      "window.npz": "8467fe47e9c0b6f170795d7a976475fabe8e447d60ca98c3bedd11da36099783"
+    },
+    "candidate-b": {
+      "ankle.npz": "94e5a95b3ec496ee49f813462ca86d2d6839a1221967a1b5c9612232c8b8f8d7",
+      "boundary.npz": "4a2eb5f065c93ee07394bd9a85d19daade5791e283aaa08257a523de1589c124",
+      "command-entry.pt": "c7c0a8f388f4a5cf3c5da2d08de80d3bab44646f703afe371e43c33977432d48",
+      "entry-file.json": "96e6f8269e6d6db0e3396b06f243bb3ddbf54fd251afa964972d6b974e9e3385",
+      "landing.npz": "49917f8923796cf8ffd89473377d7c30e6f4989a067920deec057d8ea35b34f7",
+      "postures.json": "1e211171d0f557f67e03210aee40355b863f19e3c0c1a0a9a7dab2a7b4694669",
+      "proof.json": "0d644c82bbed4542c8d6370cb551464c9abfd526429199e5fd9127e1febee2fe",
+      "start.json": "acc6fe769d66466d69ae4fde149fc4aea6e5ca525f3b562d81a96e7d898bced0",
+      "window.npz": "5f135310cbdde63e6ae5a526f5ad7903eb746f32b9b9544fca21b0c4f39630df"
+    }
+  },
+  "guards": [],
+  "original_total": 1755,
+  "original_flips": 25,
+  "candidate_total": 1748,
+  "candidate_flips": 34,
+  "gained": 2,
+  "lost": 1,
+  "passed": false
+}

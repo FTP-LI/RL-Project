@@ -1,0 +1,27 @@
+{
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "reference": [
+    "original-a",
+    "original-b"
+  ],
+  "joint": "right_ankle",
+  "cap_rad": -0.26,
+  "start": 659,
+  "stop": 662,
+  "rolled_only": true,
+  "head_pitch_adjustment": false,
+  "required_total": 1755,
+  "max_switches": 25,
+  "minimum_group": 122,
+  "minimum_roll": 812,
+  "minimum_whole": 852,
+  "gate_guard_m": 0.005,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "source": "b306590777af0fb4685ab47b0d1717e80ff308c68d413832cc8be3cff7efe09e",
+  "evidence": "060794374136cc232764ad32f31e7e64d57e803a74ce35ccbb8cb78f37954ee6",
+  "code": "136b7f45531e2918b4fbf00d9e158d8fade7fd37dabc775f6640535aa004e134"
+}

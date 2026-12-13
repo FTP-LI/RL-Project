@@ -2,6 +2,10 @@
 
 第一次下载工程，从[全流程学习手册](docs/training/sim2real_learning_guide.md)开始。查看[九动作进度与验收结果](docs/current_goal.md)。
 
+## 196号滚翻落地复验
+
+[196号落地、分脚载荷和右踝限幅对照](records/reports/roll-landing-196/README.md)
+
 ## 第600步滚翻复验
 
 [775号接地、同步慢放和四组对照](records/reports/roll-contact-775/README.md)

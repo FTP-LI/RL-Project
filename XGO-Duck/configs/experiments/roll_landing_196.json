@@ -1,0 +1,32 @@
+{
+  "stage": "roll-landing-196",
+  "source": "walk_speed_route",
+  "role": "selected-first",
+  "seed": 1257,
+  "focus": 196,
+  "reference": 861,
+  "group": "turn-right",
+  "arms": [
+    "original-a",
+    "original-b",
+    "history"
+  ],
+  "snapshots": {
+    "walk_speed_route/selected-first": "ca36b42d0dcddf7a710924d998255aef805bfef9752a33f736588df3847989cf"
+  },
+  "prior_guard": "0933f91f57a4db0015499497ac667ce14da1748e0d94d6ad2ce0e5c632aef71d",
+  "prior_window": "94f90545b1692feddb9cf994783f4044450b94d6fea7c4dcb3c56c15bd08582e",
+  "steps": [
+    650,
+    700
+  ],
+  "solver_ms": [
+    1,
+    2
+  ],
+  "max_penetration": 0.005,
+  "minimum_roll": 812,
+  "minimum_group": 122,
+  "hardware_io": false,
+  "learning_updates": 0
+}

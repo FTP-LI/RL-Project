@@ -1,0 +1,89 @@
+2026-12-13T21:52:51+08:00
+BEGIN selected-first original-a Sun Dec 13 21:53:13 2026
+SPEED selected-first entry 650 1125 8.13 4887.0 60.0
+WINDOW selected-first original-a 670 1400
+WINDOW selected-first original-a 700 2000
+SPEED selected-first entry 700 1125 16.45 4940.0 38.0
+WINDOW selected-first original-a 740 2800
+SPEED selected-first entry 750 1125 23.73 4895.0 57.0
+SPEED selected-first entry 800 1125 29.6 4875.0 51.0
+SPEED selected-first entry 850 1125 35.45 4933.0 55.0
+SPEED selected-first entry 900 1125 41.07 4885.0 53.0
+SPEED selected-first entry 950 1125 47.33 4904.0 56.0
+SPEED selected-first entry 1000 1125 53.45 4916.0 45.0
+SPEED selected-first entry 1050 1125 59.46 4975.0 60.0
+SPEED selected-first entry 1100 1125 64.27 4979.0 52.0
+SPEED selected-first entry 1125 1125 66.81 4945.0 60.0
+ENTRY selected-first 877 876 {'stand': 127, 'forward': 124, 'backward': 124, 'turn-left': 122, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 128}
+DONE original-a selected-first {'stand': 127, 'forward': 124, 'backward': 124, 'turn-left': 122, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 128}
+BEGIN selected-first original-b Sun Dec 13 21:54:35 2026
+SPEED selected-first entry 650 1125 9.49 5007.0 66.0
+WINDOW selected-first original-b 670 1400
+WINDOW selected-first original-b 700 2000
+SPEED selected-first entry 700 1125 19.68 4977.0 16.0
+WINDOW selected-first original-b 740 2800
+SPEED selected-first entry 750 1125 28.34 5005.0 58.0
+SPEED selected-first entry 800 1125 34.29 4979.0 57.0
+SPEED selected-first entry 850 1125 40.1 4979.0 57.0
+SPEED selected-first entry 900 1125 46.04 4999.0 62.0
+SPEED selected-first entry 950 1125 51.84 4985.0 51.0
+SPEED selected-first entry 1000 1125 57.93 4975.0 64.0
+SPEED selected-first entry 1050 1125 63.81 4984.0 64.0
+SPEED selected-first entry 1100 1125 68.43 4975.0 56.0
+SPEED selected-first entry 1125 1125 70.79 4985.0 59.0
+ENTRY selected-first 878 877 {'stand': 125, 'forward': 125, 'backward': 123, 'turn-left': 124, 'turn-right': 127, 'strafe-left': 126, 'strafe-right': 128}
+DONE original-b selected-first {'stand': 125, 'forward': 125, 'backward': 123, 'turn-left': 124, 'turn-right': 127, 'strafe-left': 126, 'strafe-right': 128}
+BEGIN selected-first history Sun Dec 13 21:55:58 2026
+SPEED selected-first entry 650 1125 8.76 4933.0 62.0
+WINDOW selected-first history 670 1400
+WINDOW selected-first history 700 2000
+SPEED selected-first entry 700 1125 17.65 4942.0 45.0
+WINDOW selected-first history 740 2800
+SPEED selected-first entry 750 1125 24.79 4942.0 57.0
+SPEED selected-first entry 800 1125 30.59 4983.0 57.0
+SPEED selected-first entry 850 1125 36.28 4984.0 62.0
+SPEED selected-first entry 900 1125 42.02 4976.0 51.0
+SPEED selected-first entry 950 1125 48.0 4984.0 53.0
+SPEED selected-first entry 1000 1125 53.73 4975.0 59.0
+SPEED selected-first entry 1050 1125 59.56 4941.0 56.0
+SPEED selected-first entry 1100 1125 64.16 4941.0 57.0
+SPEED selected-first entry 1125 1125 66.51 4941.0 60.0
+ENTRY selected-first 877 877 {'stand': 126, 'forward': 124, 'backward': 127, 'turn-left': 123, 'turn-right': 125, 'strafe-left': 126, 'strafe-right': 126}
+DONE history selected-first {'stand': 126, 'forward': 124, 'backward': 127, 'turn-left': 123, 'turn-right': 125, 'strafe-left': 126, 'strafe-right': 126}
+EXIT_CODE=0
+2026-12-13T21:57:22+08:00
+BEGIN selected-first candidate-a Sun Dec 13 21:57:39 2026
+SPEED selected-first entry 650 1125 8.83 4941.0 66.0
+WINDOW selected-first candidate-a 670 1400
+WINDOW selected-first candidate-a 700 2000
+SPEED selected-first entry 700 1125 17.95 4984.0 22.0
+WINDOW selected-first candidate-a 740 2800
+SPEED selected-first entry 750 1125 25.3 4974.0 59.0
+SPEED selected-first entry 800 1125 31.1 4942.0 55.0
+SPEED selected-first entry 850 1125 36.84 4941.0 63.0
+SPEED selected-first entry 900 1125 42.65 4941.0 56.0
+SPEED selected-first entry 950 1125 48.57 4942.0 52.0
+SPEED selected-first entry 1000 1125 54.4 4941.0 63.0
+SPEED selected-first entry 1050 1125 60.52 4942.0 63.0
+SPEED selected-first entry 1100 1125 65.19 4943.0 61.0
+SPEED selected-first entry 1125 1125 67.68 4934.0 54.0
+ENTRY selected-first 873 872 {'stand': 126, 'forward': 126, 'backward': 123, 'turn-left': 123, 'turn-right': 126, 'strafe-left': 127, 'strafe-right': 122}
+DONE candidate-a selected-first {'stand': 126, 'forward': 126, 'backward': 123, 'turn-left': 123, 'turn-right': 126, 'strafe-left': 127, 'strafe-right': 122}
+BEGIN selected-first candidate-b Sun Dec 13 21:59:02 2026
+SPEED selected-first entry 650 1125 8.82 4933.0 58.0
+WINDOW selected-first candidate-b 670 1400
+WINDOW selected-first candidate-b 700 2000
+SPEED selected-first entry 700 1125 17.45 4934.0 17.0
+WINDOW selected-first candidate-b 740 2800
+SPEED selected-first entry 750 1125 25.53 4967.0 58.0
+SPEED selected-first entry 800 1125 31.42 4979.0 59.0
+SPEED selected-first entry 850 1125 37.3 4980.0 50.0
+SPEED selected-first entry 900 1125 43.78 4977.0 62.0
+SPEED selected-first entry 950 1125 49.95 4958.0 57.0
+SPEED selected-first entry 1000 1125 56.08 4963.0 56.0
+SPEED selected-first entry 1050 1125 61.95 4936.0 51.0
+SPEED selected-first entry 1100 1125 66.83 4936.0 55.0
+SPEED selected-first entry 1125 1125 69.46 4935.0 55.0
+ENTRY selected-first 875 874 {'stand': 125, 'forward': 125, 'backward': 122, 'turn-left': 124, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 127}
+DONE candidate-b selected-first {'stand': 125, 'forward': 125, 'backward': 122, 'turn-left': 124, 'turn-right': 125, 'strafe-left': 127, 'strafe-right': 127}
+EXIT_CODE=0
