@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月13日恢复电脑端全局任务。** 已完成第600步快照滚翻复验，提前交接共同新增223号，当前复查176和677的膝部指令。权重更新须通过下述起身条件。实机暂停。[滚翻复验](../records/reports/roll-midturn-neck-ablation-resume/README.md)·[起身对照与日志查看方法](../records/experiments/getup-standing-early-blend/protocol.md) 九类动作已有单项评分，标称摩擦下的连续路线已通过。剩余主线是让机器人在低摩擦地面上从跌倒恢复，完成前滚翻，站稳后接上七种指令，并在重复测试中达标。
+**2026年12月13日恢复电脑端全局任务。** 已完成第600步快照滚翻复验，提前交接共同新增223号，单拍双膝历史对照共同新增0例，当前复查修正后的两拍。权重更新须通过下述起身条件。实机暂停。[滚翻复验](../records/reports/roll-midturn-neck-ablation-resume/README.md)·[起身对照与日志查看方法](../records/experiments/getup-standing-knee-carry/protocol.md) 九类动作已有单项评分，标称摩擦下的连续路线已通过。剩余主线是让机器人在低摩擦地面上从跌倒恢复，完成前滚翻，站稳后接上七种指令，并在重复测试中达标。
 
 ## 先看已经做到了什么
 
@@ -33,7 +33,9 @@
 
 四姿态按请求和实际落地统计均逐项保持，共同新增**1例，要求至少2例**。677号最长站稳2.26秒，176号仅80ms。[提前交接的指令、载荷与慢放](../records/reports/getup-standing-early-blend/README.md)·[前一次右髋位置补偿](../records/reports/getup-standing-foot-bearing/README.md)
 
-下一项保留19°交接，从第392步快照做两遍原控制和一组候选。站立策略完全接管后，若同一膝的策略目标与下发目标差值的绝对值连续两拍各增加超过0.04rad，候选只在下一拍把双膝动作历史改为上拍下发值。检查是否在失分前改变电机指令，重新独立计算固定8例和两种姿态口径。[对照方案](../records/experiments/getup-standing-knee-history/protocol.md)
+**双膝历史单拍对照。** 另从第392步同一快照复验。两遍19°原控制和单拍候选均为891/896，固定8例均通过152、297、428、439号，共同新增0例。677号末段最长连续站稳2700ms，223号2840ms。两次实验各用自己的快照和对照组，成绩分开计算。[单拍修正与逐步复查](../records/reports/getup-standing-knee-history/README.md)
+
+下一项只改变修正持续时间。176和677号在第396步的双膝历史得到修正，第397和398步指令差又扩大，直到第399步才再次修正。保留原触发条件，测试能否连续使用下发历史直到双膝目标差都在一拍可达范围内。[持续时间对照](../records/experiments/getup-standing-knee-carry/protocol.md)
 
 ### 为什么完整路线停在22.5秒
 

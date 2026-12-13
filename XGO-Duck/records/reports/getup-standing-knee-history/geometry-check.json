@@ -1,0 +1,58 @@
+{
+  "prior_branches": [
+    {
+      "role": "selected-first",
+      "solves": 10,
+      "identical_geometry": 10,
+      "identical_paths": [
+        419,
+        428
+      ],
+      "changed_load_rows": 0
+    },
+    {
+      "role": "first-support-a",
+      "solves": 10,
+      "identical_geometry": 10,
+      "identical_paths": [
+        419,
+        428
+      ],
+      "changed_load_rows": 4
+    },
+    {
+      "role": "first-support-b",
+      "solves": 10,
+      "identical_geometry": 10,
+      "identical_paths": [
+        419,
+        428
+      ],
+      "changed_load_rows": 2
+    },
+    {
+      "role": "standing-early-blend",
+      "solves": 10,
+      "identical_geometry": 10,
+      "identical_paths": [
+        419,
+        428
+      ],
+      "changed_load_rows": 4
+    }
+  ],
+  "measurement": [
+    {
+      "world": 419,
+      "solve_s": 6.279128223000043,
+      "reuse_s": 0.0006423110000923771,
+      "archive_max_abs_delta": 0.0
+    },
+    {
+      "world": 428,
+      "solve_s": 6.090072989999953,
+      "reuse_s": 0.0010175570000683365,
+      "archive_max_abs_delta": 0.0
+    }
+  ]
+}

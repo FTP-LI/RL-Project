@@ -1,0 +1,19 @@
+{
+  "checked_packets": 4266,
+  "max_policy_error_rad": 2.384185791015625e-06,
+  "max_motor_error_rad": 1.7434358596801758e-06,
+  "replacement_packets": 110,
+  "delivered_packets": 104,
+  "delivery_worlds": [
+    176,
+    223,
+    404,
+    677
+  ],
+  "verified_common_fixed_gains": [],
+  "coverage": true,
+  "maintained": true,
+  "eligible": false,
+  "learning_updates": 0,
+  "reserved_seed_used": false
+}

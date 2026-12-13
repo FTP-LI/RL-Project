@@ -86,7 +86,7 @@ def draw(roles,rows):
     plt.close(fig)
 
 
-def render(cfg,roles,onset,traces):
+def render(cfg,roles,onset,traces,delivery=None):
     model=Scene(configured(cfg).scene,device="cpu").compile()
     data=mujoco.MjData(model)
     cam=mujoco.MjvCamera()
@@ -119,7 +119,17 @@ def render(cfg,roles,onset,traces):
                         feet=int(tr["original_feet"][k-175,i].sum())
                         draw.text((x,y+170),f"Head {head}  Feet {feet}  Speed {speed:.2f} rad/s",fill="white")
                         start=onset[role,w]
-                        draw.text((x,y+187),f"Blend starts at {start}   {20*(k-start):+d} ms",fill="#ffda76" if k>=start else "#b5c7da")
+                        caption=f"Blend starts at {start}   {20*(k-start):+d} ms"
+                        color="#ffda76" if k>=start else "#b5c7da"
+                        if delivery is not None:
+                            first=delivery.get(w)
+                            caption="No changed packet" if first is None else f"First change {first}   {20*(k-first):+d} ms"
+                            if j<2:
+                                caption="Reference | "+caption
+                            elif first is not None:
+                                caption=("SENT | " if k in delivery[w,"ticks"] else "Test | ")+caption
+                                color="#86ffb3" if k in delivery[w,"ticks"] else "#ffda76"
+                        draw.text((x,y+187),caption,fill=color)
                 encoder.send(frame.tobytes())
     finally:
         encoder.close()
