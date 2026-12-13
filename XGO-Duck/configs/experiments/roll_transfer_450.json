@@ -1,0 +1,27 @@
+{
+  "source": {
+    "records/evaluations/roll-nominal-load/original-a/selected-first/entry/support.npz": "d692f8b917ef0e2ad068d53bbd920b314a23b905d6d594617f4de49637c4a9c4",
+    "records/evaluations/roll-nominal-load/original-a/selected-first/entry/window.npz": "7cfe9dc1f31327c8d52914743855ba2d00de065dcdf11956117d5383ce37ec3c",
+    "records/evaluations/roll-nominal-load/original-a/selected-first/entry/entry-file.json": "51f1677344e6cd597256be649a5a053647b2eea23e87830b1cd53be5178595d2",
+    "records/evaluations/roll-nominal-load/original-b/selected-first/entry/support.npz": "54d84b99b9ec30f8df3931cea9993c89d795c3358ce8b740972c2adb4cabd37c",
+    "records/evaluations/roll-nominal-load/original-b/selected-first/entry/window.npz": "55727d735dc32c01bf239da1f5e762e29e96b7b360aa7c410f44963bbfc0dc74",
+    "records/evaluations/roll-nominal-load/original-b/selected-first/entry/entry-file.json": "a23007f0e17eb29538164465c2ef1c8560ef38b0f821d9ae58f884753d7afb3a",
+    "records/evaluations/roll-nominal-hip/candidate-a/selected-first/entry/support.npz": "6884c3961926dbb45734f648ab8e3380134a425c59fdc9247b9b59ed664c0611",
+    "records/evaluations/roll-nominal-hip/candidate-a/selected-first/entry/window.npz": "eafe57af75fa2ae8b949a5430cdf89c4335bfce34ace746cdad17633e985987c",
+    "records/evaluations/roll-nominal-hip/candidate-a/selected-first/entry/entry-file.json": "469d059678cc804ecc579c57a440bb3c24f46cd610a6803c8bc9425f5964806d",
+    "records/evaluations/roll-nominal-hip/candidate-b/selected-first/entry/support.npz": "05f9e9eb51f79407d70148a5ff97bfd45649f703ef05b52c5120189f4830167d",
+    "records/evaluations/roll-nominal-hip/candidate-b/selected-first/entry/window.npz": "4ec2ccfb4d2182a6f60ed5ea0b533c3edce6e7115a135dce27d6ab2657a39369",
+    "records/evaluations/roll-nominal-hip/candidate-b/selected-first/entry/entry-file.json": "c90fff3642d6fa5674e1baffa876ebf1ddc3eacea781b885e1416f602005ea0d"
+  },
+  "world": 450,
+  "controls": [
+    632,
+    646
+  ],
+  "solver_ms": [
+    621,
+    921
+  ],
+  "hardware_io": false,
+  "learning_updates": 0
+}

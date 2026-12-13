@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-nominal-hip",
+  "current_phase": "rise-nominal-resume",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "nominal_hip_reviewed",
+      "status": "rise_nominal_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "验证起身脚底余量的动态效果。另复查450号第642步接地中断。",
+      "next": "先查297、677号从第176步策略输入到第304、300步关节目标的首处分歧。再查863号第366至386步站立接手。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -249,7 +249,11 @@
       "load_protocol": "records/experiments/roll-nominal-load/protocol.md",
       "hip_protocol": "records/experiments/roll-nominal-hip/protocol.md",
       "load": "records/reports/roll-nominal-load/README.md",
-      "hip": "records/reports/roll-nominal-hip/README.md"
+      "hip": "records/reports/roll-nominal-hip/README.md",
+      "dynamic_protocol": "records/experiments/rise-nominal-reserve/protocol.md",
+      "resume_protocol": "records/experiments/rise-nominal-resume/protocol.md",
+      "dynamic_report": "records/reports/rise-nominal-resume/README.md",
+      "transfer_450": "records/reports/roll-transfer-450/README.md"
     },
     {
       "order": 5,
@@ -1471,5 +1475,68 @@
     ],
     "admission_passed": false,
     "mechanism_supported": false
+  },
+  "roll_transfer_450": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_transfer_450.json",
+    "protocol_sha256": "cfa63046fd7e6dc05cdb511bef33e01ebdea60d7895aa651acab5943dbd7092d",
+    "reviewed": "2026-12-14T05:58:06.082350+08:00",
+    "run_id": "roll-transfer-450",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "report": "records/reports/roll-transfer-450/README.md",
+    "report_sha256": "e527777a5e260d39f2b6b19ddb6ebdd40696dcbd6defd45a59f56aa6e5fc047c",
+    "result": "records/reports/roll-transfer-450/result.json",
+    "result_sha256": "33bdcd9ec257e935df87c376d6d3c419d60fa7809d584b9be975bd187324431d",
+    "unsupported": [
+      [
+        843,
+        845
+      ],
+      [
+        843,
+        844
+      ],
+      [
+        844,
+        844
+      ],
+      [
+        841,
+        843
+      ]
+    ],
+    "step": 642
+  },
+  "rise_nominal_resume": {
+    "status": "reviewed",
+    "started": "2026-12-14T05:46:14.194320+08:00",
+    "run_id": "rise-nominal-resume",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "records/experiments/rise-nominal-resume/parameters.json",
+    "protocol_sha256": "e6416c9186a76391967e7324b1e3356b77eede87569a4fc66ed47af0619ea4f8",
+    "collection_sha256": "a4ad6b238e6237d3f9e2ccdaf4033cdf4094c9b1a075fdce6c2dfd6f7bb4e4a3",
+    "reviewed": "2026-12-14T05:58:06.082350+08:00",
+    "report": "records/reports/rise-nominal-resume/README.md",
+    "report_sha256": "fc672f35670d141a568bfbb8a149176aeed6bb4a573aa7d84ad509b391ac58bd",
+    "result_sha256": "d6781c75727c95cb28823bf058529ecc0b8a9878249d8ce2e1be12dc77cf3936",
+    "joint_pass": [
+      886,
+      887,
+      890
+    ],
+    "fixed_recovered": [],
+    "outside_fixed_recovered": [
+      218,
+      316
+    ],
+    "pose_losses": [],
+    "pass_screen": false,
+    "local_protocol_sha256": "1dd748f4e9c60f3cfa344ecf3ef73eb95796fc90ec7c98e0afdf66cf9a728b32",
+    "local_result": "records/reports/rise-nominal-resume/result.json",
+    "local_collection": "records/evaluations/rise-nominal-resume/collection.json"
   }
 }

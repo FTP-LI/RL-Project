@@ -1,0 +1,29 @@
+{
+  "unsupported": [
+    [
+      843,
+      845
+    ],
+    [
+      843,
+      844
+    ],
+    [
+      844,
+      844
+    ],
+    [
+      841,
+      843
+    ]
+  ],
+  "step": 642,
+  "files": {
+    "feet.png": "8c321858c9bfae0fe58a6fb1581cc36313239de3884420816177eaa239d9034b",
+    "landing.csv": "5fb0cfda388b335e6580858bc451d0964b6c6145faa87d77b3b36561c1cca9b9",
+    "README.md": "e527777a5e260d39f2b6b19ddb6ebdd40696dcbd6defd45a59f56aa6e5fc047c"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}

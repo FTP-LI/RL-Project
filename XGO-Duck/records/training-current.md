@@ -2,7 +2,11 @@
 
 ## 滚翻复验与换模检查
 
-**右髋单项对照完成，保留原控制。** 标称摩擦首入口同快照重放，左转组准入从122、119例变为124、121例。候选乙距每组122例的要求差1例。两遍都准入的场景从868例变为866例。下阶段独立验证起身规划的脚底余量。
+**脚底余量已做动态验证。** 同一第175步快照，两遍原控制通过886和887例，候选通过890例，共896例。这里要求按时起身、连续持稳并获准进入滚翻。218号和316号恢复，863号仍失稳。两套四姿态通过率保持，固定8例共同恢复0例。保留原控制，续训待评估。
+
+[起身对照结果](reports/rise-nominal-resume/README.md) · [三栏慢放](reports/rise-nominal-resume/rise.mp4) · [跟着316号复查](../docs/training/sim2real_learning_guide.md#从规划通过到真正站起来) · [450号双脚载荷](reports/roll-transfer-450/README.md)
+
+**右髋单项对照完成，保留原控制。** 标称摩擦首入口同快照重放，左转组准入从122、119例变为124、121例。候选乙距每组122例的要求差1例。两遍都准入的场景从868例变为866例。起身规划另作动态验证。
 
 [右髋对照](reports/roll-nominal-hip/README.md) · [四栏慢放](reports/roll-nominal-hip/comparison.mp4) · [每毫秒的载荷](reports/roll-nominal-load/README.md) · [跟着85号复查](../docs/training/sim2real_learning_guide.md#为什么只差1ms接地结果就会不同)
 

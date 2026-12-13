@@ -413,6 +413,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|规划通过就能站起来吗？|[跟着316号复查动态起身](#从规划通过到真正站起来)|
 |画面相同，接地怎么不同？|[复查85号的1ms差异](#为什么只差1ms接地结果就会不同)|
 |想自己复算一组结果？|[检查脚底高度和滚翻转角](#如何复查脚底高度和滚翻转角)|
 |已经滚翻，起身怎么没通过？|[跟着297号区分150拍和25拍](#为什么已经滚翻起身还会被扣分)|
@@ -496,6 +497,29 @@ python scripts/validation/recount_board_support_audit.py
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 从规划通过到真正站起来
+
+以316号为例。先在[第175步规划表](../../records/reports/rise-nominal-reserve/plans.csv)找到`316,original`和`316,candidate`。本次入口的原路径尾段共有116拍，通过0拍。候选通过116拍。这只是计算出来的姿态可以交给控制器。
+
+再到[动态明细](../../records/reports/rise-nominal-resume/focus.csv)查找`sole-reserve,316,`。按下面顺序读。
+
+|要确认的问题|看哪一列|如何判断|
+|---|---|---|
+|目标真的发出去了吗？|`delivered`|1表示已从控制日志核实下发|
+|站立策略什么时候接手？|`entry`|数字是接手步号，空白表示本段没有接手记录|
+|最后3秒站稳了吗？|`stable_controls`|第401至550步需要连续150拍都满足条件|
+|头部还在接触地面吗？|`head_controls`|这里统计150拍中接触的拍数，载荷大小需要另看力传感器|
+|具备滚翻资格了吗？|`roll`|1表示第600步获准进入滚翻|
+
+看[三栏同步回放](../../records/reports/rise-nominal-resume/rise.mp4)时，先比较同一行三栏，再看左上角步号。关键区间逐拍显示，前后段加快。接着看[450号双脚载荷图](../../records/reports/roll-transfer-450/feet.png)。图中左脚先离开，右脚随后离开，左脚先接回。右下图的浅红色区间覆盖点线，第642步少计8.69°。
+
+```powershell
+python scripts/validation/recount_rise_nominal_resume.py
+python scripts/validation/recount_roll_transfer_450.py
+```
+
+第一条命令把固定8例内外的恢复分开，`fixed recoveries`只计算固定8例中两遍原控制都没有通过且候选实际干预并通过的场景。第二条命令的4行中，只有最后一行第642步少计角度为8.691°。
 
 ## 为什么只差1ms，接地结果就会不同
 

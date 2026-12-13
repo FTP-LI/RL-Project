@@ -1,0 +1,32 @@
+{
+  "joint_pass": [
+    886,
+    887,
+    890
+  ],
+  "fixed_recovered": [],
+  "outside_fixed_recovered": [
+    218,
+    316
+  ],
+  "pose_losses": [],
+  "pass_screen": false,
+  "files": {
+    "clip.json": "8a1a82aeb31c5f82c05f3fd7c86326476f23b383e18e6261e973cfbfdf40f743",
+    "comparison.json": "e2dc4cbb452253c74dffe4fd2e8d242dc74f956e0f34b48d27149a6221c3405d",
+    "differences.csv": "d90e91b0a88e5f103e2de7690a0d942f3bd436d489fbecfb3727f91c961c59a5",
+    "excerpt.npz": "da7794e89a474e6ed68183fbb7d19e6415a2002a4b0cf79ad54c8d3c769f65ef",
+    "focus.csv": "564fcc8c7ebcfa8d8a3ee3727d52d98d9bf7b4ce36ff827d210f7cd547f01380",
+    "input-check.csv": "90573f779d27413b8b037e26ca4f51d12eef4303f5a5bbc201e1aab8e62f1ae8",
+    "motion.csv": "5ed7c2e2f85b1b0c56d23cb4068b583a98eb2388c4b81f3b73dc5a3cafd8966b",
+    "postures.csv": "0aa921ebcf9174033c17390b285134e8198e47ff2f9900ea01980d1bf8d466a0",
+    "README.md": "fc672f35670d141a568bfbb8a149176aeed6bb4a573aa7d84ad509b391ac58bd",
+    "rise.mp4": "feb0c958d085c78ff3dac3eb984ecb39390bb163bb5c366c39d796fcb6b86d95",
+    "step-401.png": "3a9fd2e0937a6dfa2149d34793f76e9cdb3212186f6fc2c5dc8c58f15970a485",
+    "tilt.png": "d7db4942d863840ef6418c4b96c81a4b5bdf0a6129daff8045c26a8ef05c8486",
+    "worlds.csv": "cc0ffe6db026c23719aa480b8c7a22c744c0e8bb7e8c82ffd8c029e33669a3ac"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}
