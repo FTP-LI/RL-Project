@@ -1,0 +1,34 @@
+{
+  "candidate-a": {
+    "boundary-read.npz": "b1dad0b932e4bea3ecd5122be518564c768b6b094095790c1070c2aa3ce34952",
+    "boundary.npz": "3a67aa5324b0830c4e660312e42e3cb9b33fae756be9e8cde00907f94c35a222",
+    "entry-file.json": "469d059678cc804ecc579c57a440bb3c24f46cd610a6803c8bc9425f5964806d",
+    "hip.npz": "c27f99b02c100aa7b09004c7a6547a079cb292f84469c6e53355e3486b4eac92",
+    "landing.npz": "b8e8c79611d3b84805da30d2f89ff45ca4d180ce45dff2c95b024dad0f35c2db",
+    "postures.json": "559d942d3fc9b5fbcac00cee590a55456c35fa6c9e2dbbcdb5ea4838557a1b00",
+    "proof.json": "a8e1d692c4ce9e9a29e27def33f69fe968368fd234bc7cd1e1db3841361b3376",
+    "restored.npz": "c5c1ad62731fa3305b37eee5d3040c43c663087a8b06cd14a697f2714fd222d5",
+    "settings.json": "635726c26d97f5e98016982de380b222bc435b70b726ccde99e5a19e1fc6a97a",
+    "solver.npz": "6505b5a2f5c1b869d196e598bb71f94c69a7bcb91151d59cda3ed98d1563d8a3",
+    "start.json": "d9ac08a63a354e9daad1a23991f22b97c934214a1007b955d86d3dac4afd8053",
+    "start.npz": "27e29ee6aa3a1cc18f16ed5edb4988d5edc0859379e0e5acc57aeb1e266121e1",
+    "support.npz": "6884c3961926dbb45734f648ab8e3380134a425c59fdc9247b9b59ed664c0611",
+    "window.npz": "eafe57af75fa2ae8b949a5430cdf89c4335bfce34ace746cdad17633e985987c"
+  },
+  "candidate-b": {
+    "boundary-read.npz": "edff8e0868709aa147eb23d68ecc3b9a62203a1a391619a470cbbb423661fc1b",
+    "boundary.npz": "49cca1778c3ba2f989e7721139c6a95db7c5f52e3e210efd0d51c91f75997b09",
+    "entry-file.json": "c90fff3642d6fa5674e1baffa876ebf1ddc3eacea781b885e1416f602005ea0d",
+    "hip.npz": "da1febbc3e40ebc6fb684fbd67d93973ce159ee0b0020cb8e9967106c0dcf722",
+    "landing.npz": "562af100919a093c96707f3edacedc4ab73fb153cc09f36b2ba143f65637af13",
+    "postures.json": "559d942d3fc9b5fbcac00cee590a55456c35fa6c9e2dbbcdb5ea4838557a1b00",
+    "proof.json": "07f668a8fac805a25bc5cbb01e6707cc083aadb625f9fcdf6f30140017a1b256",
+    "restored.npz": "c5c1ad62731fa3305b37eee5d3040c43c663087a8b06cd14a697f2714fd222d5",
+    "settings.json": "9d4a8de3ca2cfde6663259a8ec20e0124a377275819262aa66a2eedd6ea0975e",
+    "solver.npz": "61021fa924f2ebda0f16370c26c7e141f3d64c26d95bd33217d840e120a5ef57",
+    "start.json": "3d166bbdce025d89671f97276de3f77da00ff2c1d9b2c45a409bff29cd3c5162",
+    "start.npz": "27e29ee6aa3a1cc18f16ed5edb4988d5edc0859379e0e5acc57aeb1e266121e1",
+    "support.npz": "05f9e9eb51f79407d70148a5ff97bfd45649f703ef05b52c5120189f4830167d",
+    "window.npz": "4ec2ccfb4d2182a6f60ed5ea0b533c3edce6e7115a135dce27d6ab2657a39369"
+  }
+}

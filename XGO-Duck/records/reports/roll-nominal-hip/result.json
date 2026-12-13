@@ -1,0 +1,34 @@
+{
+  "ready": [
+    881,
+    874
+  ],
+  "discordant": 23,
+  "both": 866,
+  "left": [
+    124,
+    121
+  ],
+  "admission_passed": false,
+  "mechanism_supported": false,
+  "files": {
+    "admission.csv": "109afa7d564b879946ed034c73e36276fa3149969844c123a595e520d1ce0bba",
+    "changes.csv": "b403dec7d190ac86dd2ff4fd4bcc9b1dbfc452b5747c892be70f0b3edcb11546",
+    "clip.json": "64f4e0d33bc873955a3caf7a0b4ae143c490eddf7c3af090bc4de5aaa32789b0",
+    "clock.csv": "bcc223075b3737a48d51d6b2a5b39a24b0c26633a0aae6e4f2d9aab79eaa7438",
+    "comparison.mp4": "c391bf70ba60b61e2350d073cdc64390d0d3bab68c8dd611cf12e0b99725c1d4",
+    "delivery.json": "e2574a357482603450879620386bbc7ec9db9c83a49349244f93ea870879ed8f",
+    "evidence.json": "74d51b5e8a584e17e113b701b4396649f467fdb25687fe3a2e50189ba1f21534",
+    "hip.csv": "4baba8b05bf29c7018f3497fe706a4b6d7e04db6124cbff58e23601fa73d970f",
+    "population.csv": "41be80abc99b890eb0aa4dfc4e560f768f73c3af8617dbc301083d8fa8fd463b",
+    "quartiles.csv": "b328626a733a12fd76eacdc0e267caf47e45a8e0c4e7d38c7185e211215c8d56",
+    "README.md": "875fa8efcdbd53d2488bb7bd285dfc7234d601fe6a7f127545d9e3969422a868",
+    "replay.npz": "53a7fbe21589e88ef9a5541ed71aef39deb574b757894e774bbefeb2394fcd51",
+    "scene.csv": "f83ae1298886a22d7db10cbe5bb63ab5a5319f3225ba7f30b39898b583302400",
+    "step-625.png": "5ec6900dbe293bf6dc80c56ccfb61d008505bd3ac7943a20f81e679e4f8127c6",
+    "substeps.csv": "25ae0670269f25276d7e47eea7f641fbe4993c2f4108e28d6d8658147949cca9"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}

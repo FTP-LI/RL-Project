@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-nominal-pair",
+  "current_phase": "roll-nominal-hip",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "tail_and_contacts_reviewed",
+      "status": "nominal_hip_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从标称首遍第600步同一快照复算滚翻接地，再按证据选择单一改动。单独复核脚底余量方案的动态起身。",
+      "next": "验证起身脚底余量的动态效果。另复查450号第642步接地中断。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -245,7 +245,11 @@
       "tail_protocol": "records/experiments/rise-tail-balance/protocol.md",
       "roll_pair_protocol": "records/experiments/roll-nominal-pair/protocol.md",
       "tail": "records/reports/rise-tail-balance/README.md",
-      "roll_pair": "records/reports/roll-nominal-pair/README.md"
+      "roll_pair": "records/reports/roll-nominal-pair/README.md",
+      "load_protocol": "records/experiments/roll-nominal-load/protocol.md",
+      "hip_protocol": "records/experiments/roll-nominal-hip/protocol.md",
+      "load": "records/reports/roll-nominal-load/README.md",
+      "hip": "records/reports/roll-nominal-hip/README.md"
     },
     {
       "order": 5,
@@ -1409,5 +1413,63 @@
     ],
     "matched_snapshot": false,
     "group_entries": 248
+  },
+  "roll_nominal_load": {
+    "status": "reviewed",
+    "started": "2026-12-14T05:22:35.882093+08:00",
+    "protocol": "configs/experiments/roll_nominal_load.json",
+    "protocol_sha256": "c6b604501481aacef26304dffc4d23fd2a011ad20bb8aa4d6f66d8f5265bb3d2",
+    "run_id": "roll-nominal-load",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "finished": "2026-12-14T05:26:13.131119+08:00",
+    "reviewed": "2026-12-14T05:34:28.335873+08:00",
+    "report": "records/reports/roll-nominal-load/README.md",
+    "report_sha256": "453d2711be375923c4b93a6195e1a30948163e5faf49c442f3755a4f2189865d",
+    "result": "records/reports/roll-nominal-load/result.json",
+    "result_sha256": "7d154025f245337da6f593cb8b1dedc8b0e98ce21ff475a3999defca052c733b",
+    "ready": [
+      880,
+      877
+    ],
+    "discordant": 21,
+    "both": 868,
+    "left": [
+      122,
+      119
+    ],
+    "time_alignment_mismatch": [
+      0,
+      0
+    ]
+  },
+  "roll_nominal_hip": {
+    "status": "reviewed",
+    "started": "2026-12-14T05:28:55.865056+08:00",
+    "protocol": "configs/experiments/roll_nominal_hip.json",
+    "protocol_sha256": "a8672dfcdcb5cfc100452b2fe246e895aa46f0af2933a4de17da2e2fb47badea",
+    "run_id": "roll-nominal-hip",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "finished": "2026-12-14T05:33:26.197358+08:00",
+    "reviewed": "2026-12-14T05:34:28.335873+08:00",
+    "report": "records/reports/roll-nominal-hip/README.md",
+    "report_sha256": "875fa8efcdbd53d2488bb7bd285dfc7234d601fe6a7f127545d9e3969422a868",
+    "result": "records/reports/roll-nominal-hip/result.json",
+    "result_sha256": "ce9618c7f4f8de0ea5fbd1cf6e7394d448289c7d45b21a32ad333c229347d6d4",
+    "ready": [
+      881,
+      874
+    ],
+    "discordant": 23,
+    "both": 866,
+    "left": [
+      124,
+      121
+    ],
+    "admission_passed": false,
+    "mechanism_supported": false
   }
 }

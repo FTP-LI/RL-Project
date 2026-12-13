@@ -2,6 +2,10 @@
 
 **第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**右髋单项对照完成，保留原控制。** 标称摩擦首入口同快照重放，左转组准入从122、119例变为124、121例。候选乙距每组122例的要求差1例。两遍都准入的场景从868例变为866例。下阶段独立验证起身规划的脚底余量。
+
+[右髋对照](../records/reports/roll-nominal-hip/README.md) · [四栏慢放](../records/reports/roll-nominal-hip/comparison.mp4) · [每毫秒的载荷](../records/reports/roll-nominal-load/README.md) · [跟着85号复查](training/sim2real_learning_guide.md#为什么只差1ms接地结果就会不同)
+
 **起身规划与滚翻接地已分开核对。** 同一批7份输入，两次原规划各通过1份，增加脚底余量后通过7份。动态起身待验证。标称摩擦下，左转组4例滚翻的首次接地差异在第623至625步。现用方案、验收线和训练状态保持不变。
 
 [起身规划与曲线](../records/reports/rise-tail-balance/README.md) · [滚翻接地图](../records/reports/roll-nominal-pair/README.md) · [自己复算](training/sim2real_learning_guide.md#如何复查脚底高度和滚翻转角)
@@ -73,7 +77,7 @@
 
 </details>
 
-1. 先从标称摩擦首遍第600步完整快照恢复两遍原控制，核对第621至631步头部载荷、最低点、颈部响应与躯干转速。依照[接地差异](../records/reports/roll-nominal-pair/README.md)选择单项对照。[脚底余量](../records/reports/rise-tail-balance/README.md)另从起身前的共同完整状态做动态验证。
+1. 验证[脚底余量](../records/reports/rise-tail-balance/README.md)能否转化为动态起身。先检查第175步前是否有完整状态，重建两遍原控制后再单独测试规划调整，跟踪实际下发、头部接触和持续站稳。滚翻另追[450号第642步](../records/reports/roll-nominal-hip/changes.csv)接手前后的双脚和头部载荷。
 2. 起身对照独立计分。[左膝提前回落试验](../records/reports/rise-knee-reversal/README.md)两遍原控制只共同遗漏439号。保持固定8例至少共同恢复2例、请求与实际姿态四组通过率均保持的要求，再复验完整九动作。
 3. 电脑端保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

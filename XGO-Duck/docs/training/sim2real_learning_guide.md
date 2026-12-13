@@ -413,6 +413,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|画面相同，接地怎么不同？|[复查85号的1ms差异](#为什么只差1ms接地结果就会不同)|
 |想自己复算一组结果？|[检查脚底高度和滚翻转角](#如何复查脚底高度和滚翻转角)|
 |已经滚翻，起身怎么没通过？|[跟着297号区分150拍和25拍](#为什么已经滚翻起身还会被扣分)|
 |只看一拍能猜到439号会不会站稳吗？|[用两行数据认出误报和漏报](#只看一拍能猜到439号会不会站稳吗)|
@@ -495,6 +496,22 @@ python scripts/validation/recount_board_support_audit.py
 python scripts/validation/recount_roll_support_signals.py
 python scripts/validation/recount_roll_sole_gap.py
 ```
+
+## 为什么只差1ms，接地结果就会不同
+
+1. 暂停在[85号第625步](../../records/reports/roll-nominal-hip/step-625.png)。上排是同一份存档恢复的两遍原控制。左边标着“头部”，右边标着“未接地”。此时右髋角显示相同，实际接触却要看头部。
+2. 打开[85号载荷曲线](../../records/reports/roll-nominal-load/timing.png)。最上面一行的0表示头部没有承受地面支持力，1表示支持力等于整机重量。蓝线在500ms到0，橙线在501ms到0。
+3. 第625步正好结束在500ms。标成500ms的力来自把姿态推进到500ms的那次求解。评分看的是推进后的姿态。下一次求解从同一姿态开始，因此应核对501ms这一列的接触点。这样就能读懂为什么上排左边仍有头部接触。
+4. 看[四栏同步慢放](../../records/reports/roll-nominal-hip/comparison.mp4)下排，控制器只给右髋俯仰加了0.02rad。下排两例同一拍都接地，整组效果还要看下面的统计。
+
+在XGO-Duck目录依次运行这两行，无需显卡或机器人。
+
+```powershell
+python scripts/validation/recount_roll_nominal_load.py
+python scripts/validation/recount_roll_nominal_hip.py
+```
+
+第一条命令会输出1346、1362，两行的下一次求解差异都为0。第二条命令每组依次列出第622步右髋平均角度、头部平均弱载毫秒数、未接地拍数、准入总数和最少一组的准入数。先看前两列能否说明动作真的变了，再看其余列是否支持采用改动。可用[右髋对照报告](../../records/reports/roll-nominal-hip/README.md)核对。
 
 ## 如何复查脚底高度和滚翻转角
 

@@ -1,0 +1,64 @@
+{
+  "stage": "roll-nominal-hip",
+  "source": "accepted_route_nominal",
+  "role": "selected-first",
+  "sites": [
+    85,
+    140,
+    450,
+    649
+  ],
+  "snapshots": {
+    "accepted_route_nominal/selected-first": "5ac522d3fff7a1f9c64a910bcd6c5258a7d388df64b6ba8c2263a7121ee9701a"
+  },
+  "arms": [
+    "candidate-a",
+    "candidate-b"
+  ],
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "steps": [
+    601,
+    1125
+  ],
+  "capture_ms": [
+    399,
+    940
+  ],
+  "minimum_roll": 812,
+  "minimum_group": 122,
+  "minimum_whole": 852,
+  "source_hashes": {
+    "scripts/validation/run_roll_boundary_77.py": "085d9edc34f24c3f89d02e58c074f46bc39d18a95966910cdd0880f9cb84d245",
+    "scripts/validation/run_roll_nominal_load.py": "ffbe87ff4130bfc8292db1e195365964546d04b9cace372bc80dee5a7c141c8c",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/roll_contact_clock_capture.py": "288fc5a1878da674997bb057805e0874ea478a4908d15b9c7f04cd756b5fbb24",
+    "scripts/validation/replay_disk_roll_lateral_median.py": "7d23b2d22d25e7158e4e212b2d43239b3fee1e7ecba66e346ac4f74f36dd0807",
+    "configs/experiments/accepted_route_nominal.json": "1c875b3822242a55345cc634d9e6dd531079e1b4971f43df9526af1541d8b250",
+    "records/evaluations/accepted-route-nominal/collection.json": "b79b423a78b5b46600f1704a316bff141f581c3b1aa0fa5e68777781f0d6fd1b",
+    "records/evaluations/accepted-route-nominal/selected-first/entry-file.json": "5fcbefcbf9c4ee3ea08d9df7fe858f07f3c797a2933884b1880d348d8d4589f2",
+    "records/evaluations/accepted-route-nominal/selected-first/pivot-journal/native-planner.mjb": "4458c98c614cf82884897cc34f7057195c8c4b825d98564a79b944871a73654f",
+    "records/reports/roll-nominal-pair/contacts.csv": "b09f63ffc9f894c5ae46bfe2cdcd1e7a71cf989c76efa1f78fdce35459743a35",
+    "scripts/validation/run_roll_nominal_hip.py": "cc98669b40d6f7435136aa4b16cafb5264eed01945804ad0786e105da5b19804",
+    "scripts/validation/strata_roll_nominal_load.py": "d132b901d7a95d73880a1fb26561d059489989c246dd718f7111f8cedcc709f4",
+    "records/reports/roll-nominal-load/admission.csv": "30f9c5b9561cb90b1377ca586aa64674c4817571b80af3efa548fe8efcde69e2",
+    "records/reports/roll-nominal-load/hip.csv": "ff911c8ff542c38942c981f4c28f77bf3782cc75898d51b144e105627730ee40",
+    "records/reports/roll-nominal-load/quartiles.csv": "c0fab12730f9c76e6cd592bec8b7cbd073911a48e48736c0761f9489d76569ae",
+    "records/reports/roll-nominal-load/evidence.json": "0df60581bf66c7d6e163c42c6a2411912e10685ff35198f0b3cebffad19928a3",
+    "configs/experiments/roll_nominal_load.json": "c6b604501481aacef26304dffc4d23fd2a011ad20bb8aa4d6f66d8f5265bb3d2"
+  },
+  "offset_rad": 0.02,
+  "apply_control": [
+    617,
+    618,
+    619,
+    620
+  ],
+  "min_paired_ready": 1757,
+  "max_discordant": 21,
+  "secondary": [
+    "less weak time in both arms",
+    "fewer missing endpoints in both arms"
+  ]
+}

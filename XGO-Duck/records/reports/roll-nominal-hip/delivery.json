@@ -1,0 +1,58 @@
+[
+  {
+    "arm": "candidate-a",
+    "control": 617,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "c27f99b02c100aa7b09004c7a6547a079cb292f84469c6e53355e3486b4eac92"
+  },
+  {
+    "arm": "candidate-a",
+    "control": 618,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "c27f99b02c100aa7b09004c7a6547a079cb292f84469c6e53355e3486b4eac92"
+  },
+  {
+    "arm": "candidate-a",
+    "control": 619,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "c27f99b02c100aa7b09004c7a6547a079cb292f84469c6e53355e3486b4eac92"
+  },
+  {
+    "arm": "candidate-a",
+    "control": 620,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "c27f99b02c100aa7b09004c7a6547a079cb292f84469c6e53355e3486b4eac92"
+  },
+  {
+    "arm": "candidate-b",
+    "control": 617,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "da1febbc3e40ebc6fb684fbd67d93973ce159ee0b0020cb8e9967106c0dcf722"
+  },
+  {
+    "arm": "candidate-b",
+    "control": 618,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "da1febbc3e40ebc6fb684fbd67d93973ce159ee0b0020cb8e9967106c0dcf722"
+  },
+  {
+    "arm": "candidate-b",
+    "control": 619,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "da1febbc3e40ebc6fb684fbd67d93973ce159ee0b0020cb8e9967106c0dcf722"
+  },
+  {
+    "arm": "candidate-b",
+    "control": 620,
+    "affected": 890,
+    "max_offset_error": 1.9073486328541334e-08,
+    "file": "da1febbc3e40ebc6fb684fbd67d93973ce159ee0b0020cb8e9967106c0dcf722"
+  }
+]

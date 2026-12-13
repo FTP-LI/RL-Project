@@ -1,0 +1,31 @@
+{
+  "ready": [
+    880,
+    877
+  ],
+  "discordant": 21,
+  "both": 868,
+  "left": [
+    122,
+    119
+  ],
+  "time_alignment_mismatch": [
+    0,
+    0
+  ],
+  "files": {
+    "admission.csv": "30f9c5b9561cb90b1377ca586aa64674c4817571b80af3efa548fe8efcde69e2",
+    "clock.csv": "6bc277ba6328d2dda8e0e218cebe03455a0ebe3c6d1b59725f9aae3064657863",
+    "evidence.json": "0df60581bf66c7d6e163c42c6a2411912e10685ff35198f0b3cebffad19928a3",
+    "hip.csv": "ff911c8ff542c38942c981f4c28f77bf3782cc75898d51b144e105627730ee40",
+    "population.csv": "c5f3c5a2e70ed90c9c1ff5b67a3422212fe202d21b27dd851c16742331778529",
+    "quartiles.csv": "c0fab12730f9c76e6cd592bec8b7cbd073911a48e48736c0761f9489d76569ae",
+    "README.md": "453d2711be375923c4b93a6195e1a30948163e5faf49c442f3755a4f2189865d",
+    "scene.csv": "e15e95d492312c7e0d4faa0475ddc2031ed7b2cf827c702556f1a9effdbeb387",
+    "substeps.csv": "e1c5b26f863ed126d67492ead140362bf1f74b4165f3f07d9f1ff38e2468d31b",
+    "timing.png": "ad4d66289a97e817a4c98bc292d452fc5cfd4df68327a4bca4f98796f0533df4"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false
+}

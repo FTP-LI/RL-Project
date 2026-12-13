@@ -1,5 +1,9 @@
 # XGO-Duck 开发与部署报告
 
+**右髋单项对照完成，保留原控制。** 标称摩擦首入口同快照重放，左转组准入从122、119例变为124、121例。候选乙距每组122例的要求差1例。两遍都准入的场景从868例变为866例。下阶段独立验证起身规划的脚底余量。
+
+[右髋对照](../../records/reports/roll-nominal-hip/README.md) · [四栏慢放](../../records/reports/roll-nominal-hip/comparison.mp4) · [每毫秒的载荷](../../records/reports/roll-nominal-load/README.md) · [跟着85号复查](../training/sim2real_learning_guide.md#为什么只差1ms接地结果就会不同)
+
 **起身规划与滚翻接地已分开核对。** 同一批7份输入，两次原规划各通过1份，增加脚底余量后通过7份。动态起身待验证。标称摩擦下，左转组4例滚翻的首次接地差异在第623至625步。现用方案、验收线和训练状态保持不变。
 
 [起身规划与曲线](../../records/reports/rise-tail-balance/README.md) · [滚翻接地图](../../records/reports/roll-nominal-pair/README.md) · [自己复算](../training/sim2real_learning_guide.md#如何复查脚底高度和滚翻转角)

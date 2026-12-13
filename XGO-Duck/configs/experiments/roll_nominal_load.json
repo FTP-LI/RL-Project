@@ -1,0 +1,44 @@
+{
+  "stage": "roll-nominal-load",
+  "source": "accepted_route_nominal",
+  "role": "selected-first",
+  "sites": [
+    85,
+    140,
+    450,
+    649
+  ],
+  "snapshots": {
+    "accepted_route_nominal/selected-first": "5ac522d3fff7a1f9c64a910bcd6c5258a7d388df64b6ba8c2263a7121ee9701a"
+  },
+  "arms": [
+    "original-a",
+    "original-b"
+  ],
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "steps": [
+    601,
+    1125
+  ],
+  "capture_ms": [
+    399,
+    940
+  ],
+  "minimum_roll": 812,
+  "minimum_group": 122,
+  "minimum_whole": 852,
+  "source_hashes": {
+    "scripts/validation/run_roll_boundary_77.py": "085d9edc34f24c3f89d02e58c074f46bc39d18a95966910cdd0880f9cb84d245",
+    "scripts/validation/run_roll_nominal_load.py": "ffbe87ff4130bfc8292db1e195365964546d04b9cace372bc80dee5a7c141c8c",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/roll_contact_clock_capture.py": "288fc5a1878da674997bb057805e0874ea478a4908d15b9c7f04cd756b5fbb24",
+    "scripts/validation/replay_disk_roll_lateral_median.py": "7d23b2d22d25e7158e4e212b2d43239b3fee1e7ecba66e346ac4f74f36dd0807",
+    "configs/experiments/accepted_route_nominal.json": "1c875b3822242a55345cc634d9e6dd531079e1b4971f43df9526af1541d8b250",
+    "records/evaluations/accepted-route-nominal/collection.json": "b79b423a78b5b46600f1704a316bff141f581c3b1aa0fa5e68777781f0d6fd1b",
+    "records/evaluations/accepted-route-nominal/selected-first/entry-file.json": "5fcbefcbf9c4ee3ea08d9df7fe858f07f3c797a2933884b1880d348d8d4589f2",
+    "records/evaluations/accepted-route-nominal/selected-first/pivot-journal/native-planner.mjb": "4458c98c614cf82884897cc34f7057195c8c4b825d98564a79b944871a73654f",
+    "records/reports/roll-nominal-pair/contacts.csv": "b09f63ffc9f894c5ae46bfe2cdcd1e7a71cf989c76efa1f78fdce35459743a35"
+  }
+}
