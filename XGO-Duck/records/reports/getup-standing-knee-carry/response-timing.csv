@@ -1,0 +1,5 @@
+world,reference,first_delivered,first_speed_difference_over_0p1,first_contact_difference,first_joint_difference_over_0p01,original_first_failed_step,candidate_first_failed_step,first_joint,first_delta_rad
+176,first-support-a,397,400,408,399,401,402,head_roll,0.0434914231300354
+176,first-support-b,397,399,408,399,401,402,head_roll,0.0434914231300354
+677,first-support-a,394,397,428,396,401,401,right_ankle,-0.06404314279556278
+677,first-support-b,394,397,434,396,401,401,right_ankle,-0.06404314279556278
