@@ -1,0 +1,73 @@
+{
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "neck-release"
+  ],
+  "source": "9f78793d6596adf1b04c05ebf08ef7b3d94b45d4aaef72b21146df435d883bb1",
+  "complete": [
+    887,
+    888,
+    890
+  ],
+  "left_turn_group": [
+    125,
+    125,
+    126
+  ],
+  "fixed": [
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439
+    ],
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439
+    ],
+    [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439
+    ]
+  ],
+  "common_losses": [],
+  "gains": [
+    316,
+    531
+  ],
+  "original_disagreement": [
+    218
+  ],
+  "exposed": [
+    218,
+    283,
+    302,
+    316,
+    677
+  ],
+  "exposed_gains": [
+    316
+  ],
+  "exposed_losses": [],
+  "fixed_exposed_gains": [],
+  "postures_95": true,
+  "postures_retained": true,
+  "packets": 14,
+  "learning_updates": 0,
+  "reserved_seed_used": false,
+  "scope": "Diagnostic replay through control 600"
+}
