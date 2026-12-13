@@ -2,9 +2,11 @@
 
 ## 速度跟踪任务
 
-前进终值0.135与平移幅值0.28在两个共同入口均降低误差并保持逐组人数。两项改动进入连续路线双遍开发复核。原权重和默认配置保留，实机暂停。[同状态比较](../records/reports/walk-speed-tracking/README.md)·[从跌倒释放开始的验收条件](../records/experiments/walk-speed-route/protocol.md)
+**调速方案完成复核，沿用原方案。** 前进内部终值0.135和平移幅值0.28分别在两个入口降低速度误差并保持七组完成数。合并后首遍完成870/896。复遍左转组仅121/128获准开始，少1例，在22.5秒结束。滚翻时未接地的采样点影响有效转角。保留已验收的模型和控制参数，未续训，未使用新独立种子，实机暂停。[同状态对照和同步回放](../records/reports/walk-speed-tracking/README.md)·[完整路线复核和775号接地分析](../records/reports/walk-speed-route/README.md)
 
-**电脑端九动作仿真验收通过，实机暂停。** 摩擦系数0.8，开发种子1257两遍分别完成865/896和876/896。冻结模型和控制后，独立种子2247完成869/896，七组均达标。每例42.5秒，末段执行预分配的一条指令。[独立验收、录像与复算](../records/reports/standing-transfer-independent/README.md)·[模型、恢复点与控制索引](../artifacts/delivery/low-friction-simulation.json)
+下一项建议从同一第600步滚翻快照核对第624至646步的接触记录，查清短暂离地与采样时刻的影响。原滚翻判据保持不变。
+
+**原方案已通过电脑端九动作仿真验收。** 摩擦系数0.8，开发种子1257两遍分别完成865/896和876/896。冻结模型和控制后，独立种子2247完成869/896，七组均达标。每例42.5秒，末段执行预分配的一条指令。[独立验收、录像与复算](../records/reports/standing-transfer-independent/README.md)·[模型、恢复点与控制索引](../artifacts/delivery/low-friction-simulation.json)
 
 ## 先看已经做到了什么
 

@@ -4,6 +4,8 @@
 
 ## 前进与左右平移的速度跟踪
 
+[从跌倒释放开始的九动作复核](records/reports/walk-speed-route/README.md)
+
 [分段速度、单项对照和复查步骤](records/reports/walk-speed-tracking/README.md)·[试验方案](records/experiments/walk-speed-tracking/protocol.md)
 
 ## 2026年12月13日电脑端仿真

@@ -1,0 +1,14 @@
+{
+  "selected-first": {
+    "sha256": "10062311e41f3ef44e647e9336ce7a0b610ca1ab1b66f68d6fec23539cef94c0",
+    "frames": 1064,
+    "seconds": 42.5,
+    "command": "strafe-left"
+  },
+  "selected-repeat": {
+    "sha256": "ea81db9621048d9051752b0fec1a7efcea53de928162070b5b016e02580b474f",
+    "frames": 564,
+    "seconds": 22.5,
+    "command": "strafe-left"
+  }
+}

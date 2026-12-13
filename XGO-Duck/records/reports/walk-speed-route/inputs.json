@@ -1,0 +1,21 @@
+{
+  "selected-first": {
+    "forward": [
+      {
+        "control": 1326,
+        "worlds": 124,
+        "actual": 0.2085999995470047
+      },
+      {
+        "control": 1340,
+        "worlds": 124,
+        "actual": 0.18900001049041748
+      }
+    ],
+    "lateral_amplitude": 0.28
+  },
+  "selected-repeat": {
+    "forward": [],
+    "lateral_amplitude": null
+  }
+}

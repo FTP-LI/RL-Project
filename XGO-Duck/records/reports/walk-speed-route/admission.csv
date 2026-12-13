@@ -1,0 +1,29 @@
+source,role,command,assigned,roll_entry,admitted,before_roll,after_roll,before_ids,after_ids
+trial,selected-first,stand,128,127,124,1,3,531,195 513 858
+trial,selected-first,forward,128,128,124,0,4,,151 252 546 864
+trial,selected-first,backward,128,127,124,1,3,90,436 485 632
+trial,selected-first,turn-left,128,126,124,2,2,672 677,285 820
+trial,selected-first,turn-right,128,128,127,0,1,,739
+trial,selected-first,strafe-left,128,128,127,0,1,,160
+trial,selected-first,strafe-right,128,128,122,0,6,,99 197 236 418 775 888
+original,selected-first,stand,128,125,122,3,3,9 218 531,1 76 552
+original,selected-first,forward,128,126,123,2,3,439 562,336 608 762
+original,selected-first,backward,128,127,122,1,5,114,250 289 338 505 733
+original,selected-first,turn-left,128,127,122,1,5,672,53 83 244 658 865
+original,selected-first,turn-right,128,127,124,1,3,155,702 812 818
+original,selected-first,strafe-left,128,128,126,0,2,,790 821
+original,selected-first,strafe-right,128,127,126,1,1,40,30
+trial,selected-repeat,stand,128,127,126,1,1,531,663
+trial,selected-repeat,forward,128,127,124,1,3,562,252 544 627
+trial,selected-repeat,backward,128,127,124,1,3,90,250 335 632
+trial,selected-repeat,turn-left,128,128,121,0,7,,83 102 253 649 774 807 872
+trial,selected-repeat,turn-right,128,127,123,1,4,37,6 28 475 575
+trial,selected-repeat,strafe-left,128,128,126,0,2,,154 703
+trial,selected-repeat,strafe-right,128,128,126,0,2,,173 429
+original,selected-repeat,stand,128,127,126,1,1,531,415
+original,selected-repeat,forward,128,128,127,0,1,,592
+original,selected-repeat,backward,128,126,125,2,1,114 481,713
+original,selected-repeat,turn-left,128,128,127,0,1,,574
+original,selected-repeat,turn-right,128,127,126,1,1,155,196
+original,selected-repeat,strafe-left,128,127,123,1,4,160,29 517 790 816
+original,selected-repeat,strafe-right,128,128,125,0,3,,110 429 710

@@ -1,0 +1,24 @@
+{
+  "configuration": [
+    "lateral-028",
+    "forward-0135"
+  ],
+  "passed_both": false,
+  "retained": false,
+  "improved": false,
+  "independent_allowed": false,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "seed": 1257,
+  "accuracy_by_role": {
+    "selected-first": {
+      "measured": true,
+      "improved": true
+    },
+    "selected-repeat": {
+      "measured": false,
+      "improved": null
+    }
+  },
+  "improved_definition": "All directions and both error windows measured and improved on BOTH development repeats"
+}

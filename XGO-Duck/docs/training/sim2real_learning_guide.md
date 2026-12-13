@@ -47,7 +47,28 @@ $trial = $trace | Where-Object arm -eq 'forward-014'
 python scripts/validation/recount_walk_speed_tracking.py
 ~~~
 
-末行应为`PASS 84 groups 36 speed panels 287 frames`。其中`paired True`说明同一起点比较时误差减小、通过人数保持。这里的`full gates False`提醒你，入口一只有121例右平移能开始，原要求至少122例。完整验收还得从跌倒那一刻开始，重新检查起身、滚翻和末段指令。
+末行应为`PASS 84 groups 36 speed panels 287 frames`。其中`paired True`说明同一起点比较时误差减小、通过人数保持。这里的`full gates False`提醒你，入口一只有121例右平移能开始，原要求至少122例。再从跌倒释放开始验收，首遍通过870例。复遍在22.5秒停止，左转组仅121例获准进入末段。下面的例子演示如何找到调速前已经出现的差异。
+
+### 右平移少了6例，先查哪一段
+
+打开[完整路线分组表](../../records/reports/walk-speed-route/admission.csv)，找到`trial,selected-first,strafe-right`。首遍给右平移分了128例，128例都开始滚翻，只有122例获准右平移。少掉的6例在after_ids列。这时左、右平移的输入都还没有发出。
+
+![775号滚翻对照](../../records/reports/walk-speed-route/landing-775.png)
+
+以775号为例，分别打开[原路线](../../records/reports/walk-speed-route/775-original.csv)和[本轮路线](../../records/reports/walk-speed-route/775-trial.csv)。先读下图第624至646步的柱子，再看上图第657步的两个点。图中每一步为20ms。
+
+1. 查第630步。ground表示这一拍是否检测到接地。值为0时，哪怕机身在向前翻，本拍增加的角度也不计入有效进度。后翻则会扣除角度。
+2. 查第657步。两次实际都转了约365°。本轮有约35.42°发生在未接地的采样点上，原来约21.06°。这一例的侧倾折减为0。原路线累计计入344.327°，本轮只有329.911°。
+3. 规定要先达到330°，之后还要连续站稳100拍。对照两份表的credited和hold列。本轮还没开始累计站稳拍数。按整数显示会把329.911°看成330°，判断时请保留原始精度。
+
+自己用PowerShell查出本轮计入角度最大的那一行。
+
+~~~powershell
+$rows = Import-Csv records/reports/walk-speed-route/775-trial.csv
+$rows | Sort-Object { [double]$_.weighted_deg } -Descending | Select-Object -First 1 control, angle_deg, weighted_deg, hold
+~~~
+
+预期显示第657步，weighted_deg约为329.911，hold为0。两次完整运行的场景编号相同，接触轨迹已经有差异。要判断调速造成的变化，回到上节的同一快照比较。[完整路线成绩和录像](../../records/reports/walk-speed-route/README.md)
 
 ## 先用5分钟看懂上次独立验收
 

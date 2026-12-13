@@ -1,0 +1,17 @@
+role,basis,pose,timely,total,passed
+selected-first,requested,prone,112,112,True
+selected-first,requested,supine,220,224,True
+selected-first,requested,left-side,224,224,True
+selected-first,requested,right-side,335,336,True
+selected-first,actual,prone,112,112,True
+selected-first,actual,supine,529,533,True
+selected-first,actual,left-side,97,97,True
+selected-first,actual,right-side,153,154,True
+selected-repeat,requested,prone,112,112,True
+selected-repeat,requested,supine,220,224,True
+selected-repeat,requested,left-side,224,224,True
+selected-repeat,requested,right-side,333,336,True
+selected-repeat,actual,prone,112,112,True
+selected-repeat,actual,supine,528,533,True
+selected-repeat,actual,left-side,97,97,True
+selected-repeat,actual,right-side,152,154,True

@@ -2,11 +2,7 @@
 
 ## 速度跟踪完整路线
 
-前进0.135和平移0.28满足单项复核条件。按原四姿态与七指令要求从头检查接续，观察工作站日志。
-
-~~~powershell
-Get-Content records/experiments/walk-speed-route/run.log -Tail 6 -Wait
-~~~
+**调速方案完成复核，沿用原方案。** 前进内部终值0.135和平移幅值0.28分别在两个入口降低速度误差并保持七组完成数。合并后首遍完成870/896。复遍左转组仅121/128获准开始，少1例，在22.5秒结束。滚翻时未接地的采样点影响有效转角。保留已验收的模型和控制参数，未续训，未使用新独立种子，实机暂停。[完整路线](reports/walk-speed-route/README.md)·[分组准入与中断场景编号](reports/walk-speed-route/admission.csv)·[同步回放](reports/walk-speed-tracking/comparison.mp4)·[运行进度](experiments/walk-speed-route/progress.log)
 
 ## 速度跟踪对照
 
@@ -15,7 +11,7 @@ Get-Content records/experiments/walk-speed-route/run.log -Tail 6 -Wait
 本轮为电脑端固定权重仿真。两个入口分别从第600步重建，第1125步保存指令入口。每50拍更新一次进度。列依次是入口、对照组、当前步、结束步、已用秒数、显存MiB和GPU利用率。
 
 ~~~powershell
-Get-Content records/experiments/walk-speed-tracking/run.log -Tail 8 -Wait
+Get-Content records/experiments/walk-speed-tracking/run.log -Tail 8
 ~~~
 
 [速度分段](reports/walk-speed-tracking/phases.csv)·[对照方案](experiments/walk-speed-tracking/protocol.md)
