@@ -2,6 +2,10 @@
 
 **全局目标执行中，第四阶段复查起身与滚翻准入。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。 本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
+**第639步双髋调整复验完成，保留原方案。** 两个入口触发组的左髋转速都降低。首入口第643步接地由316和322例增加至328例，第二入口由两遍各329例变成328例。首入口全组到第700步转角达标875/889例，比原控制较高值少1例。
+
+[滚翻转角分解](../records/reports/roll-landing-balance/README.md) · [双髋单拍对照](../records/reports/roll-hip-approach/README.md) · [同步慢放](../records/reports/roll-hip-approach/support.mp4) · [接地与转角曲线](../records/reports/roll-hip-approach/lost.png)
+
 **第624步颈部单拍对照完成，保留原控制。** 增加0.02rad后，两个入口的前进组在第625步都多了1例接地。首入口到第670步转角达标879/889例，原控制为881和883例。第二入口达标876/888例，原控制为875和880例。两入口都没有保持原控制较高值。
 
 [电机余量和受力](../records/reports/roll-contact-margin/README.md) · [颈部单拍对照](../records/reports/roll-neck-support-step/README.md) · [同步慢放](../records/reports/roll-neck-support-step/support.mp4) · [分组统计](../records/reports/roll-neck-support-step/summary.csv)
@@ -22,7 +26,7 @@
 
 [整段报告与速度曲线](../records/reports/walk-stance-route/README.md) · [439号慢放](../records/reports/walk-stance-route/rise-439.mp4)
 
-1. 第四阶段继续核对两入口第642至646步的双脚接触与第650步前后躯干转速。按第646步前已少计的角度和之后能转过的角度分类，分别检查足底接触中断和过早减速。使用原颈部时序与双髋分时设置，保持原保护和验收条件。
+1. 核对已验收九动作路线的两次原始快照，按同一场景区分起身入口差异、滚翻未准入和步行指令执行。继续使用原保护和逐项验收门槛。
 2. 起身按现用权重复核仰卧重复性。固定8例两遍分别漏439号和677号，相对当前两遍共同新增的上限为0。单独保留历史挑战成绩，续训门槛不变。
 3. 第六阶段电脑端复查782号切换前双脚接触以及关节转动，核对滤波、延迟和扰动。定时切换和单关节限速均未采用，实机暂停。
 4. 标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

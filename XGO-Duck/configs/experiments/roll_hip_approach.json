@@ -1,0 +1,30 @@
+{
+  "source": "walk_stance_route",
+  "snapshots": {
+    "selected-first": "ac3d6a7d41def7ed20ee579affbc52c3136dd1fa2a9715e6f9359f1b9c4d5ae0",
+    "selected-repeat": "1e2e94a4abff7bb9178f9434957f7b040e75d56722db4458c480587bc19ef3a5"
+  },
+  "delta": 0.02,
+  "threshold": 9.0,
+  "steps": [
+    639,
+    700
+  ],
+  "arms": [
+    "control-a",
+    "control-b",
+    "approach"
+  ],
+  "files": {
+    "scripts/validation/run_roll_hip_approach.py": "1fb34ef370a86b30f184880d695426aca060b89d7aa3a5b573c5d7f4fea702c9",
+    "scripts/validation/candidate_roll_stance_amplitude.py": "b017470025501e8be58b4ea9e553b30abfa69298817ff810813855c5cfc98762",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/nominal_skill_composition_controller.py": "836e1342735e065894ead05e3a29ae2ea1442d16d2cefd7d4d152a6cc7b35f47",
+    "scripts/validation/run_continuous_roll_stand_walk.py": "d80b6955e37d9bc1edcf7f6236177e90543533414b9e2b75929e5eca48ea4b00",
+    "records/reports/roll-landing-balance/summary.csv": "099feae947697bab83117efae0f5628d611e9d77bd77e24245ca3fad48f81b29",
+    "records/reports/roll-landing-balance/foot-medians.csv": "374994fc859d466d99025565fc00e859d15ac8373df095e254ff19a953c9da45",
+    "records/experiments/roll-hip-approach/protocol.md": "1bbcad2b60a3b9cdb25b1aad4b04326e032be2289799dec0bd480b4dc600e582"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

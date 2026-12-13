@@ -1,0 +1,47 @@
+2026-12-14T02:58:58+08:00
+FORK {'physical': {'state_sha256': 'ecb50d84ac7f7b6379f382cf0400ba462dec623ad43eca65fdcaf598b719304b', 'fields': 346, 'warp_bytes': 249227808, 'counters': [639, 3195]}, 'controller_sha256': '09a2b117adbdf3da00caa49e41a01584f7b52af44c3915b518d6b1d3594ab197'}
+RESTORED selected-first control-a 889
+HIP_APPROACH selected-first control-a 640 889 0 0.24
+HIP_APPROACH selected-first control-a 643 772 0 0.85
+HIP_APPROACH selected-first control-a 646 865 267 1.41
+HIP_APPROACH selected-first control-a 670 888 873 4.62
+HIP_APPROACH selected-first control-a 700 889 873 7.58
+VERIFIED selected-first control-a 820
+RESTORED selected-first control-b 889
+HIP_APPROACH selected-first control-b 640 889 0 0.29
+HIP_APPROACH selected-first control-b 643 783 0 1.01
+HIP_APPROACH selected-first control-b 646 867 271 1.59
+HIP_APPROACH selected-first control-b 670 888 876 4.92
+HIP_APPROACH selected-first control-b 700 889 876 7.96
+VERIFIED selected-first control-b 820
+RESTORED selected-first approach 889
+HIP_APPROACH selected-first approach 640 889 0 0.25
+HIP_APPROACH selected-first approach 643 785 0 0.89
+HIP_APPROACH selected-first approach 646 858 276 1.54
+HIP_APPROACH selected-first approach 670 888 875 4.87
+HIP_APPROACH selected-first approach 700 889 875 8.01
+VERIFIED selected-first approach 820
+EXIT_CODE=0
+2026-12-14T03:00:13+08:00
+FORK {'physical': {'state_sha256': '354993b4825d1fbe4c503c5656a317929ef35caa2255a8d324a8aaaeaec562c1', 'fields': 346, 'warp_bytes': 249227808, 'counters': [639, 3195]}, 'controller_sha256': 'e58984e7536500e834e2d1618ae6883737a0e6cb2b16904b8c23a521ce9526f5'}
+RESTORED selected-repeat control-a 888
+HIP_APPROACH selected-repeat control-a 640 887 0 0.24
+HIP_APPROACH selected-repeat control-a 643 792 0 0.86
+HIP_APPROACH selected-repeat control-a 646 863 266 1.43
+HIP_APPROACH selected-repeat control-a 670 888 879 4.76
+HIP_APPROACH selected-repeat control-a 700 887 879 7.68
+VERIFIED selected-repeat control-a 820
+RESTORED selected-repeat control-b 888
+HIP_APPROACH selected-repeat control-b 640 887 0 0.29
+HIP_APPROACH selected-repeat control-b 643 797 0 0.95
+HIP_APPROACH selected-repeat control-b 646 852 271 1.55
+HIP_APPROACH selected-repeat control-b 670 888 877 4.81
+HIP_APPROACH selected-repeat control-b 700 888 877 7.63
+VERIFIED selected-repeat control-b 820
+RESTORED selected-repeat approach 888
+HIP_APPROACH selected-repeat approach 640 887 0 0.29
+HIP_APPROACH selected-repeat approach 643 796 0 0.96
+HIP_APPROACH selected-repeat approach 646 856 263 1.57
+HIP_APPROACH selected-repeat approach 670 888 883 4.94
+HIP_APPROACH selected-repeat approach 700 888 884 8.0
+VERIFIED selected-repeat approach 820

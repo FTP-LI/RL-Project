@@ -1,5 +1,21 @@
 # XGO-Duck从仿真训练到实机验证学习手册
 
+## 怎样看懂两次相反的接地变化
+
+用VS Code打开XGO-Duck文件夹。先看[第643步截图](../../records/reports/roll-hip-approach/step-643.png)，把每排当作一次小实验。左、中是同一个控制方法重复两次，右侧只改了20ms的双髋目标。Ground旁的ON表示有部位接地，OFF表示离地。
+
+1. [慢放](../../records/reports/roll-hip-approach/support.mp4)从第639步开始。第643步上排右栏从OFF变为ON，下排右栏从ON变为OFF。动作相差很小，读画面下方的接触标记比目测脚底缝隙更可靠。
+2. 在[逐拍表](../../records/reports/roll-hip-approach/cases.csv)里搜索`selected-first,approach,10,643,`，再搜`selected-repeat,approach,134,643,`。看ground列，应该分别读到1和0。把approach换成control-a或control-b，原控制的两行分别是0和1。
+3. 打开[分组统计](../../records/reports/roll-hip-approach/summary.csv)，找group等于exposed的行。speed640是改动后一拍的左髋平均转速，contact643是三拍后接地的例数。两个入口的转速都下降，只有首入口接地增加。再看group等于all的done列，首入口候选875例，原控制较好的一遍876例。因此保留原控制。
+4. 在终端执行下面两条命令。第一条告诉你哪些转角缺口在落地前就已出现。第二条从逐例结果重新计数。看到PASS表示表格复算一致，是否采用要看[预先写好的比较条件](../../records/experiments/roll-hip-approach/protocol.md)。
+
+```powershell
+python scripts/validation/recount_roll_landing_balance.py
+python scripts/validation/recount_roll_hip_approach.py
+```
+
+[滚翻转角分解](../../records/reports/roll-landing-balance/README.md) · [双髋单拍对照](../../records/reports/roll-hip-approach/README.md) · [同步慢放](../../records/reports/roll-hip-approach/support.mp4) · [接地与转角曲线](../../records/reports/roll-hip-approach/lost.png)
+
 ## 一拍接住了，整圈就能转够吗
 
 用VS Code打开XGO-Duck文件夹。在下面的练习中，一拍指20ms。机器人每拍收到一次关节目标，物理引擎在这一段时间里分20次计算运动。这里使用滚翻中段的1ms求解步长。

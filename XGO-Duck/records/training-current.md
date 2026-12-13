@@ -2,6 +2,10 @@
 
 ## 滚翻复验与换模检查
 
+**第639步双髋调整复验完成，保留原方案。** 两个入口触发组的左髋转速都降低。首入口第643步接地由316和322例增加至328例，第二入口由两遍各329例变成328例。首入口全组到第700步转角达标875/889例，比原控制较高值少1例。
+
+[滚翻转角分解](reports/roll-landing-balance/README.md) · [双髋单拍对照](reports/roll-hip-approach/README.md) · [同步慢放](reports/roll-hip-approach/support.mp4) · [接地与转角曲线](reports/roll-hip-approach/lost.png)
+
 **第624步颈部单拍对照完成，保留原控制。** 增加0.02rad后，两个入口的前进组在第625步都多了1例接地。首入口到第670步转角达标879/889例，原控制为881和883例。第二入口达标876/888例，原控制为875和880例。两入口都没有保持原控制较高值。
 
 [电机余量和受力](reports/roll-contact-margin/README.md) · [颈部单拍对照](reports/roll-neck-support-step/README.md) · [同步慢放](reports/roll-neck-support-step/support.mp4) · [分组统计](reports/roll-neck-support-step/summary.csv)

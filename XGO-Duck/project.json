@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "roll-neck-support-step",
+  "current_phase": "roll-hip-approach",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,13 +221,13 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "review_landing_contact_and_rotation",
-      "evidence": "records/reports/roll-neck-support-step/README.md",
-      "next": "复查第642至646步足底支撑与第650步前后的躯干转速，先区分承重断开和落地后过早减速。保留原颈部动作与双髋分时调整。",
+      "status": "review_paired_route_eligibility",
+      "evidence": "records/reports/roll-hip-approach/README.md",
+      "next": "核对已验收九动作路线的两次原始快照，按同一场景区分起身入口差异、滚翻未准入和步行指令执行。继续使用原保护和逐项验收门槛。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
-      "support": "records/reports/roll-contact-margin/README.md"
+      "support": "records/reports/roll-landing-balance/README.md"
     },
     {
       "order": 5,
@@ -808,6 +808,50 @@
     "pulse": [
       879,
       876
+    ]
+  },
+  "roll_landing_balance": {
+    "protocol": "records/experiments/roll-landing-balance/protocol.md",
+    "protocol_sha256": "86edafae00877961965323c8979facb9f83f7f00bb055844356cea5cf0ae2092",
+    "run_id": "roll-landing-balance",
+    "status": "reviewed",
+    "report": "records/reports/roll-landing-balance/README.md",
+    "report_sha256": "767d6cc59723dfd28ebd88862cec6986fcee6126335684359ead332624799e8c",
+    "comparison": "records/reports/roll-landing-balance/summary.csv",
+    "comparison_sha256": "099feae947697bab83117efae0f5628d611e9d77bd77e24245ca3fad48f81b29",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "finished": "2026-12-14T03:06:03.124225+08:00"
+  },
+  "roll_hip_approach": {
+    "status": "reviewed",
+    "protocol": "configs/experiments/roll_hip_approach.json",
+    "protocol_sha256": "c04d5969bca9c0f293a2f86b9a8c78c428b0def4827444c4b079ce0c0eec5d55",
+    "started": "2026-12-14T02:58:55.377859+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "run_id": "roll-hip-approach",
+    "report": "records/reports/roll-hip-approach/README.md",
+    "report_sha256": "78312665cd14b8f1c58e167970ce64c2655f045b1cd34465bc0bc3871c5d7fd1",
+    "comparison": "records/reports/roll-hip-approach/decision.json",
+    "comparison_sha256": "fd10f581bc009fc59ddb9b11198a8e8a3d944d79d916f955451813b00854a9ed",
+    "finished": "2026-12-14T03:06:03.124225+08:00",
+    "continue_training": false,
+    "passed": false,
+    "reason": "inconsistent_contact_change_and_first_entry_shortfall",
+    "control_a": [
+      873,
+      879
+    ],
+    "control_b": [
+      876,
+      877
+    ],
+    "approach": [
+      875,
+      884
     ]
   }
 }

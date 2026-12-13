@@ -1,0 +1,240 @@
+{
+  "roles": {
+    "selected-first": {
+      "proof": {
+        "control-a": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "ecb50d84ac7f7b6379f382cf0400ba462dec623ad43eca65fdcaf598b719304b",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                639,
+                3195
+              ]
+            },
+            "controller_sha256": "09a2b117adbdf3da00caa49e41a01584f7b52af44c3915b518d6b1d3594ab197"
+          },
+          "solver": 820,
+          "response": "603355c467a6031eb59db1b5ae792ca9d1de06b683970d2694d9e22e2838ab4f",
+          "decision": "ad925d62763abab0a910f8565c747d7ce30e22d002c0028df28cfea57f0489fd",
+          "hip": "e1557a4263647b27b0f98924957c234ec701895c5e3e46065f36a0115637c4ae"
+        },
+        "control-b": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "ecb50d84ac7f7b6379f382cf0400ba462dec623ad43eca65fdcaf598b719304b",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                639,
+                3195
+              ]
+            },
+            "controller_sha256": "09a2b117adbdf3da00caa49e41a01584f7b52af44c3915b518d6b1d3594ab197"
+          },
+          "solver": 820,
+          "response": "cda39cce036cc6d3d45b0c3787226134c021fbf54b4c43d601634bcbc646ba02",
+          "decision": "ad925d62763abab0a910f8565c747d7ce30e22d002c0028df28cfea57f0489fd",
+          "hip": "af2fbdcd8a798311e8362fe2e9d9137f289cf122c278f4ed001149668c329d6b"
+        },
+        "approach": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "ecb50d84ac7f7b6379f382cf0400ba462dec623ad43eca65fdcaf598b719304b",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                639,
+                3195
+              ]
+            },
+            "controller_sha256": "09a2b117adbdf3da00caa49e41a01584f7b52af44c3915b518d6b1d3594ab197"
+          },
+          "solver": 820,
+          "response": "f9c542d9b761c6eb0d5d82343a9b7be6e1ee1c632a15cf8daaba17cdf979f860",
+          "decision": "2fe1b93e20b3684d5eebdfa84c289b2b7dfdc599dea7a087d5a77313bff5be91",
+          "hip": "97db6c99f5fc28cf8d2e1662df72d850e02cd950c90c3589aad6857c9c94b3f8"
+        }
+      },
+      "changes": {
+        "done": {
+          "gain": [
+            628
+          ],
+          "loss": [],
+          "disagree": 2
+        },
+        "contact": {
+          "gain": [
+            10,
+            50,
+            62,
+            119,
+            137,
+            239,
+            259,
+            274,
+            379,
+            385,
+            403,
+            440,
+            453,
+            468,
+            568,
+            588,
+            604,
+            734,
+            761,
+            768,
+            783
+          ],
+          "loss": [
+            45,
+            81,
+            123,
+            138,
+            179,
+            180,
+            272,
+            300,
+            342,
+            365,
+            420,
+            445,
+            727,
+            859
+          ],
+          "disagree": 8
+        }
+      },
+      "checks": {
+        "all_done": false,
+        "all_contact": true,
+        "all_lost": true,
+        "forward_done": true,
+        "exposed_done": true,
+        "exposed_contact": true,
+        "exposed_lost": true
+      },
+      "passed": false
+    },
+    "selected-repeat": {
+      "proof": {
+        "control-a": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "354993b4825d1fbe4c503c5656a317929ef35caa2255a8d324a8aaaeaec562c1",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                639,
+                3195
+              ]
+            },
+            "controller_sha256": "e58984e7536500e834e2d1618ae6883737a0e6cb2b16904b8c23a521ce9526f5"
+          },
+          "solver": 820,
+          "response": "8e13617e39e437125fb702e602b68fa19db967b30aa88ec58dc64a790016f7bb",
+          "decision": "b90ac457b39b200afb57a858736ff51cad8ed8e4bc520c4fe8d98c27e1f0c168",
+          "hip": "354dba0111180173dfd0524f53f613819a4ff0a744a3628980e481bf0ee4b69d"
+        },
+        "control-b": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "354993b4825d1fbe4c503c5656a317929ef35caa2255a8d324a8aaaeaec562c1",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                639,
+                3195
+              ]
+            },
+            "controller_sha256": "e58984e7536500e834e2d1618ae6883737a0e6cb2b16904b8c23a521ce9526f5"
+          },
+          "solver": 820,
+          "response": "d151eb018f52031372593eef2ccd69372e42c99fa29c9b3a50614cb14a18ad02",
+          "decision": "b90ac457b39b200afb57a858736ff51cad8ed8e4bc520c4fe8d98c27e1f0c168",
+          "hip": "7ea0985ff1633dce827edea34833994499190382974645354621032ac9c1b788"
+        },
+        "approach": {
+          "snapshot": {
+            "physical": {
+              "state_sha256": "354993b4825d1fbe4c503c5656a317929ef35caa2255a8d324a8aaaeaec562c1",
+              "fields": 346,
+              "warp_bytes": 249227808,
+              "counters": [
+                639,
+                3195
+              ]
+            },
+            "controller_sha256": "e58984e7536500e834e2d1618ae6883737a0e6cb2b16904b8c23a521ce9526f5"
+          },
+          "solver": 820,
+          "response": "6c79fe224a8ef94e9e9516bc302b8c1fa19f54da71a6dd5eeef622ced423df4a",
+          "decision": "9e6b2d6452c5af1882f679bce317c2079b370fac23a7a81315710ee49144ad46",
+          "hip": "949020dc51e258fb14194fcc866119105953d1244d15228ebed37eec589852d8"
+        }
+      },
+      "changes": {
+        "done": {
+          "gain": [
+            632,
+            684
+          ],
+          "loss": [],
+          "disagree": 2
+        },
+        "contact": {
+          "gain": [
+            2,
+            95,
+            110,
+            165,
+            206,
+            258,
+            343,
+            418,
+            596,
+            630,
+            659,
+            660,
+            857,
+            864
+          ],
+          "loss": [
+            134,
+            239,
+            294,
+            358,
+            394,
+            461,
+            539,
+            540,
+            598,
+            603,
+            730,
+            744,
+            792,
+            856,
+            881
+          ],
+          "disagree": 2
+        }
+      },
+      "checks": {
+        "all_done": true,
+        "all_contact": false,
+        "all_lost": false,
+        "forward_done": true,
+        "exposed_done": true,
+        "exposed_contact": false,
+        "exposed_lost": false
+      },
+      "passed": false
+    }
+  },
+  "passed": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}
