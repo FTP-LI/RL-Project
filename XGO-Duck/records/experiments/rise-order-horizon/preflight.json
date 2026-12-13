@@ -1,0 +1,11 @@
+{
+  "probe_exit": 1,
+  "step_count": 0,
+  "reason": "The path controller slew bound was checked on the entire mixed-controller batch.",
+  "raw_source_sha256": "f8bcccd0b4ace7b2f6d92236c66603837310530e72a6672079b6fbcfbb2b4b66",
+  "protocol_sha256": "188fe59e87a30ce784eb7817edb14ed11ed8139188239ed2734dad5468f7d95b",
+  "original_log_sha256": "fc8fadd1c12a4727145e6cc7568f4629383ea67f9fa7fe05d63241d0ea4fc94c",
+  "initial_check": "assert abs(np.diff(targets,axis=0)).max()<=.040002",
+  "planned_count": 10,
+  "max_planned_step_rad": 0.04000002145767212
+}

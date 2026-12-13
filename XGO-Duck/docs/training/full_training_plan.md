@@ -2,6 +2,11 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+**排序带来的首拍改善在2.5秒后已很小。** [第175至300步固定动作复查](../../records/reports/rise-order-horizon/README.md)中，第176步转速差超出复查阈值的场景由192例降至26例，第300步由860例降至856例。297号和439号末步转速差增加。保留原求解和权重。
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **排序后起身首拍的重复性提高。** [两组均重新生成计算图的复核](../../records/reports/rise-matched-graph/README.md)中，20ms时躯干角速度分量差超过0.00002rad/s的场景从206/896降至25/896。该数值只衡量两次重放之间的差异。保留已验收模型，续训待评估。
 
 **第175步目标相同，第一次4ms物理更新后已有速度差异。** [历史六次输入核对](../../records/reports/rise-restore-boundary/README.md)和[两遍逐次求解记录](../../records/reports/rise-first-solver/README.md)显示，固定8例的492行约束输入可以逐项配对，行顺序及求解后力值仍有差别。
@@ -13,6 +18,8 @@
 **7.4V模拟供电下的两遍九动作都达标。** [完整成绩与四画面慢放](../../records/reports/route-supply-full/README.md)显示，低摩擦开发集两遍分别完成883/896和885/896。相对7.7V两遍均通过的场景，297号两遍起身受阻，325号两遍左转未完成。实机暂停。
 
 **旧补偿保留九成通过固定历史复算。** [两种累计方式对照](../../records/reports/rise-integral-memory/README.md)覆盖30条路径、755拍。按原记录复算，297号与677号在首次允许跳过等待前均低于0.12rad。动态评分见旧补偿保留九成的同快照对照。
+
+</details>
 
 [七阶段进度与下一步](../current_goal.md) · [已验收的九动作完整录像](../../records/reports/standing-transfer-independent/README.md)
 

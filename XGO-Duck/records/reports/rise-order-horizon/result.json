@@ -1,0 +1,32 @@
+{
+  "original_rate": [
+    192,
+    838,
+    857,
+    860
+  ],
+  "ordered_rate": [
+    26,
+    825,
+    858,
+    856
+  ],
+  "steps": [
+    176,
+    200,
+    250,
+    300
+  ],
+  "first_crossover": 187,
+  "strictly_fewer_steps": 70,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "adopted": false,
+  "files": {
+    "differences.npz": "1b202b7b2e8917ea0ac2eb058161271d81caf807f4bb5857529845dc29aba9e0",
+    "fixed.csv": "59b5c330a50e7586f718dbde81b3a306a09600498ad09d50300f9acb3c6dbe1e",
+    "horizon.png": "a1c7652384eb1b7d0bed73c53ef2b77de11315bf7e9bac50651fa3b80810e5c9",
+    "README.md": "508c2aab1b1719c0e668dcfd69258b4e63e3f8c939eb4d7f08a18425cd62cfd4",
+    "summary.csv": "92d5b6653a4fd99f3c959e65870a49c5c96b8c21d9e0ec5184e3a53a79991330"
+  }
+}

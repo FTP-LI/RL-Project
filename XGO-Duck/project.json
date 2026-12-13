@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-matched-graph",
+  "current_phase": "rise-order-horizon",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": "records/reports/rise-contact-order/README.md",
       "goal": "从跌倒开始验收九动作",
-      "status": "matched_graph_reviewed",
+      "status": "order_horizon_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第175步恢复到第300步，沿用相同的动作历史和两组计算图生成方式，检查接触排序能否持续降低误差，再进入闭环起身复验。",
+      "next": "从第176步结束的状态刷新追到第179步，分开比较接触行、其他约束行和电机输出，再判定是否值得做闭环起身对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -273,7 +273,8 @@
       "original_variance": "records/reports/rise-original-variance/README.md",
       "boundary": "records/reports/rise-restore-boundary/README.md",
       "first_solver": "records/reports/rise-first-solver/README.md",
-      "matched": "records/reports/rise-matched-graph/README.md"
+      "matched": "records/reports/rise-matched-graph/README.md",
+      "horizon": "records/reports/rise-order-horizon/README.md"
     },
     {
       "order": 5,
@@ -2134,5 +2135,49 @@
     ],
     "added": 11,
     "removed": 192
+  },
+  "rise_order_horizon": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:41:27.708592+08:00",
+    "run_id": "rise-order-horizon",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_order_horizon.json",
+    "protocol_sha256": "184851367cb6ff31e36365a367326b4c1138b4db196ad7cde167af1761604d48",
+    "stopped": "2026-12-14T07:42:27.215058+08:00",
+    "preflight": "records/experiments/rise-order-horizon/preflight.json",
+    "restart": "2026-12-14T07:43:00.248231+08:00",
+    "files": {
+      "first.npz": "3a76e72767d231cebb6627a58cba3e415bb99ae534f98fb489eecb3439c93eb8",
+      "ordered-first.npz": "c1a76a9d9278ad5ceb52bed5e02e55704eb737aff3df5da41d59c7a832524df6",
+      "ordered-repeat.npz": "19339500e722569894e211ca2bfc523afa4c950c7d58986626c12f94e4d24a7e",
+      "repeat.npz": "3c276efa3b2e9068a81d65274798b8cdada51e2c74889e6714c9a3b597ebcec0"
+    },
+    "reviewed": "2026-12-14T07:45:10.329628+08:00",
+    "report": "records/reports/rise-order-horizon/README.md",
+    "report_sha256": "508c2aab1b1719c0e668dcfd69258b4e63e3f8c939eb4d7f08a18425cd62cfd4",
+    "result": "records/reports/rise-order-horizon/result.json",
+    "result_sha256": "5b68e9a39e7da1b04826f8970b11330f286363d63d4c5d3412d758aa025629da",
+    "original_rate": [
+      192,
+      838,
+      857,
+      860
+    ],
+    "ordered_rate": [
+      26,
+      825,
+      858,
+      856
+    ],
+    "steps": [
+      176,
+      200,
+      250,
+      300
+    ],
+    "first_crossover": 187,
+    "strictly_fewer_steps": 70
   }
 }

@@ -582,6 +582,16 @@ python scripts/validation/recount_route_drive_preflight.py
 
 在XGO-Duck目录运行`python scripts/validation/recount_rise_matched_graph.py`，找到20ms这一行。原先206例里有192例回到阈值内，同时新增11例。按206−192+11计算，结果是25。这个数越小，首拍越容易重复。要判断小鸭能不能站起来，还得看后面连续150拍的表现。
 
+### 把第一拍的判断放到2.5秒后再看
+
+先读[2.5秒的重复性曲线](../../records/reports/rise-order-horizon/README.md)左上角。蓝线和绿线刚开始离得远，几十拍后已经接近。打开[逐步统计表](../../records/reports/rise-order-horizon/summary.csv)，找到field等于rate的行。把同一控制步的original和ordered两行配成一对。
+
+- 第176步算192−26，减少166例。
+- 第187步算802−813，反而增加11例。
+- 第300步算860−856，只减少4例。
+
+这是一轮重新开始的长窗口试验，各时刻都用本轮原控制作比较。上一个例子中的206和25属于另一轮首拍试验。最后回到[297号的起身慢放](../../records/reports/rise-memory-pair/rise.mp4)，理解为什么数值重复性和真正站稳需要分别检验。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。
