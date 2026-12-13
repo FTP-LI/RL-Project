@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-memory-pair",
+  "current_phase": "rise-matched-graph",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -219,11 +219,11 @@
       "evidence": "records/reports/turn-left-instant/cap-decision.json"
     },
     {
-      "order": 4,
+      "order": "records/reports/rise-contact-order/README.md",
       "goal": "从跌倒开始验收九动作",
-      "status": "original_variance_reviewed",
+      "status": "matched_graph_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐297号、677号和439号从第175步到第176步的原控制输入、接触与物理求解，找出首个不一致的内部时刻。",
+      "next": "从第175步恢复到第300步，沿用相同的动作历史和两组计算图生成方式，检查接触排序能否持续降低误差，再进入闭环起身复验。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -270,7 +270,10 @@
       "gain_report": "records/reports/rise-gain-midpoint/README.md",
       "memory_preview": "records/reports/rise-integral-memory/README.md",
       "memory_pair": "records/reports/rise-memory-pair/README.md",
-      "original_variance": "records/reports/rise-original-variance/README.md"
+      "original_variance": "records/reports/rise-original-variance/README.md",
+      "boundary": "records/reports/rise-restore-boundary/README.md",
+      "first_solver": "records/reports/rise-first-solver/README.md",
+      "matched": "records/reports/rise-matched-graph/README.md"
     },
     {
       "order": 5,
@@ -2006,5 +2009,130 @@
         439
       ]
     ]
+  },
+  "rise_restore_boundary": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:28:40.368355+08:00",
+    "run_id": "rise-restore-boundary",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_restore_boundary.json",
+    "protocol_sha256": "359f475544e697316ab168994d1709068656deba99bb68f7953361d2323b3b7a",
+    "reviewed": "2026-12-14T07:34:32.966232+08:00",
+    "report": "records/reports/rise-restore-boundary/README.md",
+    "report_sha256": "2ad93ed3a148ba8ca63f0dc7ba54544e4275c590ea1d14edb0f8c24a5bcc7256",
+    "result": "records/reports/rise-restore-boundary/result.json",
+    "result_sha256": "e67296ad4021d88f7b1f7880dd4337190f13597c3e66530911188d85236e9ac0",
+    "original_runs": 6,
+    "body_rate_above": [
+      211,
+      207,
+      193
+    ]
+  },
+  "rise_first_solver": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:30:26.125401+08:00",
+    "run_id": "rise-first-solver",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_first_solver.json",
+    "protocol_sha256": "705cf27ece295c94a4d2639c126ddb1b368f87a2c06441929acf479e7e88ebd9",
+    "script_sha256": "1d17e14ebb24f1a7d0661eff3e9a52df8b591b054d89e13599637fee10380efa",
+    "launcher_sha256": "34f1747fa1b322463a84f4298ccb9f7e8626465a325c76f3a9d44f31958f5434",
+    "files": {
+      "first.npz": "cba30a1d2cdb9d0e0c6197a30f1b4323760d1c5a744e1d83a0765ed2734ca176",
+      "repeat.npz": "5519ef02280344d966578b54ee6eb06fb5d192943e3d3b8a08f1666b92f0e33f"
+    },
+    "reviewed": "2026-12-14T07:34:32.966232+08:00",
+    "report": "records/reports/rise-first-solver/README.md",
+    "report_sha256": "86674506d85957f10425b7340febef7d6fbcf2b6af828647f87e8d2845889942",
+    "result": "records/reports/rise-first-solver/result.json",
+    "result_sha256": "62d8e1a65e0f62a21470a524f1b63a559e48452f6502289e0d84ca72c2507f1c",
+    "solves": 10,
+    "aligned": 492,
+    "body_rate_above": [
+      15,
+      46,
+      100,
+      149,
+      202
+    ]
+  },
+  "rise_contact_order": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:34:59.766001+08:00",
+    "run_id": "rise-contact-order",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_contact_order.json",
+    "protocol_sha256": "d9bec3ede26420e26954167e9aad21253d26c65777c806b55e21444298a83df7",
+    "files": {
+      "first.npz": "f6f5445aa3d1f884601e04c30260a88abb8800dc70a89a958e5a410fe9bb65f9",
+      "ordered-first.npz": "308cc530c331e8c6ef6887a475b74f0b1a77405632641bff983ce78c34b29f53",
+      "ordered-repeat.npz": "0d96143d71f209ad507c61d677c38d474c1ec545ad5918d01e2af559a8b98048",
+      "repeat.npz": "7496400477b02a9a85fdd7e735873ad54096984507d3ba01b2c3f4ad21d1bdbb"
+    },
+    "reviewed": "2026-12-14T07:40:39.268179+08:00",
+    "report": "records/reports/rise-contact-order/README.md",
+    "report_sha256": "a449437d8d725d5359b1b3e72a3917963c2c9f5a8ea62489950eac62abf5403a",
+    "result": "records/reports/rise-contact-order/result.json",
+    "result_sha256": "4f2ed942c652a23f9c349f9be73b52febcbff7b1efbcb4ea0f654ce3d1bf97cd",
+    "original": [
+      18,
+      53,
+      96,
+      152,
+      198
+    ],
+    "ordered": [
+      1,
+      5,
+      15,
+      17,
+      26
+    ],
+    "added": 16,
+    "removed": 188
+  },
+  "rise_matched_graph": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:37:00.923026+08:00",
+    "run_id": "rise-matched-graph",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_matched_graph.json",
+    "protocol_sha256": "359a84737a708cd453e3fd3519a8d6359aa24d12289256fe81cf0f3f53a0ecfb",
+    "files": {
+      "first.npz": "85ca90ffe52fb5d4adc82fa14aaf972f9c19b7418a5f76c3457ce549e776130b",
+      "ordered-first.npz": "f249a9bdfbf92163861c3a8bb1784ad3b893be88c6fb2ac321c4150e09d8cab3",
+      "ordered-repeat.npz": "5ed928e331f7fbccc5f68c0d36c738fa95833220884076c33ae6184a25f88808",
+      "repeat.npz": "fb23423ae269922a5be5f54308119cf9b63647d2e69eea99d57e49c085f3a4b4"
+    },
+    "reviewed": "2026-12-14T07:40:39.268179+08:00",
+    "report": "records/reports/rise-matched-graph/README.md",
+    "report_sha256": "db575230c78571e48f92ec490ce84ffa36ac5c8ff462704db137afa995350333",
+    "result": "records/reports/rise-matched-graph/result.json",
+    "result_sha256": "5dfd4dd9e7ad6b93234e27ba68f7f2bc044a02b78bc9fe3d6678394f8c89f127",
+    "original": [
+      11,
+      44,
+      105,
+      151,
+      206
+    ],
+    "ordered": [
+      2,
+      6,
+      13,
+      20,
+      25
+    ],
+    "added": 11,
+    "removed": 192
   }
 }

@@ -1,0 +1,17 @@
+{
+  "original_runs": 6,
+  "body_rate_above": [
+    211,
+    207,
+    193
+  ],
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "digests.csv": "c33c6256f0229ad3b38ed605270be4460105748624e7aced5d038734b6d17851",
+    "fixed.csv": "d2093d7f106682141b910683b1ec488269e448d4d59e1ee94e2f2643f015c052",
+    "pairs.csv": "b884551b75b4a9d21de2bd702f19b43c993ec13b5e7ba35603ca4056a6d78b31",
+    "README.md": "2ad93ed3a148ba8ca63f0dc7ba54544e4275c590ea1d14edb0f8c24a5bcc7256"
+  }
+}

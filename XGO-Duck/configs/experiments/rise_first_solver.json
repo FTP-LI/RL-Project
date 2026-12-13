@@ -1,0 +1,25 @@
+{
+  "source": {
+    "configs/experiments/rise_memory_pair.json": "62582c0f560c9c006f56260a737225697dd79c182341ab57abc10f4877e5677f",
+    "records/evaluations/rise-memory-pair/collection.json": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "records/evaluations/rise-memory-pair/handoff.json": "9bc066040d3726d0b092c2b9337991bc85286479b299eb586162cb6285082efb",
+    "records/reports/rise-restore-boundary/digests.csv": "c33c6256f0229ad3b38ed605270be4460105748624e7aced5d038734b6d17851",
+    "records/experiments/rise-first-solver/protocol.md": "54de365f26b4f626d8ed75110f26b9c409e925532a037c09f805fedd6b787213",
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3"
+  },
+  "worlds": 896,
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "control": 175,
+  "repeats": 2,
+  "dt": 0.004
+}

@@ -6,7 +6,11 @@
 
 ## 当前进度
 
-**旧补偿保留九成后，保留原控制。** [标称摩擦同快照对照](../../records/reports/rise-memory-pair/README.md)中，原控制甲、乙及候选分别有886、887、883例通过起身、持稳与滚翻准入，共896例。[六次原控制复查](../../records/reports/rise-original-variance/README.md)发现最新一对共同遗漏的固定场景只有439号。下一步查第175至176步的求解过程。[297号和677号慢放](../../records/reports/rise-memory-pair/rise.mp4) · [167号和465号慢放](../../records/reports/rise-memory-pair/watch-rise.mp4)
+**排序后起身首拍的重复性提高。** [两组均重新生成计算图的复核](../../records/reports/rise-matched-graph/README.md)中，20ms时躯干角速度分量差超过0.00002rad/s的场景从206/896降至25/896。该数值只衡量两次重放之间的差异。保留已验收模型，续训待评估。
+
+**第175步目标相同，第一次4ms物理更新后已有速度差异。** [历史六次输入核对](../../records/reports/rise-restore-boundary/README.md)和[两遍逐次求解记录](../../records/reports/rise-first-solver/README.md)显示，固定8例的492行约束输入可以逐项配对，行顺序及求解后力值仍有差别。
+
+**旧补偿保留九成的候选未通过，继续使用原控制。** [标称摩擦同快照对照](../../records/reports/rise-memory-pair/README.md)中，原控制甲、乙及候选分别有886、887、883例通过起身、持稳与滚翻准入，共896例。[六次原控制复查](../../records/reports/rise-original-variance/README.md)发现最新一对共同遗漏的固定场景只有439号。下一步查第175至176步的求解过程。[297号和677号慢放](../../records/reports/rise-memory-pair/rise.mp4) · [167号和465号慢放](../../records/reports/rise-memory-pair/watch-rise.mp4)
 
 **8ms模拟执行延迟下，九动作两遍完成883/896和876/896。** [294号起身慢放和成绩](../../records/reports/route-lag-full/README.md)、[325号左转慢放](../../records/reports/route-drive-tracking/turn325.mp4)与[相同场景的逐秒速度](../../records/reports/route-drive-tracking/README.md)显示，前进后15秒误差较大，左右平移前5秒误差较大。
 

@@ -1,0 +1,22 @@
+{
+  "solves": 10,
+  "aligned": 492,
+  "body_rate_above": [
+    15,
+    46,
+    100,
+    149,
+    202
+  ],
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "alignment.csv": "214324a862b378b07bfb85a95cf8537495b2cb96065347dd84cb29916c8c4dc9",
+    "counters.csv": "be498cff43340949c391333af13d6d0a471b77aa4c16db0b6ca3788f5d455558",
+    "README.md": "86674506d85957f10425b7340febef7d6fbcf2b6af828647f87e8d2845889942",
+    "rows.csv": "728b2328971e3a580ce4c5526d3d3565e8259fcba89b6e41f902ee2aebd9ab5b",
+    "solver.png": "f11056c88aad63e53d14ae410266737d9ade5a9aab1632afc9e10b89d4f7cfa5",
+    "worlds.csv": "5c2498cc1b9d1c13ffdb1ded5dc33ac29ab401b1e1b3bae4343fbf9bdbcb72f0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "groups": [
+    "rise-nominal-resume",
+    "rise-early-integral",
+    "rise-memory-pair"
+  ],
+  "arms": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "controls": [
+    175,
+    176
+  ],
+  "source": {
+    "records/evaluations/rise-nominal-resume/collection.json": "a4ad6b238e6237d3f9e2ccdaf4033cdf4094c9b1a075fdce6c2dfd6f7bb4e4a3",
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "records/evaluations/rise-memory-pair/collection.json": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "records/experiments/rise-restore-boundary/protocol.md": "a5dc7045ffa8396d641a797efe994097e6c027698b1912aeb051853328540b1c",
+    "records/reports/rise-original-variance/first.csv": "48ec4533ac03f9271c24efcc49fa99ef4324aa784613eceffc7b165cfe9bdb30"
+  }
+}

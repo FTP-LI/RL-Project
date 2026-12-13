@@ -1,0 +1,27 @@
+{
+  "original": [
+    18,
+    53,
+    96,
+    152,
+    198
+  ],
+  "ordered": [
+    1,
+    5,
+    15,
+    17,
+    26
+  ],
+  "added": 16,
+  "removed": 188,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "adopted": false,
+  "files": {
+    "order.csv": "31e2ab13b4d04795e4a2ee03c8cd4deaa59bcf6632280d597a0907a27b530916",
+    "README.md": "a449437d8d725d5359b1b3e72a3917963c2c9f5a8ea62489950eac62abf5403a",
+    "rotation.csv": "0846c9004292bfad8c665973f332334acf9fd8ebab301c13f1e373c29bb964d5",
+    "summary.csv": "d27a04a86440fcb7a6491a187f70884c22fcd2c2570294750c1b47040289f710"
+  }
+}

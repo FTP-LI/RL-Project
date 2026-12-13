@@ -2,7 +2,11 @@
 
 **第四阶段复查起身和滚翻准入，第六阶段并行验证电脑端扰动。** 保留已验收的九动作方案。优化候选按下列条件逐项验收，续训待评估，实机暂停。本页是后续顺序的唯一入口。下方历史实验中的“下一步”只表示当时安排。
 
-**旧补偿保留九成后，保留原控制。** [标称摩擦同快照对照](../records/reports/rise-memory-pair/README.md)中，原控制甲、乙及候选分别有886、887、883例通过起身、持稳与滚翻准入，共896例。[六次原控制复查](../records/reports/rise-original-variance/README.md)发现最新一对共同遗漏的固定场景只有439号。下一步查第175至176步的求解过程。[297号和677号慢放](../records/reports/rise-memory-pair/rise.mp4) · [167号和465号慢放](../records/reports/rise-memory-pair/watch-rise.mp4)
+**排序后起身首拍的重复性提高。** [两组均重新生成计算图的复核](../records/reports/rise-matched-graph/README.md)中，20ms时躯干角速度分量差超过0.00002rad/s的场景从206/896降至25/896。该数值只衡量两次重放之间的差异。保留已验收模型，续训待评估。
+
+**第175步目标相同，第一次4ms物理更新后已有速度差异。** [历史六次输入核对](../records/reports/rise-restore-boundary/README.md)和[两遍逐次求解记录](../records/reports/rise-first-solver/README.md)显示，固定8例的492行约束输入可以逐项配对，行顺序及求解后力值仍有差别。
+
+**旧补偿保留九成的候选未通过，继续使用原控制。** [标称摩擦同快照对照](../records/reports/rise-memory-pair/README.md)中，原控制甲、乙及候选分别有886、887、883例通过起身、持稳与滚翻准入，共896例。[六次原控制复查](../records/reports/rise-original-variance/README.md)发现最新一对共同遗漏的固定场景只有439号。下一步查第175至176步的求解过程。[297号和677号慢放](../records/reports/rise-memory-pair/rise.mp4) · [167号和465号慢放](../records/reports/rise-memory-pair/watch-rise.mp4)
 
 **8ms模拟执行延迟下，九动作两遍完成883/896和876/896。** [294号起身慢放和成绩](../records/reports/route-lag-full/README.md)、[325号左转慢放](../records/reports/route-drive-tracking/turn325.mp4)与[相同场景的逐秒速度](../records/reports/route-drive-tracking/README.md)显示，前进后15秒误差较大，左右平移前5秒误差较大。
 
@@ -26,7 +30,7 @@
 
 ### 本轮安排
 
-1. [六次原控制复查](../records/reports/rise-original-variance/README.md)已完成。对齐297号、677号和439号从第175步到第176步的原控制输入、接触与物理求解，找出首个不一致的内部时刻。
+1. [首拍排序与计算图复核](../records/reports/rise-matched-graph/README.md)已完成。从第175步恢复到第300步，沿用相同的动作历史和两组计算图生成方式，检查接触排序能否持续降低误差，再进入闭环起身复验。
 2. 起身改动要求固定8例中实际触发且相对原控制两遍共同恢复至少2例。按请求和实际落地各四姿态逐项保持，核对现用路线与总通过数，再复验完整九动作。
 3. 已完成[模拟供电和执行延迟预检](../records/reports/route-drive-preflight/README.md)。已核对[跌倒释放时的带载电压与延迟](../records/reports/route-drive-release/README.md)，[7.4V模拟供电整段路线](../records/experiments/route-supply-full/protocol.md)两遍完成883和885例。已完成[8ms执行延迟](../records/reports/route-lag-full/README.md)和[相同场景的起步与稳态速度比较](../records/reports/route-drive-tracking/README.md)。保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

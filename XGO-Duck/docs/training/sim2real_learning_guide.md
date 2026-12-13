@@ -570,6 +570,18 @@ python scripts/validation/recount_route_drive_preflight.py
 
 下一次评估先固定两遍原控制，记录共同遗漏，再看候选。保持原门槛，避免从不同试验拼出一组容易通过的对照。
 
+### 同一个目标角，为什么画面还能不一样
+
+先翻到[恢复前后的记录](../../records/reports/rise-restore-boundary/README.md)。第175步先记录上一拍，再载入存档开始控制。在XGO-Duck目录运行`python scripts/validation/recount_rise_restore_boundary.py`。六份控制输入摘要相同，说明对应输入一致。
+
+再看[第一次物理更新的图](../../records/reports/rise-first-solver/README.md)。一拍20ms分成5次更新，每次4ms。橙色曲线是677号，从第二个点开始高于灰线，对应8ms。蓝色曲线是297号，到第五个点才越线。用`python scripts/validation/recount_rise_first_solver.py`复算。第一个数字15表示896例中有15例的角速度差超过复查阈值。它描述两次仿真之间的差别，不能当成摔倒数。
+
+### 数字从206降到25说明什么
+
+看[排序前后对照](../../records/reports/rise-matched-graph/README.md)右图。蓝线和绿线各代表同一设置重复两遍。末尾的206和25表示两次运行间出现较大转速差的场景数。
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_matched_graph.py`，找到20ms这一行。原先206例里有192例回到阈值内，同时新增11例。按206−192+11计算，结果是25。这个数越小，首拍越容易重复。要判断小鸭能不能站起来，还得看后面连续150拍的表现。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。
