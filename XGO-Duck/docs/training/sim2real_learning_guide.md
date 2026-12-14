@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|站立策略要转很多，为什么最后只动一点？|[自己算一次右髋目标](#关节目标算出来了为什么还要限速)|
 |相同指令也会出现不同接触吗？|[按步号读三列数据](#同一道指令脚部接触为什么会不同)|
 |目标越界，指令真的被改了吗？|[跟着223号查三列数据](#目标越界了控制器真的动手改了吗)|
 |站稳片刻后又摔倒，先看哪一列？|[对照两遍原控制](#站稳了5步为什么最后还是摔了)|
@@ -704,6 +705,16 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 关节目标算出来了，为什么还要限速
+
+先打开[右髋交接曲线](../../records/reports/stand-package-blend/blend.png)。紫色线是站立策略希望达到的角度，橙色线是它与起身目标混合后的值，深蓝色线才是最终目标。先只看223号原控制甲。这里的角度单位是弧度，0.04rad约等于2.3°。
+
+1. 在[交接逐拍表](../../records/reports/stand-package-rise/packets.csv)中搜索`selected-first,223,353,`。第353步的`standing_fraction`为0.28。第347步是第1拍，所以这是第7拍，站立占7/25。
+2. 找到`right_hip_rise`和`right_hip_stand`，在计算器里输入0.08675×0.72+0.87990×0.28，结果约0.30883rad。用`right_hip_mix`核对。
+3. 上一行第352步的`right_hip_final`约0.11187rad。每拍最多加0.04rad，这一拍右髋反馈为零，所以结果约0.15187rad。比较最后两列，它们分别是重算目标和仿真实际收到的目标。它们都表示指令，实际关节角需要另外读取。
+4. 打开[两遍慢放](../../records/reports/rise-restore-steps/rise.mp4)，在[第200步](../../records/reports/rise-restore-steps/step-200.png)暂停。第一行两列都只显示头部接触。再看[载荷曲线](../../records/reports/rise-restore-steps/solver.png)，第200步对应(200−175)×20ms=500ms。右脚积分时仍受力，刷新后两遍都变成0。判断一张截图代表哪个时刻，要先读清接触数据来自哪一步。
+5. 在XGO-Duck目录运行`python scripts/validation/rebuild_stand_package_rise.py`。看到2620个状态和16次交接后，按[完整复查说明](../../records/reports/stand-package-rise/README.md)核对误差。表中235、836号的−1表示这段轨迹没有交接。
 
 ### 同一道指令，脚部接触为什么会不同
 

@@ -1,0 +1,18 @@
+{
+  "blend": {
+    "values": 5376,
+    "raw_max": 1.2934207916259766e-05,
+    "sent_max": 1.9669532775878906e-06,
+    "raw_outside": 0,
+    "sent_outside": 0,
+    "feedback_packets": 147
+  },
+  "full": {
+    "values": 224,
+    "raw_max": 1.5497207641601562e-06,
+    "sent_max": 1.9669532775878906e-06,
+    "raw_outside": 0,
+    "sent_outside": 0,
+    "feedback_packets": 5
+  }
+}

@@ -1,0 +1,25 @@
+"""Verify the public film index, plotted states and hold labels against the exported flags."""
+from pathlib import Path
+import csv,hashlib,json
+import numpy as np
+out=Path(__file__).resolve().parents[2]/'records/reports/rise-restore-steps'
+clip=json.loads((out/'clip.json').read_bytes())
+assert clip['sha256']==hashlib.sha256((out/'rise.mp4').read_bytes()).hexdigest()
+steps=np.array(clip['steps'])
+assert len(steps)==237 and steps[0]==176 and steps[-1]==550 and np.all(np.diff(steps)>0)
+np.testing.assert_array_equal(steps[(steps>=300)&(steps<=430)],np.arange(300,431))
+np.testing.assert_array_equal(steps[:45],np.arange(176,221))
+with np.load(out/'excerpt.npz') as z:states=dict(z)
+with np.load(out/'conditions.npz') as z:checks=dict(z)
+with (out/'motion.csv').open() as f:data={(v['role'],int(v['world']),int(v['k'])):v for v in csv.DictReader(f)}
+np.testing.assert_array_equal(states['roles'],checks['arms'])
+np.testing.assert_array_equal(states['worlds'],clip['worlds'])
+np.testing.assert_array_equal(states['control'],np.arange(101,601))
+for i,role in enumerate(states['roles']):
+    for j,w in enumerate(states['worlds']):
+        q=states['qpos'][i,steps-101,j,4:6].astype(float)
+        tilt=np.degrees(np.arccos(np.clip(1-2*(q*q).sum(1),-1,1)))
+        rows=[data[role,w,k] for k in steps]
+        np.testing.assert_allclose(tilt,[float(v['tilt_deg']) for v in rows],rtol=0,atol=1e-6)
+        np.testing.assert_array_equal(checks['flags'][i,steps-101,w]==0,[int(v['stable']) for v in rows])
+print('Verified clip hash and',len(steps)*len(states["roles"])*len(states["worlds"]),'pose and scoring labels')

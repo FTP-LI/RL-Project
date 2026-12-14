@@ -6,6 +6,15 @@
 
 ## 当前进度
 
+**两遍原控制均通过886/896例，共同通过885例。** 标称摩擦下，从第175步恢复同一快照，按时起身、末段持稳和滚翻准入三项同时计分。346号仅甲通过，465号仅乙通过。固定8例中，297、439、677号仍是两遍共同失分的场景。保留现用模型，未续训，实机继续暂停。
+
+第176至220步，223、297、439、677号两遍关节目标完全一致。4ms后约束力和速度已出现微小差异，力矩随后分开。223号第203步两遍右脚接触标志不同，最后都站稳。电脑端从20条规划路径复算了16次站立交接。混合阶段5376个最终目标的最大绝对误差约0.00000197rad。载荷仍取自仿真。
+
+[逐步求解复查](../../records/reports/rise-restore-steps/README.md) · [两遍原控制慢放](../../records/reports/rise-restore-steps/rise.mp4) · [223号载荷曲线](../../records/reports/rise-restore-steps/solver.png) · [如何计算关节目标](../../records/reports/stand-package-blend/README.md) · [重建交接时刻](../../records/reports/stand-package-rise/README.md)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **相同指令下，速度差先于接触差出现。** [交接前后的48条记录](../../records/reports/rise-blend-window/README.md)显示，现用控制通过的11条记录里，9条也曾在交接的前24拍快速旋转。223号现用甲与候选第176步已有微小速度差，第200步右脚接触标志不同，第300步下发目标才不同。[查看转速和载荷曲线](../../records/reports/rise-blend-window/timeline.png)
 
 **双髋限制生效前，机身已经快速旋转。** 标称摩擦下，从第175步同一快照恢复，每组896例。按时起身、末段持稳、获准滚翻三项同时通过的数量，现用甲为885例，现用乙为886例，候选为884例。固定8例共同恢复0例。按请求和实际落地统计，仰卧按时起身率都下降。保留现用控制，暂缓续训，实机继续暂停。
@@ -13,9 +22,6 @@
 223、297、439、677号首次实际改写指令比绕竖直轴转速首次超过1rad/s晚340至660ms。223号在改写前已与现用甲转向相反。另用1212个仿真采样点复查，双脚高度差在1mm内仍可能有一脚未承重。
 
 [双髋限制对照](../../records/reports/rise-pitch-sum/README.md) · [同步慢放](../../records/reports/rise-pitch-sum/rise.mp4) · [倾角曲线](../../records/reports/rise-pitch-sum/tilt.png) · [677号旋转与卸载](../../records/reports/rise-return-axes/README.md) · [脚底高度与承重](../../records/reports/rise-support-gap/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **同一步交接也可能得到不同结果。** [6对现用控制的固定8例](../../records/reports/rise-late-window/README.md)共96条重复记录，67条通过起身、末段持稳和滚翻准入。其余29条中，25条在末段出现倾角超限，另4条都来自297号。下方成绩只覆盖起身至滚翻准入。
 

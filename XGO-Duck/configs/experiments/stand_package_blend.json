@@ -1,0 +1,12 @@
+{
+  "source": "rise-restore-steps",
+  "package_index": "0635a8dbd43f89ed1bc12009a0aec9b29aab117255acce53a4556a3f0a235149",
+  "tolerance_rad": 2e-05,
+  "offsets": [
+    0,
+    24
+  ],
+  "objective": "从交接前一拍的关节目标出发，使用电脑端已归档的站立ONNX，递推重建起身与站立混合的前24拍。",
+  "acceptance": "逐拍核对原始网络输出、混合系数、关节限速、右髋反馈和实际下发值，最大绝对差要求不超过0.00002rad。明确仍依赖仿真或记录的信号。",
+  "protocol_sha256": "f3354099e8c959594013df01ada79a6c67887d969d0f6e726536104acecfa34f"
+}

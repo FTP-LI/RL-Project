@@ -1,0 +1,42 @@
+PRE_ROLL_STAND shared 0 0 1100 roll 0
+PRE_ROLL_STAND shared 48 48 1100 roll 0
+PRE_ROLL_STAND shared 96 96 1100 roll 0
+PRE_ROLL_STAND shared 100 100 1100 roll 0
+PRE_ROLL_STAND selected-first 144 144 1100 roll 0
+RESTORED_HANDOFF selected-first [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+SOLVED selected-first 50
+PRE_ROLL_STAND selected-first 192 192 1100 roll 0
+SOLVED selected-first 100
+SOLVED selected-first 150
+SOLVED selected-first 200
+SUBSTEPS_SAVED selected-first 225
+PRE_ROLL_STAND selected-first 240 240 1100 roll 0
+PRE_ROLL_STAND selected-first 288 288 1100 roll 0
+PRE_ROLL_STAND selected-first 336 336 1100 roll 0
+PRE_ROLL_STAND selected-first 384 384 1100 roll 0
+PRE_ROLL_STAND selected-first 432 432 1100 roll 0
+PRE_ROLL_STAND selected-first 480 480 1100 roll 0
+PRE_ROLL_STAND selected-first 528 528 1100 roll 0
+PRE_ROLL_STAND selected-first 576 576 1100 roll 0
+PRE_ROLL_STAND selected-first 600 600 1100 roll 0
+PRE_ROLL_STAND selected-first 600 600 1100 roll 0
+PRE_ROLL_STAND selected-repeat 144 644 1100 roll 0
+RESTORED_HANDOFF selected-repeat [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+SOLVED selected-repeat 50
+PRE_ROLL_STAND selected-repeat 192 692 1100 roll 0
+SOLVED selected-repeat 100
+SOLVED selected-repeat 150
+SOLVED selected-repeat 200
+SUBSTEPS_SAVED selected-repeat 225
+PRE_ROLL_STAND selected-repeat 240 740 1100 roll 0
+PRE_ROLL_STAND selected-repeat 288 788 1100 roll 0
+PRE_ROLL_STAND selected-repeat 336 836 1100 roll 0
+PRE_ROLL_STAND selected-repeat 384 884 1100 roll 0
+PRE_ROLL_STAND selected-repeat 432 932 1100 roll 0
+PRE_ROLL_STAND selected-repeat 480 980 1100 roll 0
+PRE_ROLL_STAND selected-repeat 528 1028 1100 roll 0
+PRE_ROLL_STAND selected-repeat 576 1076 1100 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1100 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1100 roll 0
+MATCHED_HANDOFF_RECEIPTS
+SAMPLING_EXIT_CODE=0

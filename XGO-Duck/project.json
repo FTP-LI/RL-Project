@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-blend-window",
+  "current_phase": "rise-restore-steps",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "blend_window_reviewed",
+      "status": "restore_steps_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第175步同一快照复核两遍现用控制。逐求解步对齐第176步的微小速度差，追到223号第200步附近的右脚接触变化，用297、439、677号复核。核对混合前请求、下发目标和力矩，定位可重复的分歧后再决定单项改动。",
+      "next": "对齐346、465号两遍原控制结束第二段等待的时刻，逐拍区分路径、关节转速和足底载荷。用297、439、677号复核，确认哪些条件与失稳有关，再从分歧前同一快照比较两遍现用控制和一项改动。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -294,7 +294,8 @@
       "late_window": "records/reports/rise-late-window/README.md",
       "return_axes": "records/reports/rise-return-axes/README.md",
       "pitch_sum": "records/reports/rise-pitch-sum/README.md",
-      "blend_window": "records/reports/rise-blend-window/README.md"
+      "blend_window": "records/reports/rise-blend-window/README.md",
+      "restore_steps": "records/reports/rise-restore-steps/README.md"
     },
     {
       "order": 5,
@@ -304,14 +305,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "standing_feedback_reviewed",
+      "status": "blend_controller_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "复算起身到站立的前24拍混合控制，核对可用支撑信号，再做整段扰动验证。",
+      "next": "从现有仿真轨迹检查哪些交接条件能由原厂状态包重建。按逐拍和逐例分别核对误触发与漏触发，继续整段扰动及回退演练。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -335,7 +336,9 @@
       "observed_tilt": "records/reports/rise-observed-tilt/README.md",
       "stand_feedback": "records/reports/stand-package-feedback/README.md",
       "gate_timing": "records/reports/rise-gate-timing/README.md",
-      "support_check": "records/reports/rise-support-gap/README.md"
+      "support_check": "records/reports/rise-support-gap/README.md",
+      "blend": "records/reports/stand-package-blend/README.md",
+      "rise": "records/reports/stand-package-rise/README.md"
     },
     {
       "order": 7,
@@ -2662,5 +2665,69 @@
     "report": "records/reports/rise-blend-window/README.md",
     "report_sha256": "11da03f16d3af5c21ef883c203c2192d435cccb0867d500337eb622a4d9d8854",
     "next": "从第175步同一快照复核两遍现用控制。逐求解步对齐第176步的微小速度差，追到223号第200步附近的右脚接触变化，用297、439、677号复核。核对混合前请求、下发目标和力矩，定位可重复的分歧后再决定单项改动。"
+  },
+  "rise_restore_steps": {
+    "status": "reviewed",
+    "objective": "从第175步同一快照复核两遍现用控制。逐求解步对齐第176步的微小速度差，追到223号第200步附近的右脚接触变化，用297、439、677号复核。核对混合前请求、下发目标和力矩，定位可重复的分歧后再决定单项改动。",
+    "acceptance": "以物理状态、控制器与规划记忆一致为起点，保留原保护和896例批量。逐步记录实际执行器和求解状态，独立核对两遍现用控制的首个差异、接触与载荷，诊断不改变权重。",
+    "started": "2026-12-15T01:11:10.261870+08:00",
+    "run_id": "rise-restore-steps",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "records/experiments/rise-restore-steps/parameters.json",
+    "protocol_sha256": "7141ef017b91ede015af072f914947baa18a463cc066c36360d88c54f6f0dbbf",
+    "reviewed": "2026-12-15T01:26:08.140424+08:00",
+    "report": "records/reports/rise-restore-steps/README.md",
+    "report_sha256": "e0c4c92b31098fb41b00853050362890e8761709b90a8859ac735cd29aae1684",
+    "complete": [
+      886,
+      886
+    ],
+    "both": 885,
+    "shared_fixed_misses": [
+      297,
+      439,
+      677
+    ],
+    "video": "records/reports/rise-restore-steps/rise.mp4",
+    "next": "对齐346、465号两遍原控制结束第二段等待的时刻，逐拍区分路径、关节转速和足底载荷。用297、439、677号复核，确认哪些条件与失稳有关，再从分歧前同一快照比较两遍现用控制和一项改动。",
+    "local_protocol_sha256": "bc6438f47a1b8fa326a4915a1e96faa379a35108211cf2fc9b7120a100533097",
+    "local_collection": "records/evaluations/rise-restore-steps/collection.json",
+    "local_collection_sha256": "9ab1b2065dc439fde2a31bf191dbc42ce895e10d07757dbf42470adbf4f8700c"
+  },
+  "stand_package_blend": {
+    "status": "reviewed",
+    "objective": "从交接前一拍的关节目标出发，使用电脑端已归档的站立ONNX，递推重建起身与站立混合的前24拍。",
+    "acceptance": "逐拍核对原始网络输出、混合系数、关节限速、右髋反馈和实际下发值，最大绝对差要求不超过0.00002rad。明确仍依赖仿真或记录的信号。",
+    "run_id": "stand-package-blend",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "started": "2026-12-15T01:16:14.076469+08:00",
+    "protocol": "configs/experiments/stand_package_blend.json",
+    "protocol_sha256": "f3576b00344cfbb382f20e5bbf329f26a8194c43bb5cea2cccedf410135268ed",
+    "evidence": "records/reports/stand-package-blend/metrics.json",
+    "reviewed": "2026-12-15T01:26:08.140424+08:00",
+    "report": "records/reports/stand-package-blend/README.md",
+    "report_sha256": "0f9d782bfc7adb3a5917f8f3fc6921f5a32495e107e0b5060d429bd7cf747c23"
+  },
+  "stand_package_rise": {
+    "status": "reviewed",
+    "objective": "从第300步起，按逐拍关节状态、路径、足底载荷和离线几何模型重建起身积分、脚踝制动及交接时刻。站立网络只读取重算补偿与观测。",
+    "acceptance": "全部规划路径的补偿和交接时间逐项核对，再在每条进入站立的轨迹上连续递推至第25拍，网络与下发误差均不超过0.00002rad。",
+    "run_id": "stand-package-rise",
+    "started": "2026-12-15T01:22:14.496821+08:00",
+    "learning_updates": 0,
+    "adopted": false,
+    "hardware_io": false,
+    "clock_check": "用完整规划路径和第300步起的关节速度、双脚载荷独立重建两段等待的提前结束时刻，不读取记录中的路径时钟作输入。",
+    "reviewed": "2026-12-15T01:26:08.140424+08:00",
+    "report": "records/reports/stand-package-rise/README.md",
+    "report_sha256": "ed52444dba3f832061fcb3edd699b3436dad3c3ff9d197e00943218915f9d935",
+    "protocol": "configs/experiments/stand_package_rise.json",
+    "protocol_sha256": "ffe56821b381468d9a6863fdd356398473eccd0c65c260f222edb6139020ad80",
+    "evidence": "records/reports/stand-package-rise/metrics.json",
+    "next": "从现有仿真轨迹检查哪些交接条件能由原厂状态包重建。按逐拍和逐例分别核对误触发与漏触发，继续整段扰动及回退演练。"
   }
 }
