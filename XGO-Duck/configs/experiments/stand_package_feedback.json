@@ -1,0 +1,9 @@
+{
+  "created": "2026-12-14T08:40:36.057989+08:00",
+  "objective": "核对电脑端模型包在起身交接时的站立策略输出。分别回填原始动作历史、递推ONNX动作、误用上一拍下发目标，对比原始策略请求与混合后下发指令的差异。",
+  "protocol_sha256": "74dd5fc25edaec15d9c0e205c89ec06966449798ae714c5af6131f080faaf3de",
+  "source": "rise-entry-wait",
+  "package_index": "0635a8dbd43f89ed1bc12009a0aec9b29aab117255acce53a4556a3f0a235149",
+  "steps": 51,
+  "loads_sha256": "e1eae76dacec87cfc5df618924665bf7688e74df583a0038dab924f4b90f4585"
+}

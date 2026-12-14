@@ -1,0 +1,13 @@
+{
+  "created": "2026-12-14T08:37:34.005611+08:00",
+  "objective": "对等待对照第330至430步的连续观测复算交接时机，比较单拍、五拍重力方向与仿真真实倾角，并核对即时接触标志能否代表双脚分担载荷。",
+  "protocol_sha256": "afbf0a531a1d370e95748f356d09d423695b9d48d3b62e8d87df99c7cbfb2a28",
+  "source": "rise-entry-wait",
+  "loads_sha256": "e1eae76dacec87cfc5df618924665bf7688e74df583a0038dab924f4b90f4585",
+  "limit_deg": 15.5,
+  "foot_bw": 0.1,
+  "steps": [
+    330,
+    430
+  ]
+}

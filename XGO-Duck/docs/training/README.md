@@ -6,14 +6,20 @@
 
 ## 当前进度
 
+**左髋限速对照完成。** [四组同快照复查](../../records/reports/rise-hip-slew/README.md)中，原控制甲、乙、单独等待、等待加限速分别有888、887、885、888例同时通过按时起身、末段持稳和滚翻准入，每组896例。两套四姿态保持。固定8例中两遍原控制共同遗漏0例，本轮无法验证至少共同恢复2例。保留现用模型，续训待验收。
+
+只有677号在第400和401步触发限速，末段150步中144步合格。两组在触发前右脚支撑已有明显差异。下一步在实际修改前另存快照，复核同一状态下的控制效果。
+
+[四组同步慢放](../../records/reports/rise-hip-slew/rise.mp4) · [载荷与转速](../../records/reports/rise-hip-slew/comparison.png) · [交接信号时刻](../../records/reports/rise-gate-timing/README.md) · [站立模型包复核](../../records/reports/stand-package-feedback/README.md)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **站立交接多等至少80ms，固定8例共同恢复1例，续训要求至少2例。** [标称摩擦同快照对照](../../records/reports/rise-entry-wait/README.md)中，两遍原控制分别有885/896和886/896例同时通过按时起身、末段持稳及滚翻准入，候选为888/896。请求姿态和实际落地姿态的四项通过率均保持。固定名单中只有439号计入共同恢复。保留现用方案。
 
 677号第392步转速先超过1rad/s，第394步右脚载荷才降至零。第396步右脚重新受力，第401、402步仍因转速失分。[五条轨迹对齐](../../records/reports/rise-rebound-sequence/README.md)后，两条失分轨迹从交接后第30、31拍开始持续请求左髋正向侧摆。左膝随后沿原方向加速，躯干转速分别在第36、38拍越过1rad/s。
 
 [三组同步慢放](../../records/reports/rise-entry-wait/rise.mp4) · [677号载荷与转速图](../../records/reports/rise-entry-wait/onset.png) · [左髋请求与实际动作](../../records/reports/rise-hip-request/README.md) · [单拍与五拍倾角比较](../../records/reports/rise-observed-tilt/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **站立交接对照完成，固定8例中确认共同恢复1例，要求至少2例。** [从交接时刻对齐18条轨迹](../../records/reports/rise-hold-alignment/README.md)后，只在原交接条件上增加仿真机身倾角≤15.5°的判断。[本轮对照](../../records/reports/rise-entry-tilt/README.md)两遍原控制各通过886/896，候选通过888/896，按时起身、末段连续持稳和滚翻准入同时计分。两套四姿态均保持。439号计入恢复，297号未触发，677号在第401和402步转速超限。保留现用方案，续训待验收。
 

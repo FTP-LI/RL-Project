@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-rebound-sequence",
+  "current_phase": "rise-hip-slew",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "rebound_sequence_reviewed",
+      "status": "hip_slew_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "复查交接后左髋侧摆目标持续增大的区间，核对通过的167号、439号和历史677号，先离线测算单项调整的影响范围，再按同快照配对检验。保留两遍原控制，单独复核等待条件的作用和原验收标准。",
+      "next": "在交接后实际限速前保存完整物理、控制器、动作历史和载荷状态，先核实快照恢复能复现首次下发。对同一状态做两遍单独等待和一组左髋限速短段对照，复查转速与左脚接触时刻。保留原控制两遍与固定8例的正式验收。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -283,7 +283,8 @@
       "contact_order": "records/reports/rise-contact-order/README.md",
       "hip_request": "records/reports/rise-hip-request/README.md",
       "entry_wait": "records/reports/rise-entry-wait/README.md",
-      "rebound_sequence": "records/reports/rise-rebound-sequence/README.md"
+      "rebound_sequence": "records/reports/rise-rebound-sequence/README.md",
+      "hip_slew": "records/reports/rise-hip-slew/README.md"
     },
     {
       "order": 5,
@@ -293,14 +294,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "observed_tilt_reviewed",
+      "status": "standing_feedback_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "检查其他扰动的整段表现，核对独立支撑信号与原判据的相容性。复查交接前后完整时段的倾角判断。",
+      "next": "复核前24拍混合指令、独立支撑信号和其他扰动的整段路线。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -321,7 +322,9 @@
       "supply_report": "records/reports/route-supply-full/README.md",
       "lag_report": "records/reports/route-lag-full/README.md",
       "tracking_report": "records/reports/route-drive-tracking/README.md",
-      "observed_tilt": "records/reports/rise-observed-tilt/README.md"
+      "observed_tilt": "records/reports/rise-observed-tilt/README.md",
+      "stand_feedback": "records/reports/stand-package-feedback/README.md",
+      "gate_timing": "records/reports/rise-gate-timing/README.md"
     },
     {
       "order": 7,
@@ -2403,5 +2406,66 @@
     "report": "records/reports/rise-rebound-sequence/README.md",
     "report_sha256": "84dce6943c62db120f1022469f967fd1b30422cb6221e1ea6d65daea61c3077c",
     "aligned_rows": 255
+  },
+  "rise_hip_slew": {
+    "status": "reviewed",
+    "started": "2026-12-14T08:34:22.199386+08:00",
+    "objective": "在交接混合完成后只限制左髋侧摆目标的正向增长。先用已有指令估计影响，再从同一快照比较两遍原控制、单独等待和等待加限速。分别判断等待、限速和整体成绩。",
+    "run_id": "rise-hip-slew",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "records/experiments/rise-hip-slew/parameters.json",
+    "protocol_sha256": "574fb11203cb4aedea48d00f985f0bc3e09e2dab0a8218a976d284928bd5d6e3",
+    "collection_sha256": "4931cbdbe6a1cf097ce089657f17829e9fd88edee66638e648e0442e55d1a7bf",
+    "reviewed": "2026-12-14T08:49:51.632729+08:00",
+    "report": "records/reports/rise-hip-slew/README.md",
+    "report_sha256": "4f6a4149c7f34ba7d0f093f4089c337252c6c88b38050a62988a148537345ed7",
+    "result": "records/reports/rise-hip-slew/comparison.json",
+    "result_sha256": "1815df913ca0e30d56efe6afa15c388e7b084f920c6bdf2bdc6bb082a1f0b61f",
+    "joint_pass": [
+      888,
+      887,
+      885,
+      888
+    ],
+    "fixed_recovered": [],
+    "eligible_fixed": [],
+    "pass_screen": false,
+    "pose_losses": [],
+    "limited": [
+      677
+    ],
+    "load_readings": 4040,
+    "local_protocol_sha256": "9524b89c6536e89cb851a85a60140c214ff4e1d3661274a4f2d9542b0b08276a",
+    "local_collection": "records/evaluations/rise-hip-slew/collection.json"
+  },
+  "stand_package_feedback": {
+    "run_id": "stand-package-feedback",
+    "started": "2026-12-14T08:40:36.057989+08:00",
+    "objective": "核对电脑端模型包在起身交接时的站立策略输出。分别回填原始动作历史、递推ONNX动作、误用上一拍下发目标，对比原始策略请求与混合后下发指令的差异。",
+    "protocol": "configs/experiments/stand_package_feedback.json",
+    "protocol_sha256": "a9dbe91fdc43d89dc0eddf21e207b454e96e259a286347b6ac023bb22899677e",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "status": "reviewed",
+    "reviewed": "2026-12-14T08:49:51.632729+08:00",
+    "report": "records/reports/stand-package-feedback/README.md",
+    "report_sha256": "e702d2c12a3d264b6b346168c7a6b950cc197e4e79a8671ba9d2405c8db795e7"
+  },
+  "rise_gate_timing": {
+    "run_id": "rise-gate-timing",
+    "started": "2026-12-14T08:37:34.005611+08:00",
+    "objective": "对等待对照第330至430步的连续观测复算交接时机，比较单拍、五拍重力方向与仿真真实倾角，并核对即时接触标志能否代表双脚分担载荷。",
+    "protocol": "configs/experiments/rise_gate_timing.json",
+    "protocol_sha256": "0fdbb2ace4635458b08a41c3ad02da773b2ecfed72e5f1c0f9e983e795b28c75",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "status": "reviewed",
+    "reviewed": "2026-12-14T08:49:51.632729+08:00",
+    "report": "records/reports/rise-gate-timing/README.md",
+    "report_sha256": "b220450abe1fe547ce25cf5aaec9477b297577aed942f09a421d6f10c37b3af1"
   }
 }

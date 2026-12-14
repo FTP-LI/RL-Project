@@ -674,6 +674,33 @@ python scripts/validation/recount_rise_observed_tilt.py
 
 到[逐拍表](../../records/reports/rise-rebound-sequence/aligned.csv)筛选t为34和35，选wait677看knee列。−0.259变成−0.402，两个数都小于零，说明方向没变，转动更快了。再找prior677第33和34拍，观察左髋请求request和实际下发target如何变化。运行`python scripts/validation/recount_rise_rebound_sequence.py`可复核255行。
 
+### 用同一只脚检查两种数据
+
+先看[第382步的接触与受力](../../records/reports/rise-gate-timing/mismatch.csv)。找role为entry-wait、world为346、signal为fresh的行。contact等于1表示两脚都接触地面。left约0.087，right约1.055。要求两脚各达到0.1倍体重时，这一拍还不能算双脚都接住了。
+
+再看[倾角时刻表](../../records/reports/rise-gate-timing/timing.csv)中等待组677号。entry是实际交接步，true、single、mean是离线检查额外倾角条件时分别得到的步号。用(374−355)×20=380ms算出五拍平均相对真值的时间差。[看提前和推迟的图](../../records/reports/rise-gate-timing/README.md)
+
+### 模型输出和下发角有什么区别
+
+打开[站立模型对照图](../../records/reports/stand-package-feedback/feedback.png)。深蓝线是仿真下发角，绿点是模型包递推结果，橙线表示误把下发目标减默认角当成模型的历史输出。上图第388步的左踝目标差0.08rad。想自己算，在[逐拍表](../../records/reports/stand-package-feedback/per-step.csv)筛选sent、entry-wait、677和388，计算predicted与reference之差。
+
+在XGO-Duck目录运行以下两条命令。第一条核对24个交接窗口和3030次受力记录。第二条先复算三种输入对照，再核对99次双膝历史更新和9072个目标值。只需Python和NumPy，电脑端推理包的完整复查见[站立策略历史](../../records/reports/stand-package-feedback/README.md)。
+
+```powershell
+python scripts/validation/recount_rise_gate_timing.py
+python scripts/validation/recount_stand_package_feedback.py
+```
+
+### 四组对照多过了3例，能算限速的功劳吗
+
+看[四组同步慢放](../../records/reports/rise-hip-slew/rise.mp4)的最后一行。第401步，单独等待组的677号已经倾倒，等待加限速组还能站住。先别急着下结论。
+
+1. 在[逐例表](../../records/reports/rise-hip-slew/worlds.csv)里按world对应entry-wait和hip-slew，找complete从0变1的行。答案是167、223、465号。
+2. 在[限速表](../../records/reports/rise-hip-slew/slew.csv)中筛选effective等于1，只找到677号第400和401步。刚才多过的3例都没有触发。
+3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
+
+运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。
