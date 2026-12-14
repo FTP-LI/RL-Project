@@ -2,7 +2,8 @@
 from pathlib import Path
 import csv,sys
 import numpy as np
-out=Path(__file__).resolve().parents[2]/'records/reports/rise-yaw-impulse'
+stage='rise-right-roll' if '--right-roll' in sys.argv else 'rise-yaw-impulse'
+out=Path(__file__).resolve().parents[2]/'records/reports'/stage
 with np.load(out/'solver.npz') as src:z=dict(src)
 with np.load(out/'states.npz') as src:states=dict(src)
 for key in ('q','v'):

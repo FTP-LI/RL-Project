@@ -1,0 +1,31 @@
+{
+  "lower_peak": false,
+  "fewer_over": false,
+  "support_held": true,
+  "advance": false,
+  "zero_load": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "changed": [
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    402,
+    403
+  ]
+}

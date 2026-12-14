@@ -1,0 +1,41 @@
+{
+  "stage": "rise-late-window",
+  "stages": [
+    "rise-nominal-resume",
+    "rise-early-integral",
+    "rise-memory-pair",
+    "rise-entry-tilt",
+    "rise-entry-wait",
+    "rise-hip-slew"
+  ],
+  "worlds": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "branches": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "scoring": [
+    401,
+    550
+  ],
+  "sources": {
+    "records/experiments/rise-late-window/protocol.md": "73431b4b2a05a3e1c933dd165e6b144bb2aafc4bfba03269676614ae4fd29a9f",
+    "records/reports/rise-hip-slew/pairs.csv": "4bce72e265002b09fdd917e50eed6bf9111bb3ea6a4c8b71500ed1e510e20966",
+    "records/reports/rise-nominal-resume/worlds.csv": "cc0ffe6db026c23719aa480b8c7a22c744c0e8bb7e8c82ffd8c029e33669a3ac",
+    "records/reports/rise-early-integral/worlds.csv": "85a95fa8c459501e38cd1336f342a245adb8195dbd92831431d6af221c37bf49",
+    "records/reports/rise-memory-pair/worlds.csv": "abec04404d0db8287add958f36067855810aa3ddc717e3059ad5e2bbe3ad57bf",
+    "records/reports/rise-entry-tilt/worlds.csv": "3d9ce3f9876b313b075e163bb5b31a0b4a03856d358f78c895386eee37f65c90",
+    "records/reports/rise-entry-wait/worlds.csv": "c120b919b69f8626933ec41b1f53765e46b75812ee527cf7c4bc4589210e5cec",
+    "records/reports/rise-hip-slew/worlds.csv": "4e2882997973055e716fb47e02aa0dcdfd11b1b2a85bb88252556185ac6be9e1"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

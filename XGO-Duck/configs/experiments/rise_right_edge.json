@@ -1,0 +1,17 @@
+{
+  "stage": "rise-right-edge",
+  "created": "2026-12-15T00:33:45.351455+08:00",
+  "sources": {
+    "records/experiments/rise-right-edge/protocol.md": "0574b30d66320b20eb592effca3248d4209cf3c953b9eb5d625374d1f62e7ca1",
+    "records/reports/rise-yaw-impulse/solver.npz": "3264ece0aad38e13737704b0b3db6a510f8e4c49b432c8328a06303b9a5dcba6",
+    "records/reports/rise-yaw-impulse/geometry.npz": "23e06724464e7fa3bf2d4f25374b4ca838e6634c8980dc03deb54b6d92657eef",
+    "records/reports/rise-yaw-impulse/states.npz": "e0f62cc6b80e4c1a1074f425f9c0d0afd0d83e2ea5b727672469272d80629303",
+    "records/reports/rise-yaw-impulse/substeps.csv": "c6cbb98de10a5d2a8e00fdd40b4fb33ef3fad112a3c81e0533cd58eea141f387",
+    "configs/experiments/rise_yaw_momentum.json": "8b8fcd39aa76dab1d3b34c5ccc5f75f4e75dd8eeb624ee8a17534f28a4641570"
+  },
+  "world": 677,
+  "anchor_ms": 168,
+  "split_x_mm": -35,
+  "learning_updates": 0,
+  "hardware_io": false
+}

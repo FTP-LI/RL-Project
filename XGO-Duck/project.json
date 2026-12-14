@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-yaw-impulse",
+  "current_phase": "rise-late-window",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "right_contact_timing_reviewed",
+      "status": "original_terminal_holds_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "沿第396步右脚远侧接触点出现时刻回溯，比较足底倾角、接触点速度和切向力。先复核原控制，再按证据做单项对照。",
+      "next": "从第353步交接的677号两遍现用原控制入手，沿第388至418步对齐三轴转速、左右脚载荷和关节响应，检查第403至407步短暂恢复后为何再加速。用297和439号复核，再决定单项干预。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -288,7 +288,10 @@
       "slew_fork": "records/reports/rise-slew-fork/README.md",
       "yaw_fork": "records/reports/rise-yaw-fork/README.md",
       "momentum": "records/reports/rise-yaw-momentum/README.md",
-      "impulse": "records/reports/rise-yaw-impulse/README.md"
+      "impulse": "records/reports/rise-yaw-impulse/README.md",
+      "right_edge": "records/reports/rise-right-edge/README.md",
+      "right_roll": "records/reports/rise-right-roll/README.md",
+      "late_window": "records/reports/rise-late-window/README.md"
     },
     {
       "order": 5,
@@ -2534,5 +2537,52 @@
     "reviewed": "2026-12-15T00:31:23.656391+08:00",
     "report": "records/reports/rise-yaw-impulse/README.md",
     "report_sha256": "377cfb68d4d1cfb0dbd5321198f467c6a393259d0d2309edb6424d75d540b98d"
+  },
+  "rise_right_edge": {
+    "status": "reviewed",
+    "objective": "用677号4ms记录跟踪第396步实际受力的两处右脚接触区域，比较两遍单独等待与偏航限速的足底相对高度、速度和切向力。",
+    "acceptance": "用同一组几何点复核接触先后，逐项核对速度贡献和力矩，再决定单项对照。整批验收与续训门槛保持。",
+    "started": "2026-12-15T00:33:45.351455+08:00",
+    "run_id": "rise-right-edge",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_right_edge.json",
+    "protocol_sha256": "59110444289984218ece6d740a7a5ad67d00746f576ee54f4bf71246c057619b",
+    "reviewed": "2026-12-15T00:44:32.015638+08:00",
+    "report": "records/reports/rise-right-edge/README.md",
+    "report_sha256": "8caa8b40e253928a61df1021c92450d2bff41e5d053f9885c7c7768d10d4f0ca"
+  },
+  "rise_right_roll": {
+    "status": "reviewed",
+    "objective": "从第388步同一快照复核677号。只将双脚承重时右髋侧摆目标每拍负向增量上限从0.04调至0.02rad，左髋保持原控制。两遍单独等待加一遍候选，检查右脚卸载、远侧接触和转速。",
+    "acceptance": "计分段超速次数和峰值均低于两遍等待，双脚卸载样本不增加，才进入整批复验。保留全部原验收条件。",
+    "started": "2026-12-15T00:35:42.670273+08:00",
+    "run_id": "rise-right-roll",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_right_roll.json",
+    "protocol_sha256": "8156ce3001d28c6b45ae6a2df3d00ed976a3fabd8c692c826609e336876a4a10",
+    "raw_sha256": "df59f7aa68e18ef2521149b9336a8b800d9a93373d28105ff354295efeaad2e2",
+    "raw_contacts_sha256": "56417587ead01e8d0cfe11091f896439d2d7cb2bc155ed6486d62a765edebb46",
+    "reviewed": "2026-12-15T00:44:32.015638+08:00",
+    "report": "records/reports/rise-right-roll/README.md",
+    "report_sha256": "ced23ab8b66d0f79f78a1bfad3d1e98925be8a8e54474e4cc0d275ccc2f0b93e"
+  },
+  "rise_late_window": {
+    "status": "reviewed",
+    "objective": "回到6对现用原控制的记录，按起身交接时刻和第401步计分起点分别对齐。比较297、439、677号及其余固定样本，查清失分来自交接过晚、二次转动还是其他条件。",
+    "acceptance": "逐条复算末段150步和完整准入，保留原配对及姿态口径。只用重复出现的共同证据设计下一项干预。",
+    "started": "2026-12-15T00:38:27.422192+08:00",
+    "run_id": "rise-late-window",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_late_window.json",
+    "protocol_sha256": "e70e4ba9ddf3062ad64c5edb8118cd6c37805e497e6d3743c947e0d83fa66c99",
+    "reviewed": "2026-12-15T00:44:32.015638+08:00",
+    "report": "records/reports/rise-late-window/README.md",
+    "report_sha256": "638967a1db206c7fbc1ddbe8fdc3c786bfb6501fc648757e931a8f045af8bcb0"
   }
 }

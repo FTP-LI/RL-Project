@@ -4,7 +4,8 @@ import mujoco as mj
 import numpy as np
 import hashlib,json
 base=Path(__file__).resolve().parents[2]
-stage='rise-yaw-impulse'
+import sys
+stage='rise-right-roll' if '--right-roll' in sys.argv else 'rise-yaw-impulse'
 out=base/'records/reports'/stage
 cfg=json.loads((base/'configs/experiments/rise_yaw_momentum.json').read_bytes())
 model=base/'records/evaluations/rise-hip-slew/entry-wait/pivot-journal/native-planner.mjb'

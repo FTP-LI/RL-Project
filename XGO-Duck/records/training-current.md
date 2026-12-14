@@ -4,14 +4,20 @@
 
 ## 滚翻复验与换模检查
 
+**同一步交接也可能得到不同结果。** [6对现用控制的固定8例](reports/rise-late-window/README.md)共96条重复记录，67条通过起身、末段持稳和滚翻准入。其余29条中，25条在末段出现倾角超限，另4条都来自297号。下方成绩只覆盖起身至滚翻准入。
+
+677号两遍原控制均在第353步交接。乙在第403至407步短暂达标，第408步再次超速，第418步才记录到左脚断触。另一项[右髋侧摆短段对照](reports/rise-right-roll/README.md)实际改写9拍，右脚远侧接触时刻保持168ms，计分段仍超速两次。保留现用方案，尚未续训。实机继续暂停。
+
+[两遍原控制慢放](reports/rise-late-window/comparison.mp4) · [逐步曲线](reports/rise-late-window/pair-677.png) · [4ms足底分析](reports/rise-right-edge/README.md) · [右髋对照慢放](reports/rise-right-roll/comparison.mp4)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **677号从第388步同一状态重放。** [左髋侧摆与偏航对照](reports/rise-yaw-fork/README.md)各跑两遍单独等待和一遍限速。六条轨迹第401、402步均超过1rad/s。两项改动都未采用。现用权重保持，尚未续训。
 
 [逐4ms补录偏航实验](reports/rise-yaw-impulse/README.md)发现，第394步两遍等待组右脚各卸载4ms，限速组卸载12ms。第396步限速组的合力矩晚4ms转向制动。短段用于判断机制，固定8例共同恢复至少2例、请求姿态与实际落地姿态各四项保持、九动作复验等条件仍按原计划执行。
 
 [六画面慢放](reports/rise-yaw-fork/comparison.mp4) · [20ms控制曲线](reports/rise-yaw-fork/comparison.png) · [4ms接触曲线](reports/rise-yaw-impulse/contact.png) · [整机角动量分解](reports/rise-yaw-momentum/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **左髋限速对照完成。** [四组同快照复查](reports/rise-hip-slew/README.md)中，原控制甲、乙、单独等待、等待加限速分别有888、887、885、888例同时通过按时起身、末段持稳和滚翻准入，每组896例。两套四姿态保持。固定8例中两遍原控制共同遗漏0例，本轮无法验证至少共同恢复2例。保留现用模型，续训待验收。
 
