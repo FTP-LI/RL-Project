@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-rotation-window",
+  "current_phase": "rise-gate-coverage",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "rotation_window_reviewed",
+      "status": "gate_coverage_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "优先从原位置复查439号第391至401步和677号第401至416步。先核对快照能否重现原转动，再按4ms补录双脚切向力、接触点及绕质心竖直轴的力矩，和两遍原控制对齐后再决定单项改动。",
+      "next": "用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -319,7 +319,10 @@
       "rise_shift_feedback": "records/reports/rise-shift-feedback/README.md",
       "rise_shift_onset": "records/reports/rise-shift-onset/README.md",
       "rise_ankle_increment": "records/reports/rise-ankle-increment/README.md",
-      "rise_rotation_window": "records/reports/rise-rotation-window/README.md"
+      "rise_rotation_window": "records/reports/rise-rotation-window/README.md",
+      "rise_ground_torque": "records/reports/rise-ground-torque/README.md",
+      "rise_right_roll_pulse": "records/reports/rise-right-roll-pulse/README.md",
+      "rise_gate_coverage": "records/reports/rise-gate-coverage/README.md"
     },
     {
       "order": 5,
@@ -3518,5 +3521,59 @@
     "report_sha256": "9da7e9bcf0dc2f3f2e294c5b324dbfa5ab9a80571c97a4ea2dd54112b0beb8ad",
     "evidence": "records/reports/rise-rotation-window/summary.csv",
     "next": "优先从原位置复查439号第391至401步和677号第401至416步。先核对快照能否重现原转动，再按4ms补录双脚切向力、接触点及绕质心竖直轴的力矩，和两遍原控制对齐后再决定单项改动。"
+  },
+  "rise_ground_torque": {
+    "status": "reviewed",
+    "run_id": "rise-ground-torque",
+    "started": "2026-12-15T04:15:07.650675+08:00",
+    "objective": "优先从原位置复查439号第391至401步和677号第401至416步。先核对快照能否重现原转动，再按4ms补录双脚切向力、接触点及绕质心竖直轴的力矩，和两遍原控制对齐后再决定单项改动。",
+    "acceptance": "从第342步共同快照恢复，按原位、移近、移近、原位各自闭环至第430步。逐遍验证首拍和起点，逐例对比上轮第401步及到第423步首次总角速度超限时刻。仅在同位置两遍对历史时刻的复现情况明确后解释本轮数据。第380至423步逐次记录4ms求解的全部地面接触。分离左右脚、头部及其他部位的切向力矩和直接扭矩，以求解约束广义力独立核对总力和总力矩。保留固定8例控制和四姿态及整段验收标准。",
+    "protocol": "configs/experiments/rise_ground_torque.json",
+    "protocol_sha256": "107bfcc75f2dcc8ea2def976dd7945a5f23163921c4d7f2e95ac8b493f6bd49e",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "sampled": "2026-12-15T04:17:06.509007+08:00",
+    "evidence": "records/reports/rise-ground-torque/windows.csv",
+    "next": "在原位置独立生成两个第391步下发前快照。每个快照恢复两遍原控制和一遍单拍右髋侧摆对照，检查439号右脚力矩和转速变化，复查677号及其余固定场景。",
+    "reviewed": "2026-12-15T04:28:09.108795+08:00",
+    "report": "records/reports/rise-ground-torque/README.md",
+    "report_sha256": "f5dfec6a9d30401b966dbefcfd0c202d48bc0264a71aee1f0ec1a1a34cb582b9"
+  },
+  "rise_right_roll_pulse": {
+    "status": "reviewed",
+    "run_id": "rise-right-roll-pulse",
+    "started": "2026-12-15T04:18:40.639694+08:00",
+    "objective": "在原位置独立生成两个第391步下发前快照。每个快照恢复两遍原控制和一遍单拍右髋侧摆对照，检查439号右脚力矩和转速变化，复查677号及其余固定场景。",
+    "acceptance": "只在第391步，起身已交接、双脚载荷各至少0.10倍体重、绕世界竖直轴转速为负时，限制右髋侧摆单次目标减量至0.02rad。其余目标和限位保持。分别核对实际下发、右脚391至401步的角冲量及第401步总角速度。两个快照中439号都实际触发、负向右脚角冲量减弱且第401步总角速度低于原控制两遍，同时第401至423步两脚接触兼总转速合格拍数超过两遍较高值，才支持进入扩展验证。固定8例其余场景逐例核对。原门槛不变。",
+    "protocol": "configs/experiments/rise_right_roll_pulse.json",
+    "protocol_sha256": "78557f4f7caca0c884c20ae881499f4c062d00698bb2ed86f2cdd07edac58768",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "sampled": "2026-12-15T04:21:38.931056+08:00",
+    "evidence": "records/reports/rise-right-roll-pulse/decision.csv",
+    "next": "逐批核对固定8例有完整第600步结论的存档。检查两遍原控制共同失分的例数、哪些场景反复出现、候选实际触发及两种四姿态统计，定位具备共同恢复至少2例条件的批次。",
+    "reviewed": "2026-12-15T04:28:09.108795+08:00",
+    "report": "records/reports/rise-right-roll-pulse/README.md",
+    "report_sha256": "c9899bee297c2903fa02d3c7f57e29c50904d1e1ed628a4b7a3e7a1f609dad3e",
+    "video_sha256": "e650d6f6a021e8231f18990ba785bf04ac05e8c07192177716062579c4abd4f6"
+  },
+  "rise_gate_coverage": {
+    "status": "reviewed",
+    "run_id": "rise-gate-coverage",
+    "started": "2026-12-15T04:22:54.887897+08:00",
+    "objective": "逐批核对固定8例有完整第600步结论的存档。检查两遍原控制共同失分的例数、哪些场景反复出现、候选实际触发及两种四姿态统计，定位具备共同恢复至少2例条件的批次。",
+    "acceptance": "只纳入明确标注同一固定8例且含原控制两遍各896例、逐项验收字段和姿态表的历史记录。每批单独核对三项交集、请求与落地姿态，不把不同快照、候选和批次拼为一组。共同失分数是该批可共同恢复的上限，不能替代真实触发或独立验收。保留全部批次及原判据。",
+    "protocol": "configs/experiments/rise_gate_coverage.json",
+    "protocol_sha256": "79236ab0dbbde13a8bb8fced8405d15e003dcd78c15c181641eff80b82038371",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T04:28:09.108795+08:00",
+    "report": "records/reports/rise-gate-coverage/README.md",
+    "report_sha256": "b0032dcdcbf9368318ab6eae77e044a4e85f9c647aee253aef7317a0ff0d53b5",
+    "evidence": "records/reports/rise-gate-coverage/summary.csv",
+    "next": "用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。"
   }
 }

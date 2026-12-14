@@ -1,0 +1,17 @@
+snapshot,world,triggered,less_negative,slower,improved,qualifies
+first,152,0,,0,0,
+first,176,0,,0,0,
+first,223,0,0,0,1,
+first,297,1,0,0,0,
+first,404,0,,1,0,
+first,428,0,,0,0,
+first,439,1,0,0,0,0
+first,677,0,0,0,0,
+second,152,0,,0,0,
+second,176,0,,0,0,
+second,223,0,0,0,0,
+second,297,1,0,1,0,
+second,404,0,,1,0,
+second,428,0,,0,0,
+second,439,0,1,1,0,0
+second,677,0,0,1,1,

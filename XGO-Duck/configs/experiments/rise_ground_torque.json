@@ -1,0 +1,158 @@
+{
+  "stage": "rise-ground-torque",
+  "source": {
+    "records/evaluations/rise-pitch-only/decision.json": "2f6e6017e46b462dc6718e4253ab149738be202b5d24caa75b95887ed1cc3ad3",
+    "records/evaluations/rise-pitch-only/collection.json": "6d1f5a069c5131cebd6c75bbcc32253e7453c5788127bff83f19af3cd7d24151",
+    "configs/experiments/rise_pitch_only.json": "db6cd633eeaf89245b9f55504f30a82a96f7f9f2175be50227ab4f6ef7b99de5",
+    "records/reports/rise-pitch-only/pairs.npz": "e382ae92e57fd987334af91a3c6e8ec91e6a6275f6e775e8da3cd3f1419d8f20",
+    "records/reports/rise-head-boundary/crossings.csv": "e13882e47bf25e18de8835741e58ed35287f224c68cd701177bd080d0fa737e9",
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/training/getup_support_credit_device.py": "fde86ec8d6ebac585ffc6b3964cb438fd1253864ce78f52af9f2d1fe2c2a0080",
+    "records/experiments/rise-native-head/protocol.md": "6872d1bfe18640722c8f53a8d71107a2df514bbd343e10d46d8fa10aa3eca3d5",
+    "scripts/validation/run_rise_native_head.py": "2fb467f38a25696cba8076c3d5085cb16f05a7c5e9eca42a6eca3a2c6b98270d",
+    "records/experiments/rise-native-head/run.sh": "bb5f053303a02a523e0787d312db3e7579cec1088a810f78d53b333180bd0c46",
+    "records/experiments/rise-plane-shift/protocol.md": "691ec205afd5d82bee9c3b521257d5a0b8e19dc3e415efb14d60eb96d3f691f4",
+    "records/reports/rise-native-head/query.csv": "bb33053f8b9062cbed3593fbedc4fc5a3051cfecd412c126f94c7c93005ef1f0",
+    "records/reports/rise-native-head/native.json.gz": "78ac4b4d368783c6bac5ff3f72c84d56e11aa0c0153d7319811d70a1bf20283a",
+    "scripts/validation/run_rise_plane_shift.py": "78dfa63536ea7b5681abfca08ec7b196dfca0f4b86ebf2b2956766c1c1ece9f2",
+    "records/experiments/rise-plane-shift/run.sh": "d0e4a92d1e2f4784523d196548d9458bc892ecfafe18ad6ba46a0462e5111379",
+    "records/experiments/rise-shift-repeat/protocol.md": "77f07f664ea7cb21796824523b9b8fec7e338b690054490bd447ba452336f45c",
+    "records/reports/rise-plane-shift/repeatability.csv": "8a24844b339a7b268dd0bbaf43787220f759757cccd45a3d2eddfef6aec8cc0e",
+    "scripts/validation/run_rise_shift_repeat.py": "2ce321ef8f0bb7c2e7d5e9d0bdd040f0f449cc648514801688f18fa592cbd247",
+    "records/experiments/rise-shift-repeat/run.sh": "db3324199ecd1dc60341d5e0d45aac2431f143fd97b5e318c0e793fa2bf35df1",
+    "records/experiments/rise-shift-feedback/protocol.md": "391c7a86887e112762a3a5c7af99000fa8d6839c15c21c653a80a03a4a95f023",
+    "records/reports/rise-shift-repeat/blocks.csv": "4bb1c1992d903e05b4fafa598323685e88bf61b4dcd663c543bd4bdd44b37d27",
+    "scripts/validation/capture_online_handoff_snapshot.py": "3c8084750f4f6a44d3857000cbec75747605b026c857cec43e05da13fa36d1ef",
+    "scripts/validation/getup_live_measured_shift.py": "9b8f53b49a0a1a435e834a8785e77f0f4ba24d7d04246f345a314a41e75f86c9",
+    "scripts/validation/run_online_second_dwell_route.py": "f325c2410c187dcc4da3ad61d44a778aec98064c4a510b44421d330ba2271cfc",
+    "scripts/validation/test_standing_transfer_repeatability.py": "3833f1e1011b5e64e495c89a62fe17c01ac833beb98a46bbf188fcc298baed49",
+    "scripts/validation/getup_measured_route_control.py": "9e422778b078ced5cde5e90d1ef9f6fa3fe3ac4b49b7b37cf4141bd2f0202a5f",
+    "scripts/validation/run_rise_shift_feedback.py": "b6de69cf393f27136d9dd12dcfc352963790c677904dfaceec200dda430b649c",
+    "records/experiments/rise-shift-feedback/run.sh": "8941985aa49d4ce4ec7ccf0f5c403e8a4ccf843c00cdf8ff7ccee55e162f667c",
+    "records/experiments/rise-ground-torque/protocol.md": "ac002ef68e8e4464d242f0771c5fd588e45822cd7653736a94d6abdbe2b8e6cb",
+    "records/reports/rise-shift-feedback/measurements.npz": "34d5fc5eef94e3fd51557649089f6ebad25acb45a40b571c3d36a3958050bba2",
+    "records/reports/rise-rotation-window/summary.csv": "648690bd63e612a952fd4d33cfd059230d2eca6ff12c5e8a44e3b58ae54762e8",
+    "configs/experiments/rise_rotation_window.json": "856c11c5902b2f027eb93ac00c6b4d079b4815d6e480532133c092df617db42f",
+    "scripts/validation/run_rise_ground_torque.py": "c63c333905863171a65898e7e8e2ba4dd59f0d188aadb233a85ebd77b0446d6f",
+    "records/experiments/rise-ground-torque/run.sh": "bc02f2bba4f07cf6268b7f81deff1a1e202e9a34fcf914bae1c5b7926f6f8906"
+  },
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "start": 342,
+  "steps": 88,
+  "dt": 0.004,
+  "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "role": "selected-first",
+  "learning_updates": 0,
+  "hardware_io": false,
+  "variants": [
+    "original",
+    "x",
+    "y",
+    "xy"
+  ],
+  "order": [
+    "original",
+    "xy",
+    "xy",
+    "original"
+  ],
+  "stop": 430,
+  "limits": [
+    [
+      -0.22,
+      0.45
+    ],
+    [
+      -0.3839724354387525,
+      0.3839724354387525
+    ],
+    [
+      -1.570796326795005,
+      1.5707963267947882
+    ],
+    [
+      -1.570796326795012,
+      1.570796326794781
+    ],
+    [
+      -1.5707963267949019,
+      1.5707963267948912
+    ],
+    [
+      -2.356194490192345,
+      1.0471975511965976
+    ],
+    [
+      -1.8325957145940461,
+      1.8325957145940461
+    ],
+    [
+      -2.967059728390373,
+      2.967059728390348
+    ],
+    [
+      -0.43633231299859127,
+      0.4363323129985735
+    ],
+    [
+      -0.45,
+      0.22
+    ],
+    [
+      -0.3839724354387525,
+      0.3839724354387525
+    ],
+    [
+      -1.5707963267949268,
+      1.5707963267948664
+    ],
+    [
+      -1.570796326794932,
+      1.570796326794861
+    ],
+    [
+      -1.5707963267949054,
+      1.5707963267948877
+    ]
+  ],
+  "tolerance_deg": 2.0,
+  "first_capture": 380,
+  "end_capture": 424,
+  "windows": {
+    "439": [
+      391,
+      401
+    ],
+    "677": [
+      401,
+      416
+    ]
+  },
+  "watch": [
+    223,
+    297,
+    439,
+    677
+  ]
+}

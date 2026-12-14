@@ -4,6 +4,16 @@
 
 ## 站立交接与反馈精度
 
+### 固定8例与起身交接时机
+
+**保留当前权重和验收条件。** [历史共同恢复复查](reports/rise-gate-coverage/README.md)逐批核对了14份记录。13份有候选，其中9份有至少2例被两遍原控制共同漏掉。每批实际共同恢复至多1例。677号在11份候选记录中共同失分，439号和297号各有7份。下一步优先复查交接前的可用信号。
+
+[三组转速曲线](reports/rise-gate-coverage/transfer.png)显示，推迟交接的两种方案都让439号连续站稳150拍，677号却在第401、402步超速。早期腿部补偿减半后，677号连续站稳150拍，167号和465号又失分。不同批次的成功例分别记录。
+
+[足底力矩复查](reports/rise-ground-torque/README.md)中，439号原位置两遍的右脚负向角冲量均大于左脚。[第391步右髋侧摆对照](reports/rise-right-roll-pulse/README.md)在第一份快照中改变目标0.02rad，20ms后实测角仅相差约0.0000077rad，第二份快照没有触发。两份都未满足扩展条件。
+
+[六组慢放](reports/rise-right-roll-pulse/right-hip.mp4) · [第401步截图](reports/rise-right-roll-pulse/step-401.png) · [左右脚力矩](reports/rise-ground-torque/force.png) · [逐批判定](reports/rise-gate-coverage/summary.csv)
+
 ### 什么时候开始转动
 
 [起身转速曲线](reports/rise-rotation-window/rotation.png)与[逐拍对照](reports/rise-rotation-window/README.md)显示，移近原点后，439号两遍都在第401步前持续转动，677号两遍的总角速度则在评分开始后第407和409步才首次超限。原位置的677号两遍分别只有0拍和1拍超速。接下来回到原位置核对脚底切向力和绕竖直轴的力矩。
@@ -16,12 +26,12 @@
 
 [四遍同步慢放](reports/rise-shift-feedback/standing.mp4) · [第401步截图](reports/rise-shift-feedback/step-401.png) · [首次差异与转速分解](reports/rise-shift-onset/README.md)
 
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 ### 头部接触与左髋限速复查
 
 [关键曲线](reports/rise-head-boundary/jaw.png)和[逐帧复查](reports/rise-head-boundary/README.md)显示，297号152ms和439号40ms出现了3帧网格间隙与求解承重不一致的情况。234个决策时刻的接触标志都与实际受力有无对应。677号三组均在第350至371步连续22拍达到左髋俯仰限速。保留接触判据和限速。
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 单独改变左髋俯仰，能否帮助站稳
 

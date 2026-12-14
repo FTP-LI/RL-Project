@@ -1,0 +1,33 @@
+2026-12-15T04:15:36.301575+08:00
+wsl.exe -d Ubuntu-24.04 --cd "$PWD" -- unshare -Ur -m -- bash records/experiments/rise-ground-torque/run.sh
+RESTORE_CONFIRMED 061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33 0 7.8263068741960105
+FIRST_TARGET 00-original guidance-supine-choice 0.0 0.0 []
+第1/4遍，位置original，已记录第343步。
+第1/4遍，位置original，已记录第360步。
+第1/4遍，位置original，已记录第380步。
+第1/4遍，位置original，已记录第400步。
+第1/4遍，位置original，已记录第420步。
+第1/4遍，位置original，已记录第430步。
+FIRST_TARGET 01-xy guidance-supine-choice 0.0 0.0 []
+第2/4遍，位置xy，已记录第343步。
+第2/4遍，位置xy，已记录第360步。
+第2/4遍，位置xy，已记录第380步。
+第2/4遍，位置xy，已记录第400步。
+第2/4遍，位置xy，已记录第420步。
+第2/4遍，位置xy，已记录第430步。
+FIRST_TARGET 02-xy guidance-supine-choice 0.0 0.0 []
+第3/4遍，位置xy，已记录第343步。
+第3/4遍，位置xy，已记录第360步。
+第3/4遍，位置xy，已记录第380步。
+第3/4遍，位置xy，已记录第400步。
+第3/4遍，位置xy，已记录第420步。
+第3/4遍，位置xy，已记录第430步。
+FIRST_TARGET 03-original guidance-supine-choice 0.0 0.0 []
+第4/4遍，位置original，已记录第343步。
+第4/4遍，位置original，已记录第360步。
+第4/4遍，位置original，已记录第380步。
+第4/4遍，位置original，已记录第400步。
+第4/4遍，位置original，已记录第420步。
+第4/4遍，位置original，已记录第430步。
+四遍采集完成，等待核对力矩和转动时刻。
+PROBE_EXIT_CODE=0

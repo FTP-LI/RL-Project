@@ -1,0 +1,17 @@
+2026-12-15T04:19:06.591601+08:00
+wsl.exe -d Ubuntu-24.04 --cd "$PWD" -- unshare -Ur -m -- bash records/experiments/rise-right-roll-pulse/run.sh
+RESTORE_CONFIRMED 061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33 0 7.8263068741960105
+INTERVENTION first A []
+快照first，A组已完成33拍，核对165个求解步。
+INTERVENTION first B []
+快照first，B组已完成33拍，核对165个求解步。
+INTERVENTION first C [297, 439]
+快照first，C组已完成33拍，核对165个求解步。
+INTERVENTION second A []
+快照second，A组已完成33拍，核对165个求解步。
+INTERVENTION second B []
+快照second，B组已完成33拍，核对165个求解步。
+INTERVENTION second C [297]
+快照second，C组已完成33拍，核对165个求解步。
+原位置两个快照的三组对照已完成，等待逐拍复算。
+PROBE_EXIT_CODE=0

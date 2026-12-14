@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|如何判断共同恢复？|[为什么两个成功案例只能算一次恢复](#为什么两个成功案例只能算一次恢复)|
 |为什么双脚接地还会失分？|[双脚着地就算站稳了吗](#双脚着地就算站稳了吗)|
 |怎样区分头部接触和离地高度？|[间隙为负就代表头部在承重吗](#间隙为负就代表头部在承重吗)|
 |两遍原控制为何都要看？|[对照合格拍，手算一次限速](#两遍原控制为何都要看)|
@@ -719,6 +720,44 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 为什么两个成功案例只能算一次恢复
+
+打开[历史对照图](../../records/reports/rise-gate-coverage/transfer.png)。绿色从第401步开始。每一条线代表一次单独的试验。上排的439号在三组候选里都站稳了，下排的677号只有蓝绿色这组连续150拍合格。为什么不能直接把蓝绿色这组记成共同恢复2例？
+
+先在XGO-Duck目录的PowerShell读取这组记录。
+
+```powershell
+Import-Csv records/reports/rise-gate-coverage/cases.csv |
+    Where-Object { $_.source -eq 'rise-early-integral' -and $_.world -in '439','677' } |
+    Format-Table world,first,repeat,candidate,affected,recovered
+```
+
+`first`和`repeat`是两遍原控制，1表示通过，0表示失分。439号第一遍已通过。677号两遍都是0，实际改动了控制，候选又通过，所以只有它能记为共同恢复。还要看[这次改动影响了谁](../../records/reports/rise-early-integral/README.md)，167号和465号从通过变为失分。
+
+#### 自己找到转速峰值
+
+```powershell
+Import-Csv records/reports/rise-gate-coverage/timing.csv |
+    Where-Object { $_.world -eq '677' -and [int]$_.k -ge 380 } |
+    Group-Object source |
+    ForEach-Object { $_.Group | Sort-Object { [double]$_.speed } -Descending | Select-Object -First 1 } |
+    Format-Table source,k,from_entry,speed
+```
+
+`k`是控制步号，`from_entry`是交给站立控制器后过了几拍。倾角组的峰值在第396步，交接在第355步，相差41拍。早期补偿组的峰值在第388步，交接在第347步，也相差41拍。前者距评分仅5拍，后者有13拍。两组还改变了不同的控制参数，这一对照只能提示接下来要查什么。
+
+#### 肉眼看不出改动怎么办
+
+先看[第401步的六组画面](../../records/reports/rise-right-roll-pulse/step-401.png)与[同步慢放](../../records/reports/rise-right-roll-pulse/right-hip.mp4)。同一行的起点完全相同。前两列是原控制，第三列是单拍候选。再查数值。
+
+```powershell
+Import-Csv records/reports/rise-right-roll-pulse/results.csv |
+    Where-Object { $_.world -eq '439' } |
+    Format-Table snapshot,role,change,actual_delta_20ms,stable
+```
+
+第一份快照的C组，目标差`change`约为0.02rad，实测差`actual_delta_20ms`约为7.7e−06rad，即0.0000077rad。第二份快照的C组目标差为0，没有触发。这张表里的`stable`只看23拍的双脚接触和转速，完整站立验收需检查150拍的全部条件。[从每4ms的受力开始复查](../../records/reports/rise-ground-torque/README.md)
 
 ### 双脚着地就算站稳了吗
 
