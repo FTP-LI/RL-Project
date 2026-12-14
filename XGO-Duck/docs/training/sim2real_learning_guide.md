@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|交接前为什么还要等？|[多等几拍能让起身更稳吗](#多等几拍能让起身更稳吗)|
 |如何判断共同恢复？|[为什么两个成功案例只能算一次恢复](#为什么两个成功案例只能算一次恢复)|
 |为什么双脚接地还会失分？|[双脚着地就算站稳了吗](#双脚着地就算站稳了吗)|
 |怎样区分头部接触和离地高度？|[间隙为负就代表头部在承重吗](#间隙为负就代表头部在承重吗)|
@@ -720,6 +721,35 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 多等几拍能让起身更稳吗
+
+打开[交接前的曲线](../../records/reports/rise-readiness-signal/before.png)。图里的0ms指控制器第一次判断可以从起身转入站立。先看439号和677号最下面一排，每个点都是当时承重较少的那只脚承担的重量，占整机重量的比例。
+
+在VS Code的PowerShell中进入XGO-Duck目录，运行下面的命令。它只读取已经保存的表格。
+
+```powershell
+Import-Csv records/reports/rise-support-delay/clock.csv |
+    Where-Object { $_.role -eq 'support-delay' -and $_.world -eq '677' } |
+    Format-Table k,offset,left,right,ready,active
+```
+
+1. 找到`offset`为0的那一行。它与前4行共有10个左右脚载荷读数，取其中最小的一个。0.40表示单脚承担整机重量的40%。
+2. 最小值达到0.40就至少等4拍，低于0.40就至少等1拍。每拍20ms。等待结束仍要确认头部离地、双脚支撑、机身高度、倾角和转速都满足原要求。
+3. 找到`active`首次为1的行。它的`offset`就是实际等了几拍。`ready`为1表示身体状态符合原条件，计时条件可能还未满足。
+
+再把677换成439复算一次。用下面的命令同时查看两例。
+
+```powershell
+Import-Csv records/reports/rise-support-delay/outcomes.csv |
+    Where-Object { $_.world -in '439','677' } |
+    Format-Table world,role,eligible,minimum,minimum_delay,entry,elapsed,stable,complete
+```
+
+`stable`是末段150拍中全部站稳条件都达标的拍数。`complete`为1还需要按时起身且第600步能进入滚翻。比较三行时，先看两遍原控制是否都没有通过，再看候选有没有实际改变指令。[完整对照](../../records/reports/rise-support-delay/README.md)与[同步慢放](../../records/reports/rise-support-delay/rise.mp4)使用同一批次。
+
+
+**自己核对答案。** 677号第346至350步最低值约为0.3728，最短等1拍。把第一条命令的列名加上`head`，能看到第351、352步它的值都是1，代表头部又接触地面。第353步才接手，实际等3拍，共60ms。439号最低值约为0.4487，第355步开始等，到第359步正好80ms。两个候选都连续合格150拍。再把编号换成346，对照[第二段慢放](../../records/reports/rise-support-delay/watch-rise.mp4)的第一行，理解为什么还要跟踪固定8例之外的变化。
 
 ### 为什么两个成功案例只能算一次恢复
 

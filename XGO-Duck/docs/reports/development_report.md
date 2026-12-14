@@ -2,15 +2,26 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 交接时多等几拍
+
+[交接前5拍的载荷](../../records/reports/rise-readiness-signal/README.md)能区分历史对照里439号和677号的支撑状态。首次允许交接时，若两脚在这5拍始终各承担至少40%的体重，至少等4拍，否则至少等1拍。每拍20ms，交接时重新检查原条件。
+
+[第175步同快照对照](../../records/reports/rise-support-delay/README.md)中，原控制甲、乙、候选通过起身、持稳和滚翻准入的数量分别为887、886、888例，每组896例。固定8例从两遍各5例到7例，439号和677号共同恢复，297号仍未通过。固定组外346号新增失分。两套四姿态达到要求，权重保持不变。
+
+[起身同步慢放](../../records/reports/rise-support-delay/rise.mp4) · [346号等三例慢放](../../records/reports/rise-support-delay/watch-rise.mp4) · [转速与合格拍数](../../records/reports/rise-support-delay/hold.png) · [第401步对照](../../records/reports/rise-support-delay/step-401.png)
+
 ### 固定8例与起身交接时机
 
-**保留当前权重和验收条件。** [历史共同恢复复查](../../records/reports/rise-gate-coverage/README.md)逐批核对了14份记录。13份有候选，其中9份有至少2例被两遍原控制共同漏掉。每批实际共同恢复至多1例。677号在11份候选记录中共同失分，439号和297号各有7份。下一步优先复查交接前的可用信号。
+**保留当前权重和验收条件。** [历史共同恢复复查](../../records/reports/rise-gate-coverage/README.md)逐批核对了14份记录。13份有候选，其中9份有至少2例被两遍原控制共同漏掉。每批实际共同恢复至多1例。677号在11份候选记录中共同失分，439号和297号各有7份。据此选择交接前的双脚载荷做对照。
 
 [三组转速曲线](../../records/reports/rise-gate-coverage/transfer.png)显示，推迟交接的两种方案都让439号连续站稳150拍，677号却在第401、402步超速。早期腿部补偿减半后，677号连续站稳150拍，167号和465号又失分。不同批次的成功例分别记录。
 
 [足底力矩复查](../../records/reports/rise-ground-torque/README.md)中，439号原位置两遍的右脚负向角冲量均大于左脚。[第391步右髋侧摆对照](../../records/reports/rise-right-roll-pulse/README.md)在第一份快照中改变目标0.02rad，20ms后实测角仅相差约0.0000077rad，第二份快照没有触发。两份都未满足扩展条件。
 
 [六组慢放](../../records/reports/rise-right-roll-pulse/right-hip.mp4) · [第401步截图](../../records/reports/rise-right-roll-pulse/step-401.png) · [左右脚力矩](../../records/reports/rise-ground-torque/force.png) · [逐批判定](../../records/reports/rise-gate-coverage/summary.csv)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 什么时候开始转动
 
@@ -23,9 +34,6 @@
 [接触点复查](../../records/reports/rise-native-head/README.md)和[平面位置对照](../../records/reports/rise-plane-shift/README.md)发现，临界接触对水平位置敏感。[固定指令重复试验](../../records/reports/rise-shift-repeat/README.md)中，两位置各比较4160次，移近原点后头部受力有无不一致的次数由104降到0。换成[实时反馈控制](../../records/reports/rise-shift-feedback/README.md)后，第401至550步连续站稳的固定8例在原位置为6例、5例，移近后为6例、6例。223号改善，677号合格拍数减少。原坐标和完整验收规则保持。
 
 [四遍同步慢放](../../records/reports/rise-shift-feedback/standing.mp4) · [第401步截图](../../records/reports/rise-shift-feedback/step-401.png) · [首次差异与转速分解](../../records/reports/rise-shift-onset/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 头部接触与左髋限速复查
 

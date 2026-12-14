@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 已核对足底力矩、右髋单拍对照及固定8例历史表现。下一步复查交接时机。续训和实机暂停。
+**2026年12月15日进度。** 按支撑选择等待时间通过起身初筛，进入标称摩擦九动作全程复验。续训和实机暂停。
 
 [七阶段进度](#七阶段进度) · [恢复顺序](#本轮安排) · [零基础学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
@@ -10,14 +10,18 @@
 |---|---|---|
 |哪个方案可以继续作基准|[低摩擦连续路线独立验收](../records/reports/standing-transfer-independent/README.md)和[42.5秒录像](../records/reports/standing-transfer-independent/route.mp4)|摩擦系数0.8、7.7V、独立种子2247，完成869/896例，完成率96.99%。整批覆盖九动作，每例在起身和滚翻后只接一条末段指令。|
 |为什么还要查起身|[标称摩擦复验](../records/reports/accepted-route-nominal/README.md)|摩擦系数1.0时，左转组首遍仅120例获准进入，复遍全程计121例，门槛为122/128。复遍297号在起身阶段失分。|
-|能否采用新控制|[左髋俯仰单项输出](../records/reports/rise-pitch-only/README.md)|固定8例共同恢复0例，要求至少2例。保留原控制。|
+|能否采用新控制|[按支撑等待](../records/reports/rise-support-delay/comparison.json)|固定8例共同恢复439号与677号，346号新增失分。等待全程与独立验收。|
 |是否可以换到实机|[模型包演练](../records/reports/offline-slot-rehearsal/README.md)和[时间戳对照](../records/reports/stand-packet-clock/README.md)|原厂状态包没有头部接触标志，姿态外推可能漏报。继续做电脑端验证。|
 
-**第四阶段当前任务**　用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。
+**第四阶段当前任务**　按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。
+
+**当前试验**　[标称摩擦九动作复验](../records/experiments/support-delay-route/protocol.md)
+
+**交接对照**　[支撑与等待](../records/experiments/rise-support-delay/protocol.md) · [交接前的可用信号](../records/experiments/rise-readiness-signal/protocol.md)
 
 **历史复查**　[固定8例历史覆盖](../records/experiments/rise-gate-coverage/protocol.md)
 
-**本轮试验**　[右髋侧摆单拍对照](../records/experiments/rise-right-roll-pulse/protocol.md) · [足底切向力与转速](../records/experiments/rise-ground-torque/protocol.md)
+**历史试验**　[右髋侧摆单拍对照](../records/experiments/rise-right-roll-pulse/protocol.md) · [足底切向力与转速](../records/experiments/rise-ground-torque/protocol.md)
 
 **转动复查**　[转动时间窗](../records/experiments/rise-rotation-window/protocol.md)
 
@@ -27,17 +31,28 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/82f74748e092f4a8e83de07640a4a5724fa99b83)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/3bd2bd707eec531d05302b9948a186174639cfcd)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+
+### 交接时多等几拍
+
+[交接前5拍的载荷](../records/reports/rise-readiness-signal/README.md)能区分历史对照里439号和677号的支撑状态。首次允许交接时，若两脚在这5拍始终各承担至少40%的体重，至少等4拍，否则至少等1拍。每拍20ms，交接时重新检查原条件。
+
+[第175步同快照对照](../records/reports/rise-support-delay/README.md)中，原控制甲、乙、候选通过起身、持稳和滚翻准入的数量分别为887、886、888例，每组896例。固定8例从两遍各5例到7例，439号和677号共同恢复，297号仍未通过。固定组外346号新增失分。两套四姿态达到要求，权重保持不变。
+
+[起身同步慢放](../records/reports/rise-support-delay/rise.mp4) · [346号等三例慢放](../records/reports/rise-support-delay/watch-rise.mp4) · [转速与合格拍数](../records/reports/rise-support-delay/hold.png) · [第401步对照](../records/reports/rise-support-delay/step-401.png)
 
 ### 固定8例与起身交接时机
 
-**保留当前权重和验收条件。** [历史共同恢复复查](../records/reports/rise-gate-coverage/README.md)逐批核对了14份记录。13份有候选，其中9份有至少2例被两遍原控制共同漏掉。每批实际共同恢复至多1例。677号在11份候选记录中共同失分，439号和297号各有7份。下一步优先复查交接前的可用信号。
+**保留当前权重和验收条件。** [历史共同恢复复查](../records/reports/rise-gate-coverage/README.md)逐批核对了14份记录。13份有候选，其中9份有至少2例被两遍原控制共同漏掉。每批实际共同恢复至多1例。677号在11份候选记录中共同失分，439号和297号各有7份。据此选择交接前的双脚载荷做对照。
 
 [三组转速曲线](../records/reports/rise-gate-coverage/transfer.png)显示，推迟交接的两种方案都让439号连续站稳150拍，677号却在第401、402步超速。早期腿部补偿减半后，677号连续站稳150拍，167号和465号又失分。不同批次的成功例分别记录。
 
 [足底力矩复查](../records/reports/rise-ground-torque/README.md)中，439号原位置两遍的右脚负向角冲量均大于左脚。[第391步右髋侧摆对照](../records/reports/rise-right-roll-pulse/README.md)在第一份快照中改变目标0.02rad，20ms后实测角仅相差约0.0000077rad，第二份快照没有触发。两份都未满足扩展条件。
 
 [六组慢放](../records/reports/rise-right-roll-pulse/right-hip.mp4) · [第401步截图](../records/reports/rise-right-roll-pulse/step-401.png) · [左右脚力矩](../records/reports/rise-ground-torque/force.png) · [逐批判定](../records/reports/rise-gate-coverage/summary.csv)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 什么时候开始转动
 
@@ -50,9 +65,6 @@
 [接触点复查](../records/reports/rise-native-head/README.md)和[平面位置对照](../records/reports/rise-plane-shift/README.md)发现，临界接触对水平位置敏感。[固定指令重复试验](../records/reports/rise-shift-repeat/README.md)中，两位置各比较4160次，移近原点后头部受力有无不一致的次数由104降到0。换成[实时反馈控制](../records/reports/rise-shift-feedback/README.md)后，第401至550步连续站稳的固定8例在原位置为6例、5例，移近后为6例、6例。223号改善，677号合格拍数减少。原坐标和完整验收规则保持。
 
 [四遍同步慢放](../records/reports/rise-shift-feedback/standing.mp4) · [第401步截图](../records/reports/rise-shift-feedback/step-401.png) · [首次差异与转速分解](../records/reports/rise-shift-onset/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 头部接触与左髋限速复查
 
@@ -179,7 +191,7 @@
 |1．滚翻差异定位|已复查|[77号求解边界](../records/reports/roll-boundary-77/README.md)，并追踪196号和775号的接地与支撑|
 |2．滚翻重复性|两个快照入口通过|[按接稳时刻调整双髋](../records/reports/roll-stance-amplitude/README.md)，保留原有效转角、头部保护和落地要求|
 |3．运动速度|配对复验通过|[前进和左右平移](../records/reports/walk-speed-retest/README.md)及[左转限幅](../records/reports/turn-left-instant/cap-decision.json)，整段另验|
-|4．九动作全程|进行中|已核对足底力矩与固定8例，下一步复查交接时机|
+|4．九动作全程|进行中|按支撑等待通过起身初筛，正在复验标称摩擦九动作|
 |5．续训与独立验收|待第四阶段结果|根据可重复的速度偏差决定是否等预算续训。新方案用未参与调参的独立初态验收|
 |6．电脑端迁移验证|待补验|[状态包时间戳](../records/reports/stand-packet-clock/README.md)已按合成时序复查，继续验证融合与回包时序、扰动和回退|
 |7．现场验收|按要求暂停|保留[原厂标定、手柄、换模与回退清单](runbooks/hardware_acceptance_checklist.md)，等待明确恢复|
@@ -194,7 +206,7 @@
 
 **反馈精度核对**　[角度精度与反馈时刻](../records/reports/stand-contact-timing/README.md)保留了783个决策时刻的原始判断及逐项对照。
 
-1. 用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。
+1. 按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。
 2. 起身改动要求固定8例中实际触发且相对原控制两遍共同恢复至少2例。按请求和实际落地各四姿态逐项保持，核对现用路线与总通过数，再复验完整九动作。
 3. 已完成[模拟供电和执行延迟预检](../records/reports/route-drive-preflight/README.md)。已核对[跌倒释放时的带载电压与延迟](../records/reports/route-drive-release/README.md)，[7.4V模拟供电整段路线](../records/experiments/route-supply-full/protocol.md)两遍完成883和885例。已完成[8ms执行延迟](../records/reports/route-lag-full/README.md)和[相同场景的起步与稳态速度比较](../records/reports/route-drive-tracking/README.md)。保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

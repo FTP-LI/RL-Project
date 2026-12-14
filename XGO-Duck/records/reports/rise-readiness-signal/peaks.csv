@@ -1,0 +1,7 @@
+source,world,entry,peak,speed,distance,stable
+rise-entry-tilt,439,358,380,1.1140536,21,150
+rise-entry-tilt,677,355,396,3.598699,5,148
+rise-entry-wait,439,363,383,1.0241003,18,150
+rise-entry-wait,677,354,398,3.4319706,3,148
+rise-early-integral,439,349,380,1.1075295,21,150
+rise-early-integral,677,347,388,2.395234,13,150

@@ -1,0 +1,24 @@
+{
+  "source": {
+    "records/reports/rise-entry-wait/loads.csv": "02ddd17d35e1ee88aa6b0a2bd9f2c9eae269e424f4c7ff08e04cf3a32b0b04e4",
+    "records/reports/rise-entry-wait/motion.csv": "84456a09805e5062700b9f10193f395efd0ba870af308899fb79e57bb1eab501",
+    "records/reports/rise-entry-wait/focus.csv": "9fc64ee67d8de6004c16eda46b03eeadee3e0739a34cd356a1b7fe6657301c49",
+    "records/reports/rise-entry-wait/handoff.csv": "a1dccda645f1f00457f9a8b071721f9de840b3cbfc273b4c21ccb2bfabcb934f",
+    "records/reports/rise-entry-wait/entry_check.csv": "cdf5e88d61dc6790155b9276970c8db1b5e668af38535496e0de2ad259abb7c3",
+    "records/reports/rise-gate-coverage/timing.csv": "ddaec2050a805562091e848bb63f242a0043b9bb1e24ff5e9a46d00caa62e496",
+    "records/reports/rise-gate-coverage/transfers.csv": "805c5e00bf3f79ba89829bbb9a71ccd2212a371a433a4fa08cf74005a72baf30"
+  },
+  "steps": 5,
+  "gate": {
+    "min_foot_bw": 0.1,
+    "min_height_m": 0.11916,
+    "speed_rad_s": 1.0,
+    "tilt_deg": 15.0,
+    "consecutive": 1,
+    "blend_controls": 25
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "live_tilt": 19,
+  "score_tilt": 15
+}

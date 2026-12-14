@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-gate-coverage",
+  "current_phase": "rise-support-delay",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "gate_coverage_reviewed",
+      "status": "support_delay_screen_passed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。",
+      "next": "按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -322,7 +322,10 @@
       "rise_rotation_window": "records/reports/rise-rotation-window/README.md",
       "rise_ground_torque": "records/reports/rise-ground-torque/README.md",
       "rise_right_roll_pulse": "records/reports/rise-right-roll-pulse/README.md",
-      "rise_gate_coverage": "records/reports/rise-gate-coverage/README.md"
+      "rise_gate_coverage": "records/reports/rise-gate-coverage/README.md",
+      "rise_readiness_signal": "records/reports/rise-readiness-signal/README.md",
+      "support_delay_screen": "records/reports/rise-support-delay/comparison.json",
+      "rise_support_delay": "records/reports/rise-support-delay/README.md"
     },
     {
       "order": 5,
@@ -3575,5 +3578,64 @@
     "report_sha256": "b0032dcdcbf9368318ab6eae77e044a4e85f9c647aee253aef7317a0ff0d53b5",
     "evidence": "records/reports/rise-gate-coverage/summary.csv",
     "next": "用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。"
+  },
+  "rise_readiness_signal": {
+    "status": "reviewed",
+    "run_id": "rise-readiness-signal",
+    "started": "2026-12-15T04:30:04.850500+08:00",
+    "objective": "用现有记录对齐439号、677号及原控制中能站稳的167号、465号。只看首次允许交接前已能取得的角速度、倾角和双脚支撑，检查何时多等有益及转速峰值与评分起点的距离，再选一项交接条件做同快照验证。",
+    "acceptance": "复查至少等待4拍的存档，覆盖首次允许交接时刻及此前4拍。用实时测得的重力倾角、角速度、双脚载荷和头部接触，不把未来的评分或场景编号作为触发条件。对照同场景两遍原控制，保留全部可交接路径及原位差异。以另两批历史结果核对转速峰值，复查新条件能否用于同状态干预。",
+    "protocol": "configs/experiments/rise_readiness_signal.json",
+    "protocol_sha256": "275a15c5bc4cdc2f4996138cd107570c6efe233a1dc03677183e23cfe88a65d1",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "evidence": "records/reports/rise-readiness-signal/signals.csv",
+    "next": "恢复第175步共同快照，保留两遍原控制，只在候选用最近5拍双脚最小载荷选择至少等1拍或4拍。每组896例运行至第600步，复查交接、连续站稳、滚翻准入和两套四姿态。",
+    "reviewed": "2026-12-15T04:40:46.950399+08:00",
+    "report": "records/reports/rise-readiness-signal/README.md",
+    "report_sha256": "6b645aa056654c0995649d33793201793f0095f521632d8e277aba813f9e8159"
+  },
+  "rise_support_delay": {
+    "status": "reviewed",
+    "run_id": "rise-support-delay",
+    "started": "2026-12-15T04:31:45.745395+08:00",
+    "objective": "恢复第175步共同快照，保留两遍原控制，只在候选用最近5拍双脚最小载荷选择至少等1拍或4拍。每组896例运行至第600步，复查交接、连续站稳、滚翻准入和两套四姿态。",
+    "acceptance": "首次允许交接前4拍及当拍，若两脚始终各承担至少0.40倍体重就至少等4拍，否则至少等1拍。等待结束仍须满足全部原条件。用同状态原控制核对实际改动。固定8例实际改动且相对两遍原控制共同恢复至少2例，请求与实际落地各四姿态按时起身和三项合格数均保持两遍较高值及95%门槛，总通过数保持。检查额外失分。完整九动作后再决定续训。",
+    "protocol": "records/experiments/rise-support-delay/parameters.json",
+    "protocol_sha256": "05f9bbf41aa90cc18f03d7f5b06176813ea534bf670cb1c51f7158ba0461762a",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T04:40:46.950399+08:00",
+    "pass_screen": true,
+    "joint_pass": [
+      887,
+      886,
+      888
+    ],
+    "fixed_recovered": [
+      439,
+      677
+    ],
+    "eligible_fixed": [
+      297,
+      439,
+      677
+    ],
+    "lost": [
+      346
+    ],
+    "pose_losses": [],
+    "result": "records/reports/rise-support-delay/comparison.json",
+    "result_sha256": "986204b3aa51aae4094b0ba9ab192781769352321f8b5fc1db55ccf7066faae4",
+    "evidence": "records/reports/rise-support-delay/comparison.json",
+    "next": "按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。",
+    "report": "records/reports/rise-support-delay/README.md",
+    "report_sha256": "b410d6425b6a7e5c342ad06ab727fda280873c764f06d57c3dcdecaf5a404539",
+    "video_sha256": "32836f2f9c585e82c0b478156756f29c6cacc2f0b01f86749fb096b4eb89ae27",
+    "local_protocol_sha256": "4312f35fa99cae79d0822e3c122b23b0f5f34e5a4fb18125a2daa4bf402566f5",
+    "local_collection": "records/evaluations/rise-support-delay/collection.json",
+    "local_collection_sha256": "c014089a8c6dc5f3c36b65f369794eaebe43f2888137b4196fce69c0e49f4128"
   }
 }
