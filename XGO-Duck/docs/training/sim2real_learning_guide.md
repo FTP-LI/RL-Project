@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|两遍原控制为何都要看？|[对照合格拍，手算一次限速](#两遍原控制为何都要看)|
 |左髋输入为什么会影响左膝？|[只改左髋输入，为什么要看左膝](#只改左髋输入为什么要看左膝)|
 |同一步的接触信号如何刷新？|[同一步号下，哪个读数决定交接](#同一步号下哪个读数决定交接)|
 |模型请求改变后会下发多少？|[怎样判断一项修改有没有传到电机](#怎样判断一项修改有没有传到电机)|
@@ -716,6 +717,41 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 两遍原控制为何都要看
+
+先打开[第401步画面](../../records/reports/rise-pitch-only/step-401.png)。第一行是297号，第二行是439号。先遮住右边的候选，只对比左列和中列的两遍原控制。第401步是连续站稳计分的第一拍。一张截图只能说明当时的姿态，[同步慢放](../../records/reports/rise-pitch-only/rise.mp4)能看到它后来有没有倒下。
+
+**第一步，自己数合格拍。** 在VS Code打开XGO-Duck目录，在终端使用PowerShell执行以下命令。
+
+```powershell
+$folder = 'records/reports/rise-pitch-only'
+Import-Csv "$folder/hold.csv" | Where-Object { $_.world -in '297','439','677' } | Format-Table role,world,entry,stable,first,last,passed
+```
+
+`selected-first`和`selected-repeat`分别是原控制甲和乙，`pitch-only`是只接受左髋俯仰新输出的候选。`entry`是站立模型接手步号，`stable`是第401至550步合格的拍数，`first`和`last`是这段时间首次和末次失分的步号，空白表示这段全通过。`passed`还要求按时起身和第600步能进入滚翻。
+
+**第二步，先判断哪些场景能计入共同恢复。** 297号甲有0拍合格，乙有150拍。439号甲有116拍合格，乙有150拍。即使候选这两例都能站稳，只要乙已经通过联合验收，就不能把它们算作两遍都失分后救回的场景。
+
+**第三步，对照时钟。** 接着在同一终端执行下面的命令。
+
+```powershell
+Import-Csv "$folder/pairs.csv" | Where-Object { $_.world -eq '297' } | Format-Table pair,qfrc_constraint,post_qvel,target_above,load_above,site,first_effect_ms
+python scripts/validation/pairs_rise_pitch_only.py
+python scripts/validation/recount_rise_pitch_only.py
+```
+
+AB比较两遍原控制，AC、BC各把一遍原控制与候选比较。前四个数字列用求解序号，乘4就是从第342步起算的毫秒数。最后一列`first_effect_ms`已经是毫秒，表示候选首次真正改变下发角的时间。AB行也列出这个时间用于对照。看297号的BC行。载荷差出现在第38次求解（从0计数），也就是152ms，早于候选生效的220ms。AC行该栏为空，表示在这130次求解里载荷差始终没有超过0.05倍体重。
+
+**第四步，手算一次限速。** 执行下面的命令。
+
+```powershell
+Import-Csv "$folder/layers.csv" | Where-Object { $_.world -eq '677' -and $_.k -eq '350' } | Format-Table prev,mix_a,mix_b,sent_a,sent_b
+```
+
+把上一拍的目标`prev`减去0.04，得到这一拍能到的最小值，约−0.24672rad。两个混合目标`mix_a`和`mix_b`都比这个数小，所以实际下发的`sent_a`和`sent_b`相同。沿用同一身体状态，才可以用这个办法检查只改了哪一项。
+
+[逐步解释与曲线](../../records/reports/rise-pitch-only/README.md) · [再练一次，读取状态包的两种时间](../../records/reports/stand-packet-clock/README.md)
 
 ### 只改左髋输入，为什么要看左膝
 

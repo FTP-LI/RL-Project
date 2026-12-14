@@ -1,0 +1,27 @@
+{
+  "source": "rise-pitch-memory",
+  "worlds": [
+    297,
+    439,
+    677,
+    346
+  ],
+  "collection_sha256": "6d1cdc7b84d3584f73ed220de280762c98ac3d0828cdf2071a50a16814e6e6de",
+  "files": {
+    "records/reports/rise-pitch-memory/handoff-traces.npz": "81bdeb14087873bb72ff5ffc19dde6c13c1518e7f07eb1c70c3845e4c2f22f40",
+    "records/reports/rise-pitch-memory/gate.csv": "fa74f231dc473054916f23a1e603cb058da0a3d2dda7ac37040074d21bcbc610",
+    "records/reports/rise-pitch-memory/handoff.csv": "d588b6799d0520cffa01566d2830b600b456f34251ca12b28646e743e6242b4e",
+    "records/reports/rise-pitch-memory/blend.npz": "101f29038c59a8f7057e1e5c854d65523586c93cdb00f4a8a3de85ba85c28087",
+    "records/reports/rise-pitch-memory/effects.csv": "37825fef009e9e58c5d5f4c1a51995e4f6d5be0801c623ae697abf3181e2d77c",
+    "records/reports/rise-pitch-memory/timing.csv": "c478b1a0def868d9758d81013bec8fcd39c3544b26eeeb4c6c4667ef16f7778e"
+  },
+  "minima": {
+    "goal": 0.001,
+    "rate": 0.1,
+    "load": 0.05
+  },
+  "steps": 14,
+  "dt_ms": 4,
+  "hardware_io": false,
+  "learning_updates": 0
+}
