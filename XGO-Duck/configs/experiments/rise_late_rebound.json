@@ -1,0 +1,45 @@
+{
+  "cases": [
+    [
+      "rise-entry-tilt",
+      "entry-tilt",
+      677,
+      355
+    ],
+    [
+      "rise-memory-pair",
+      "selected-repeat",
+      677,
+      355
+    ],
+    [
+      "rise-entry-tilt",
+      "entry-tilt",
+      439,
+      358
+    ]
+  ],
+  "source": {
+    "configs/experiments/rise_memory_pair.json": "62582c0f560c9c006f56260a737225697dd79c182341ab57abc10f4877e5677f",
+    "records/evaluations/rise-memory-pair/collection.json": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "configs/experiments/rise_entry_tilt.json": "41d9b85d617e825336b1a6e44d9d1964f21dbd4b75b305968af946f299d6bf8f",
+    "records/evaluations/rise-entry-tilt/collection.json": "1c71a651c26315dac710e06f92f5cae8d617e0b4028a46e0cdb283892875c15d",
+    "scripts/validation/extract_rise_late_rebound.py": "9615cbbb4cae3cf89050a02b237f5d2612e360d120f2de4339b342da730aa253"
+  },
+  "joints": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ]
+}

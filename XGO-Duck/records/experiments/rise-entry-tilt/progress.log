@@ -1,0 +1,87 @@
+PRE_ROLL_STAND shared 0 0 1600 roll 0
+PRE_ROLL_STAND shared 48 48 1600 roll 0
+PRE_ROLL_STAND shared 96 96 1600 roll 0
+PRE_ROLL_STAND shared 100 100 1600 roll 0
+ROLL_TIMESTEP_CLOCK_VERIFIED selected-first 103 d29cc1c3259fddf32a9237fb469e227cbde1064d2a3c485e09b59a8a88d3b2ee
+PRE_ROLL_STAND selected-first 144 144 1600 roll 0
+RESTORED_HANDOFF selected-first [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE selected-first 218 path-check-incomplete
+LIVE_RISE selected-first 223 planned
+LIVE_RISE selected-first 167 planned
+LIVE_RISE selected-first 297 planned
+LIVE_RISE selected-first 346 planned
+LIVE_RISE selected-first 235 planned
+LIVE_RISE selected-first 316 path-check-incomplete
+LIVE_RISE selected-first 439 planned
+LIVE_RISE selected-first 352 planned
+LIVE_RISE selected-first 836 planned
+LIVE_RISE selected-first 465 planned
+LIVE_RISE selected-first 863 path-check-incomplete
+LIVE_RISE selected-first 677 planned
+PRE_ROLL_STAND selected-first 192 192 1600 roll 0
+PRE_ROLL_STAND selected-first 240 240 1600 roll 0
+PRE_ROLL_STAND selected-first 288 288 1600 roll 0
+PRE_ROLL_STAND selected-first 336 336 1600 roll 0
+PRE_ROLL_STAND selected-first 384 384 1600 roll 0
+PRE_ROLL_STAND selected-first 432 432 1600 roll 0
+PRE_ROLL_STAND selected-first 480 480 1600 roll 0
+PRE_ROLL_STAND selected-first 528 528 1600 roll 0
+PRE_ROLL_STAND selected-first 576 576 1600 roll 0
+PRE_ROLL_STAND selected-first 600 600 1600 roll 0
+PRE_ROLL_STAND selected-first 600 600 1600 roll 0
+ROLL_TIMESTEP_CLOCK_VERIFIED selected-repeat 103 c26cbcdbad10a5e59078286e0b8ad0b4b578f90221283ddbff39865cbadee07c
+PRE_ROLL_STAND selected-repeat 144 644 1600 roll 0
+RESTORED_HANDOFF selected-repeat [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE selected-repeat 167 planned
+LIVE_RISE selected-repeat 223 planned
+LIVE_RISE selected-repeat 218 path-check-incomplete
+LIVE_RISE selected-repeat 346 planned
+LIVE_RISE selected-repeat 439 planned
+LIVE_RISE selected-repeat 352 planned
+LIVE_RISE selected-repeat 297 planned
+LIVE_RISE selected-repeat 235 planned
+LIVE_RISE selected-repeat 316 path-check-incomplete
+LIVE_RISE selected-repeat 465 planned
+LIVE_RISE selected-repeat 863 path-check-incomplete
+LIVE_RISE selected-repeat 677 planned
+LIVE_RISE selected-repeat 836 planned
+PRE_ROLL_STAND selected-repeat 192 692 1600 roll 0
+PRE_ROLL_STAND selected-repeat 240 740 1600 roll 0
+PRE_ROLL_STAND selected-repeat 288 788 1600 roll 0
+PRE_ROLL_STAND selected-repeat 336 836 1600 roll 0
+PRE_ROLL_STAND selected-repeat 384 884 1600 roll 0
+PRE_ROLL_STAND selected-repeat 432 932 1600 roll 0
+PRE_ROLL_STAND selected-repeat 480 980 1600 roll 0
+PRE_ROLL_STAND selected-repeat 528 1028 1600 roll 0
+PRE_ROLL_STAND selected-repeat 576 1076 1600 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1600 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1600 roll 0
+ROLL_TIMESTEP_CLOCK_VERIFIED entry-tilt 103 3fe76bc906079452993aceb621bf245532ae26741b6260a257f469a4953d8b0d
+PRE_ROLL_STAND entry-tilt 144 1144 1600 roll 0
+RESTORED_HANDOFF entry-tilt [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE entry-tilt 218 path-check-incomplete
+LIVE_RISE entry-tilt 167 planned
+LIVE_RISE entry-tilt 223 planned
+LIVE_RISE entry-tilt 297 planned
+LIVE_RISE entry-tilt 316 path-check-incomplete
+LIVE_RISE entry-tilt 346 planned
+LIVE_RISE entry-tilt 235 planned
+LIVE_RISE entry-tilt 836 planned
+LIVE_RISE entry-tilt 863 path-check-incomplete
+LIVE_RISE entry-tilt 677 planned
+LIVE_RISE entry-tilt 465 planned
+LIVE_RISE entry-tilt 352 planned
+LIVE_RISE entry-tilt 439 planned
+PRE_ROLL_STAND entry-tilt 192 1192 1600 roll 0
+PRE_ROLL_STAND entry-tilt 240 1240 1600 roll 0
+PRE_ROLL_STAND entry-tilt 288 1288 1600 roll 0
+PRE_ROLL_STAND entry-tilt 336 1336 1600 roll 0
+PRE_ROLL_STAND entry-tilt 384 1384 1600 roll 0
+PRE_ROLL_STAND entry-tilt 432 1432 1600 roll 0
+PRE_ROLL_STAND entry-tilt 480 1480 1600 roll 0
+PRE_ROLL_STAND entry-tilt 528 1528 1600 roll 0
+PRE_ROLL_STAND entry-tilt 576 1576 1600 roll 0
+PRE_ROLL_STAND entry-tilt 600 1600 1600 roll 0
+PRE_ROLL_STAND entry-tilt 600 1600 1600 roll 0
+MATCHED_HANDOFF_RECEIPTS
+SAMPLING_EXIT_CODE=0

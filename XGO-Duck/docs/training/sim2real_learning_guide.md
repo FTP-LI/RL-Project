@@ -610,6 +610,35 @@ python scripts/validation/recount_rise_refresh_horizon.py
 
 第一条末行显示720项汇总和720行单例记录，第二条显示500项汇总和4000行单例记录。
 
+### 看懂交接后的前100ms
+
+先在[起身交接图](../../records/reports/rise-hold-alignment/README.md)里找到297号的下排曲线。第0步表示站立策略刚开始参与。每步20ms，向右数5步就是100ms。水平虚线表示机身倾角15°，线下更接近直立。
+
+1. 用表格软件打开[交接记录](../../records/reports/rise-hold-alignment/entry.csv)，筛选world为297、group为rise-memory-pair。
+2. 第一行entry为351，表示第351步才开始交接。first_in_15为5，表示第356步进入15°以内。第二行虽然第347步就交接，却又等了15步，到第362步才进入15°以内。
+3. 比较bad与bad_rate。第二行都是4，说明末段有4步转速超过1rad/s。这4步足以打断连续3秒的持稳。再查同表的rise-nominal-resume第一行。它只用1步就转正，最后却丢了150步。
+
+打开XGO-Duck文件夹中的终端，运行`python scripts/validation/recount_rise_hold_alignment.py`。输出应有18条交接记录、15个峰值和4次通过。这个例子选择了3个难例，每个初态重复6次。评价整个方案时要看全部896个初态。
+
+### 为什么多通过两例，能算作改进的只有一例
+
+播放[三组同步慢放](../../records/reports/rise-entry-tilt/rise.mp4)，在第401步暂停，或打开[同一帧截图](../../records/reports/rise-entry-tilt/step-401.png)。三列是原控制甲、原控制乙和候选。先看右边一列，三个场景都站在双脚上，最下面的677号显示1.98rad/s，超过原来的1rad/s上限。
+
+1. 在[持稳图](../../records/reports/rise-entry-tilt/hold.png)下排看绿色区间。297号和439号都合格150步，677号只有148步。每步20ms，连续150步就是3秒。
+2. 打开[交接明细](../../records/reports/rise-entry-tilt/handoff.csv)，筛选role为entry-tilt。eligible是原条件首次允许交接的步号，entry是实际交接步号。297号两列都是351，effective为0，说明这次通过时没有用上新条件。439号从354等到358，多等了80ms，effective为1。
+3. 继续看439号的angle和observed_deg。前者是仿真机身的真实倾角15.75°，后者是根据控制器收到的重力方向换算出的15.18°。同一个15.5°条件在两者上会作出相反选择，后续需要单独验证观测误差。
+4. 打开[677号逐拍曲线](../../records/reports/rise-late-rebound/README.md)。右下角的红线先超过1rad/s，回落时刚好错过评分窗口开头两步。橙色字幕表示当步有项目未达标，具体原因要对照数值。
+
+在XGO-Duck目录运行下面的命令。第一条用Python标准库，后两条需要NumPy。
+
+```powershell
+python scripts/validation/recount_rise_entry_tilt.py
+python scripts/validation/audit_rise_entry_tilt.py
+python scripts/validation/recount_rise_late_rebound.py
+```
+
+第一条会显示实际改变指令的场景为223、439、677，共同恢复只有439，最后为`pass False`。这表示验收门槛尚未达到。后两条分别核对1209600个采样点、228行轨迹与28项关节比较。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。

@@ -1,0 +1,40 @@
+{
+  "groups": [
+    "rise-nominal-resume",
+    "rise-early-integral",
+    "rise-memory-pair"
+  ],
+  "arms": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "focus": [
+    297,
+    439,
+    677
+  ],
+  "criteria": {
+    "step_dt": 0.02,
+    "max_seconds": 11,
+    "freeze_seconds": 2,
+    "deadline_seconds": 8,
+    "hold_seconds": 3,
+    "nominal_height_m": 0.139158,
+    "height_tolerance_m": 0.02,
+    "tilt_max_deg": 15,
+    "angular_speed_max_rad_s": 1,
+    "release_alignment_min": 0.75
+  },
+  "source": {
+    "records/experiments/rise-hold-alignment/protocol.md": "fdbc860bfff600bcb8952adc00f024288852c8b3d94443f7967f093456844396",
+    "configs/experiments/rise_original_variance.json": "fa22694008c9a641b3ffbf0ed38d70235597528167540a8e996bb6b4b26e9fed",
+    "configs/experiments/rise_memory_pair.json": "62582c0f560c9c006f56260a737225697dd79c182341ab57abc10f4877e5677f",
+    "records/reports/rise-refresh-horizon/differences.npz": "2b1719d743a3a4b787d9bcb19fb3f478544dbfb889e3bc79a3a5b8dc48a7d19d",
+    "records/evaluations/rise-nominal-resume/collection.json": "a4ad6b238e6237d3f9e2ccdaf4033cdf4094c9b1a075fdce6c2dfd6f7bb4e4a3",
+    "records/reports/rise-nominal-resume/worlds.csv": "cc0ffe6db026c23719aa480b8c7a22c744c0e8bb7e8c82ffd8c029e33669a3ac",
+    "records/evaluations/rise-early-integral/collection.json": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "records/reports/rise-early-integral/worlds.csv": "85a95fa8c459501e38cd1336f342a245adb8195dbd92831431d6af221c37bf49",
+    "records/evaluations/rise-memory-pair/collection.json": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "records/reports/rise-memory-pair/worlds.csv": "abec04404d0db8287add958f36067855810aa3ddc717e3059ad5e2bbe3ad57bf"
+  }
+}

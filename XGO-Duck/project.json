@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-refresh-horizon",
+  "current_phase": "rise-entry-tilt",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": "records/reports/rise-contact-order/README.md",
       "goal": "从跌倒开始验收九动作",
-      "status": "refresh_horizon_reviewed",
+      "status": "late_rebound_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用已有轨迹定位297号、439号和677号转速差放大的动作段，对齐原控制闭环起身成功与失败例。优先检查影响连续持稳的共同差异。",
+      "next": "对齐两条第355步接手的677号轨迹与439号，在第372步以前追查左髋侧摆目标差，分开看站立策略请求、限速后的下发目标、左膝速度和双脚承重。用可观测信号复核交接判断，再按同快照单项对照验收。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -276,7 +276,10 @@
       "matched": "records/reports/rise-matched-graph/README.md",
       "horizon": "records/reports/rise-order-horizon/README.md",
       "refresh_trace": "records/reports/rise-refresh-trace/README.md",
-      "refresh_horizon": "records/reports/rise-refresh-horizon/README.md"
+      "refresh_horizon": "records/reports/rise-refresh-horizon/README.md",
+      "entry_tilt": "records/reports/rise-entry-tilt/README.md",
+      "hold_alignment": "records/reports/rise-hold-alignment/README.md",
+      "late_rebound": "records/reports/rise-late-rebound/README.md"
     },
     {
       "order": 5,
@@ -2244,5 +2247,77 @@
       575
     ],
     "steps_with_fewer_rate_exceedances": 124
+  },
+  "rise_entry_tilt": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:57:10.268192+08:00",
+    "run_id": "rise-entry-tilt",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "objective": "第175步同一快照两遍原控制与一遍候选。只增加站立交接前仿真机身倾角≤15.5°的条件，复算固定8例、两套四姿态及整体成绩。",
+    "protocol": "records/experiments/rise-entry-tilt/parameters.json",
+    "protocol_sha256": "bd1f010b45b348b473ccd266755193cefdc38be3bf0d22b7812419425f263e6a",
+    "collection_sha256": "1c71a651c26315dac710e06f92f5cae8d617e0b4028a46e0cdb283892875c15d",
+    "reviewed": "2026-12-14T08:10:58.748036+08:00",
+    "report": "records/reports/rise-entry-tilt/README.md",
+    "result": "records/reports/rise-entry-tilt/comparison.json",
+    "result_sha256": "99648571f695fefcf26db9b93a6fa08aeac468d4aa8cf9436b654cfe7c98fad3",
+    "joint_pass": [
+      886,
+      886,
+      888
+    ],
+    "fixed_recovered": [
+      439
+    ],
+    "eligible_fixed": [
+      297,
+      439,
+      677
+    ],
+    "pass_screen": false,
+    "pose_losses": [],
+    "report_sha256": "c1d0f0687c521af085fa2d230ea036175183fa02e83b12c1d18a1b2388e61602",
+    "local_protocol_sha256": "41d9b85d617e825336b1a6e44d9d1964f21dbd4b75b305968af946f299d6bf8f",
+    "local_collection": "records/evaluations/rise-entry-tilt/collection.json"
+  },
+  "rise_hold_alignment": {
+    "status": "reviewed",
+    "started": "2026-12-14T07:54:13.084076+08:00",
+    "run_id": "rise-hold-alignment",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "objective": "用已有轨迹定位297号、439号和677号转速差放大的动作段，对齐原控制闭环起身成功与失败例。优先检查影响连续持稳的共同差异。",
+    "protocol": "configs/experiments/rise_hold_alignment.json",
+    "protocol_sha256": "eb98defeaed6f29551087f5d0da1d4742cb4f5a3489ad653ba8c074f0e6ade6f",
+    "entry_sha256": "dd1bdc136ef6ddf60b00545bc3589e99fab4acdda8e66b4f9be89148c1e732c3",
+    "reviewed": "2026-12-14T08:08:02.569259+08:00",
+    "report": "records/reports/rise-hold-alignment/README.md",
+    "peaks_sha256": "99398d874de1598e9d2762f816826edf1a20c944051c99e8dadf96c06e0e7d0f",
+    "report_sha256": "1f5de76e4d51736eaa768c855736f4415183e4b2b26488ae21a84348439673d0"
+  },
+  "rise_late_rebound": {
+    "status": "reviewed",
+    "started": "2026-12-14T08:08:02.569259+08:00",
+    "run_id": "rise-late-rebound",
+    "objective": "把第355步同时接手的两条677号轨迹对齐，从第401至402步转速超限往回查。区分躯干转动方向、两脚接触以及关节指令差异，结合439号复核。",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "reviewed": "2026-12-14T08:10:58.748036+08:00",
+    "report": "records/reports/rise-late-rebound/README.md",
+    "report_sha256": "1a082b6063ea8872037a7ed29c05fda60e00cdf1f5764be699041c467aff57c4",
+    "protocol": "configs/experiments/rise_late_rebound.json",
+    "protocol_sha256": "fce215a59eaf2b48cbd5be53c56137320fbd3675bf5785ca7ba235a484ced217",
+    "first_target": "left_hip_roll",
+    "first_target_step": 372,
+    "first_measured": "left_knee",
+    "first_measured_step": 384,
+    "omega_fail_steps": [
+      401,
+      402
+    ]
   }
 }
