@@ -10,6 +10,12 @@
 
 [起身同步慢放](../../records/reports/rise-support-delay/rise.mp4) · [346号等三例慢放](../../records/reports/rise-support-delay/watch-rise.mp4) · [转速与合格拍数](../../records/reports/rise-support-delay/hold.png) · [第401步对照](../../records/reports/rise-support-delay/step-401.png)
 
+### 估计姿态能区分头部接触吗
+
+[电脑端反馈对照](../../records/reports/stand-feedback-sensitivity/README.md)复算了9条历史轨迹。62拍交接窗口中，基准漏报6/39拍、误报7/23拍。只给俯仰估计增加0.1°会将全部23拍离地误判为接触。减少0.1°则漏掉全部39拍接触。这里的角度偏差是合成试验条件。保留原仿真接触保护。
+
+[原厂姿态融合离线复查](../../records/reports/stand-fusion-reference/README.md)中，10ms回包但隔次重复惯性时间戳的结果与20ms更新相同。在理想重力方向输入、当前关节刻度条件下，两组在交接窗口均漏报19/39拍、误报12/23拍。该对照单独评估更新频率。
+
 ### 固定8例与起身交接时机
 
 **保留当前权重和验收条件。** [历史共同恢复复查](../../records/reports/rise-gate-coverage/README.md)逐批核对了14份记录。13份有候选，其中9份有至少2例被两遍原控制共同漏掉。每批实际共同恢复至多1例。677号在11份候选记录中共同失分，439号和297号各有7份。据此选择交接前的双脚载荷做对照。

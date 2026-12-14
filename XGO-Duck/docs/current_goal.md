@@ -15,6 +15,8 @@
 
 **第四阶段当前任务**　按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。
 
+**分段记录**　首遍左转组第1125步准入121/128，5例未进滚翻，774号和885号有效转角不足330°。首遍没有末段速度样本，复遍从共同第100步状态恢复。
+
 **当前试验**　[标称摩擦九动作复验](../records/experiments/support-delay-route/protocol.md)
 
 **交接对照**　[支撑与等待](../records/experiments/rise-support-delay/protocol.md) · [交接前的可用信号](../records/experiments/rise-readiness-signal/protocol.md)
@@ -31,7 +33,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/3bd2bd707eec531d05302b9948a186174639cfcd)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/ad711ab78806aa510dcbe131b4a7f89d3c0f54a1)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 交接时多等几拍
 
@@ -40,6 +42,12 @@
 [第175步同快照对照](../records/reports/rise-support-delay/README.md)中，原控制甲、乙、候选通过起身、持稳和滚翻准入的数量分别为887、886、888例，每组896例。固定8例从两遍各5例到7例，439号和677号共同恢复，297号仍未通过。固定组外346号新增失分。两套四姿态达到要求，权重保持不变。
 
 [起身同步慢放](../records/reports/rise-support-delay/rise.mp4) · [346号等三例慢放](../records/reports/rise-support-delay/watch-rise.mp4) · [转速与合格拍数](../records/reports/rise-support-delay/hold.png) · [第401步对照](../records/reports/rise-support-delay/step-401.png)
+
+### 估计姿态能区分头部接触吗
+
+[电脑端反馈对照](../records/reports/stand-feedback-sensitivity/README.md)复算了9条历史轨迹。62拍交接窗口中，基准漏报6/39拍、误报7/23拍。只给俯仰估计增加0.1°会将全部23拍离地误判为接触。减少0.1°则漏掉全部39拍接触。这里的角度偏差是合成试验条件。保留原仿真接触保护。
+
+[原厂姿态融合离线复查](../records/reports/stand-fusion-reference/README.md)中，10ms回包但隔次重复惯性时间戳的结果与20ms更新相同。在理想重力方向输入、当前关节刻度条件下，两组在交接窗口均漏报19/39拍、误报12/23拍。该对照单独评估更新频率。
 
 ### 固定8例与起身交接时机
 
@@ -193,7 +201,7 @@
 |3．运动速度|配对复验通过|[前进和左右平移](../records/reports/walk-speed-retest/README.md)及[左转限幅](../records/reports/turn-left-instant/cap-decision.json)，整段另验|
 |4．九动作全程|进行中|按支撑等待通过起身初筛，正在复验标称摩擦九动作|
 |5．续训与独立验收|待第四阶段结果|根据可重复的速度偏差决定是否等预算续训。新方案用未参与调参的独立初态验收|
-|6．电脑端迁移验证|待补验|[状态包时间戳](../records/reports/stand-packet-clock/README.md)已按合成时序复查，继续验证融合与回包时序、扰动和回退|
+|6．电脑端迁移验证|待补验|已核对[反馈误差](../records/reports/stand-feedback-sensitivity/README.md)，已复放[原厂姿态融合](../records/reports/stand-fusion-reference/README.md)，待验双脚支撑、扰动和回退|
 |7．现场验收|按要求暂停|保留[原厂标定、手柄、换模与回退清单](runbooks/hardware_acceptance_checklist.md)，等待明确恢复|
 
 [原方案独立验收](../records/reports/standing-transfer-independent/README.md) · [训练记录](../records/training-current.md) · [学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
@@ -202,7 +210,7 @@
 
 阶段顺序为先验证起身，再复验九动作全程，按结果决定续训与独立验收。电脑端迁移验证可并行，现场验收单独安排。
 
-**电脑端迁移复查**　继续在电脑端分别检查姿态融合误差、关节回包时刻与接收抖动，再做整段扰动、模型切换和回退验收。现场验收继续暂停。
+**电脑端迁移复查**　[原厂姿态融合](../records/experiments/stand-fusion-reference/protocol.md) · [交接反馈误差单项对照](../records/experiments/stand-feedback-sensitivity/protocol.md)。已分别检查合成姿态偏差、关节回包滞后及传输抖动。已复放原厂姿态融合，继续核对双脚载荷依赖，再做整段扰动、模型切换和回退验收。现场验收继续暂停。
 
 **反馈精度核对**　[角度精度与反馈时刻](../records/reports/stand-contact-timing/README.md)保留了783个决策时刻的原始判断及逐项对照。
 

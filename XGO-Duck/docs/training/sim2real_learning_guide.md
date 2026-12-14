@@ -419,6 +419,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|回包快就能获得新姿态吗？|[读到两包就等于更新两次吗](#读到两包就等于更新两次吗)|
+|头部是否离地能用姿态估算吗？|[为什么角度只差0.1°就会误判](#为什么角度只差01就会误判)|
 |交接前为什么还要等？|[多等几拍能让起身更稳吗](#多等几拍能让起身更稳吗)|
 |如何判断共同恢复？|[为什么两个成功案例只能算一次恢复](#为什么两个成功案例只能算一次恢复)|
 |为什么双脚接地还会失分？|[双脚着地就算站稳了吗](#双脚着地就算站稳了吗)|
@@ -721,6 +723,33 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 读到两包就等于更新两次吗
+
+在PowerShell执行下面两条命令。前一条查看[原厂滤波复查](../../records/reports/stand-fusion-reference/README.md)里的前5次回包，后一条离线核对全部输出。
+
+```powershell
+Import-Csv records/reports/stand-fusion-reference/timestamps.csv |
+    Where-Object { $_.case -eq 'repeat' } |
+    Select-Object -First 5 | Format-Table receive,imu,updated
+python scripts/validation/recount_stand_fusion_reference.py
+```
+
+`receive`是接收时间，`imu`是惯性样本时间，单位均为ms。前5包的`imu`值依次为0、0、20、20、40。所以`updated`只出现3次1，代表初始化和两次新采样。再看[交接误判对照图](../../records/reports/stand-fusion-reference/fusion.png)右栏最下面两行，解释为什么它们的数字相同。
+
+### 为什么角度只差0.1°就会误判
+
+[先看这张图](../../records/reports/stand-feedback-sensitivity/feedback.png)。你想知道机器人能否从起身切到站立。此时头部几乎贴着地面。用估计姿态计算头部最低点，离地为正，接触为负。下面的命令在XGO-Duck目录执行，只读取离线表格。
+
+```powershell
+Import-Csv records/reports/stand-feedback-sensitivity/windows.csv |
+    Where-Object { $_.role -eq 'selected-first' -and $_.world -eq '297' -and $_.k -eq '351' } |
+    Format-Table contact,ideal,base,'pitch-0.1','pitch+0.1'
+```
+
+先遮住答案看正负号。哪一列会让机器人误以为头已离地？
+
+**答案是`pitch-0.1`。** `contact=1`表示仿真中头部仍接触地面。`ideal`约为−0.25μm，估计值`base`约为−24.36μm。只把俯仰估计减小0.1°后，间隙约为+81.16μm，判断反转。接下来读[62拍窗口统计](../../records/reports/stand-feedback-sensitivity/README.md)，分别数漏报和误报，看看全判成接触会有什么问题。
 
 ### 多等几拍能让起身更稳吗
 

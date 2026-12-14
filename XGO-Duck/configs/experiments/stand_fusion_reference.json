@@ -1,0 +1,19 @@
+{
+  "files": {
+    "configs/experiments/stand_feedback_sensitivity.json": "4fe6fdd3dff2b4460a5e36e413d80cceb50f38d6ea08d777346ebe9de06d0ba7",
+    "records/reports/stand-feedback-sensitivity/local.npz": "dda70099cb28a12c19e0e713a6d129c50a2e478799db95d5a54a399986bfc6b2",
+    "records/reports/stand-feedback-sensitivity/windows.csv": "1e0cfdee26fd2e9eefb0674964d8f7c35c8d6d15658ea70e7b1cb19cfab08358",
+    "records/reports/board-support-audit/source-map.json": "13a6f7c4d2deddb88ef274ebde6f3a4244b0c3bdd954fde5c5bf7215ac685113",
+    "records/reports/rise-turn-at-428/turn.npz": "b4353f85491fc0da356e6064b1713fd6a44522159d65ad50e19e7cb579cc10e8",
+    "records/reports/rise-contact-refresh/mesh.npz": "032d634d4937d499aaae5ed4f6cba5fc107cfc652dbdad257e2695d1ebc74c1a"
+  },
+  "dt": [
+    4,
+    10,
+    20
+  ],
+  "alpha": 0.5,
+  "tau": 0.3,
+  "hardware_io": false,
+  "learning_updates": 0
+}
