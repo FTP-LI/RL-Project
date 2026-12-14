@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|怎样判断改动有没有用？|[同一个动作怎么做公平对照](#同一个动作怎么做公平对照)|
 |看着已经站起来，为什么还失分？|[297号的7拍](#怎么找出297号失分的7拍)|
 |接地判断怎么影响落地？|[连续100拍的两个例子](#为什么少报几次接地也可能错过落地)|
 |指令和实际动作怎么分开看？|[右膝收到新目标，就一定按要求动了吗](#右膝收到新目标就一定按要求动了吗)|
@@ -747,6 +748,31 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 同一个动作怎么做公平对照
+
+看[297号三列慢放](../../records/reports/rise-pitch-fork/fork.mp4)。左边两列跑同一个程序，右边只在第349步改一次左髋目标。先暂停在开头，看三列的当前角是否一致，再比较下发角。拖到约6.75秒，观察谁还在用双脚站立。
+
+在XGO-Duck目录打开PowerShell，复制下面两段命令。它们只读取已公开的表格。第一段复查最早的动作，第二段看后来重复4对的结果。
+
+```powershell
+Import-Csv records/reports/rise-pitch-fork/motion.csv |
+    Where-Object { $_.k -in '349','350','354' } |
+    Format-Table role,k,received,angle,speed
+```
+
+1. `role`表示组别。原控制为`original-a`和`original-b`，候选为`pitch`。第349步三组的当前角`angle`都是−0.16354rad左右。下发角`received`只有候选改变。
+2. 第350步候选实测角约−0.17261rad，原控制约−0.17108rad。两者相差约0.00153rad。
+3. 第354步距第349步正好5拍，即100ms。两遍原控制的左髋实测角还相同，候选已相差约0.01192rad。这个比较能看出关节响应，能否站稳还要看第401至550步。
+
+```powershell
+Import-Csv records/reports/rise-pitch-repeat/pairs.csv |
+    Format-Table pair,first,control,pitch,gain,control_end,pitch_end
+```
+
+每行是一对新试验。`control`和`pitch`是原控制和候选的合格拍数。`gain`等于后者减前者。`pitch_end`只数直到最后一拍都连续合格的那一段。把这个数字乘以0.02就得到秒数。数到150拍才算整个末段通过。看[四对结果图](../../records/reports/rise-pitch-repeat/repeat.png)右下角，浅棕色的间断能帮助你理解总拍数和连续拍数的区别。
+
+第一次三列慢放与后来四对试验分开记录。它们用同一个起点，能回答这一次改动重复运行是否可靠。要判断换一种初态还能不能站稳，仍要回到[固定场景与四姿态验收](../../records/reports/rise-pitch-guard/README.md)。
 
 ### 怎么找出297号失分的7拍
 

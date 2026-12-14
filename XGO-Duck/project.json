@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-contact-clock",
+  "current_phase": "rise-pitch-repeat",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "为左髋首次触发前的局部对照验证完整快照。先确认物理状态、延迟观测、随机数和起身记忆能一起恢复，再比较两遍原控制的误差及单拍修正。保留固定8例和两套四姿态要求。",
+      "next": "在同一快照先验证右髋俯仰改动会让转身减速还是加速，再决定是否单独调整反馈。保留左髋对照、原接触保护和全部验收门槛。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -335,7 +335,9 @@
       "after_transfer": "records/reports/rise-after-transfer/README.md",
       "pitch_delivery": "records/reports/rise-pitch-delivery/README.md",
       "pitch_guard": "records/reports/rise-pitch-guard/README.md",
-      "contact_clock": "records/reports/rise-contact-clock/README.md"
+      "contact_clock": "records/reports/rise-contact-clock/README.md",
+      "pitch_fork": "records/reports/rise-pitch-fork/README.md",
+      "pitch_repeat": "records/reports/rise-pitch-repeat/README.md"
     },
     {
       "order": 5,
@@ -3991,5 +3993,76 @@
     "result": "records/reports/rise-contact-clock/summary.csv",
     "result_sha256": "9804ffe3633f531863ddc473378ec6835c3ffe50e6da07179acdfc1c8070da93",
     "next": "为左髋首次触发前的局部对照验证完整快照。先确认物理状态、延迟观测、随机数和起身记忆能一起恢复，再比较两遍原控制的误差及单拍修正。保留固定8例和两套四姿态要求。"
+  },
+  "rise_pitch_fork": {
+    "status": "reviewed",
+    "started": "2026-12-15T06:03:58.480740+08:00",
+    "run_id": "rise-pitch-fork",
+    "objective": "为左髋首次触发前的局部对照验证完整快照。先确认物理状态、延迟观测、随机数和起身记忆能一起恢复，再比较两遍原控制的误差及单拍修正。保留固定8例和两套四姿态要求。",
+    "acceptance": "只诊断297号，第175步同源起身最多3次，取第一次自然触发且指令实际变化超过0.00002rad的状态。触发前冻结求解状态、随机数、观测缓存、执行器和10条路径的全部控制记忆。原控制两遍与单拍候选从同一快照恢复，逐项核对首拍观测、普通指令、实发差及后续轨迹。第550步记录末段150拍。",
+    "protocol": "configs/experiments/rise_pitch_fork.json",
+    "protocol_sha256": "b5464eaecbe923d74eb2dafbe4f631a07ea8a08e36a3245c46d8b3524a4e3d3e",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T06:16:06.738916+08:00",
+    "result": "records/reports/rise-pitch-fork/summary.csv",
+    "result_sha256": "733b636cee07d8bbb296c78d643fae0d22cfd8f19e98dd8d4c7056bb17d67f56",
+    "stable_297": [
+      0,
+      0,
+      145
+    ],
+    "next": "从297号第349步快照交替执行4对原控制和左髋单拍，核对前100ms的响应、末段合格拍数及全部150拍通过次数，比较自然波动。",
+    "report": "records/reports/rise-pitch-fork/README.md",
+    "report_sha256": "bcd5076f18e9f9f0d24eb40320d4e970dd79af8e4cac05c762e708002ff9bbee"
+  },
+  "rise_pitch_repeat": {
+    "status": "reviewed",
+    "started": "2026-12-15T06:08:33.060587+08:00",
+    "run_id": "rise-pitch-repeat",
+    "objective": "从297号第349步快照交替执行4对原控制和左髋单拍，核对前100ms的响应、末段合格拍数及全部150拍通过次数，比较自然波动。",
+    "acceptance": "固定顺序甲乙、乙甲、乙甲、甲乙。甲为原控制，乙只改变297号这一拍的左髋目标。每次独立恢复第349步快照。核对每次恢复与第349步首次快照的哈希、原始观测、10路普通目标及实发角。第550步截止，4对都运行完后汇总，按配对合格拍数差和各组分布报告。",
+    "protocol": "configs/experiments/rise_pitch_repeat.json",
+    "protocol_sha256": "a5993dc08c46158cafcd006123d8778883d0c8b317cfc9a5c6ac6829d8f4437a",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "preflight": {
+      "error": "ImportError",
+      "controls": 0,
+      "exit_code": 1,
+      "hash": "2a977cc0e613a9d4aad0817d892164bd438969e7c0a39b2385f97c66649a8f42"
+    },
+    "axis_analysis": "records/experiments/rise-pitch-repeat/analysis.md",
+    "axis_analysis_sha256": "43a72750889a3757b33432ecf1d88b2c14dcc205bd7ead7b2608e84c4cdb97f4",
+    "analysis_objective": "把四对轨迹中的躯干角速度投影到地面竖直轴，分开看绕竖直轴转动和机身倾倒转动。核对第401至550步超限时刻与双脚载荷。原评分使用三轴总量。",
+    "rate_objective": "从第385至415步的已录状态复算右髋俯仰反馈，核对反馈使用的转速方向、绕地面竖直轴的转速估计、限速前后实际下发差。仅离线诊断，不改控制器。",
+    "rate_protocol": "records/experiments/rise-pitch-repeat/rate-method.md",
+    "rate_protocol_sha256": "7c1d66a4057daa0153189bb06a86589cf8f2db75e2a493a026e55b9b1176d72a",
+    "reviewed": "2026-12-15T06:16:06.738916+08:00",
+    "report": "records/reports/rise-pitch-repeat/README.md",
+    "report_sha256": "3ab2947406c7e58eb9cf967c4b80f3f246b4442e2d1384221319ee69f7d4e25c",
+    "result": "records/reports/rise-pitch-repeat/pairs.csv",
+    "result_sha256": "48d7c17cc17cb4d811c1adfa4b72761345ae3de8f741b0041b95c6c0a86a68f1",
+    "stable_297": {
+      "original": [
+        0,
+        0,
+        129,
+        0
+      ],
+      "pitch": [
+        142,
+        143,
+        136,
+        139
+      ]
+    },
+    "fully_stable_297": {
+      "original": 0,
+      "pitch": 0
+    },
+    "next": "在同一快照先验证右髋俯仰改动会让转身减速还是加速，再决定是否单独调整反馈。保留左髋对照、原接触保护和全部验收门槛。"
   }
 }

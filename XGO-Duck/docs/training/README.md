@@ -6,9 +6,15 @@
 
 ## 当前进度
 
+### 第349步同状态的左髋对照
+
+297号从左髋指令改变前的同一状态运行，首次两遍原控制和候选末段合格0、0、145拍。另做4对重复试验，原控制分别合格0、0、129、0拍，候选合格142、143、136、139拍。两组重复试验均为0/4次达到150拍。候选39拍转速超限中，35拍仅看绕竖直轴转速的绝对值已超过1rad/s。当前右髋反馈取另一方向的转速。继续检查响应方向，保留现有方案。
+
+[首次对照](../../records/reports/rise-pitch-fork/README.md) · [同步慢放](../../records/reports/rise-pitch-fork/fork.mp4) · [重复试验](../../records/reports/rise-pitch-repeat/README.md) · [四对评分](../../records/reports/rise-pitch-repeat/repeat.png) · [转速方向](../../records/reports/rise-pitch-repeat/feedback.png)
+
 ### 297号第409步还有左脚载荷吗
 
-第409步刷新后左脚有3个接触点，载荷约为体重的15.7%。只在原轨迹上替换接触读数，297号末段合格数从143变为144拍，仍有6拍转速超限。三组最终通过名单均保持。下一步验证修改前的局部快照能否完整恢复。
+第409步刷新后左脚有3个接触点，载荷约为体重的15.7%。只在原轨迹上替换接触读数，297号末段合格数从143变为144拍，仍有6拍转速超限。三组最终通过名单均保持。后续对照从第349步保存的完整状态开始。
 
 [接触时刻复查](../../records/reports/rise-contact-clock/README.md) · [双脚载荷和转速](../../records/reports/rise-contact-clock/clock.png) · [逐例对照](../../records/reports/rise-contact-clock/scenes.csv)
 

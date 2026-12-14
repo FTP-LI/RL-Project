@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-15T06:05:18.603969+08:00",
+  "source_plan": "configs/experiments/rise_pitch_guard.json",
+  "attempt": "fork-060518",
+  "model_hash": "4458c98c614cf82884897cc34f7057195c8c4b825d98564a79b944871a73654f",
+  "sources": {
+    "records/experiments/rise-pitch-fork/protocol.md": "f05222af60174a6c298c5da9867aaaf177e9f409ceedfd8c32518053cf3d29eb",
+    "records/experiments/rise-pitch-fork/run.sh": "813df5543b6fa3b50840b6ea7e7510455084e05647cde35bd60a9e2d84ee61a4",
+    "scripts/validation/run_rise_pitch_fork.py": "18f867eb24212ba3600c3b61332bd98026fcc2b8e054eab67aa1cea261f15c7e",
+    "configs/experiments/rise_pitch_guard.json": "df81e2102f0f938bd268b785163e4c9ea06ed13d64b830ef0cc34525c0eaabcc",
+    "records/evaluations/rise-pitch-guard/collection.json": "15ddabf769a9825c31d6e0bab6c5b31bcfee23a80f58b50e3941ca9c19c933a1",
+    "scripts/validation/run_rise_pitch_guard.py": "1ad75b5cfb6db9ea7309882083053a1bbdf832ea9a5650b45fa1a5871f2f0c98",
+    "scripts/validation/getup_measured_route_control.py": "9e422778b078ced5cde5e90d1ef9f6fa3fe3ac4b49b7b37cf4141bd2f0202a5f",
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/getup_live_measured_shift.py": "9b8f53b49a0a1a435e834a8785e77f0f4ba24d7d04246f345a314a41e75f86c9",
+    "scripts/validation/check_getup_early_settled_dwell.py": "a0b909b0a51f4f044fa62707197b296105fb68db52233a9ec7d03003ee4221ba",
+    "scripts/validation/getup_release_fork_state.py": "8e7cfa0dc36a959b76243cc4ca44b93cf6c5ed71a660dfc1e8bad7af8f32b7ef",
+    "scripts/validation/test_standing_transfer_repeatability.py": "3833f1e1011b5e64e495c89a62fe17c01ac833beb98a46bbf188fcc298baed49",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/check_nominal_pre_roll_standing_snapshot.py": "52dcd5eba7478fd6915cce26031148d67b0c4783b60c0fe35ebc82d748784e35",
+    "scripts/validation/getup_forward_support_feedback.py": "1c9d10732b0f06805dc7200f4cd3f5850def31dcec734411a15fd5aa45cbbaac",
+    "scripts/validation/run_online_second_dwell_route.py": "f325c2410c187dcc4da3ad61d44a778aec98064c4a510b44421d330ba2271cfc"
+  },
+  "prefixes": 3,
+  "max_controls": 1893,
+  "seed": 1257,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "focus": 297,
+  "end": 550
+}
