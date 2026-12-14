@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|同一步号的两个载荷怎么看？|[同一步为什么有两个头部载荷](#同一步为什么有两个头部载荷)|
 |两次读数之间发生了什么？|[为什么两帧都显示离地，中间却碰到了地面](#为什么两帧都显示离地中间却碰到了地面)|
 |总分多了1例，单个场景能否变差？|[总分提高了，为什么还要看297号](#总分提高了为什么还要看297号)|
 |为什么视频里腿伸直了，评分还是零？|[为什么膝伸直了还没站稳](#为什么膝伸直了还没站稳)|
@@ -711,6 +712,23 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 同一步为什么有两个头部载荷
+
+打开[297号的交接与转动曲线](../../records/reports/rise-turn-at-428/turn.png)。先看左上角，蓝柱来自一次物理计算结束时的记录，红柱来自控制器做决定时的记录。两次读取共用一个步号，程序在不同位置取数。再看右上角，观察哪条右膝曲线先改变。
+
+在XGO-Duck目录运行以下命令。第一张表的flag中，1表示控制器看到了头部接触，0表示没看到。
+
+```powershell
+Import-Csv records/reports/rise-turn-at-428/readings.csv | Where-Object { $_.world -eq '297' -and $_.k -eq '351' } | Format-Table role,solved_head,decision_head,flag,right_knee
+Import-Csv records/reports/rise-turn-at-428/windows.csv | Where-Object { $_.world -eq '297' -and $_.role -eq 'selected-repeat' } | Format-Table start,end,d_world_z,whole,relative
+```
+
+第一张表的前两行都是原控制。求解刚结束时两行都接近0.133。决策时一行约为0.101，另一行变成0。第2行先交接，右膝目标也先改变。第3行是三拍候选，第一次看到0时还得再等。
+
+第二张表找427到428这一行。把whole和relative相加，0.3515加0.0172约等于0.3687rad/s。前一项表示整机角动量折算出的转速变化，后一项表示关节相对运动的合计影响。回到图的左下角，站稳判定看的是三轴角速率有没有超过1rad/s。**0.3687是一个方向的变化量，1是三轴合成后的上限。** 两者不能直接比较。
+
+[完整转动分解](../../records/reports/rise-turn-at-428/README.md)
 
 ### 为什么两帧都显示离地，中间却碰到了地面
 

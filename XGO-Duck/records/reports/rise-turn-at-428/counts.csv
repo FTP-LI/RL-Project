@@ -1,0 +1,10 @@
+world,role,checks,different
+297,selected-first,87,3
+439,selected-first,87,0
+677,selected-first,87,7
+297,selected-repeat,87,2
+439,selected-repeat,87,0
+677,selected-repeat,87,4
+297,head-free,87,7
+439,head-free,87,5
+677,head-free,87,10

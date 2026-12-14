@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-head-free-streak",
+  "current_phase": "rise-turn-at-428",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "head_free_reviewed",
+      "status": "turn_at_428_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐297号两遍原控制和439号站稳例，从第401步之前找出支撑与转动首次分歧，再查297号原控制乙第428步前后的地面力矩、髋踝和颈部响应。用677号复核共同特征，依据证据选择单项对照。",
+      "next": "对齐297号第351步和677号第345步，核对求解结束到控制器取数之间接触数据的刷新顺序，用439号复核。区分同一步的采样差和物理轨迹差，再决定单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -305,7 +305,8 @@
       "after_hold": "records/reports/rise-after-hold/README.md",
       "spin_screen": "records/reports/rise-spin-screen/README.md",
       "count_onset": "records/reports/rise-count-onset/README.md",
-      "head_free": "records/reports/rise-head-free-streak/README.md"
+      "head_free": "records/reports/rise-head-free-streak/README.md",
+      "turn_at_428": "records/reports/rise-turn-at-428/README.md"
     },
     {
       "order": 5,
@@ -3170,5 +3171,24 @@
     "report_sha256": "138af4283015d93f28ee88623d63202dda87796912f9fc1bd19e36b9f7894708",
     "evidence": "records/reports/stand-head-sampling/summary.csv",
     "next": "按原厂状态包的可读字段对齐关节反馈与惯性测量时刻，核对短暂接触能否从这些信号识别，再复验整段扰动、切换和回退。"
+  },
+  "rise_turn_at_428": {
+    "status": "reviewed",
+    "started": "2026-12-15T02:57:49.248328+08:00",
+    "run_id": "rise-turn-at-428",
+    "objective": "用已有4ms记录对齐297、439、677号的两遍原控制和三拍候选，先查第401步前载荷、躯干转速、目标角的差异，再分解第428步附近的转动。",
+    "acceptance": "第342至430步按同一步号比较。报告原控制甲乙的首个头部或单脚载荷差达5%体重、角速度向量差达0.1rad/s、单关节目标差达0.01rad的时刻。将世界竖轴转速分解为整机角动量和各关节运动项，结合质心处约束力矩与关节力矩判读。保留局部三轴速率评分，标明可判定的因果范围。",
+    "protocol": "configs/experiments/rise_turn_at_428.json",
+    "protocol_sha256": "a31e9ea0c675aa07403d4176abcb311a4e4c18aa587d076cbf6ea6b8179614a3",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T03:01:16.479576+08:00",
+    "report": "records/reports/rise-turn-at-428/README.md",
+    "report_sha256": "e7f4835163229ebfe420592f0a0349e354aa44ea00e3ffebb4f3c392d0d918a5",
+    "evidence": "records/reports/rise-turn-at-428/windows.csv",
+    "next": "对齐297号第351步和677号第345步，核对求解结束到控制器取数之间接触数据的刷新顺序，用439号复核。区分同一步的采样差和物理轨迹差，再决定单项对照。",
+    "decision_pairs": 783,
+    "disagreements": 38
   }
 }
