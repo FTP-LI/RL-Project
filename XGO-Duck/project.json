@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-entry-tilt",
+  "current_phase": "rise-entry-wait",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -219,11 +219,11 @@
       "evidence": "records/reports/turn-left-instant/cap-decision.json"
     },
     {
-      "order": "records/reports/rise-contact-order/README.md",
+      "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "late_rebound_reviewed",
+      "status": "entry_wait_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐两条第355步接手的677号轨迹与439号，在第372步以前追查左髋侧摆目标差，分开看站立策略请求、限速后的下发目标、左膝速度和双脚承重。用可观测信号复核交接判断，再按同快照单项对照验收。",
+      "next": "将等待对照677号第392步和倾角对照677号第391步的转速回升按各自交接时刻对齐，以439号与通过的677号作参照。查清左髋侧摆请求增加、左膝转速反向和双脚换重的先后，核对可观测转速、倾角和上一拍动作反馈。根据共同证据做同快照单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -279,7 +279,10 @@
       "refresh_horizon": "records/reports/rise-refresh-horizon/README.md",
       "entry_tilt": "records/reports/rise-entry-tilt/README.md",
       "hold_alignment": "records/reports/rise-hold-alignment/README.md",
-      "late_rebound": "records/reports/rise-late-rebound/README.md"
+      "late_rebound": "records/reports/rise-late-rebound/README.md",
+      "contact_order": "records/reports/rise-contact-order/README.md",
+      "hip_request": "records/reports/rise-hip-request/README.md",
+      "entry_wait": "records/reports/rise-entry-wait/README.md"
     },
     {
       "order": 5,
@@ -289,14 +292,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "drive_conditions_reviewed",
+      "status": "observed_tilt_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "检查其他扰动的整段表现，核对独立支撑信号与原判据的相容性。",
+      "next": "检查其他扰动的整段表现，核对独立支撑信号与原判据的相容性。复查交接前后完整时段的倾角判断。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -316,7 +319,8 @@
       "lag_protocol": "records/experiments/route-lag-full/protocol.md",
       "supply_report": "records/reports/route-supply-full/README.md",
       "lag_report": "records/reports/route-lag-full/README.md",
-      "tracking_report": "records/reports/route-drive-tracking/README.md"
+      "tracking_report": "records/reports/route-drive-tracking/README.md",
+      "observed_tilt": "records/reports/rise-observed-tilt/README.md"
     },
     {
       "order": 7,
@@ -2319,5 +2323,69 @@
       401,
       402
     ]
+  },
+  "rise_entry_wait": {
+    "status": "reviewed",
+    "started": "2026-12-14T08:14:11.438227+08:00",
+    "run_id": "rise-entry-wait",
+    "objective": "在标称摩擦第175步原快照做两遍原控制和一组交接等待对照。只在原条件首次满足后至少等待4拍，并再次满足全部原条件才交接。逐拍补录头、双脚载荷和站立请求。核验固定8例、两套四姿态与总通过数。",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "protocol": "records/experiments/rise-entry-wait/parameters.json",
+    "protocol_sha256": "a03001d6e82931def3fa7de35173c37c9789bc4849cf871f9180bf07cd294832",
+    "collection_sha256": "d9faa94eab92bc3da26569d1ca1d08f4dccb00d575d105dddf7b79fea4959454",
+    "reviewed": "2026-12-14T08:29:26.670772+08:00",
+    "report": "records/reports/rise-entry-wait/README.md",
+    "report_sha256": "6a9fac070c69155717f955447285263ea85e36a18da0e7bb029be284bdeefee7",
+    "result": "records/reports/rise-entry-wait/comparison.json",
+    "result_sha256": "20b8c8c4b9ed598d8fdf21e7505c2418a7c64578c72629dadeb5291ff7bc63a7",
+    "joint_pass": [
+      885,
+      886,
+      888
+    ],
+    "fixed_recovered": [
+      439
+    ],
+    "eligible_fixed": [
+      439,
+      677
+    ],
+    "pass_screen": false,
+    "pose_losses": [],
+    "load_readings": 3030,
+    "local_protocol_sha256": "62aa3c7120f955a8e803883b77fa46b0f5ac0add590effadd453af7319c37b58",
+    "local_collection": "records/evaluations/rise-entry-wait/collection.json"
+  },
+  "rise_hip_request": {
+    "status": "reviewed",
+    "started": "2026-12-14T08:12:16.148746+08:00",
+    "run_id": "rise-hip-request",
+    "objective": "对齐两条第355步接手的677号轨迹与439号，在第372步以前追查左髋侧摆目标差，分开看站立策略请求、限速后的下发目标、左膝速度和双脚承重。用可观测信号复核交接判断，再按同快照单项对照验收。",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "protocol": "configs/experiments/rise_hip_request.json",
+    "protocol_sha256": "c505e65eb7d27d1b6f5ce8e0a2267d341831e776eb652406cbc0d535458ac21f",
+    "requests_sha256": "0129f3570f12bcd0ceb648a34627890e4015070452307559036ec345c85beeef",
+    "sensitivity_sha256": "1e34e3c4f3daef73f5bd0c2a44958fe1c0228cce00122997d8bcf3745fa95140",
+    "reviewed": "2026-12-14T08:29:26.670772+08:00",
+    "report": "records/reports/rise-hip-request/README.md",
+    "report_sha256": "6ae230d6f20cf3eb486530f3b6b45250ebdb495fcb3da7d70b503ca4ff3d917e"
+  },
+  "rise_observed_tilt": {
+    "run_id": "rise-observed-tilt",
+    "started": "2026-12-14T08:19:01.306517+08:00",
+    "objective": "离线核对交接时刻的重力方向观测。比较单拍读数与只使用当前及之前4拍的滑动平均，检查是否能复现仿真倾角判断。",
+    "protocol": "configs/experiments/rise_observed_tilt.json",
+    "protocol_sha256": "1822096b7cb356e1e22592344f8e3c53a0c3c38782c1d18487d7d0d0981048e9",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "status": "reviewed",
+    "reviewed": "2026-12-14T08:29:26.670772+08:00",
+    "report": "records/reports/rise-observed-tilt/README.md",
+    "report_sha256": "dae221c00af49f75130d60af0bd12fc89de7aa356eaf7085d94c4ce891f85b76"
   }
 }

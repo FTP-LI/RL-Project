@@ -1,0 +1,11 @@
+{
+  "created": "2026-12-14T08:19:01.306517+08:00",
+  "objective": "离线核对交接时刻的重力方向观测。比较单拍读数与只使用当前及之前4拍的滑动平均，检查是否能复现仿真倾角判断。",
+  "stages": [
+    "rise-entry-tilt",
+    "rise-entry-wait"
+  ],
+  "limit_deg": 15.5,
+  "span": 5,
+  "protocol_sha256": "c47a31445b7a08e89e658688ce8cbedaf7897a3104d090db80d24f641843a109"
+}

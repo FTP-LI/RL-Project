@@ -639,6 +639,35 @@ python scripts/validation/recount_rise_late_rebound.py
 
 第一条会显示实际改变指令的场景为223、439、677，共同恢复只有439，最后为`pass False`。这表示验收门槛尚未达到。后两条分别核对1209600个采样点、228行轨迹与28项关节比较。
 
+### 第371步左髋想转多少，实际转了多少
+
+打开[左髋指令对照图](../../records/reports/rise-hip-request/request.png)。先读左上角。橙线表示站立策略提出的目标角差，蓝线表示最终发给关节的目标角差，绿线表示实际关节角差。三条线都在比较两条677号轨迹，纵轴单位是弧度。
+
+1. 打开[逐拍数据](../../records/reports/rise-hip-request/request.csv)，筛选world为677、k为371。guard677是交接倾角对照，prior677是历史通过例。用request列相减，绝对差约为0.0427rad。
+2. 同一行用target减previous。两行都是约+0.04rad。因为单拍只能改变这么多，两个目标之间的距离仍只有约0.0132rad。
+3. 换到第372步。第一条目标往上走，第二条往下走。此时target两行相差约0.0407rad，而angle列的实测角只差约0.0024rad。
+4. 在XGO-Duck目录运行`python scripts/validation/recount_rise_hip_request.py`。三行依次显示371、372、392。它们是两条轨迹相差超过0.04rad的时刻。判断单个舵机收到命令后多快开始转动，还要在同一条轨迹里查请求、力矩和速度。
+
+### 用677号查一查，脚先松还是身体先转快
+
+先打开[三组同步慢放](../../records/reports/rise-entry-wait/rise.mp4)，看等待对照中的677号。对照[第401步截图](../../records/reports/rise-entry-wait/step-401.png)，试着判断此时右脚是否还在承重。用下面三步验证。
+
+1. 打开[载荷表](../../records/reports/rise-entry-wait/loads.csv)，筛选role为entry-wait、world为677。k是控制步，每步20ms。right_bw为右脚法向力与整机重力之比，body_speed为躯干角速度大小。
+2. 从第392步读到第396步。第392步转速1.173rad/s，右脚还有0.307倍体重的支撑力。第394、395步右脚载荷为零。第396步回到0.719倍体重。两件事相隔(394−392)×20=40ms，先出现的是转速越过1rad/s。这一顺序还不能确定原因。
+3. 打开[动作表](../../records/reports/rise-entry-wait/motion.csv)，用相同条件筛选。第401、402、403步的speed_rad_s依次是2.547、1.754、0.847。对照stable列，刚开始评分就丢了两步，后面148步全部合格。再看第423、424步，left_fresh与left不同，前者是即时接触记录，后者参与原评分。查看载荷时回到第一张表。
+
+![677号交接后的支撑和转速](../../records/reports/rise-entry-wait/onset.png)
+
+在VS Code中打开XGO-Duck目录，用同一个终端执行下列命令。第一条核对3030条载荷记录，第二条复核固定8例中共同恢复的编号，第三条复算两轮共48次倾角判断。
+
+```powershell
+python scripts/validation/check_loads_rise_entry_wait.py
+python scripts/validation/recount_rise_entry_wait.py
+python scripts/validation/recount_rise_observed_tilt.py
+```
+
+**自己算一次。** [逐例成绩](../../records/reports/rise-entry-wait/worlds.csv)里，先找两遍原控制都没通过、候选通过的场景，再核对固定名单。439号计入，346号在名单外，最终为1例。接着看[465号第350步](../../records/reports/rise-observed-tilt/README.md)，用15.5°分别判断单拍与五拍读数，理解为什么误差变小仍可能选错交接时刻。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。

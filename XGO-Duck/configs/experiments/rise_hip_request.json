@@ -1,0 +1,55 @@
+{
+  "cases": [
+    [
+      "rise-entry-tilt",
+      "entry-tilt",
+      677,
+      355
+    ],
+    [
+      "rise-memory-pair",
+      "selected-repeat",
+      677,
+      355
+    ],
+    [
+      "rise-entry-tilt",
+      "entry-tilt",
+      439,
+      358
+    ]
+  ],
+  "source": {
+    "configs/experiments/rise_memory_pair.json": "62582c0f560c9c006f56260a737225697dd79c182341ab57abc10f4877e5677f",
+    "records/evaluations/rise-memory-pair/collection.json": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "configs/experiments/rise_entry_tilt.json": "41d9b85d617e825336b1a6e44d9d1964f21dbd4b75b305968af946f299d6bf8f",
+    "records/evaluations/rise-entry-tilt/collection.json": "1c71a651c26315dac710e06f92f5cae8d617e0b4028a46e0cdb283892875c15d",
+    "scripts/validation/extract_rise_late_rebound.py": "9615cbbb4cae3cf89050a02b237f5d2612e360d120f2de4339b342da730aa253",
+    "scripts/validation/trace_rise_hip_request.py": "3143b207cfb0fa04ddbb8497eb1927af741207cebffe312c32469900dd82cee7",
+    "records/reports/rise-late-rebound/aligned.npz": "f6f3399994b506fd0a5c1386267b262c65f94ba93a98cbef98b544462fbaa165",
+    "records/experiments/rise-hip-request/protocol.md": "e3633c85e4cd066dfa330a41c4f183097d16f07edcb82b79278d931f5952fee9",
+    "records/reports/rise-entry-tilt/handoff.csv": "bc7f2ad5d0806a9d30474541659622df1c6ff5ab79b3e369f1c429cb94debbbc",
+    "scripts/validation/getup_release_coverage.py": "f32a8c7f6ebbaa871b527e4ac23ec5e92a031ac80cf8cd294a4736e81cddbc0c"
+  },
+  "joints": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "labels": [
+    "guard677",
+    "prior677",
+    "guard439"
+  ]
+}

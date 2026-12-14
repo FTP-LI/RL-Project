@@ -1,0 +1,5 @@
+stage,method,n,mae_deg,agree,early,extra_wait
+rise-entry-tilt,instant,24,1.201574,15,2,7
+rise-entry-tilt,mean,24,0.985204,21,1,2
+rise-entry-wait,instant,24,1.376216,20,4,0
+rise-entry-wait,mean,24,1.06059,19,5,0

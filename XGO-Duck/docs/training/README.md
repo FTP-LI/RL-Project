@@ -6,12 +6,18 @@
 
 ## 当前进度
 
-**站立交接对照完成，固定8例中确认共同恢复1例，要求至少2例。** [从交接时刻对齐18条轨迹](../../records/reports/rise-hold-alignment/README.md)后，只在原交接条件上增加仿真机身倾角≤15.5°的判断。[本轮对照](../../records/reports/rise-entry-tilt/README.md)两遍原控制各通过886/896，候选通过888/896，按时起身、末段连续持稳和滚翻准入同时计分。两套四姿态均保持。439号计入恢复，297号未触发，677号在第401和402步转速超限。保留现用方案，续训待验收。
+**站立交接多等至少80ms，固定8例共同恢复1例，续训要求至少2例。** [标称摩擦同快照对照](../../records/reports/rise-entry-wait/README.md)中，两遍原控制分别有885/896和886/896例同时通过按时起身、末段持稳及滚翻准入，候选为888/896。请求姿态和实际落地姿态的四项通过率均保持。固定名单中只有439号计入共同恢复。保留现用方案。
 
-[三组同步慢放](../../records/reports/rise-entry-tilt/rise.mp4) · [倾角、转速与持稳图](../../records/reports/rise-entry-tilt/hold.png) · [677号关节差异](../../records/reports/rise-late-rebound/README.md)
+677号第392步转速先超过1rad/s，第394步右脚载荷才降至零。第396步右脚重新受力，第401、402步仍因转速失分。下一步追查转速回升之前的关节请求与换重过程。
+
+[三组同步慢放](../../records/reports/rise-entry-wait/rise.mp4) · [677号载荷与转速图](../../records/reports/rise-entry-wait/onset.png) · [左髋请求与实际动作](../../records/reports/rise-hip-request/README.md) · [单拍与五拍倾角比较](../../records/reports/rise-observed-tilt/README.md)
 
 <details>
 <summary>首拍复核、速度跟踪与起身对照</summary>
+
+**站立交接对照完成，固定8例中确认共同恢复1例，要求至少2例。** [从交接时刻对齐18条轨迹](../../records/reports/rise-hold-alignment/README.md)后，只在原交接条件上增加仿真机身倾角≤15.5°的判断。[本轮对照](../../records/reports/rise-entry-tilt/README.md)两遍原控制各通过886/896，候选通过888/896，按时起身、末段连续持稳和滚翻准入同时计分。两套四姿态均保持。439号计入恢复，297号未触发，677号在第401和402步转速超限。保留现用方案，续训待验收。
+
+[三组同步慢放](../../records/reports/rise-entry-tilt/rise.mp4) · [倾角、转速与持稳图](../../records/reports/rise-entry-tilt/hold.png) · [677号关节差异](../../records/reports/rise-late-rebound/README.md)
 
 **刷新时也排列接触行，整体重复性提高，重点场景仍有波动。** [第176步刷新前后](../../records/reports/rise-refresh-trace/README.md)，297号和677号先出现约束力和加速度差异，电机输出差异随后出现。[独立重放到第300步](../../records/reports/rise-refresh-horizon/README.md)，转速差超过0.00002rad/s的场景由855/896降至712/896。297号和439号末步差异增大。保留现用求解方式和模型，继续按原标准评估起身。
 
