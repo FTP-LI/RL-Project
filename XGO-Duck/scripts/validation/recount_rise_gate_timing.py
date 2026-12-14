@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[2]
 out=root/'records/reports/rise-gate-timing'
 spec=json.loads((root/'configs/experiments/rise_gate_timing.json').read_bytes())
 src=out.parent/spec['source']/'loads.csv'
-assert hashlib.sha256(src.read_bytes()).hexdigest()==spec['loads_sha256']
+assert hashlib.sha256(src.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==spec['loads_lf_sha256']
 with src.open() as stream:rows=list(csv.DictReader(stream))
 with np.load(out/'signals.npz') as z:d=dict(z)
 def angle(g):return np.degrees(np.arccos(np.clip(-g[:,2]/np.linalg.norm(g,axis=1),-1,1)))

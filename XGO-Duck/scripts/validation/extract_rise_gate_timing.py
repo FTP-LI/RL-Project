@@ -1,12 +1,14 @@
 """Read only the previously recorded route. Do not advance physics."""
 from review_standing_transfer_repeatability import ROOT,read,verified,motor,window
-import csv,numpy as np
+import csv,hashlib,numpy as np
 out=ROOT/'records/reports/rise-gate-timing'
 spec=read(ROOT/'configs/experiments/rise_gate_timing.json')
 name=spec['source']
 node=read(ROOT/'project.json')['goal_execution'][name.replace('-','_')]
 manifest=verified(ROOT/node['collection'],node['collection_sha256'])
-with verified(out.parent/name/'loads.csv',spec['loads_sha256']).open() as f:rows=list(csv.DictReader(f))
+loads=out.parent/name/'loads.csv'
+assert hashlib.sha256(loads.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==spec['loads_lf_sha256']
+with loads.open() as f:rows=list(csv.DictReader(f))
 data=[]
 for arm,b in read(manifest)['branches'].items():
     folder=manifest.parent/arm

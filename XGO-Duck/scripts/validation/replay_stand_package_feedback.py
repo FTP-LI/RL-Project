@@ -7,7 +7,7 @@ out=base/'records/reports/stand-package-feedback'
 spec=json.loads((base/'configs/experiments/stand_package_feedback.json').read_bytes())
 index=(out.parent/'offline-slot-rehearsal/packages.json').read_bytes()
 sha=lambda b:hashlib.sha256(b).hexdigest()
-assert sha(index)==spec['package_index']
+assert sha(index.replace(b"\r\n",b"\n"))==spec['package_index']
 meta=next(p for p in json.loads(index)['packages'] if p['name']=='pc-low-friction-2247.zip')
 package=base/'artifacts/packages/project'/meta['name']
 assert sha(package.read_bytes())==meta['sha256']

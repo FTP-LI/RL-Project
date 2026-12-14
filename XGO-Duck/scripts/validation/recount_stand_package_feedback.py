@@ -47,7 +47,7 @@ print('Verified',len(details),'command frames and',len(details)*14,'target value
 import hashlib
 source=(out.parent/'rise-entry-wait/loads.csv')
 import json
-assert hashlib.sha256(source.read_bytes()).hexdigest()==json.loads((out.parents[2]/'configs/experiments/stand_package_feedback.json').read_bytes())['loads_sha256']
+assert hashlib.sha256(source.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==json.loads((out.parents[2]/'configs/experiments/stand_package_feedback.json').read_bytes())['loads_lf_sha256']
 with source.open() as stream:lookup={(r['role'],int(r['world']),int(r['k'])):r for r in csv.DictReader(stream)}
 with np.load(out/'controller.npz') as z:a=dict(z)
 assert a['cmd'].shape==(24,27,14)

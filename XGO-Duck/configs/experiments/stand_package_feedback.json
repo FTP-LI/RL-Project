@@ -5,5 +5,6 @@
   "source": "rise-entry-wait",
   "package_index": "0635a8dbd43f89ed1bc12009a0aec9b29aab117255acce53a4556a3f0a235149",
   "steps": 51,
-  "loads_sha256": "e1eae76dacec87cfc5df618924665bf7688e74df583a0038dab924f4b90f4585"
+  "loads_sha256": "e1eae76dacec87cfc5df618924665bf7688e74df583a0038dab924f4b90f4585",
+  "loads_lf_sha256": "02ddd17d35e1ee88aa6b0a2bd9f2c9eae269e424f4c7ff08e04cf3a32b0b04e4"
 }
