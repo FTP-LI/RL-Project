@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "records/reports/stand-package-rise/observations.npz": "3b22d4d682ea0ee31920b74490728d1e5ad62f044e3d7e11c4756ebbc60c3ddf",
+    "records/reports/stand-package-rise/samples.npz": "83e4b11464589ef8c7f66db239462597753301f14c74801f4d987ae7d1b197d2",
+    "records/reports/stand-package-rise/replay.npz": "a93ed4ee93b4037237881ad8e830f402eaf91094d86bfa3cabdc96717f2649e8",
+    "configs/experiments/stand_package_rise.json": "ffe56821b381468d9a6863fdd356398473eccd0c65c260f222edb6139020ad80",
+    "configs/experiments/stand_servo_resolution.json": "3478bd1dd57a1cbde842fb9bef2cc63228b85612b3e974075ce66cfb7bdcbda7",
+    "scripts/validation/decode_stand_state_packet.py": "4ca6312bb28f3f222f556d4db92df8c1b78c4df98710f43a310a30516d41030f",
+    "records/reports/board-support-audit/source-map.json": "528205b9c64cbc822f5f8f2879ee6aebf3177b98a523ac501bc100fc3af1991d"
+  },
+  "stage": "stand-packet-replay",
+  "training": false,
+  "hardware": false,
+  "velocity_sources": [
+    "policy",
+    "truth",
+    "quantized",
+    "ema20",
+    "ema10",
+    "ema10_hold",
+    "ema10_late"
+  ]
+}

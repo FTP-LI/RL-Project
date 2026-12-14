@@ -2,14 +2,20 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+**双膝对照让346号站稳，固定8例共同恢复0例。** 从第341步同一快照恢复，候选仅在双膝连续反向运动且支撑满足条件时，暂缓一侧屈膝最多两拍。按时起身、末段站稳和滚翻准入同时通过的场景为原控制甲886/896、乙887/896、候选888/896。346号在固定名单外。名单内的439号和677号均收到修改，120ms后膝更直，但最后都没有站稳。两种姿态统计保持，恢复门槛仍差2例。保留原控制和权重，九动作复验与续训待起身达标，实机暂停。
+
+电脑端已复算78400个关节目标。固定身体轨迹、让策略逐拍使用自己的历史输出时，10ms插值反馈晚读10ms，目标角相对及时读取的最大差值为0.040305rad。下一步在仿真中检查身体实际响应。
+
+[膝和踝对高度的影响](../../records/reports/rise-knee-height/README.md) · [双膝对照结果](../../records/reports/rise-knee-balance/README.md) · [接手慢放](../../records/reports/rise-knee-balance/entry.mp4) · [同步全景](../../records/reports/rise-knee-balance/rise.mp4) · [转速反馈时序](../../records/reports/stand-feedback-period/README.md) · [模型包推理复查](../../records/reports/stand-packet-replay/README.md)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **保留原有线性混合，权重保持不变。** 从第341步同一快照恢复，只改变站立策略在25拍内接手的速度。按时起身、末段持稳与滚翻准入三项同时通过的场景为原控制甲889/896、乙887/896、平滑混合885/896。固定8例里两遍原控制共同失分的只有677号，候选没有恢复它，另失去167号和346号。两套仰卧成绩均下降，九动作全程复验和续训仍待起身通过。实机继续暂停。
 
 按各自站立接手时刻对齐，前40ms内头部重新受力的轨迹，甲乙各0/8，候选7/8。电脑端对照原厂换算常数，假定速度取最近的整数计数时，16次结束等待中12次会提前20至80ms。现场数据仍待测量。
 
 [交接前后载荷](../../records/reports/rise-support-return/README.md) · [平滑混合验收](../../records/reports/rise-blend-ramp/README.md) · [同步慢放](../../records/reports/rise-blend-ramp/entry.mp4) · [从角度估计转速](../../records/reports/stand-rate-estimate/README.md) · [原厂状态包复算](../../records/reports/stand-state-packet/README.md) · [舵机计数精度](../../records/reports/stand-servo-resolution/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **起身多等一拍，346号站稳，固定8例共同恢复0例。** 从第317步同一快照出发，候选只把提前结束等待的条件改成连续两拍达标。标称摩擦下，按时起身、末段持稳、滚翻准入三项同时通过的场景，原控制甲为884/896，乙为885/896，候选为886/896。两种姿态统计均保持。346号在固定组外，固定组要求至少共同恢复2例。保留现用控制和权重，尚未进入九动作复验，实机继续暂停。
 

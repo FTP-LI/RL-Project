@@ -1,0 +1,25 @@
+{
+  "stage": "stand-feedback-period",
+  "inputs": {
+    "records/reports/stand-servo-resolution/frames.csv": "4d8a5903f89fc7b508204b90990e6e428bf6b6121775a6bf6483b9d15bb5fae5",
+    "records/reports/stand-servo-resolution/summary.csv": "fa7c7612539867c24c024210b0a1a85ac501c0b94c78c1f390b0c1410339d5be",
+    "records/reports/stand-package-rise/observations.npz": "3b22d4d682ea0ee31920b74490728d1e5ad62f044e3d7e11c4756ebbc60c3ddf",
+    "configs/experiments/stand_servo_resolution.json": "3478bd1dd57a1cbde842fb9bef2cc63228b85612b3e974075ce66cfb7bdcbda7",
+    "scripts/validation/decode_stand_state_packet.py": "4ca6312bb28f3f222f556d4db92df8c1b78c4df98710f43a310a30516d41030f"
+  },
+  "training": false,
+  "hardware": false,
+  "age_ms": [
+    0,
+    10
+  ],
+  "feedback_ms": [
+    10,
+    20
+  ],
+  "policy_ms": 20,
+  "assumptions": [
+    "linear",
+    "hold"
+  ]
+}

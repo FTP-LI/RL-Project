@@ -1,0 +1,18 @@
+{
+  "stage": "rise-knee-height",
+  "inputs": {
+    "records/reports/rise-blend-ramp/handoff-traces.npz": "d730e6a57c0ace3410f998166fdb501711631c5cafb4e3998d8bd2510ba33ab8",
+    "records/reports/rise-blend-ramp/head.csv": "62f54d366bec30614d5ffb139e76216153a8d3710ac3edd70854ed1bfcb1601b",
+    "records/reports/rise-blend-ramp/effects.csv": "ef872611c39d439a36bd53db6b8390775e808b18bf634045564d24c5c96b3851",
+    "records/reports/rise-blend-ramp/events.csv": "fb04c83974cc71ec79f409d90bebe495e2dd78d90cf657850dc702dd36a78a72",
+    "records/reports/rise-blend-ramp/focus.csv": "82fb47b3e1ca360fd0e1e489b0c313eb795de8cfabdaa9b3cef311e32bfbff26",
+    "records/reports/rise-blend-ramp/motion.csv": "8bbf9e0f639029fd6d9e7e3f3d1908b72212d5d53720df4f250f1531c50cd24a",
+    "records/reports/rise-blend-ramp/blend.npz": "538687ec4c560f55a5e67c3df5384852b00a087ec87b242110234fa38356d229",
+    "records/reports/rise-blend-ramp/gate.csv": "5eef8278f8da589ea49bb3c21710217a535c40a7ce2b6c26dbc34a413c99397e",
+    "records/reports/rise-return-axes/paths.npz": "08e339aa817109d7f3b0d835354280af1bc0b8546090680b2ede996eb36e5007",
+    "records/reports/rise-return-axes/screen.csv": "707c1c29ee28081060a4eb23061d0d33c6ed4eeb7d3ed06b9a45a149c6296e0e",
+    "configs/experiments/rise_return_axes.json": "d5c8920daa0fb10bc0d34e3cca363d58a793c325a2dc568328665004ea30086d"
+  },
+  "training": false,
+  "hardware": false
+}

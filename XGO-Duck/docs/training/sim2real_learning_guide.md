@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|为什么视频里腿伸直了，评分还是零？|[为什么膝伸直了还没站稳](#为什么膝伸直了还没站稳)|
 |怎么比较两只小鸭的同一个动作阶段？|[接手后20ms看哪一帧](#接手后20ms看哪一帧)|
 |为什么舵机读数能让等待提前结束？|[自己算一次速度计数](#为什么同一个转速会让判断提前)|
 |为什么多等了一拍，指令却没变？|[对齐等待时刻](#读懂一拍等待)|
@@ -708,6 +709,24 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 为什么膝伸直了还没站稳
+
+先打开[接手慢放](../../records/reports/rise-knee-balance/entry.mp4)。每行是同一只小鸭，左边和中间各跑一次原控制，右边是候选。每格右上方的时间从这只小鸭开始交给站立策略时算起。每拍实际20ms，视频用0.2秒播放一拍。
+
+1. 暂停在[接手后340ms](../../records/reports/rise-knee-balance/entry-340ms.png)。看最后一行右列，677号第364步标着“右膝保持”。脚下的0.60和0.43表示左右脚各承担约六成和四成体重。
+2. 打开[首次改动记录](../../records/reports/rise-knee-balance/effects.csv)，搜索677。首次保持在第363步，比截图早一拍。原本要发−0.13152rad，实际发−0.09152rad。右膝朝负方向弯，所以这次要求少弯0.04rad。
+3. 打开[关节响应](../../records/reports/rise-knee-balance/response.csv)，找677号的三行。这里的时间从第363步重新算起。看angle20，候选约−0.400rad，原控制约−0.401rad。再看angle120，候选约−0.311rad，原控制约−0.353rad。经过6拍，膝才明显更直。
+4. 打开[按同一步号播放的全景](../../records/reports/rise-knee-balance/rise.mp4)，继续盯最后一行右列。第397步头部重新承重。到[末段评分表](../../records/reports/rise-knee-balance/focus.csv)里核对stable_controls，677号三行都是0，346号候选是150。346号的fixed为0，所以它不计入预先选定的8例。
+
+**动手验证。** 在VS Code打开XGO-Duck文件夹，从终端运行下面两条命令。第一条输出包含13350个求解步，第二条显示共同恢复名单为空。这里的False表示候选未达到采用要求，脚本正常结束。
+
+```powershell
+python scripts/validation/substeps_rise_knee_balance.py
+python scripts/validation/recount_rise_knee_balance.py
+```
+
+**再试一个例子。** [223号的速度记录](../../records/reports/stand-feedback-period/ticks.csv)里，筛选selected-first、counts为1、age_ms为0，比较20ms原帧与10ms线性插值。第321步两种估计分别为0.089和0.107rad/s，哪一个已低于0.10rad/s？再看第322步，去[反馈周期复查](../../records/reports/stand-feedback-period/README.md)核对。10ms中间值来自插值，尚待实测。
 
 ### 接手后20ms看哪一帧
 

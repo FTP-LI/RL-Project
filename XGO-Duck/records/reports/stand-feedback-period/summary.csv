@@ -1,0 +1,11 @@
+period_ms,middle,age_ms,counts,changed_frames,exact,early,unresolved,extra,silent
+20,recorded,0,0,2,14,0,2,0,4
+20,recorded,0,1,15,4,12,0,0,4
+10,linear,0,0,6,10,0,6,0,4
+10,linear,0,1,9,11,3,2,0,4
+10,hold,0,0,7,9,0,7,0,4
+10,hold,0,1,9,10,2,4,0,4
+10,linear,10,0,12,4,0,12,0,4
+10,linear,10,1,9,10,2,4,0,4
+10,hold,10,0,16,0,0,16,0,4
+10,hold,10,1,11,10,2,4,0,4

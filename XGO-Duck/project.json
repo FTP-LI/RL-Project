@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-blend-ramp",
+  "current_phase": "rise-knee-balance",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "blend_ramp_reviewed",
+      "status": "knee_balance_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "以677号为主，结合297、439号和两遍原控制均通过的167、346号，从站立接手前后40ms往后追双膝目标、实测角和两脚受力。先查机身下沉与后续转动是否有共同原因，再决定单项对照。保留固定8例、两遍原控制与原评分，不按结果挑选快照。",
+      "next": "用已有轨迹对齐346、439、677号，以首次暂缓屈膝为零点。追踪120ms后哪只脚先减载、躯干转速何时偏离、头部何时重新承重。先与原控制甲乙的差异比较，再选一项改动。固定8例与两套四姿态门槛保持。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -299,7 +299,9 @@
       "second_wait": "records/reports/rise-second-wait/README.md",
       "wait_confirm": "records/reports/rise-wait-confirm/README.md",
       "support_return": "records/reports/rise-support-return/README.md",
-      "blend_ramp": "records/reports/rise-blend-ramp/README.md"
+      "blend_ramp": "records/reports/rise-blend-ramp/README.md",
+      "knee_height": "records/reports/rise-knee-height/README.md",
+      "knee_balance": "records/reports/rise-knee-balance/README.md"
     },
     {
       "order": 5,
@@ -309,14 +311,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "servo_resolution_reviewed",
+      "status": "packet_replay_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "分别核对原厂10ms反馈和20ms策略周期对速度计数与交接时刻的影响。保留原头部和足底保护，整段扰动、模型包切换与回退继续在电脑端验证。",
+      "next": "在电脑端仿真中把关节速度读数送回控制器，保持交接规则、权重与原保护。先复算原输入，再单独量化转速，验证持稳和完整路线。分别检查延迟、扰动、模型切换与回退。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -347,7 +349,9 @@
       "head_clearance": "records/reports/stand-head-clearance/README.md",
       "rate_estimate": "records/reports/stand-rate-estimate/README.md",
       "state_packet": "records/reports/stand-state-packet/README.md",
-      "servo_resolution": "records/reports/stand-servo-resolution/README.md"
+      "servo_resolution": "records/reports/stand-servo-resolution/README.md",
+      "feedback_period": "records/reports/stand-feedback-period/README.md",
+      "packet_replay": "records/reports/stand-packet-replay/README.md"
     },
     {
       "order": 7,
@@ -2926,5 +2930,93 @@
     "protocol_sha256": "3478bd1dd57a1cbde842fb9bef2cc63228b85612b3e974075ce66cfb7bdcbda7",
     "evidence": "records/reports/stand-servo-resolution/summary.csv",
     "next": "分别核对原厂10ms反馈和20ms策略周期对速度计数与交接时刻的影响。保留原头部和足底保护，整段扰动、模型包切换与回退继续在电脑端验证。"
+  },
+  "rise_knee_height": {
+    "status": "reviewed",
+    "objective": "以677号为主，结合297、439号和两遍原控制均通过的167、346号，从站立接手前后40ms往后追双膝目标、实测角和两脚受力。先查机身下沉与后续转动是否有共同原因，再决定单项对照。保留固定8例、两遍原控制与原评分，不按结果挑选快照。",
+    "acceptance": "三组共24次交接全部纳入，分开比较接手后40ms与后续24拍，核对脚下支撑、转速、躯干高度、受力顺序和持稳结果。",
+    "started": "2026-12-15T02:04:02.311832+08:00",
+    "run_id": "rise-knee-height",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_knee_height.json",
+    "protocol_sha256": "da4fd358ce3b313ccb7d9c104641918b64f67c4e7117d01168dd7a0e08e7d834",
+    "archive_check": "复核先前6批共36条原控制记录。检查混合期间双膝目标一侧每拍弯曲0.04rad、另一侧每拍伸直0.04rad的连续区间。缺少历史载荷的记录仅比较目标，不能计为实际干预。",
+    "evidence": "records/reports/rise-knee-height/history.csv",
+    "geometry_check": "对24次交接再核算40ms内机身高度差。用两脚最低点重建位姿，依次拆分机身转动、髋、膝、踝和脚底实际高度变化，按全部替换顺序平均。",
+    "reviewed": "2026-12-15T02:21:55.002220+08:00",
+    "report": "records/reports/rise-knee-height/README.md",
+    "report_sha256": "a686b011ac764aef7ae6d1c5a72c7d20c8bae0120aba24c0b23db4907692778d",
+    "height": "records/reports/rise-knee-height/height.csv",
+    "next": "records/reports/rise-knee-balance/README.md"
+  },
+  "stand_feedback_period": {
+    "status": "reviewed",
+    "objective": "分别核对原厂10ms反馈和20ms策略周期对速度计数与交接时刻的影响。保留原头部和足底保护，整段扰动、模型包切换与回退继续在电脑端验证。",
+    "acceptance": "保留同一20条路径与164个判断时刻。区分真实采样与插值假设，核对转速门槛附近的计数与首次判断。",
+    "started": "2026-12-15T02:04:02.311832+08:00",
+    "run_id": "stand-feedback-period",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/stand_feedback_period.json",
+    "protocol_sha256": "69ebef7c6b9494172646279241220169747f9847d0ad5c85fe6117eb8a7e8f9b",
+    "evidence": "records/reports/stand-feedback-period/summary.csv",
+    "reviewed": "2026-12-15T02:21:55.002220+08:00",
+    "report": "records/reports/stand-feedback-period/README.md",
+    "report_sha256": "9cab9412cf18ef69e0c1c0d3550d7c60122f8e7b9caeca82b37a86731cf9a294",
+    "next": "在电脑端仿真中把关节速度读数送回控制器，保持交接规则、权重与原保护。先复算原输入，再单独量化转速，验证持稳和完整路线。分别检查延迟、扰动、模型切换与回退。"
+  },
+  "rise_knee_balance": {
+    "status": "reviewed",
+    "objective": "沿用第341步交接前同一快照，两遍原控制和一组候选均保留线性混合。仅在两膝连续三拍等量反向变化且头已离地、两脚各支撑至少0.10倍体重时，暂缓继续加深弯曲的一侧。",
+    "acceptance": "每条交接最多暂缓两拍，每拍重新检查。固定8例至少2例实际触发且相对原控制两遍共同恢复，请求与实际四姿态分别达到95%并保持原两遍较高值，三项合计保持，再进入九动作。记录4ms关节响应和载荷，实机与续训暂停。",
+    "started": "2026-12-15T02:07:23.309592+08:00",
+    "run_id": "rise-knee-balance",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "records/experiments/rise-knee-balance/parameters.json",
+    "protocol_sha256": "36f11934d3489ef62ce025518b574d73e1c682578d1e1a16e3f79f4859401042",
+    "reviewed": "2026-12-15T02:21:55.002220+08:00",
+    "report": "records/reports/rise-knee-balance/README.md",
+    "report_sha256": "d27716c776ae2cc0a16accc989c4712c565e3dc671377507465ddbe33cafcf60",
+    "evidence": "records/reports/rise-knee-balance/comparison.json",
+    "complete": [
+      886,
+      887,
+      888
+    ],
+    "shared_fixed_misses": [
+      439,
+      677
+    ],
+    "shared_recovered": [],
+    "lost": [],
+    "pass_screen": false,
+    "video": "records/reports/rise-knee-balance/rise.mp4",
+    "closeup": "records/reports/rise-knee-balance/entry.mp4",
+    "next": "用已有轨迹对齐346、439、677号，以首次暂缓屈膝为零点。追踪120ms后哪只脚先减载、躯干转速何时偏离、头部何时重新承重。先与原控制甲乙的差异比较，再选一项改动。固定8例与两套四姿态门槛保持。",
+    "local_protocol_sha256": "6e1594beb248939385154d54e2f7c2d100751b27e9fe5686660795b4c6c6f2d5",
+    "local_collection": "records/evaluations/rise-knee-balance/collection.json",
+    "local_collection_sha256": "02adcb03b7e6f48f5ff5a08df486bec03f1397b5cd060d836c0a25d319351c6d"
+  },
+  "stand_packet_replay": {
+    "status": "reviewed",
+    "objective": "用电脑端模型包重新计算已有16次交接。只替换速度输入，区分单拍变化与连续递推造成的目标差，比较20ms与10ms反馈。",
+    "acceptance": "核对全部16×25×14个下发值、模型与包摘要、每拍限速和原输入误差。原始仿真速度作参照，关节角、惯性、支撑及交接步号固定，不用离线指令差推断起身率。",
+    "started": "2026-12-15T02:11:19.819705+08:00",
+    "run_id": "stand-packet-replay",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/stand_packet_replay.json",
+    "protocol_sha256": "532bc4e31c64a4764ca8894ad097f00c37cb63a7911578f3f4c6fa98e6604301",
+    "reviewed": "2026-12-15T02:21:55.002220+08:00",
+    "report": "records/reports/stand-packet-replay/README.md",
+    "report_sha256": "7c1e43cefd62b68475f009090e0b954ca51f6cfc00c706848580ac3c989ffc4e",
+    "evidence": "records/reports/stand-packet-replay/summary.csv",
+    "next": "在电脑端仿真中把关节速度读数送回控制器，保持交接规则、权重与原保护。先复算原输入，再单独量化转速，验证持稳和完整路线。分别检查延迟、扰动、模型切换与回退。"
   }
 }
