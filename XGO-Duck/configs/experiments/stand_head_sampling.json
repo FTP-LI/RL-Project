@@ -1,0 +1,10 @@
+{
+  "source": "rise-head-free-streak",
+  "start": "first",
+  "span_ms": 40,
+  "solver_ms": 4,
+  "read_ms": 20,
+  "threshold": 0,
+  "hardware": false,
+  "training": false
+}

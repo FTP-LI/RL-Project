@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "stand-velocity-counts",
+  "current_phase": "rise-head-free-streak",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "after_hold_reviewed",
+      "status": "head_free_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。",
+      "next": "对齐297号两遍原控制和439号站稳例，从第401步之前找出支撑与转动首次分歧，再查297号原控制乙第428步前后的地面力矩、髋踝和颈部响应。用677号复核共同特征，依据证据选择单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -303,7 +303,9 @@
       "knee_height": "records/reports/rise-knee-height/README.md",
       "knee_balance": "records/reports/rise-knee-balance/README.md",
       "after_hold": "records/reports/rise-after-hold/README.md",
-      "spin_screen": "records/reports/rise-spin-screen/README.md"
+      "spin_screen": "records/reports/rise-spin-screen/README.md",
+      "count_onset": "records/reports/rise-count-onset/README.md",
+      "head_free": "records/reports/rise-head-free-streak/README.md"
     },
     {
       "order": 5,
@@ -313,14 +315,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "velocity_counts_reviewed",
+      "status": "head_sampling_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "保持权重和原保护，按状态包的采样和读取时间检查关节反馈。在确认转速精度对交接的影响后，分别验证延迟、整段扰动、模型切换与回退。",
+      "next": "按原厂状态包的可读字段对齐关节反馈与惯性测量时刻，核对短暂接触能否从这些信号识别，再复验整段扰动、切换和回退。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -354,7 +356,8 @@
       "servo_resolution": "records/reports/stand-servo-resolution/README.md",
       "feedback_period": "records/reports/stand-feedback-period/README.md",
       "packet_replay": "records/reports/stand-packet-replay/README.md",
-      "velocity_counts": "records/reports/stand-velocity-counts/README.md"
+      "velocity_counts": "records/reports/stand-velocity-counts/README.md",
+      "head_sampling": "records/reports/stand-head-sampling/README.md"
     },
     {
       "order": 7,
@@ -3094,5 +3097,78 @@
     "report_sha256": "8654797d8da6457abad6c4a7f42a009089b1eeb7576bdad131568cc6744dab4c",
     "evidence": "records/reports/rise-spin-screen/late-groups.csv",
     "next": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。"
+  },
+  "rise_count_onset": {
+    "status": "reviewed",
+    "started": "2026-12-15T02:38:05.880614+08:00",
+    "objective": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。",
+    "acceptance": "核对10条规划路径的时钟与门槛，按控制器读数定位439号接手差异。297号按4ms求解步对齐三组，检查各关节目标、力矩、速度和支撑的变化，保留甲乙的复跑偏差。",
+    "run_id": "rise-count-onset",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "followup": "补查297号第356步内172至176ms的载荷分歧。用实际记录的位置重建左脚碰撞网格最低点与相对两端的高度，观察落脚区域是否变化。与4ms实测求解力分别记录。",
+    "protocol": "configs/experiments/rise_count_onset.json",
+    "protocol_sha256": "d43c13bec5bcf1d2fc3a8b9338153ef79a0b89661426e505556ae8e4212e90ca",
+    "reviewed": "2026-12-15T02:56:19.198854+08:00",
+    "report": "records/reports/rise-count-onset/README.md",
+    "report_sha256": "9115b17a40705ecd1f208d944df652edf4169f55f863abfcd2258c0bb2b01508",
+    "evidence": "records/reports/rise-count-onset/ticks.csv",
+    "next": "对齐297号两遍原控制和439号站稳例，从第401步之前找出支撑与转动首次分歧，再查297号原控制乙第428步前后的地面力矩、髋踝和颈部响应。用677号复核共同特征，依据证据选择单项对照。"
+  },
+  "rise_head_free_streak": {
+    "status": "reviewed",
+    "started": "2026-12-15T02:41:02.202496+08:00",
+    "objective": "检验站立交接时连续三拍头部无接触，是否比首拍立刻接手更稳。",
+    "acceptance": "同一第342步快照、开发种子1257、标称摩擦系数1.0，两遍原控制及一组候选各896例。保留原权重、原反馈精度、全部接手条件及保护。固定8例实际改变目标并相对甲乙共同恢复至少2例，请求及实际落地各四姿态按时起身率均达到95%且保持两遍较高值，三项合计保持。",
+    "run_id": "rise-head-free-streak",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "protocol": "records/experiments/rise-head-free-streak/parameters.json",
+    "protocol_sha256": "150185b629f85e6c8960f9f23ac75f270483ff0b1096d40cf537bfa065298171",
+    "interval_check": "比较每20ms读取的头部接触标记与期间每4ms求解出的头部力。取首次满足原交接条件的当拍至后3拍，逐段记录头部合力是否再次大于零、峰值与求解步数。对照三拍读数和两拍之间10次求解结果，区分决策信号和持续接触。只追加诊断，保留原控制及评分。",
+    "reviewed": "2026-12-15T02:56:19.198854+08:00",
+    "report": "records/reports/rise-head-free-streak/README.md",
+    "report_sha256": "4935fb789c50afd4d9016d50fa6a08347abb9b914036cb5c8a421b0b0e5bad16",
+    "evidence": "records/reports/rise-head-free-streak/comparison.json",
+    "next": "对齐297号两遍原控制和439号站稳例，从第401步之前找出支撑与转动首次分歧，再查297号原控制乙第428步前后的地面力矩、髋踝和颈部响应。用677号复核共同特征，依据证据选择单项对照。",
+    "complete": [
+      886,
+      887,
+      886
+    ],
+    "shared_fixed_misses": [
+      297,
+      677
+    ],
+    "shared_recovered": [],
+    "lost": [
+      167,
+      439
+    ],
+    "pass_screen": false,
+    "video": "records/reports/rise-head-free-streak/rise.mp4",
+    "closeup": "records/reports/rise-head-free-streak/contact.mp4",
+    "local_protocol_sha256": "312b3220d796ba3a78a9bbc83394528b452b404ac08c8b8100a22c2bb168ac8b",
+    "local_collection": "records/evaluations/rise-head-free-streak/collection.json",
+    "local_collection_sha256": "1977020de6b109d299252f80a7cfe57611f89cfc840b738310722ac5c4c96387"
+  },
+  "stand_head_sampling": {
+    "status": "reviewed",
+    "started": "2026-12-15T02:49:23.216557+08:00",
+    "run_id": "stand-head-sampling",
+    "objective": "电脑端复查短暂头部受力能否被20ms周期的理想读数发现。原厂状态包没有头部接触标志，此项只量化仿真采样误差。",
+    "acceptance": "以首次满足原交接条件后40ms为固定观察窗口，逐4ms记录为参照。分别从第4、8、12、16、20ms读取两次，每次相隔20ms。统计各组漏读次数，单列实际控制器的读数。保持原判定和权重。",
+    "protocol": "configs/experiments/stand_head_sampling.json",
+    "protocol_sha256": "ea5add04e5ee89d978b5db6833ae100728ce42931a475398ef2668935ae4f53f",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T02:56:19.198854+08:00",
+    "report": "records/reports/stand-head-sampling/README.md",
+    "report_sha256": "138af4283015d93f28ee88623d63202dda87796912f9fc1bd19e36b9f7894708",
+    "evidence": "records/reports/stand-head-sampling/summary.csv",
+    "next": "按原厂状态包的可读字段对齐关节反馈与惯性测量时刻，核对短暂接触能否从这些信号识别，再复验整段扰动、切换和回退。"
   }
 }

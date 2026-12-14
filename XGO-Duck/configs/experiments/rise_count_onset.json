@@ -1,0 +1,17 @@
+{
+  "entry_gate": {
+    "min_foot_bw": 0.1,
+    "min_height_m": 0.11916,
+    "speed_rad_s": 1.0,
+    "tilt_deg": 19.0,
+    "consecutive": 1,
+    "blend_controls": 25
+  },
+  "inputs": {
+    "records/reports/stand-velocity-counts/handoff-traces.npz": "51853538abc9fd9f76555a0abf32c5428d3c207a8dadc3b7891a2cd367343ef1",
+    "records/reports/stand-velocity-counts/handoff.csv": "f1482deedf80ff5eea89764e2ae80bd9dfa65f0e3a0b24a1831192deaaba5167",
+    "records/reports/rise-count-onset/onset.npz": "1663dc6952b025046268f60426efcf64080dbc53436c8201cf5b8f10dff35f2e"
+  },
+  "hardware": false,
+  "training": false
+}

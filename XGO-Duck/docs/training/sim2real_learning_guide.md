@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|两次读数之间发生了什么？|[为什么两帧都显示离地，中间却碰到了地面](#为什么两帧都显示离地中间却碰到了地面)|
 |总分多了1例，单个场景能否变差？|[总分提高了，为什么还要看297号](#总分提高了为什么还要看297号)|
 |为什么视频里腿伸直了，评分还是零？|[为什么膝伸直了还没站稳](#为什么膝伸直了还没站稳)|
 |怎么比较两只小鸭的同一个动作阶段？|[接手后20ms看哪一帧](#接手后20ms看哪一帧)|
@@ -710,6 +711,32 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 为什么两帧都显示离地，中间却碰到了地面
+
+**先看上一批转速量化试验。** [四格曲线](../../records/reports/rise-count-onset/onset.png)左上角是439号。第355步两遍原控制的头部载荷已经降到0，量化组还承担约14%的体重。到了第357步量化组才可以接手。站立策略还没有发出量化后的第一条指令，身体已经有差别。
+
+再看297号。一个控制周期有20ms，仿真器每4ms更新一次身体。控制器决定一次动作，仿真器就会算5次。在XGO-Duck目录的PowerShell里执行以下命令，查看第348步内的5次受力。
+
+```powershell
+$rows = Import-Csv -LiteralPath records/reports/rise-count-onset/ticks.csv
+$rows | Where-Object { $_.role -eq 'velocity-counts' -and $_.control -eq '348' } | Format-Table ms,head,left,right
+```
+
+预期看到4、8、12、16、20ms。head列在8ms约为0.104，到20ms回到0。这个数字表示头部刚才承受了约十分之一体重。只看开头和结尾，会漏掉这段受力。
+
+**再换到连续离地试验。** 打开[接触慢放](../../records/reports/rise-head-free-streak/contact.mp4)。每行的小鸭按各自首次满足原交接条件的时刻对齐。前60ms每格前进4ms，随后每格前进20ms。顶部的“离地”和“接触”只在做控制决定时出现，“拍间”表示还没到下一次读取。底部的头、左、右来自求解器。这次的动作和上面的转速试验分别记录，不能用前一批的步号直接找这一批的画面。
+
+[三拍离地与站稳结果](../../records/reports/rise-head-free-streak/README.md) · [改变采样起点会漏掉什么](../../records/reports/stand-head-sampling/README.md)
+
+**最后判断297号为什么只差一拍。** 在PowerShell中筛出失分时段。
+
+```powershell
+Import-Csv records/reports/rise-head-free-streak/hold.csv | Where-Object { $_.world -eq '297' } | Format-Table role,entry,stable,first,last,speed,roll,passed
+Import-Csv records/reports/rise-head-free-streak/speed-428.csv | Where-Object { [double]$_.speed -gt 1 } | Format-Table ms,k,speed,local_z,head,left,right
+```
+
+第一张表的stable是150拍里站稳了几拍，speed是转速超限的拍数。第二行原控制乙站稳149拍，first和last都为428。第二张表的speed是每秒转过的弧度数。筛出的8行里只有0ms这行是控制器评分点，左右脚都有载荷，头部载荷为0。试着用你自己的话解释，为什么8个超限读数只扣了1拍。
 
 ### 总分提高了，为什么还要看297号
 
