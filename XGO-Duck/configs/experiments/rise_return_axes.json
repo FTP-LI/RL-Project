@@ -1,0 +1,56 @@
+{
+  "stage": "rise-return-axes",
+  "stages": [
+    "rise-nominal-resume",
+    "rise-early-integral",
+    "rise-memory-pair",
+    "rise-entry-tilt",
+    "rise-entry-wait",
+    "rise-hip-slew"
+  ],
+  "worlds": [
+    297,
+    439,
+    677
+  ],
+  "branches": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "joint_names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "digests": {
+    "rise-nominal-resume": "a4ad6b238e6237d3f9e2ccdaf4033cdf4094c9b1a075fdce6c2dfd6f7bb4e4a3",
+    "rise-early-integral": "857a9fa98311710a52e1449e8d4c01615f421eaf113b976848006315280b8cdf",
+    "rise-memory-pair": "f559c635d00f5dec6b4b9b69fb25c648f9eae979e29b1d5bbe460559febb337c",
+    "rise-entry-tilt": "1c71a651c26315dac710e06f92f5cae8d617e0b4028a46e0cdb283892875c15d",
+    "rise-entry-wait": "d9faa94eab92bc3da26569d1ca1d08f4dccb00d575d105dddf7b79fea4959454",
+    "rise-hip-slew": "4931cbdbe6a1cf097ce089657f17829e9fd88edee66638e648e0442e55d1a7bf"
+  },
+  "sources": {
+    "records/reports/rise-late-window/fixed.npz": "0259bf8b33b70630493aaa87ee7d44a67dc9a160395fe1d37851f5ee6563118c",
+    "records/experiments/rise-return-axes/protocol.md": "bf4e0b0e87c76bbc1ecc0d6909c4ebd8e6633d5d929e3ce6645b872afd37e3d2",
+    "scripts/validation/extract_rise_return_axes.py": "c2b1d358def300d73d36a687d22133479b51aaf8e7b68e9522ad7a967a344b96"
+  },
+  "sample": [
+    330,
+    430
+  ],
+  "dt": 0.02,
+  "learning_updates": 0,
+  "hardware_io": false
+}

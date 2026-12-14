@@ -1,0 +1,9 @@
+method,stage,role,true_positive,false_positive,false_negative,true_negative
+ideal,rise-entry-wait,selected-first,236,21,2,44
+ideal,rise-entry-wait,selected-repeat,243,16,0,44
+ideal,rise-hip-slew,selected-first,301,2,0,0
+ideal,rise-hip-slew,selected-repeat,261,12,1,29
+observed,rise-entry-wait,selected-first,39,2,199,63
+observed,rise-entry-wait,selected-repeat,64,2,179,58
+observed,rise-hip-slew,selected-first,92,1,209,1
+observed,rise-hip-slew,selected-repeat,69,0,193,41

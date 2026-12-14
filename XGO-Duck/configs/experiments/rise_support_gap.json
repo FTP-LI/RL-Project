@@ -1,0 +1,12 @@
+{
+  "source": "rise-return-axes",
+  "limit_mm": 1,
+  "minimum_bw": 0.1,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "sources": {
+    "records/reports/rise-return-axes/paths.npz": "08e339aa817109d7f3b0d835354280af1bc0b8546090680b2ede996eb36e5007",
+    "records/experiments/rise-support-gap/protocol.md": "6bab2b56e1c6cf274c091634e4812fb30bd621cfdf83993ac74ea898aadf671c",
+    "configs/experiments/rise_yaw_momentum.json": "8b8fcd39aa76dab1d3b34c5ccc5f75f4e75dd8eeb624ee8a17534f28a4641570"
+  }
+}

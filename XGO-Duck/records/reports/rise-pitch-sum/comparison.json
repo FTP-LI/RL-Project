@@ -1,0 +1,82 @@
+{
+  "arms": [
+    {
+      "role": "selected-first",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 885,
+      "terminal": 885,
+      "roll": 887,
+      "complete": 885,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 886,
+      "terminal": 886,
+      "roll": 886,
+      "complete": 886,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "pitch-sum",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 884,
+      "terminal": 884,
+      "roll": 884,
+      "complete": 884,
+      "missing": [
+        223,
+        297,
+        439,
+        677
+      ]
+    }
+  ],
+  "shared_omissions": [
+    297,
+    439,
+    677
+  ],
+  "changed": [
+    223,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677
+  ],
+  "gains": [],
+  "other_gains": [],
+  "posture_losses": [
+    [
+      "requested",
+      "supine"
+    ],
+    [
+      "actual",
+      "supine"
+    ]
+  ],
+  "physical": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+  "controller": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631",
+  "memory": "37d537cc1de3e6ad48f617083119c67a811ee0b37eca068ff85e0ce54d4af2a1",
+  "pass_screen": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}

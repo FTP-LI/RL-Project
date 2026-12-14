@@ -2,14 +2,20 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
-**同一步交接也可能得到不同结果。** [6对现用控制的固定8例](../../records/reports/rise-late-window/README.md)共96条重复记录，67条通过起身、末段持稳和滚翻准入。其余29条中，25条在末段出现倾角超限，另4条都来自297号。下方成绩只覆盖起身至滚翻准入。
+**双髋限制生效前，机身已经快速旋转。** 标称摩擦下，从第175步同一快照恢复，每组896例。按时起身、末段持稳、获准滚翻三项同时通过的数量，现用甲为885例，现用乙为886例，候选为884例。固定8例共同恢复0例。按请求和实际落地统计，仰卧按时起身率都下降。保留现用控制，暂缓续训，实机继续暂停。
 
-677号两遍原控制均在第353步交接。乙在第403至407步短暂达标，第408步再次超速，第418步才记录到左脚断触。另一项[右髋侧摆短段对照](../../records/reports/rise-right-roll/README.md)实际改写9拍，右脚远侧接触时刻保持168ms，计分段仍超速两次。保留现用方案，尚未续训。实机继续暂停。
+223、297、439、677号首次实际改写指令比绕竖直轴转速首次超过1rad/s晚340至660ms。223号在改写前已与现用甲转向相反。下一步回看交接的前24拍。另用1212个仿真采样点复查，双脚高度差在1mm内仍可能有一脚未承重。
 
-[两遍原控制慢放](../../records/reports/rise-late-window/comparison.mp4) · [逐步曲线](../../records/reports/rise-late-window/pair-677.png) · [4ms足底分析](../../records/reports/rise-right-edge/README.md) · [右髋对照慢放](../../records/reports/rise-right-roll/comparison.mp4)
+[双髋限制对照](../../records/reports/rise-pitch-sum/README.md) · [同步慢放](../../records/reports/rise-pitch-sum/rise.mp4) · [倾角曲线](../../records/reports/rise-pitch-sum/tilt.png) · [677号旋转与卸载](../../records/reports/rise-return-axes/README.md) · [脚底高度与承重](../../records/reports/rise-support-gap/README.md)
 
 <details>
 <summary>首拍复核、速度跟踪与起身对照</summary>
+
+**同一步交接也可能得到不同结果。** [6对现用控制的固定8例](../../records/reports/rise-late-window/README.md)共96条重复记录，67条通过起身、末段持稳和滚翻准入。其余29条中，25条在末段出现倾角超限，另4条都来自297号。下方成绩只覆盖起身至滚翻准入。
+
+677号两遍原控制均在第353步交接。乙在第403至407步短暂达标，第408步再次超速，第415步左脚短暂卸载，第418步评分标志才记录到左脚断触。另一项[右髋侧摆短段对照](../../records/reports/rise-right-roll/README.md)实际改写9拍，右脚远侧接触时刻保持168ms，计分段仍超速两次。保留现用方案，尚未续训。实机继续暂停。
+
+[两遍原控制慢放](../../records/reports/rise-late-window/comparison.mp4) · [逐步曲线](../../records/reports/rise-late-window/pair-677.png) · [4ms足底分析](../../records/reports/rise-right-edge/README.md) · [右髋对照慢放](../../records/reports/rise-right-roll/comparison.mp4)
 
 **677号从第388步同一状态重放。** [左髋侧摆与偏航对照](../../records/reports/rise-yaw-fork/README.md)各跑两遍单独等待和一遍限速。六条轨迹第401、402步均超过1rad/s。两项改动都未采用。现用权重保持，尚未续训。
 

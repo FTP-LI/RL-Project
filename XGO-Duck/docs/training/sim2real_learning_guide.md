@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|目标越界，指令真的被改了吗？|[跟着223号查三列数据](#目标越界了控制器真的动手改了吗)|
 |站稳片刻后又摔倒，先看哪一列？|[对照两遍原控制](#站稳了5步为什么最后还是摔了)|
 |视频里两脚都着地，怎么查短暂卸载？|[跟着677号读4ms曲线](#慢放看着没抬脚右脚一直在受力吗)|
 |已经站直为什么还扣分？|[看躯干转速和评分时间](#站直后为什么还会扣分)|
@@ -703,13 +704,24 @@ python scripts/validation/recount_stand_package_feedback.py
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
 
+### 目标越界了，控制器真的动手改了吗
+
+打开[三列同步慢放](../../records/reports/rise-pitch-sum/rise.mp4)，只看第一行223号。左、中两列是同一套控制重复两遍，右列是双髋限制。先暂停在[第388步](../../records/reports/rise-pitch-sum/step-388.png)，再看[第418步](../../records/reports/rise-pitch-sum/step-418.png)。右列后来倒下了。要判断原因，先找出控制器第一次真正改了什么。
+
+1. 打开[两髋指令表](../../records/reports/rise-pitch-sum/projection.csv)，找到以`223,373,`开头的一行。最后一列`effective`为0。看`before`和`after`，两者都是−0.5196rad。虽然绝对值大于0.45rad，原指令已用尽两侧各0.04rad的每拍调整额度，这一拍没法再改。
+2. 往下找到223号第一行`effective`为1的记录。第388步，两个髋关节目标角相加从−0.4523rad变成−0.4500rad。这里读的是发给关节的目标角。实际角度看[逐拍表](../../records/reports/rise-pitch-sum/timing.csv)里的`pitch_measured`。
+3. 往前退一拍，在逐拍表搜索`223,349,387,`。原控制甲`selected-first`和候选`pitch-sum`的`vertical`分别是+0.275和−0.256rad/s。这列表示从上方看机身绕竖直轴转得多快。正负相反说明两者已经朝不同方向转。第388步才下发的改动无法解释第387步的差异。
+4. 自己试一次。在[首次事件表](../../records/reports/rise-pitch-sum/onsets.csv)查`677,pitch-sum`，用`first_effect`减去`first_yaw_gt1`再乘20ms。你应得到(390−357)×20ms=660ms。这个时间是两个事件的间隔，期间速度可能回落。
+
+在XGO-Duck目录运行`python scripts/validation/onset_rise_pitch_sum.py`，看到`Verified 12 entry and intervention timelines`即完成复查。[完整对照结果](../../records/reports/rise-pitch-sum/README.md)列出了每组896例的成绩。判断同一项改动是否值得保留，要看整批结果，也要确认分歧出现在改动之后。
+
 ### 站稳了5步，为什么最后还是摔了
 
 **先练习只看时间顺序。** 在[677号两遍原控制慢放](../../records/reports/rise-late-window/comparison.mp4)中，左窗为甲，右窗为乙。暂停在[第368步](../../records/reports/rise-late-window/step-368.png)，两边都约4.88°。再看[第450步](../../records/reports/rise-late-window/step-450.png)，乙已经倒下。找原因时，可以先检查在哪一步超速，再看哪只脚失去接触。
 
 1. 在VS Code打开[两遍原控制逐拍读数](../../records/reports/rise-late-window/pair-677.csv)。按Ctrl+F输入`selected-repeat,401,`。这一行是乙的第401步。对着第一行列名看，`speed`为1.476rad/s，超过1rad/s。此时左右脚接触标志`left`和`right`都是1。
 2. 往下读第403至407步，`all_conditions`连续5次为1。每步20ms，合计100ms。末段需要连续150步，也就是3秒。再看第408步，转速回到1.097rad/s，两只脚仍有接触。
-3. 找乙的第418步，`left`首次在评分段变成0。把418减去408，再乘20ms，就知道这次超速比左脚断触早了200ms。第420步才出现倾角超过15°。用[三条曲线](../../records/reports/rise-late-window/pair-677.png)核对顺序。接触标志只能告诉你是否接触，载荷大小要另查。
+3. 找乙的第418步，原评分里的`left`首次在评分段变成0。[重新计算的接触点和载荷](../../records/reports/rise-return-axes/README.md)显示，第415步左脚已短暂卸载，第416步又恢复。第408步超速比这次卸载早了(415−408)×20ms=140ms。第420步倾角才超过15°。用[三条曲线](../../records/reports/rise-late-window/pair-677.png)核对评分时刻。
 4. 把搜索词换成`selected-first,408,`。甲的转速为0.494rad/s。两边交接时刻相同，后续转速差异值得继续查。数据来自两次原控制，不能把甲乙差异归功于改了参数。
 
 在装有NumPy的Python环境中，从XGO-Duck目录运行`python scripts/validation/recount_rise_late_window.py`。找到`677 complete 2 of 12`。这里是同一场景重复12次，不能读作12台机器的表现。[完整分析](../../records/reports/rise-late-window/README.md)还列出其他7例。

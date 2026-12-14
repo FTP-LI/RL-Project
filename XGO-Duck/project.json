@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-late-window",
+  "current_phase": "rise-pitch-sum",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "original_terminal_holds_reviewed",
+      "status": "pitch_sum_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第353步交接的677号两遍现用原控制入手，沿第388至418步对齐三轴转速、左右脚载荷和关节响应，检查第403至407步短暂恢复后为何再加速。用297和439号复核，再决定单项干预。",
+      "next": "从223、297、439、677号交接的前24拍入手，按交接时刻对齐稳定和失稳记录。区分原始目标、实际下发、求解载荷和接触标志，找出快速旋转前可重复的差异。在分歧前同一状态复核两遍原控制，再决定单项改动。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -291,7 +291,9 @@
       "impulse": "records/reports/rise-yaw-impulse/README.md",
       "right_edge": "records/reports/rise-right-edge/README.md",
       "right_roll": "records/reports/rise-right-roll/README.md",
-      "late_window": "records/reports/rise-late-window/README.md"
+      "late_window": "records/reports/rise-late-window/README.md",
+      "return_axes": "records/reports/rise-return-axes/README.md",
+      "pitch_sum": "records/reports/rise-pitch-sum/README.md"
     },
     {
       "order": 5,
@@ -308,7 +310,7 @@
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "复核前24拍混合指令、独立支撑信号和其他扰动的整段路线。",
+      "next": "复算起身到站立的前24拍混合控制，核对可用支撑信号，再做整段扰动验证。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -331,7 +333,8 @@
       "tracking_report": "records/reports/route-drive-tracking/README.md",
       "observed_tilt": "records/reports/rise-observed-tilt/README.md",
       "stand_feedback": "records/reports/stand-package-feedback/README.md",
-      "gate_timing": "records/reports/rise-gate-timing/README.md"
+      "gate_timing": "records/reports/rise-gate-timing/README.md",
+      "support_check": "records/reports/rise-support-gap/README.md"
     },
     {
       "order": 7,
@@ -2583,6 +2586,64 @@
     "protocol_sha256": "e70e4ba9ddf3062ad64c5edb8118cd6c37805e497e6d3743c947e0d83fa66c99",
     "reviewed": "2026-12-15T00:44:32.015638+08:00",
     "report": "records/reports/rise-late-window/README.md",
-    "report_sha256": "638967a1db206c7fbc1ddbe8fdc3c786bfb6501fc648757e931a8f045af8bcb0"
+    "report_sha256": "d934a11198ef31a82b91cfb13aaddd996aa140e83142effd894481bfa92fd666"
+  },
+  "rise_return_axes": {
+    "status": "reviewed",
+    "objective": "从第353步交接的677号两遍现用原控制入手，沿第388至418步对齐三轴转速、左右脚载荷和关节响应，检查第403至407步短暂恢复后为何再加速。用297和439号复核，再决定单项干预。",
+    "acceptance": "以第408步前后的转动方向、双脚载荷和关节相对速度为依据，区分原地旋转与侧倒。保留两遍原控制、两套姿态统计和完整验收门槛。",
+    "started": "2026-12-15T00:46:34.629597+08:00",
+    "run_id": "rise-return-axes",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_return_axes.json",
+    "protocol_sha256": "d5c8920daa0fb10bc0d34e3cca363d58a793c325a2dc568328665004ea30086d",
+    "evidence": "records/reports/rise-return-axes/paths.npz",
+    "reviewed": "2026-12-15T01:04:06.009161+08:00",
+    "report": "records/reports/rise-return-axes/README.md",
+    "report_sha256": "e73caaed1a8196a70fd950b53f39042cc27fd365d5247db507babf770266dabd"
+  },
+  "rise_pitch_sum": {
+    "status": "reviewed",
+    "objective": "从标称摩擦第175步同一快照恢复两遍现用控制和一组双髋俯仰目标和限制。仅在交接后第24至64拍把两侧目标之和的绝对值限制至0.45rad，保持原速度和机械限制。",
+    "acceptance": "固定8例至少2例实际干预且相对两遍原控制共同恢复，按请求和实际落地统计的四姿态按时起身率分别达到95%并保持两遍较高值，三项同时通过总数保持。九动作全程另验。",
+    "started": "2026-12-15T00:49:38.503242+08:00",
+    "run_id": "rise-pitch-sum",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "records/experiments/rise-pitch-sum/parameters.json",
+    "protocol_sha256": "a3cf8ac995ccf7a5b203b1df0edc3e19497b5cd0f3930b04e7b6a1467f7d71b4",
+    "reviewed": "2026-12-15T01:04:06.009161+08:00",
+    "report": "records/reports/rise-pitch-sum/README.md",
+    "report_sha256": "dee2475f900959cf7a91d71208acd3ed215bfe5f6ea4b24f398b8df5970a053d",
+    "complete": [
+      885,
+      886,
+      884
+    ],
+    "shared_recovery": [],
+    "pass_screen": false,
+    "video": "records/reports/rise-pitch-sum/rise.mp4",
+    "next": "从223、297、439、677号交接的前24拍入手，按交接时刻对齐稳定和失稳记录。区分原始目标、实际下发、求解载荷和接触标志，找出快速旋转前可重复的差异。在分歧前同一状态复核两遍原控制，再决定单项改动。",
+    "local_protocol_sha256": "c377a36bc9dcbe2191a5090414086ba30928eff2bc178b2db1f2878a03b4ec77",
+    "local_collection": "records/evaluations/rise-pitch-sum/collection.json",
+    "local_collection_sha256": "3c49518d5e6008a4fbb972bf65a6b8e6a51f1aba159e89ba12515b4b8368886c"
+  },
+  "rise_support_gap": {
+    "status": "reviewed",
+    "started": "2026-12-15T00:57:20.050695+08:00",
+    "objective": "用1212个已保存的起身控制步，复核1mm双脚高度差能否识别两脚各承重至少0.1倍体重。固定实测关节角，只更换重力方向来源。",
+    "acceptance": "分别列出理想姿态与控制器重力观测下的误报和漏报，检查677号第415步。保留原接触判据。",
+    "run_id": "rise-support-gap",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_support_gap.json",
+    "protocol_sha256": "60ff73c098a58b07c36ac6ac42c1f28b5e4b71ac1bf28ba9d34e395b8fa01738",
+    "reviewed": "2026-12-15T01:04:06.009161+08:00",
+    "report": "records/reports/rise-support-gap/README.md",
+    "report_sha256": "5ce09e47a1cb6db4d18bdae6b09221bf04d29f5fabf8a55acdfd0679877a7f7c"
   }
 }
