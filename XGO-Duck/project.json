@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-support-tail",
+  "current_phase": "rise-sole-tilt",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐297号第396至400步的观测重力、陀螺仪和仿真真值，先核实第3组在第397步为何把回正判成继续外倾。用其他场景检查方向差是否重复，再决定控制对照。",
+      "next": "在电脑端逐拍复算已保存的站立模型输入与输出，核对第397步附近的重力误差和角速度延迟是否传到实际关节目标。先复原原控制和历史记忆，再分别固定其余输入做单项敏感性复查。用297、439和677号区分误判与确实影响动作的误差。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -347,7 +347,9 @@
       "hip_order": "records/reports/rise-hip-order/README.md",
       "hip_trial": "records/reports/rise-hip-trial/README.md",
       "hip_momentum": "records/reports/rise-hip-momentum/README.md",
-      "support_tail": "records/reports/rise-support-tail/README.md"
+      "support_tail": "records/reports/rise-support-tail/README.md",
+      "tilt_direction": "records/reports/rise-tilt-direction/README.md",
+      "sole_tilt": "records/reports/rise-sole-tilt/README.md"
     },
     {
       "order": 5,
@@ -413,7 +415,9 @@
       "sole_motion_plan": "records/experiments/roll-sole-motion/protocol.md",
       "sole_motion": "records/reports/roll-sole-motion/README.md",
       "sole_reference_protocol": "records/experiments/stand-sole-reference/protocol.md",
-      "sole_reference": "records/reports/stand-sole-reference/README.md"
+      "sole_reference": "records/reports/stand-sole-reference/README.md",
+      "simulated_clocks": "records/reports/rise-tilt-direction/README.md",
+      "relative_support": "records/reports/rise-sole-tilt/README.md"
     },
     {
       "order": 7,
@@ -4301,5 +4305,48 @@
     "result": "records/reports/stand-sole-reference/pooled.csv",
     "result_sha256": "deb8dd459e05a8b81a5c95f27939be8e35777e150dbf0574ef45fadfd6d8004b",
     "next": "在不使用机身真值高度的前提下，用原厂可见的关节角、速度和历史指令复查单脚离地。将缺失接触读数保留为未知，检查模型包的交接与回退条件，再做整段扰动验证。"
+  },
+  "rise_tilt_direction": {
+    "status": "reviewed",
+    "run_id": "rise-tilt-direction",
+    "started": "2026-12-15T07:27:37.708120+08:00",
+    "objective": "对齐297号第396至400步的观测重力、陀螺仪和仿真真值，先核实第3组在第397步为何把回正判成继续外倾。用其他场景检查方向差是否重复，再决定控制对照。",
+    "acceptance": "保持5批、6个编号的91条开发轨迹不变。逐拍比较原观测、仅替换重力方向、仅替换角速度和两者都用仿真真值的倾角变化率。用第396至400步的455个时刻复算符号分歧、角度误差和变化率误差。分开报告接近直立的状态，并在297号第3组核对4ms轨迹。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_tilt_direction.json",
+    "protocol_sha256": "eb7a02e173a55732b2d07ea3ab0cb998b75a2cb02947b9c19a534d81b0bbb59d",
+    "mount_review": "records/experiments/rise-tilt-direction/mount.md",
+    "lag_review": "从同一快照单独读取重力与角速度的延迟队列。按0、20、40ms对齐并验证实际残差，复查677号与297号的主导误差是否一致。",
+    "period_check": "677号角速度与上一拍相容，重力与当前拍相容。按起身环境64拍延迟刷新规则，读取第349步快照的计数和相位，在第396至400步所属的完整刷新区间检验两种延迟，避免把起点延迟当作全程常量。",
+    "single_change": "只改变重力方向估计。用当前及之前4拍的观测角速度，将各拍的重力旋转到现在再平均。角速度输入保持原样。仅做离线方向判断，不向策略输入仿真真值、安装角、未来读数或推断的延迟。",
+    "screen": "297号第3组限幅第397步回正方向正确，297号与其他编号汇总的符号误判次数和平均绝对误差均减少，且逐编号误判不增加，才考虑进入同快照控制对照。额外复核第376至395步，分开报告。",
+    "reviewed": "2026-12-15T07:40:02.571387+08:00",
+    "report": "records/reports/rise-tilt-direction/README.md",
+    "report_sha256": "1a73f4e693e218ddcee787164fab3afd8ddeb2c5fcc13d9b4f54785ca9461170",
+    "result": "records/reports/rise-tilt-direction/filter_summary.csv",
+    "result_sha256": "f454353a397a8bdab24c6b9922a21e061a507a19fd1f10fcbce272d98f06e346",
+    "next": "用两脚底面朝向的平均值估计重力方向。关节只读当拍观测，保留原角速度。检查297号第397步能否识别回正，另查双脚与单脚接触时的误判。"
+  },
+  "rise_sole_tilt": {
+    "status": "reviewed",
+    "run_id": "rise-sole-tilt",
+    "started": "2026-12-15T07:35:04.356483+08:00",
+    "objective": "用两脚底面朝向的平均值估计重力方向。关节只读当拍观测，保留原角速度。检查297号第397步能否识别回正，另查双脚与单脚接触时的误判。",
+    "acceptance": "延用455个时刻和前段1260个时刻。只在两脚底面法向夹角不超过3°且按平均法向算出的最低点高度差不超过1mm时使用该估计，其他时刻保留原观测。两脚判据只作为几何筛选，不替代仿真保护。主窗口需纠正目标帧，297号和其余5个编号汇总的方向误判及平均绝对误差都降低，各编号方向误判不增加。另查前段和单脚风险。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_sole_tilt.json",
+    "protocol_sha256": "25020aad30ab97472fdb9863804a8283240f29dc696fb72ce570f941d04a1743",
+    "extra_review": "保留平均法向方案的原门槛和触发记录，另做最低点等高几何复查。取原观测重力，沿两脚当前最低点连线去掉不等高分量，再重新寻找最低点，最多8次。两脚底面允许不同朝向。",
+    "uncertainty": "用已登记的角速度单轴噪声范围±0.06rad/s，检查等高估计改变方向判断的拍次能否区分正负。只变角速度，保持几何法向不变。不能排除两种方向时记为未定。",
+    "reviewed": "2026-12-15T07:40:02.571387+08:00",
+    "report": "records/reports/rise-sole-tilt/README.md",
+    "report_sha256": "d2be41c30d69ff4696f1f1350d894b2847425dccc0ecbae912b2b734f91b5374",
+    "result": "records/reports/rise-sole-tilt/equal_summary.csv",
+    "result_sha256": "edcf16f51193f52e741c7c0c6525923b3e01b805f7034b39fe60d7da1948d0dc",
+    "next": "在电脑端逐拍复算已保存的站立模型输入与输出，核对第397步附近的重力误差和角速度延迟是否传到实际关节目标。先复原原控制和历史记忆，再分别固定其余输入做单项敏感性复查。用297、439和677号区分误判与确实影响动作的误差。"
   }
 }

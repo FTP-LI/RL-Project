@@ -1,0 +1,26 @@
+{
+  "obs-delay.actor.base_ang_vel._current_lags": {
+    "297": 0,
+    "167": 0,
+    "223": 0,
+    "465": 1,
+    "439": 0,
+    "677": 1
+  },
+  "obs-delay.actor.projected_gravity._current_lags": {
+    "297": 0,
+    "167": 1,
+    "223": 1,
+    "465": 1,
+    "439": 1,
+    "677": 1
+  },
+  "obs-delay.actor.joint_vel._current_lags": {
+    "297": 1,
+    "167": 1,
+    "223": 1,
+    "465": 1,
+    "439": 1,
+    "677": 1
+  }
+}

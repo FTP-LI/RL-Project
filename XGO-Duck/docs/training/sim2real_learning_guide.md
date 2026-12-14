@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|怎样分开检查两个传感器？|[怎样查出回正被看成外倾的原因](#怎样查出回正被看成外倾的原因)|
 |能只看双脚承重时间吗？|[双脚更早承重就能站稳吗](#双脚更早承重就能站稳吗)|
 |怎样自己复查接触误判？|[怎样检查一个阈值换个场景还能不能用](#怎样检查一个阈值换个场景还能不能用)|
 |怎样看脚底哪里在承重？|[左脚有4个受力点就站稳了吗](#左脚有4个受力点就站稳了吗)|
@@ -754,6 +755,28 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 怎样查出回正被看成外倾的原因
+
+打开[第397步的方向图](../../records/reports/rise-sole-tilt/direction.png)。左图蓝线是仿真真值。变化率低于0时，机身离直立越来越近。橙色方点是用两路传感器算出的变化率。先猜一猜第397步哪个传感器的误差影响更大。
+
+在XGO-Duck目录打开PowerShell。只读取结果表，无需显卡或实机。
+
+```powershell
+$path = 'records/reports/rise-tilt-direction'
+Import-Csv "$path/directions.csv" |
+    Where-Object { $_.scene -eq 'p3-cap' -and $_.k -eq '397' } |
+    Format-Table actual,observed,true_up,true_gyro,mount_only
+Import-Csv records/reports/rise-sole-tilt/reversals.csv |
+    Where-Object { $_.scene -eq 'p3-cap' -and $_.k -eq '397' } |
+    Format-Table actual,observed,equal,lower,upper,ambiguous
+```
+
+1. **看符号。** 第一行actual约−7.97，表示正在回正。observed约+5.71，表示观测推算的方向相反。单位是°/s。
+2. **一次只换一个输入。** true_up只把重力方向换成真值，结果约−11.05。true_gyro只把角速度换成真值，结果约+8.00。只有第一种替换使符号与真值一致。mount_only是在真值上只加入模拟安装角，约−2.52。
+3. **检查改动是否可靠。** 第二张表的equal约−0.81，表示假设两个脚底最低点等高后方向判对。lower和upper是只改变角速度读数时算出的上下界。范围从−5.51到+3.89，跨过零，因此ambiguous为1。这时继续看[分场景统计](../../records/reports/rise-sole-tilt/README.md)，检查别的编号有没有新增误判。
+
+[第397步前后每4ms的记录](../../records/reports/rise-tilt-direction/substeps.csv)中，找到p3-cap。相对时刻为4ms时仍在回正，8ms时已开始外倾。一个控制周期为20ms，慢放只能展示当时保存的画面，方向切换要看更密的记录。
 
 ### 双脚更早承重就能站稳吗
 

@@ -1,0 +1,2 @@
+2026-12-15T07:29:48.739951+08:00 extract stopped before writing output. Signature count includes rng. Verify full dictionary digest instead. No physics steps.
+2026-12-15T07:30:53.367765+08:00 extract exit=0, labels plus rng checked against full state hash.

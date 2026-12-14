@@ -1,0 +1,50 @@
+{
+  "obs-delay.actor.base_ang_vel._step_count": {
+    "297": 350,
+    "167": 350,
+    "223": 350,
+    "465": 350,
+    "439": 350,
+    "677": 350
+  },
+  "obs-delay.actor.base_ang_vel._phase_offsets": {
+    "297": 20,
+    "167": 50,
+    "223": 7,
+    "465": 41,
+    "439": 50,
+    "677": 33
+  },
+  "obs-delay.actor.projected_gravity._step_count": {
+    "297": 350,
+    "167": 350,
+    "223": 350,
+    "465": 350,
+    "439": 350,
+    "677": 350
+  },
+  "obs-delay.actor.projected_gravity._phase_offsets": {
+    "297": 60,
+    "167": 16,
+    "223": 0,
+    "465": 25,
+    "439": 20,
+    "677": 2
+  },
+  "obs-delay.actor.joint_vel._step_count": {
+    "297": 350,
+    "167": 350,
+    "223": 350,
+    "465": 350,
+    "439": 350,
+    "677": 350
+  },
+  "obs-delay.actor.joint_vel._phase_offsets": {
+    "297": 0,
+    "167": 0,
+    "223": 0,
+    "465": 0,
+    "439": 0,
+    "677": 0
+  }
+}
