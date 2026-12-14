@@ -1,0 +1,16 @@
+{
+  "sources": [
+    "rise-support-delay",
+    "support-delay-route"
+  ],
+  "sample_period_ms": 20,
+  "threshold_bw": 0.4,
+  "offsets": [
+    -0.01,
+    0.01
+  ],
+  "lag": 1,
+  "horizon": 5,
+  "hardware_io": false,
+  "learning_updates": 0
+}

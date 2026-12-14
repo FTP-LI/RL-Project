@@ -1,0 +1,17 @@
+friction,role,basis,pose,total,timely
+1.0,selected-first,requested,left-side,224,224
+1.0,selected-first,requested,prone,112,112
+1.0,selected-first,requested,right-side,336,334
+1.0,selected-first,requested,supine,224,220
+1.0,selected-first,actual,left-side,97,97
+1.0,selected-first,actual,prone,112,112
+1.0,selected-first,actual,right-side,153,151
+1.0,selected-first,actual,supine,534,530
+1.0,selected-repeat,requested,left-side,224,224
+1.0,selected-repeat,requested,prone,112,112
+1.0,selected-repeat,requested,right-side,336,332
+1.0,selected-repeat,requested,supine,224,219
+1.0,selected-repeat,actual,left-side,97,97
+1.0,selected-repeat,actual,prone,112,112
+1.0,selected-repeat,actual,right-side,153,149
+1.0,selected-repeat,actual,supine,534,529

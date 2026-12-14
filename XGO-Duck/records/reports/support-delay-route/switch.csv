@@ -1,0 +1,13 @@
+role,world,actual,path,eligible,minimum,delay,entry,wait,stable,roll
+screen,677,supine,1,350,0.3727581799030304,1,353,3,150,1
+screen,439,supine,1,355,0.4486507177352905,4,359,4,150,1
+screen,297,supine,1,349,0.39517906308174133,1,354,5,0,0
+screen,346,supine,1,342,0.3912443220615387,1,343,1,0,0
+selected-first,677,supine,1,347,0.355838418006897,1,352,5,0,0
+selected-first,439,supine,1,343,0.37846824526786804,1,344,1,150,1
+selected-first,297,supine,1,354,0.4160604178905487,4,359,5,0,0
+selected-first,346,supine,0,,,,,,150,1
+selected-repeat,677,supine,1,355,0.4117572605609894,4,359,4,0,0
+selected-repeat,439,supine,1,349,0.39474108815193176,1,350,1,0,0
+selected-repeat,297,supine,1,347,0.38785624504089355,1,348,1,117,1
+selected-repeat,346,supine,1,350,0.41413307189941406,4,354,4,150,1

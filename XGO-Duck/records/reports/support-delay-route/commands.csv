@@ -1,0 +1,15 @@
+friction,role,command,assigned,admitted,complete,functional
+1.0,selected-first,stand,128,127,,
+1.0,selected-first,forward,128,127,,
+1.0,selected-first,backward,128,126,,
+1.0,selected-first,turn-left,128,121,,
+1.0,selected-first,turn-right,128,127,,
+1.0,selected-first,strafe-left,128,126,,
+1.0,selected-first,strafe-right,128,128,,
+1.0,selected-repeat,stand,128,126,126,1
+1.0,selected-repeat,forward,128,125,125,1
+1.0,selected-repeat,backward,128,126,125,1
+1.0,selected-repeat,turn-left,128,124,123,1
+1.0,selected-repeat,turn-right,128,127,127,1
+1.0,selected-repeat,strafe-left,128,124,124,1
+1.0,selected-repeat,strafe-right,128,126,126,1

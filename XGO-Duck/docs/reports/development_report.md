@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 标称摩擦下的九动作复验
+
+**保留原方案，暂不续训。** [按支撑等待的两遍全程](../../records/reports/support-delay-route/README.md)使用开发种子1257和摩擦系数1.0。首遍滚翻通过882例，左转组仅121/128例获准进入末段，提前结束。复遍滚翻通过878例，全程完成876/896例，七组均达到要求。只有复遍通过。
+
+首遍左转组有5例没进入滚翻，774号和885号的有效转角分别为326.76°和329.19°。677号初筛站稳150拍，全程两遍都为0拍。首遍等待时第348步倾角超限，随后3拍头部接地。[读数复查](../../records/reports/support-delay-margin/README.md)显示，模拟载荷偏差和单拍延迟均未改变677号的等待分档。
+
+[四例起身慢放](../../records/reports/support-delay-route/rise.mp4) · [三例滚翻慢放](../../records/reports/support-delay-route/roll.mp4) · [有效转角](../../records/reports/support-delay-route/roll.png) · [速度误差](../../records/reports/support-delay-route/tracking.csv)
+
 ### 交接时多等几拍
 
 [交接前5拍的载荷](../../records/reports/rise-readiness-signal/README.md)能区分历史对照里439号和677号的支撑状态。首次允许交接时，若两脚在这5拍始终各承担至少40%的体重，至少等4拍，否则至少等1拍。每拍20ms，交接时重新检查原条件。

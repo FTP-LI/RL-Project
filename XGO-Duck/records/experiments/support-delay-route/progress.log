@@ -1,0 +1,105 @@
+FROZEN beb8424247f3374a18b93e635e622eaca0c6535324cc9225fcaf145f31f42494
+PRE_ROLL_STAND shared 0 0 4150 roll 0
+PRE_ROLL_STAND shared 48 48 4150 roll 0
+PRE_ROLL_STAND shared 96 96 4150 roll 0
+PRE_ROLL_STAND shared 100 100 4150 roll 0
+ROLL_TIMESTEP_CLOCK_VERIFIED selected-first 103 d29cc1c3259fddf32a9237fb469e227cbde1064d2a3c485e09b59a8a88d3b2ee
+PRE_ROLL_STAND selected-first 144 144 4150 roll 0
+LIVE_RISE_PLAN_START selected-first 10
+LIVE_RISE selected-first 297 planned
+LIVE_RISE selected-first 218 planned
+LIVE_RISE selected-first 167 planned
+LIVE_RISE selected-first 316 path-check-incomplete
+LIVE_RISE selected-first 439 planned
+LIVE_RISE selected-first 352 planned
+LIVE_RISE selected-first 462 path-check-incomplete
+LIVE_RISE selected-first 677 planned
+LIVE_RISE selected-first 465 planned
+LIVE_RISE selected-first 863 planned
+PRE_ROLL_STAND selected-first 192 192 4150 roll 0
+PRE_ROLL_STAND selected-first 240 240 4150 roll 0
+PRE_ROLL_STAND selected-first 288 288 4150 roll 0
+PRE_ROLL_STAND selected-first 336 336 4150 roll 0
+PRE_ROLL_STAND selected-first 384 384 4150 roll 0
+PRE_ROLL_STAND selected-first 432 432 4150 roll 0
+PRE_ROLL_STAND selected-first 480 480 4150 roll 0
+PRE_ROLL_STAND selected-first 528 528 4150 roll 0
+PRE_ROLL_STAND selected-first 576 576 4150 roll 0
+PRE_ROLL_STAND selected-first 624 624 4150 roll 0
+PRE_ROLL_STAND selected-first 672 672 4150 roll 0
+PRE_ROLL_STAND selected-first 720 720 4150 roll 0
+PRE_ROLL_STAND selected-first 768 768 4150 roll 866
+PRE_ROLL_STAND selected-first 816 816 4150 roll 882
+PRE_ROLL_STAND selected-first 864 864 4150 roll 882
+PRE_ROLL_STAND selected-first 912 912 4150 roll 882
+PRE_ROLL_STAND selected-first 960 960 4150 roll 882
+PRE_ROLL_STAND selected-first 1008 1008 4150 roll 882
+PRE_ROLL_STAND selected-first 1056 1056 4150 roll 882
+PRE_ROLL_STAND selected-first 1104 1104 4150 roll 882
+PRE_ROLL_STAND selected-first 1125 1125 4150 roll 882
+PRE_ROLL_STAND selected-first 1125 1125 4150 roll 882
+ROLL_TIMESTEP_CLOCK_VERIFIED selected-repeat 103 c26cbcdbad10a5e59078286e0b8ad0b4b578f90221283ddbff39865cbadee07c
+PRE_ROLL_STAND selected-repeat 144 1169 4150 roll 0
+LIVE_RISE_PLAN_START selected-repeat 15
+LIVE_RISE selected-repeat 218 planned
+LIVE_RISE selected-repeat 223 planned
+LIVE_RISE selected-repeat 167 planned
+LIVE_RISE selected-repeat 235 planned
+LIVE_RISE selected-repeat 297 planned
+LIVE_RISE selected-repeat 230 planned
+LIVE_RISE selected-repeat 346 planned
+LIVE_RISE selected-repeat 404 planned
+LIVE_RISE selected-repeat 352 planned
+LIVE_RISE selected-repeat 439 planned
+LIVE_RISE selected-repeat 462 path-check-incomplete
+LIVE_RISE selected-repeat 465 path-check-incomplete
+LIVE_RISE selected-repeat 481 path-check-incomplete
+LIVE_RISE selected-repeat 677 planned
+LIVE_RISE selected-repeat 863 planned
+PRE_ROLL_STAND selected-repeat 192 1217 4150 roll 0
+PRE_ROLL_STAND selected-repeat 240 1265 4150 roll 0
+PRE_ROLL_STAND selected-repeat 288 1313 4150 roll 0
+PRE_ROLL_STAND selected-repeat 336 1361 4150 roll 0
+PRE_ROLL_STAND selected-repeat 384 1409 4150 roll 0
+PRE_ROLL_STAND selected-repeat 432 1457 4150 roll 0
+PRE_ROLL_STAND selected-repeat 480 1505 4150 roll 0
+PRE_ROLL_STAND selected-repeat 528 1553 4150 roll 0
+PRE_ROLL_STAND selected-repeat 576 1601 4150 roll 0
+PRE_ROLL_STAND selected-repeat 624 1649 4150 roll 0
+PRE_ROLL_STAND selected-repeat 672 1697 4150 roll 0
+PRE_ROLL_STAND selected-repeat 720 1745 4150 roll 0
+PRE_ROLL_STAND selected-repeat 768 1793 4150 roll 864
+PRE_ROLL_STAND selected-repeat 816 1841 4150 roll 878
+PRE_ROLL_STAND selected-repeat 864 1889 4150 roll 878
+PRE_ROLL_STAND selected-repeat 912 1937 4150 roll 878
+PRE_ROLL_STAND selected-repeat 960 1985 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1008 2033 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1056 2081 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1104 2129 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1125 2150 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1152 2177 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1200 2225 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1248 2273 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1296 2321 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1344 2369 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1392 2417 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1440 2465 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1488 2513 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1536 2561 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1584 2609 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1632 2657 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1680 2705 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1728 2753 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1776 2801 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1824 2849 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1872 2897 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1920 2945 4150 roll 878
+PRE_ROLL_STAND selected-repeat 1968 2993 4150 roll 878
+PRE_ROLL_STAND selected-repeat 2016 3041 4150 roll 878
+PRE_ROLL_STAND selected-repeat 2064 3089 4150 roll 878
+PRE_ROLL_STAND selected-repeat 2112 3137 4150 roll 878
+PRE_ROLL_STAND selected-repeat 2125 3150 4150 roll 878
+PRE_ROLL_STAND selected-repeat 2125 3150 4150 roll 878
+GETUP_ARCHIVED_WEIGHTS_SCORED c2c61db5d337c11dce3655bafe395c8f73a084fa79be9df1da7c851189ccefb5 ['selected-repeat'] {'selected-first': (882, {'stand': 127, 'forward': 127, 'backward': 126, 'turn-left': 121, 'turn-right': 127, 'strafe-left': 126, 'strafe-right': 128}, None), 'selected-repeat': (878, {'stand': 126, 'forward': 125, 'backward': 126, 'turn-left': 124, 'turn-right': 127, 'strafe-left': 124, 'strafe-right': 126}, 876)}
+SUPPORT_DELAY_ROUTE {'selected-first': False, 'selected-repeat': True}
+SAMPLING_EXIT_CODE=0

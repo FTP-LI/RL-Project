@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "stand-fusion-reference",
+  "current_phase": "support-delay-route",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "support_delay_screen_passed",
+      "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。",
+      "next": "把677号两遍全程与初筛按第175步及首次允许交接对齐。核对头部反复接地前的姿态、关节动作与双脚承重，复查439号。保留两份第600步快照，核对774号和885号接地差异。先找可重复的单项差异，再做同状态两遍原控制与一个候选。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -325,7 +325,8 @@
       "rise_gate_coverage": "records/reports/rise-gate-coverage/README.md",
       "rise_readiness_signal": "records/reports/rise-readiness-signal/README.md",
       "support_delay_screen": "records/reports/rise-support-delay/comparison.json",
-      "rise_support_delay": "records/reports/rise-support-delay/README.md"
+      "rise_support_delay": "records/reports/rise-support-delay/README.md",
+      "support_delay_route": "records/reports/support-delay-route/README.md"
     },
     {
       "order": 5,
@@ -342,7 +343,7 @@
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "核对支撑判据依赖、完整扰动路线和回退。",
+      "next": "验证实机可取得的支撑信号或单策略替代，继续复验扰动、模型包与回退。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -383,7 +384,9 @@
       "feedback_sensitivity_protocol": "records/experiments/stand-feedback-sensitivity/protocol.md",
       "feedback_sensitivity_report": "records/reports/stand-feedback-sensitivity/README.md",
       "fusion_protocol": "records/experiments/stand-fusion-reference/protocol.md",
-      "fusion_report": "records/reports/stand-fusion-reference/README.md"
+      "fusion_report": "records/reports/stand-fusion-reference/README.md",
+      "support_margin_protocol": "records/experiments/support-delay-margin/protocol.md",
+      "support_margin": "records/reports/support-delay-margin/README.md"
     },
     {
       "order": 7,
@@ -3686,5 +3689,75 @@
     "outputs": 7866,
     "repeated": 783,
     "checks": 3915
+  },
+  "support_delay_margin": {
+    "status": "reviewed",
+    "run_id": "support-delay-margin",
+    "started": "2026-12-15T05:04:05.105729+08:00",
+    "objective": "对齐起身初筛与两遍全程的交接输入。先确认677号等场景的支撑分档和实际接手拍数，再单独复算双脚载荷读数的延迟与偏差是否改变等待分档。",
+    "acceptance": "仅复算首次具备条件时的5拍读数，比较两脚同时偏差±0.01倍体重、单独上一拍读数替代当前序列和精确读数。保持首次允许时刻固定，记录最小值、分档、实际接手与末段稳定拍数。只讨论读数敏感性，不将离线分档变化计为恢复。",
+    "protocol": "configs/experiments/support_delay_margin.json",
+    "protocol_sha256": "a2bbedbdee01b5e9f55fdec7e42c5a614b7ea543f0c1fcc5a9463e3e886b5322",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T05:09:46.200141+08:00",
+    "report": "records/reports/support-delay-margin/README.md",
+    "report_sha256": "05caa0f0a3d6ba8778276705bc1e390814ac46cfd21a9000fdd77bf77e4e2bb3",
+    "next": "把677号两遍全程与初筛按第175步及首次允许交接对齐。核对头部反复接地前的姿态、关节动作与双脚承重，复查439号。保留两份第600步快照，核对774号和885号接地差异。先找可重复的单项差异，再做同状态两遍原控制与一个候选。",
+    "result": "records/reports/support-delay-margin/summary.csv",
+    "result_sha256": "ff56289cdd421e6fe107680d00fc08e94b16a55ccfe763a7a3176074783e418a",
+    "clock_count": 27,
+    "decision_frames": 45
+  },
+  "support_delay_route": {
+    "status": "reviewed",
+    "run_id": "support-delay-route",
+    "started": "2026-12-15T04:40:46.950399+08:00",
+    "objective": "按原标称摩擦流程连续复验按支撑选择等待时间的方案。两遍各896例，从跌倒释放到起身、滚翻、七种末段指令。核对439、677、297和346号，并逐项比较原方案和速度误差。",
+    "acceptance": "种子1257，共享前100拍，摩擦系数1.0，7.7V。两遍各2125拍。请求与实际落地四姿态各自按时持稳比例至少95%，滚翻落地准入至少812/896，各指令完成至少122/128，总完成至少852/896，原功能检查全部通过。只改交接等待，保留原权重、保护、控制频率和速度条件。独立验收前沿用原方案。",
+    "protocol": "records/experiments/support-delay-route/parameters.json",
+    "protocol_sha256": "58343df2b7b099d376247d76d40104e66cf2831fddce4a48ad5c24872cc025cd",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "development_seed": 1257,
+    "independent_seed_reserved": 2247,
+    "passing_roles": [
+      "selected-repeat"
+    ],
+    "decision": "records/reports/support-delay-route/decision.json",
+    "decision_sha256": "ed18da9e98ea0eaf2d784d9f8dae106b0a51ee221e14a00de7ad549a646f422b",
+    "both_repeats_passed": false,
+    "reviewed": "2026-12-15T05:09:46.200141+08:00",
+    "report": "records/reports/support-delay-route/README.md",
+    "report_sha256": "732509b52d20c0e4d27229c0fad69665f810033597c191c96c180de8f1d71e43",
+    "next": "把677号两遍全程与初筛按第175步及首次允许交接对齐。核对头部反复接地前的姿态、关节动作与双脚承重，复查439号。保留两份第600步快照，核对774号和885号接地差异。先找可重复的单项差异，再做同状态两遍原控制与一个候选。",
+    "controls": [
+      1125,
+      2125
+    ],
+    "roll": [
+      882,
+      878
+    ],
+    "left_admitted": [
+      121,
+      124
+    ],
+    "completed": [
+      null,
+      876
+    ],
+    "candidate_adopted": false,
+    "video_sha256": "5ff53a21da1d770caf0e85bb2913b06fee306a80e813570af52962bd23cb393f",
+    "roll_video_sha256": "2c25fda8175cf877429009715bdf3db71507280d8ba1faf065620c7a6e01b54c",
+    "local_protocol_sha256": "beb8424247f3374a18b93e635e622eaca0c6535324cc9225fcaf145f31f42494",
+    "local_collection": "records/evaluations/support-delay-route/collection.json",
+    "local_collection_sha256": "517f4235ff736cf77d066e119879f6a8071b5b567458b8da3f01e18540626d19",
+    "local_result": "records/reports/support-delay-route/analysis.json",
+    "local_result_sha256": "c2c61db5d337c11dce3655bafe395c8f73a084fa79be9df1da7c851189ccefb5",
+    "result": "records/reports/support-delay-route/README.md",
+    "result_sha256": "732509b52d20c0e4d27229c0fad69665f810033597c191c96c180de8f1d71e43"
   }
 }

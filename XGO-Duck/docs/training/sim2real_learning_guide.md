@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|翻过一圈为什么还不能左转？|[机器人明明翻过去了，为什么没拿到左转资格](#机器人明明翻过去了为什么没拿到左转资格)|
 |回包快就能获得新姿态吗？|[读到两包就等于更新两次吗](#读到两包就等于更新两次吗)|
 |头部是否离地能用姿态估算吗？|[为什么角度只差0.1°就会误判](#为什么角度只差01就会误判)|
 |交接前为什么还要等？|[多等几拍能让起身更稳吗](#多等几拍能让起身更稳吗)|
@@ -723,6 +724,26 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 机器人明明翻过去了，为什么没拿到左转资格
+
+打开[首遍三场景同步慢放](../../records/reports/support-delay-route/roll.mp4)。拖到3.2秒，也就是[第632步](../../records/reports/support-delay-route/step-632.png)。左边的649号仍接地，中间的774号和右边的885号都没有接地。三例此时都还没收到左转指令。
+
+在XGO-Duck目录执行以下命令。先只看首遍，再比较复遍。
+
+```powershell
+Import-Csv records/reports/support-delay-route/admission.csv |
+    Where-Object { $_.command -eq 'turn-left' } |
+    Format-Table role,hold,roll_entry,rise,angle,admitted,eligible,full
+Import-Csv records/reports/support-delay-route/peaks.csv |
+    Where-Object { $_.world -in '649','774','885' } |
+    Format-Table role,world,geometric,air,side,effective,missing
+```
+
+1. 第一张表中，`rise`和`angle`是没进入滚翻和有效转角不足的例数。`hold`是通过起身评分的例数，`roll_entry`是获准尝试滚翻的例数。两列分别统计。首遍有128例，扣除5例和2例，只有121例获准进入末段。`full`留空表示该遍在指令发出前就停止。
+2. 第二张表里，`geometric`是身体转过的角度，`air`是未接地时没有计入的正向转角，`side`是因侧倾扣掉的部分。在有效转角峰值那一拍，用前者减去后两项，得到`effective`。在这组记录中，首遍885号约为363.4668°−34.2742°≈329.1926°。用表中原始精度复算，和要求的330°比较。
+3. 回到视频再看一遍。即使姿态看起来已经翻过一圈，仍要逐拍核对支撑并检查落地是否保持稳定。可用`python scripts/validation/gaps_support_delay_route.py`复查[全程报告](../../records/reports/support-delay-route/README.md)中的分组数字。
+
 
 ### 读到两包就等于更新两次吗
 
