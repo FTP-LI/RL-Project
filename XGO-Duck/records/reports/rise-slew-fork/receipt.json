@@ -1,0 +1,69 @@
+{
+  "worlds": [
+    167,
+    223,
+    235,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677,
+    836
+  ],
+  "seed": 1257,
+  "simulated": 896,
+  "other_playback": 886,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "starts": [
+    {
+      "attempt": 1,
+      "entry": 355,
+      "trigger": 388,
+      "last_control": 387,
+      "trace": "39101a2ee659b5d87d5b2b3e8770f2c09e4bf5b842a1a3c00bcb49b7b2b6293e"
+    }
+  ],
+  "arms": {
+    "wait-a": {
+      "sha256": "6c34c073471fc0df580570540780946fa10576398a5adffc2ab8638cbdd34913",
+      "first": 388,
+      "last": 437,
+      "restored": true
+    },
+    "wait-b": {
+      "sha256": "05a1107af63b9d05b20362d417dabdaa96a6ac8800c1c0a4d51a246d72b90bd7",
+      "first": 388,
+      "last": 437,
+      "restored": true
+    },
+    "limit": {
+      "sha256": "0a9e8269f834fe0f4ace4a6b05f2b33f80e8b5b594852a8e8662205e8b83e137",
+      "first": 388,
+      "last": 437,
+      "restored": true
+    }
+  },
+  "elapsed_controls": 363,
+  "snapshot": {
+    "proof": {
+      "physical": {
+        "state_sha256": "87cd0161100f6d8824ec28a3ac2499592d4387e0a3c3cf163625ca3e988a7e72",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          388,
+          1940
+        ]
+      },
+      "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+    },
+    "physical_sha256": "5d91f8ca22797e6757e0cd86d13c78296b61cea363871afe28a682a81f05c1fb",
+    "memory_sha256": "6fa3efd5e7f2132f2bb45c03e0643ee861ea0dd0c2df52688a673dbb6ee01f7a",
+    "controller_inputs": "918e3e7b43a5715bb9289f1e181c4b026ef9006df0bb5151dc1ee08aed2e41af",
+    "clock": 388
+  },
+  "physics_steps": 1815,
+  "states_sha256": "32935ce94d6d507c9e1a29fb1b06ee5efcf3fc0da8e3bb9893ce06cff62847d3"
+}

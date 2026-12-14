@@ -1,0 +1,38 @@
+{
+  "seed": 1257,
+  "created": "2026-12-15T00:20:06.576204+08:00",
+  "sources": {
+    "records/experiments/rise-slew-fork/protocol.md": "1de3ca38ea062c0004d0dd1ade44d3898f178446c39dd0800f5d31a39c417ae6",
+    "records/experiments/rise-slew-fork/run.sh": "1d23b9cec18e517a5e5f8748bddbf1f83025feae04b398d721693908421ee34b",
+    "scripts/validation/run_rise_slew_fork.py": "af523cd5bc259d154a30276ea7084e4e5780e350483fd12d230ff24dbd76a207",
+    "records/evaluations/rise-hip-slew/collection.json": "4931cbdbe6a1cf097ce089657f17829e9fd88edee66638e648e0442e55d1a7bf",
+    "configs/experiments/rise_hip_slew.json": "9524b89c6536e89cb851a85a60140c214ff4e1d3661274a4f2d9542b0b08276a",
+    "scripts/validation/run_rise_hip_slew.py": "9599d62e3963171036282b4588b408a35420743065c5f476ffce92b773ca93cf",
+    "scripts/validation/screen_rise_hip_slew.py": "2bc73f0065ca7e1c27724c71e43b1ff42ed51371386c5f85e94f4720ec225dfc",
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/getup_release_fork_state.py": "8e7cfa0dc36a959b76243cc4ca44b93cf6c5ed71a660dfc1e8bad7af8f32b7ef",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/validation/run_online_second_dwell_route.py": "f325c2410c187dcc4da3ad61d44a778aec98064c4a510b44421d330ba2271cfc",
+    "scripts/validation/test_standing_transfer_repeatability.py": "3833f1e1011b5e64e495c89a62fe17c01ac833beb98a46bbf188fcc298baed49",
+    "scripts/validation/run_rise_yaw_fork.py": "a90b762e8b6ff7e92602545733e306a49a5a7cac074dba13fa3bba798957edc0",
+    "records/experiments/rise-yaw-fork/protocol.md": "17a6775c4257a5b58ab8ec3a82dc40df791c3758f2a7fdf1d346e3ed77711a86",
+    "records/experiments/rise-yaw-fork/run.sh": "4e07c6258fde380bf979ac6f7ca1b114a9a961c44b675c47da17230ed21698ee",
+    "records/evaluations/rise-slew-fork/snapshot.json": "07d5b9775035a6f8c34b724980f750c6f9af5bd8473bdbbe3f1236d5a978513e",
+    "configs/experiments/rise_slew_fork.json": "013dd3762ee2a50977b71cd62c4823aa0a4f2c2a43468b401449ffe63d68bdfd",
+    "records/reports/rise-slew-fork/states.npz": "32935ce94d6d507c9e1a29fb1b06ee5efcf3fc0da8e3bb9893ce06cff62847d3"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "world": 677,
+  "joint": "left_hip_yaw",
+  "increase": 0.02,
+  "foot_min": 0.1,
+  "offset": [
+    28,
+    48
+  ],
+  "window": [
+    388,
+    437
+  ]
+}

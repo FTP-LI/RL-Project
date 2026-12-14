@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-hip-slew",
+  "current_phase": "rise-yaw-impulse",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "hip_slew_reviewed",
+      "status": "right_contact_timing_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "在交接后实际限速前保存完整物理、控制器、动作历史和载荷状态，先核实快照恢复能复现首次下发。对同一状态做两遍单独等待和一组左髋限速短段对照，复查转速与左脚接触时刻。保留原控制两遍与固定8例的正式验收。",
+      "next": "沿第396步右脚远侧接触点出现时刻回溯，比较足底倾角、接触点速度和切向力。先复核原控制，再按证据做单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -284,7 +284,11 @@
       "hip_request": "records/reports/rise-hip-request/README.md",
       "entry_wait": "records/reports/rise-entry-wait/README.md",
       "rebound_sequence": "records/reports/rise-rebound-sequence/README.md",
-      "hip_slew": "records/reports/rise-hip-slew/README.md"
+      "hip_slew": "records/reports/rise-hip-slew/README.md",
+      "slew_fork": "records/reports/rise-slew-fork/README.md",
+      "yaw_fork": "records/reports/rise-yaw-fork/README.md",
+      "momentum": "records/reports/rise-yaw-momentum/README.md",
+      "impulse": "records/reports/rise-yaw-impulse/README.md"
     },
     {
       "order": 5,
@@ -2467,5 +2471,68 @@
     "reviewed": "2026-12-14T08:49:51.632729+08:00",
     "report": "records/reports/rise-gate-timing/README.md",
     "report_sha256": "b220450abe1fe547ce25cf5aaec9477b297577aed942f09a421d6f10c37b3af1"
+  },
+  "rise_slew_fork": {
+    "started": "2026-12-15T00:12:55.750740+08:00",
+    "run_id": "rise-slew-fork",
+    "objective": "在左髋限速真正修改目标前保存仿真和控制器快照。复核首拍观测、脚底载荷、动作历史与目标，再比较两遍单独等待及一遍等待加限速的短段轨迹。",
+    "acceptance": "本轮只做仿真复核。正式验收仍需固定8例共同恢复至少2例、双口径四姿态通过率逐项保持和完整九动作回归。",
+    "status": "reviewed",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_slew_fork.json",
+    "protocol_sha256": "013dd3762ee2a50977b71cd62c4823aa0a4f2c2a43468b401449ffe63d68bdfd",
+    "raw_sha256": "e44f8c9937fc837db4659bcff81fd73135838c78e0e0ea775b021677915e1dbb",
+    "trigger": 388,
+    "report": "records/reports/rise-slew-fork/README.md",
+    "reviewed": "2026-12-15T00:31:23.656391+08:00",
+    "report_sha256": "601e7ebef13f16d258563cde9a48eda10bd1a56b52c34ae506b95aa76792fb13"
+  },
+  "rise_yaw_fork": {
+    "status": "reviewed",
+    "objective": "从第388步已经保存的相同状态恢复。原侧摆指令保持，在双足各承重至少0.1倍体重时，仅将左髋偏航正向单拍增量从0.04rad限制为0.02rad。对比两遍单独等待，核对峰值、计分时段超速与双脚载荷。",
+    "started": "2026-12-15T00:19:14.599604+08:00",
+    "run_id": "rise-yaw-fork",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "protocol": "configs/experiments/rise_yaw_fork.json",
+    "protocol_sha256": "e8caa58129e65fe2a69813ff75202436e668753d43b8c14cf8bdf9a74951e1f2",
+    "raw_sha256": "15dfdc18176f56488752125719e357ad03fc16f318960b6c641aed91b600244e",
+    "report": "records/reports/rise-yaw-fork/README.md",
+    "reviewed": "2026-12-15T00:31:23.656391+08:00",
+    "report_sha256": "86248b3972992332e14712ee0ec8d4c7d5c89cfccdfae53d561ef1776d8ece41"
+  },
+  "rise_yaw_momentum": {
+    "status": "reviewed",
+    "objective": "用两轮同快照的6条路径，按世界竖直轴分解677号整机角动量与关节相对运动。比较第388至397步的加速和第397至403步的回落。",
+    "started": "2026-12-15T00:22:40.457522+08:00",
+    "run_id": "rise-yaw-momentum",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "reviewed": "2026-12-15T00:31:23.656391+08:00",
+    "protocol": "configs/experiments/rise_yaw_momentum.json",
+    "protocol_sha256": "8b8fcd39aa76dab1d3b34c5ccc5f75f4e75dd8eeb624ee8a17534f28a4641570",
+    "report": "records/reports/rise-yaw-momentum/README.md",
+    "report_sha256": "c80ccc0d6c5539aac4dbf9ac6129a0cdae14898e63b75290a5f44ca6e056aafb"
+  },
+  "rise_yaw_impulse": {
+    "status": "reviewed",
+    "objective": "复用第388步快照与两遍等待、一遍偏航限速。逐4ms记录677号脚底实际接触力和力臂，对照整机角动量变化，分清加速和减速各由哪只脚主导。",
+    "started": "2026-12-15T00:25:40.782120+08:00",
+    "run_id": "rise-yaw-impulse",
+    "adopted": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "protocol": "configs/experiments/rise_yaw_impulse.json",
+    "protocol_sha256": "1302a2f52e7286444a4d30acb3bcb1c47b8dedf6df43fee349f16e026c51502f",
+    "raw_sha256": "891b668d760c3937b4b9a22140dd87e8e436762c390fc69273300006b92b1f4c",
+    "raw_contacts_sha256": "4717f2b0a7759453e8e5f9897de60208ab199f5602a7f20be5192957fe7b5b22",
+    "geometry_check": "在第394步右脚无正向载荷和第396步力矩反向的区间，逐4ms核对右脚碰撞几何最低点与地面间隙，区分卸载与离地。",
+    "reviewed": "2026-12-15T00:31:23.656391+08:00",
+    "report": "records/reports/rise-yaw-impulse/README.md",
+    "report_sha256": "377cfb68d4d1cfb0dbd5321198f467c6a393259d0d2309edb6424d75d540b98d"
   }
 }

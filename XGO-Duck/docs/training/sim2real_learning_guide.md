@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|视频里两脚都着地，怎么查短暂卸载？|[跟着677号读4ms曲线](#慢放看着没抬脚右脚一直在受力吗)|
 |已经站直为什么还扣分？|[看躯干转速和评分时间](#站直后为什么还会扣分)|
 |下发目标怎么算出来的？|[自己算一次左膝目标](#自己算一次左膝目标)|
 |规划通过就能站起来吗？|[跟着316号复查动态起身](#从规划通过到真正站起来)|
@@ -700,6 +701,24 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 慢放看着没抬脚，右脚一直在受力吗
+
+先打开[六画面慢放](../../records/reports/rise-yaw-fork/comparison.mp4)。下排左、中是两次单独等待，右边只限制左髋偏航。先猜哪一组的右脚短暂离地，再打开[4ms接触曲线](../../records/reports/rise-yaw-impulse/contact.png)。曲线来自另一次同快照补录，以下读数都取这次补录。
+
+1. **看大步。** 打开[控制步记录](../../records/reports/rise-yaw-impulse/motion.csv)，在VS Code里搜索`limit,394,`。看表头对应的`right_bw`，这是右脚承担的体重比例。第394步和395步开始时都有载荷。
+2. **放大到小步。** 在[求解步记录](../../records/reports/rise-yaw-impulse/substeps.csv)中搜索`limit,394,`。一拍20ms包含5次求解，每次4ms。看`right_Fz`这一列，单位为牛顿。第124、128、132ms都是零，合计3×4ms。换成`wait-a,394,`和`wait-b,394,`，两次都只在128ms为零。表中时间从第388步开始算。
+3. **检查有没有真正离地。** 看同一行的`right_gap_um`。正值表示脚底最低点高于地面。最大值20.57µm，约0.021mm。录像很难分辨这么小的间隙。
+4. **看何时开始刹住旋转。** 在同一张表搜索`,396,2,`，对应168ms。这一段机身沿负方向转，`net_Nm`转正代表地面开始提供反向力矩。两次等待已转正，限速组要到172ms才转正。再看[角冲量表](../../records/reports/rise-yaw-impulse/impulses.csv)中396至397的三行，`net`依次为+0.245、+0.207和−0.182mN·m·s。它们表示整拍累积的作用。
+
+**自己验算。** 在已安装NumPy的Python环境中，从XGO-Duck目录运行以下命令。只读取随仓库提供的轨迹，不训练也不连接设备。
+
+```powershell
+python scripts/validation/recount_rise_yaw_impulse.py
+python scripts/validation/score_rise_yaw_impulse.py
+```
+
+第一条最后显示`[2, 2, 2]`，三组从第401步起各超速两次。第二条最后显示`Verified 750 solver samples and 12 angular impulses`。两次变化的时间次序已确认，单凭这些读数还无法认定第394步的卸载导致了第396步的延迟。[查看完整分析](../../records/reports/rise-yaw-impulse/README.md)
 
 ### 左转卡在起步还是转得慢
 

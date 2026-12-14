@@ -4,14 +4,20 @@
 
 ## 滚翻复验与换模检查
 
-**左髋限速对照完成。** [四组同快照复查](reports/rise-hip-slew/README.md)中，原控制甲、乙、单独等待、等待加限速分别有888、887、885、888例同时通过按时起身、末段持稳和滚翻准入，每组896例。两套四姿态保持。固定8例中两遍原控制共同遗漏0例，本轮无法验证至少共同恢复2例。保留现用模型，续训待验收。
+**677号从第388步同一状态重放。** [左髋侧摆与偏航对照](reports/rise-yaw-fork/README.md)各跑两遍单独等待和一遍限速。六条轨迹第401、402步均超过1rad/s。两项改动都未采用。现用权重保持，尚未续训。
 
-只有677号在第400和401步触发限速，末段150步中144步合格。两组在触发前右脚支撑已有明显差异。下一步在实际修改前另存快照，复核同一状态下的控制效果。
+[逐4ms补录偏航实验](reports/rise-yaw-impulse/README.md)发现，第394步两遍等待组右脚各卸载4ms，限速组卸载12ms。第396步限速组的合力矩晚4ms转向制动。短段用于判断机制，固定8例共同恢复至少2例、请求姿态与实际落地姿态各四项保持、九动作复验等条件仍按原计划执行。
 
-[四组同步慢放](reports/rise-hip-slew/rise.mp4) · [载荷与转速](reports/rise-hip-slew/comparison.png) · [交接信号时刻](reports/rise-gate-timing/README.md) · [站立模型包复核](reports/stand-package-feedback/README.md)
+[六画面慢放](reports/rise-yaw-fork/comparison.mp4) · [20ms控制曲线](reports/rise-yaw-fork/comparison.png) · [4ms接触曲线](reports/rise-yaw-impulse/contact.png) · [整机角动量分解](reports/rise-yaw-momentum/README.md)
 
 <details>
 <summary>首拍复核、速度跟踪与起身对照</summary>
+
+**左髋限速对照完成。** [四组同快照复查](reports/rise-hip-slew/README.md)中，原控制甲、乙、单独等待、等待加限速分别有888、887、885、888例同时通过按时起身、末段持稳和滚翻准入，每组896例。两套四姿态保持。固定8例中两遍原控制共同遗漏0例，本轮无法验证至少共同恢复2例。保留现用模型，续训待验收。
+
+只有677号在第400和401步触发限速，末段150步中144步合格。两组在触发前右脚支撑已有明显差异。后续复查已在首次实际修改前另存快照。
+
+[四组同步慢放](reports/rise-hip-slew/rise.mp4) · [载荷与转速](reports/rise-hip-slew/comparison.png) · [交接信号时刻](reports/rise-gate-timing/README.md) · [站立模型包复核](reports/stand-package-feedback/README.md)
 
 **站立交接多等至少80ms，固定8例共同恢复1例，续训要求至少2例。** [标称摩擦同快照对照](reports/rise-entry-wait/README.md)中，两遍原控制分别有885/896和886/896例同时通过按时起身、末段持稳及滚翻准入，候选为888/896。请求姿态和实际落地姿态的四项通过率均保持。固定名单中只有439号计入共同恢复。保留现用方案。
 
