@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "dfabdde2d477fb3468c113a6d9cb0102b73d4758ae70a20174161ba21004967e",
+  "sources": {
+    "rise-hip-trial": "8d16efbf1ed64452c655f14dac0c3aba9e63d1e19ba88612b335f716276179d3",
+    "rise-turn-clock": "a6bf12e0ba2978dcb8604cde074788bb4753198c404291b58c303407ac0661c8",
+    "rise-turn-room": "ff171e303386524e3e16b0560cea89d039575d8c47b768d9c6bcff7e20a35de8",
+    "rise-pitch-repeat": "1d795d11bfb73510854f173812f38a050f0287a03ee2e612da1a8b4b7f45f749",
+    "rise-pitch-fork": "bc4f28c7667858554359e701301b910bee1814ea0d463634da46aea3815020a6"
+  },
+  "world": 297,
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "weight_source": "e0b1cdbb613b065b47b08e81e66151ba225acf666865ec060c936fa939bcb2e1"
+}

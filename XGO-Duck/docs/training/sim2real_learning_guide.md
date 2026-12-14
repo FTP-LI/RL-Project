@@ -420,6 +420,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|能只看双脚承重时间吗？|[双脚更早承重就能站稳吗](#双脚更早承重就能站稳吗)|
+|怎样自己复查接触误判？|[怎样检查一个阈值换个场景还能不能用](#怎样检查一个阈值换个场景还能不能用)|
 |怎样看脚底哪里在承重？|[左脚有4个受力点就站稳了吗](#左脚有4个受力点就站稳了吗)|
 |怎样区分一瞬间减速和持续站稳？|[右髋变慢了，为什么还站不稳](#右髋变慢了为什么还站不稳)|
 |如何判断修改真的生效了？|[触发了为什么指令没有改变](#触发了为什么指令没有改变)|
@@ -752,6 +754,36 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 双脚更早承重就能站稳吗
+
+打开[双脚承重和速度曲线](../../records/reports/rise-support-tail/support.png)，先遮住下半部分。绿色横条越长，表示双脚持续承重越久。猜一猜，两组绿色曲线会不会都比原控制低？
+
+在XGO-Duck目录的PowerShell中执行下面的命令。
+
+```powershell
+Import-Csv records/reports/rise-support-tail/events.csv |
+    Where-Object { $_.rule -eq 'tenth' -and $_.scene -match '^p[12]-' } |
+    Format-Table scene,duration_ms,gap_ms,peak,over
+```
+
+a和b是两遍原控制，cap只在第362步限制了右髋侧摆。duration_ms是评分前最后一段双脚承重时长，gap_ms是这一段结束后离评分开始还有多久。peak是末段总角速度峰值，over是超过1rad/s的拍数。
+
+第1组限幅后连续承重608ms，峰值降到1.65rad/s。第2组连续承重572ms，峰值却升到4.82rad/s。两组都接住了，站稳还要看躯干是否及时减速。[检查第3组为什么倾角大、峰值反而小](../../records/reports/rise-support-tail/README.md#第3组为什么是反例)。
+
+### 怎样检查一个阈值换个场景还能不能用
+
+先看[头部与脚底间隙图](../../records/reports/stand-sole-reference/gap.png)。横轴越靠右，头部相对脚底越高。试着画一条竖线，让所有橙色接触点都在左边，所有绿色离地点都在右边。阴影提示两类读数有重叠。
+
+换一种试法。用两个场景确定阈值，第三个只做测试。下面的命令只读回放结果，无需连接小鸭。
+
+```powershell
+Import-Csv records/reports/stand-sole-reference/transfer.csv |
+    Where-Object { $_.mode -eq 'dt20' -and $_.reference -eq 'high' } |
+    Format-Table held_out,threshold_mm,touches,false_clear,free,recognized,entries
+```
+
+找到held_out为677的一行。只用297和439号得到的阈值约为0.371mm。touches是实际接触的15拍，false_clear是其中9拍被错判为离地。free是实际离地的9拍，recognized是其中正确认出的2拍。其余7拍保留为待确认。回看[分组复核](../../records/reports/stand-sole-reference/README.md)，比较姿态更新速度改变后会发生什么。
 
 ### 左脚有4个受力点就站稳了吗
 

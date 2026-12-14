@@ -1,0 +1,13 @@
+mode,reference,false_clear,recognized,entries,unknown
+ideal,low,2,1,0,59
+ideal,high,1,22,9,39
+direct,low,1,0,0,61
+direct,high,3,9,5,50
+dt4,low,1,0,0,61
+dt4,high,3,9,5,50
+dt10,low,4,2,1,56
+dt10,high,2,7,5,53
+dt20,low,11,2,1,49
+dt20,high,9,2,1,51
+repeat,low,11,2,1,49
+repeat,high,9,2,1,51

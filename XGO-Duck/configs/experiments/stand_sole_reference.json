@@ -1,0 +1,12 @@
+{
+  "model_sha256": "4458c98c614cf82884897cc34f7057195c8c4b825d98564a79b944871a73654f",
+  "sources": {
+    "records/reports/stand-fusion-reference/filtered.npz": "f329e88269522267357e43750c20fdb48a0d1c2dc8927ffec5178a0e433767be",
+    "records/reports/stand-fusion-reference/frames.csv": "7384fdb02e3d994aa0cd17025a8cd6d3f184321e2ba13b0b57b7c77da921d104",
+    "records/reports/rise-turn-at-428/turn.npz": "b4353f85491fc0da356e6064b1713fd6a44522159d65ad50e19e7cb579cc10e8",
+    "records/experiments/stand-sole-reference/protocol.md": "6ab21967f2876167bc3054f7120881d857c9617f6951a0fcbdfe045409f27146",
+    "configs/experiments/stand_servo_resolution.json": "3478bd1dd57a1cbde842fb9bef2cc63228b85612b3e974075ce66cfb7bdcbda7"
+  },
+  "hardware_io": false,
+  "learning_updates": 0
+}

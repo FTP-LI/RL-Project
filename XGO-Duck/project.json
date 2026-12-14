@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-hip-momentum",
+  "current_phase": "rise-support-tail",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先用4组同起点轨迹对齐第401步前最后一次双脚持续支撑，比较第1、3组与第2、4组的末段转速差从哪一拍开始持续分开。优先查能预测末段失分的信号，再选一项控制改动。",
+      "next": "对齐297号第396至400步的观测重力、陀螺仪和仿真真值，先核实第3组在第397步为何把回正判成继续外倾。用其他场景检查方向差是否重复，再决定控制对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -346,7 +346,8 @@
       "turn_room": "records/reports/rise-turn-room/README.md",
       "hip_order": "records/reports/rise-hip-order/README.md",
       "hip_trial": "records/reports/rise-hip-trial/README.md",
-      "hip_momentum": "records/reports/rise-hip-momentum/README.md"
+      "hip_momentum": "records/reports/rise-hip-momentum/README.md",
+      "support_tail": "records/reports/rise-support-tail/README.md"
     },
     {
       "order": 5,
@@ -356,14 +357,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "fusion_reference_reviewed",
+      "status": "sole_reference_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "用原厂可取得的关节位置、速度与动作历史检查能否识别单脚离地，继续整段扰动与模型回退验收。",
+      "next": "在不使用机身真值高度的前提下，用原厂可见的关节角、速度和历史指令复查单脚离地。将缺失接触读数保留为未知，检查模型包的交接与回退条件，再做整段扰动验证。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -410,7 +411,9 @@
       "knee_readback": "冻结候选轨迹，在交接前逐拍对照左膝角取整、偏一格、延迟20ms对等待和交接的影响。只重算已经记录的决策，不在交接后推断新动作。",
       "knee_clock_readback": "records/reports/rise-knee-clock/sensitivity.csv",
       "sole_motion_plan": "records/experiments/roll-sole-motion/protocol.md",
-      "sole_motion": "records/reports/roll-sole-motion/README.md"
+      "sole_motion": "records/reports/roll-sole-motion/README.md",
+      "sole_reference_protocol": "records/experiments/stand-sole-reference/protocol.md",
+      "sole_reference": "records/reports/stand-sole-reference/README.md"
     },
     {
       "order": 7,
@@ -4260,5 +4263,43 @@
     "result": "records/reports/rise-hip-momentum/changes.csv",
     "result_sha256": "135d139586603b99653756c11f349a9c929e29533b151d1c81a50901538ea94c",
     "next": "先用4组同起点轨迹对齐第401步前最后一次双脚持续支撑，比较第1、3组与第2、4组的末段转速差从哪一拍开始持续分开。优先查能预测末段失分的信号，再选一项控制改动。"
+  },
+  "rise_support_tail": {
+    "status": "reviewed",
+    "run_id": "rise-support-tail",
+    "started": "2026-12-15T07:17:48.163710+08:00",
+    "objective": "先用4组同起点轨迹对齐第401步前最后一次双脚持续支撑，比较第1、3组与第2、4组的末段转速差从哪一拍开始持续分开。优先查能预测末段失分的信号，再选一项控制改动。",
+    "acceptance": "用同组原控制A、B和限幅组的4ms记录对齐第401步前最后一段双脚同时受力。分别按双脚均大于0N和各自至少10%体重复核。至少连续20ms才算持续，单独列出评分开始时尚未接稳的轨迹。检验第1、3组低于且第2、4组高于各自两遍原控制的方向能否连续保持3个控制步。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_support_tail.json",
+    "protocol_sha256": "242a9322bfc0a676da1686964955bb43852a6de7940d282f49bf3d2ee8131aea",
+    "extra_review": "复查第3组限幅后倾角更大而峰值更低的反例。第396至400步从重力方向和陀螺仪估计倾角变化率，与同刻仿真真值区分。用恒角速度外推100ms，核对均值是否仍能判对其余3组，另看167、223、465、439和677号。",
+    "reviewed": "2026-12-15T07:25:54.312729+08:00",
+    "report": "records/reports/rise-support-tail/README.md",
+    "report_sha256": "f73c858d43f6a825186d072141fa3c17005ed61f96e6af76a7a0d6d3bb62c1d5",
+    "result": "records/reports/rise-support-tail/screen.csv",
+    "result_sha256": "f0332a35c37918402362d6cf018d4bb7ada3f0f1539da29cf6910f720139b7da",
+    "next": "对齐297号第396至400步的观测重力、陀螺仪和仿真真值，先核实第3组在第397步为何把回正判成继续外倾。用其他场景检查方向差是否重复，再决定控制对照。"
+  },
+  "stand_sole_reference": {
+    "status": "reviewed",
+    "run_id": "stand-sole-reference",
+    "started": "2026-12-15T07:20:52.008201+08:00",
+    "objective": "从9条已记录起身路径复算不依赖机身高度的头部接触判断。只把头部最低点的参照从较低脚底改为较高脚底，核对是否仍会把头部接触误认为离地。",
+    "acceptance": "固定原厂姿态滤波回放和当拍刻度化关节角。在同一62个交接判断时刻统计39拍接触漏报、23拍离地误报、9个交接时刻和首次误判。保留真实方向与理想关节角参照，复算4、10、20ms更新及10ms重复回包。逐路径核查任一固定间隙阈值能否完全分开两类。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/stand_sole_reference.json",
+    "protocol_sha256": "6fa2dcc5e9bde084a48683ec2684ad74f8140415864de5fe4da2c675cb29eedb",
+    "extra_review": "按编号轮流留出297、439、677号，同编号的三条轨迹一起留出。取另两编号全部接触帧的最大相对间隙作阈值，对留出编号只统计超出阈值的离地判断，其余记为待确认。核对错放、可辨认离地和交接时刻。",
+    "reviewed": "2026-12-15T07:25:54.312729+08:00",
+    "report": "records/reports/stand-sole-reference/README.md",
+    "report_sha256": "9a607c2a7b62e7d17e2307f8ff5daa01e736ca12ad19cdac2cdc6970db9098b6",
+    "result": "records/reports/stand-sole-reference/pooled.csv",
+    "result_sha256": "deb8dd459e05a8b81a5c95f27939be8e35777e150dbf0574ef45fadfd6d8004b",
+    "next": "在不使用机身真值高度的前提下，用原厂可见的关节角、速度和历史指令复查单脚离地。将缺失接触读数保留为未知，检查模型包的交接与回退条件，再做整段扰动验证。"
   }
 }
