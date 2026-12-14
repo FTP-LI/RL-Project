@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-pitch-only",
+  "current_phase": "rise-head-boundary",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "pitch_only_reviewed",
+      "status": "head_boundary_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先复核297、439号头部载荷分开前的接触状态和求解差，核对677号进入混合前左髋目标与上一拍指令的距离。先验证对照能重复，再确定单项改动。固定8例和原门槛保持，按预先确定的批次报告，避免挑选有利的原控制。",
+      "next": "在同一第342步快照做短段原控制复查。围绕297号152ms和439号40ms，按部位记录原生碰撞距离、接触点与求解力，核对两遍是否重复。再追677号第347至350步路径与站立请求反向的起点，按证据选一项做对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -311,7 +311,8 @@
       "pitch_feedback": "records/reports/rise-pitch-feedback/README.md",
       "pitch_memory": "records/reports/rise-pitch-memory/README.md",
       "pitch_spill": "records/reports/rise-pitch-spill/README.md",
-      "pitch_only": "records/reports/rise-pitch-only/README.md"
+      "pitch_only": "records/reports/rise-pitch-only/README.md",
+      "head_boundary": "records/reports/rise-head-boundary/README.md"
     },
     {
       "order": 5,
@@ -3366,5 +3367,22 @@
     "report_sha256": "0186b0aa31eef2334cad5b221476b8427ed3ba7b71f32000e7dfeecd251a2ed0",
     "evidence": "records/reports/stand-packet-clock/summary.csv",
     "next": "继续在电脑端分别检查姿态融合误差、关节回包时刻与接收抖动，再做整段扰动、模型切换和回退验收。现场验收继续暂停。"
+  },
+  "rise_head_boundary": {
+    "run_id": "rise-head-boundary",
+    "status": "reviewed",
+    "objective": "沿用单髋试验的三组记录，复核297、439号头部载荷首次分开前一帧的间隙和运动方向，再检查677号从交接开始何时持续达到限速。",
+    "acceptance": "从第342步起复算三组各130个求解时刻的头部网格最低点。按两遍原控制头部载荷差首次超过0.05倍体重对齐，区分最低点过零、约束数和承重。对677号保持上一拍实际指令，核对25拍的路径、站立请求与限速余量。仅复查既有数据，保留原验收与保护。",
+    "protocol": "configs/experiments/rise_head_boundary.json",
+    "protocol_sha256": "c49a62fc10761ec2390701fd2948db3ac7930b0fe1a1fb82bbf514a780794c5f",
+    "started": "2026-12-15T03:41:30.058097+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "reviewed": "2026-12-15T03:43:46.304268+08:00",
+    "report": "records/reports/rise-head-boundary/README.md",
+    "report_sha256": "d065e8215a411e16216b4c9d199eade18514e480e6f0b10ad01f9bb8f606bfb7",
+    "evidence": "records/reports/rise-head-boundary/exceptions.csv",
+    "next": "在同一第342步快照做短段原控制复查。围绕297号152ms和439号40ms，按部位记录原生碰撞距离、接触点与求解力，核对两遍是否重复。再追677号第347至350步路径与站立请求反向的起点，按证据选一项做对照。"
   }
 }

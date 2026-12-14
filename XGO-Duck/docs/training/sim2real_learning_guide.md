@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|怎样区分头部接触和离地高度？|[间隙为负就代表头部在承重吗](#间隙为负就代表头部在承重吗)|
 |两遍原控制为何都要看？|[对照合格拍，手算一次限速](#两遍原控制为何都要看)|
 |左髋输入为什么会影响左膝？|[只改左髋输入，为什么要看左膝](#只改左髋输入为什么要看左膝)|
 |同一步的接触信号如何刷新？|[同一步号下，哪个读数决定交接](#同一步号下哪个读数决定交接)|
@@ -717,6 +718,14 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 间隙为负就代表头部在承重吗
+
+先看[上下两排曲线](../../records/reports/rise-head-boundary/jaw.png)。右上图中439号在40ms时，三组头部最低点都略低于地面。再看右下图，同一时刻只有原控制甲还在承重。高度和力是两个不同的量。
+
+在PowerShell执行`Import-Csv records/reports/rise-head-boundary/exceptions.csv | Format-Table world,role,ms,gap_um,head_bw,controller_head`。找到439号原控制乙的那一行。`gap_um`约为−0.075，`head_bw`和`controller_head`都为0。再看297号152ms那一行，最后一列空白，因为当时没有读取控制器标志。空白和0的含义不同。
+
+[自己重算这3帧，再检查677号从哪一步达到限速](../../records/reports/rise-head-boundary/README.md)
 
 ### 两遍原控制为何都要看
 
