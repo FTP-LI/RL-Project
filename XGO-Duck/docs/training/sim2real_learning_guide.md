@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|指令和实际动作怎么分开看？|[右膝收到新目标，就一定按要求动了吗](#右膝收到新目标就一定按要求动了吗)|
 |步末为零就没踩过地吗？|[为什么步末为零，右脚仍然接过力](#为什么步末为零右脚仍然接过力)|
 |膝盖弯到位就能接手吗？|[左膝达到目标，为什么还要等](#左膝达到目标为什么还要等)|
 |翻过一圈为什么还不能左转？|[机器人明明翻过去了，为什么没拿到左转资格](#机器人明明翻过去了为什么没拿到左转资格)|
@@ -726,6 +727,18 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 右膝收到新目标，就一定按要求动了吗
+
+在[交接后的三张曲线](../../records/reports/rise-after-transfer/transfer.png)上找第384步。中图蓝线表示两次运行的膝关节目标差，橙线表示实测角度差。两条曲线每拍都选差值较大的一侧。要判断右膝有没有跟上，必须把同一侧单独取出来。
+
+在XGO-Duck目录的PowerShell运行以下命令。需要Python和NumPy。`6`和`15`是[轨迹编号](../../records/reports/rise-after-transfer/traces.csv)，对应677号站稳和失分的两次记录。数组从0开始编号，右膝是第13个关节，下标为12。
+
+```powershell
+python -c "import numpy as np; a=np.load('records/reports/rise-after-transfer/signals.npz'); t=a['target']; q=a['angle']; print(round(float(t[15,31,12]-t[6,31,12]),4)); print(round(float(abs(q[15,:,12]-q[6,:,12]).max()),4))"
+```
+
+第一行约为−0.0683rad，是交接后第31拍的右膝目标差。把353加31，就得到第384步。第二行约为0.0359rad，是49拍内右膝实测角差的最大值。两条轨迹都可能在弯膝，这里比较的是它们之间相差多少。中图后段橙线超过0.04rad时，差异来自左膝。接着看[不同场景的复查](../../records/reports/rise-after-transfer/README.md)，判断相同先后顺序能否在其他记录中找到。
 
 ### 为什么步末为零，右脚仍然接过力
 

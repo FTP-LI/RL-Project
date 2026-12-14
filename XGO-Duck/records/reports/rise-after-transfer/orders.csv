@@ -1,0 +1,17 @@
+batch,window,world,pairs,target_first,lower_target,ordered
+screen,within4,677,2,2,2,0
+screen,within4,297,8,8,8,2
+screen,within4,439,6,6,6,4
+screen,within4,all,16,16,16,6
+screen,all,677,5,5,2,0
+screen,all,297,8,8,8,2
+screen,all,439,9,9,9,6
+screen,all,all,22,22,19,8
+history,within4,677,13,11,11,5
+history,within4,297,81,77,69,29
+history,within4,439,42,42,40,32
+history,within4,all,136,130,120,66
+history,all,677,23,21,11,5
+history,all,297,85,81,73,29
+history,all,439,96,96,94,68
+history,all,all,204,198,178,102

@@ -6,6 +6,12 @@
 
 ## 当前进度
 
+### 交接后先变的是哪个关节
+
+677号两条候选轨迹都在第353步交接。第363步足底载荷差短暂增大，第384步右膝目标差达到0.068rad，但直到第401步，右膝实测角差最大仅0.036rad。第395步躯干转速差达到0.917rad/s。现有轨迹不足以把转速变化归因于右膝。
+
+[交接后49拍](../../records/reports/rise-after-transfer/transfer.png) · [配对方法和结论](../../records/reports/rise-after-transfer/README.md) · [同侧膝角复查](../../records/reports/rise-after-transfer/orders.csv)
+
 ### 固定整批输入的起身复查
 
 **固定整批目标后，677号两遍在第204步的右脚承重过程相同。** 第一次求解时约为体重的12%，之后4次均为0。297号与439号仍出现右脚承重差异。现有证据支持继续检查交接后的躯干转速。 [载荷和转速曲线](../../records/reports/rise-fixed-input/loads.png) · [固定输入报告](../../records/reports/rise-fixed-input/README.md)
