@@ -1,0 +1,15 @@
+{
+  "start": 10,
+  "end": 60,
+  "count": 3,
+  "threshold": 1,
+  "min_load": 0.1,
+  "sources": {
+    "rise-wait-confirm": 317,
+    "rise-blend-ramp": 341,
+    "rise-knee-balance": 341,
+    "stand-velocity-counts": 341
+  },
+  "hardware": false,
+  "learning": false
+}

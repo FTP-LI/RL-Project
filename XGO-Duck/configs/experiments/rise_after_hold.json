@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "records/reports/rise-knee-balance/solver.npz": "cf430628f68fd01a4f34d4e1f99090716e84c0d80256fe40b78c2d5e1017d95e",
+    "records/reports/rise-knee-balance/handoff-traces.npz": "ffe607069984adc9da9dbcb483026fcc535d2c168f31605fb2140895307ddc16",
+    "records/reports/rise-knee-balance/handoff.csv": "b1feac19042795e6f3d1f54176d68cae5eac75ee5e212c08a7125cc3cfc97280",
+    "records/reports/rise-knee-balance/focus.csv": "44154058d678b46b8ed0b08b4c06bc374f45f8ee6bf2914996f5a663437fa284",
+    "records/reports/rise-knee-balance/effects.csv": "b7bcdbc831e8aff19b2212b56e9921abb771bc4b9346d492812cfc3b9ab4104c",
+    "records/reports/rise-knee-balance/gate.csv": "1619dbb37fc47f7659f5c5cb689f1afaeb681f8205aed7809755489aa96baa57"
+  },
+  "dt_ms": 4,
+  "control_ms": 20,
+  "after_ms": 120,
+  "threshold_bw": 0.1,
+  "window_ms": 20,
+  "speed_limit": 1,
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "knee-balance"
+  ],
+  "use_all_triggered": true,
+  "hardware": false,
+  "learning": false
+}

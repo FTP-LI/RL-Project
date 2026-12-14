@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-knee-balance",
+  "current_phase": "stand-velocity-counts",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "knee_balance_reviewed",
+      "status": "after_hold_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用已有轨迹对齐346、439、677号，以首次暂缓屈膝为零点。追踪120ms后哪只脚先减载、躯干转速何时偏离、头部何时重新承重。先与原控制甲乙的差异比较，再选一项改动。固定8例与两套四姿态门槛保持。",
+      "next": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -301,7 +301,9 @@
       "support_return": "records/reports/rise-support-return/README.md",
       "blend_ramp": "records/reports/rise-blend-ramp/README.md",
       "knee_height": "records/reports/rise-knee-height/README.md",
-      "knee_balance": "records/reports/rise-knee-balance/README.md"
+      "knee_balance": "records/reports/rise-knee-balance/README.md",
+      "after_hold": "records/reports/rise-after-hold/README.md",
+      "spin_screen": "records/reports/rise-spin-screen/README.md"
     },
     {
       "order": 5,
@@ -311,14 +313,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "packet_replay_reviewed",
+      "status": "velocity_counts_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "在电脑端仿真中把关节速度读数送回控制器，保持交接规则、权重与原保护。先复算原输入，再单独量化转速，验证持稳和完整路线。分别检查延迟、扰动、模型切换与回退。",
+      "next": "保持权重和原保护，按状态包的采样和读取时间检查关节反馈。在确认转速精度对交接的影响后，分别验证延迟、整段扰动、模型切换与回退。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -351,7 +353,8 @@
       "state_packet": "records/reports/stand-state-packet/README.md",
       "servo_resolution": "records/reports/stand-servo-resolution/README.md",
       "feedback_period": "records/reports/stand-feedback-period/README.md",
-      "packet_replay": "records/reports/stand-packet-replay/README.md"
+      "packet_replay": "records/reports/stand-packet-replay/README.md",
+      "velocity_counts": "records/reports/stand-velocity-counts/README.md"
     },
     {
       "order": 7,
@@ -3018,5 +3021,78 @@
     "report_sha256": "7c1e43cefd62b68475f009090e0b954ca51f6cfc00c706848580ac3c989ffc4e",
     "evidence": "records/reports/stand-packet-replay/summary.csv",
     "next": "在电脑端仿真中把关节速度读数送回控制器，保持交接规则、权重与原保护。先复算原输入，再单独量化转速，验证持稳和完整路线。分别检查延迟、扰动、模型切换与回退。"
+  },
+  "rise_after_hold": {
+    "status": "reviewed",
+    "objective": "用已有轨迹对齐346、439、677号，以首次暂缓屈膝为零点。追踪120ms后哪只脚先减载、躯干转速何时偏离、头部何时重新承重。先与原控制甲乙的差异比较，再选一项改动。固定8例与两套四姿态门槛保持。",
+    "acceptance": "用第341步分支记录，逐例复核6个实际触发场景、三组各自的接手相对时刻。以首次触发为零点，保留20ms决策和4ms求解两种口径，分开查短暂减载和连续减载。",
+    "started": "2026-12-15T02:23:12.934202+08:00",
+    "run_id": "rise-after-hold",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_after_hold.json",
+    "protocol_sha256": "bf23ccd614d5b913038d136181c80f01ccc38380451ece2eb118a9101d794d1c",
+    "reviewed": "2026-12-15T02:36:45.524805+08:00",
+    "report": "records/reports/rise-after-hold/README.md",
+    "report_sha256": "109a975ec038b7813659e9918bf2f939d1cd09b02e3dcbd6b255d410b7fd67c1",
+    "evidence": "records/reports/rise-after-hold/events.csv",
+    "next": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。",
+    "video": "records/reports/rise-after-hold/after.mp4"
+  },
+  "stand_velocity_counts": {
+    "status": "reviewed",
+    "objective": "在电脑端仿真中把关节速度读数送回控制器，保持交接规则、权重与原保护。先复算原输入，再单独量化转速，验证持稳和完整路线。分别检查延迟、扰动、模型切换与回退。",
+    "acceptance": "本次先测站立网络输入。核对整数换算、同快照两遍原控制与一组量化反馈、阈值与真实下发目标。保留控制器原保护、原权重、按时起身、连续150拍持稳和滚翻入场的验收要求。",
+    "started": "2026-12-15T02:23:12.934202+08:00",
+    "run_id": "stand-velocity-counts",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "records/experiments/stand-velocity-counts/parameters.json",
+    "protocol_sha256": "2f1277844c996e4ff494511b0dd652c3ee1d6d1884467b575c23c98293adbf88",
+    "followup": "复核297号从第348步到第401步的转动和脚下支撑，区分同输入的指令改动、原控制复跑差异和实际跌倒。对照439、677号，检查两遍原控制间自然波动。",
+    "reviewed": "2026-12-15T02:36:45.524805+08:00",
+    "report": "records/reports/stand-velocity-counts/README.md",
+    "report_sha256": "970c5660fae6b0c0a70d34fc06a0159b873898d699fd5d5ca2b9c4dc2798be91",
+    "evidence": "records/reports/stand-velocity-counts/comparison.json",
+    "next": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。",
+    "complete": [
+      887,
+      887,
+      888
+    ],
+    "shared_fixed_misses": [
+      297,
+      439,
+      677
+    ],
+    "shared_recovered": [
+      439
+    ],
+    "lost": [],
+    "pass_screen": false,
+    "video": "records/reports/stand-velocity-counts/rise.mp4",
+    "next_sim": "保持权重和原保护，按状态包的采样和读取时间检查关节反馈。在确认转速精度对交接的影响后，分别验证延迟、整段扰动、模型切换与回退。",
+    "local_protocol_sha256": "308e10a144e742d21bf7110a3923e32a698df2ae63f70c5bacb09d9d8d08b1be",
+    "local_collection": "records/evaluations/stand-velocity-counts/collection.json",
+    "local_collection_sha256": "f77eb4fdee5352ed1e23737a41725e07e7765a5f5b2d914eec9abff380a87b62"
+  },
+  "rise_spin_screen": {
+    "status": "reviewed",
+    "started": "2026-12-15T02:29:16.279703+08:00",
+    "run_id": "rise-spin-screen",
+    "objective": "复核绕世界竖直轴的持续负向转动是否在头部重新承重前出现，检查策略可读信号是否也能及时发现。",
+    "acceptance": "在站立接手后第10至60拍内，连续三拍转速低于−1rad/s，到第三拍及以后才允许报告。确认时头部无载荷、两脚各至少0.10倍体重，且从第10拍起未出现头部受力。按同规则比较正方向。分别记录真实姿态投影、策略惯性输入投影、首次告警及距头部受力的余量，按组统计误报和漏报。纳入各组所有进入交接的场景，新量化组单列核对。计数按轨迹，包含同一开发种子重复场景。",
+    "protocol": "configs/experiments/rise_spin_screen.json",
+    "protocol_sha256": "5204cb14b55cbf369d83a6801243a4896ddcbbd578f6087f58defcf48b583d39",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T02:36:45.524805+08:00",
+    "report": "records/reports/rise-spin-screen/README.md",
+    "report_sha256": "8654797d8da6457abad6c4a7f42a009089b1eeb7576bdad131568cc6744dab4c",
+    "evidence": "records/reports/rise-spin-screen/late-groups.csv",
+    "next": "复查439号在量化前晚两拍接手的原因，核对第355至357步交接门槛，追踪297号第348至361步的指令、力矩与支撑。先确认变化早于失稳，再在首次改动前保存相同状态，沿用两遍原控制、一组单项对照、固定8例和两套四姿态门槛。"
   }
 }

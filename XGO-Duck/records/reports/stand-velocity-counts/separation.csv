@@ -1,0 +1,10 @@
+world,role,entry,anchor,split,left_low,right_low,left_twice,right_twice,tilt_in,tilt_back,head
+297,selected-first,348,348,361,,,,,362,,
+297,selected-repeat,348,348,361,,,,,362,,
+297,velocity-counts,348,348,361,401,401,401,401,362,388,401
+439,selected-first,355,357,357,368,400,417,400,367,420,424
+439,selected-repeat,355,357,357,376,396,376,399,367,407,419
+439,velocity-counts,357,357,357,,,,,363,,
+677,selected-first,351,351,,360,401,392,401,358,395,401
+677,selected-repeat,351,351,,396,404,396,404,358,401,408
+677,velocity-counts,351,351,,393,402,393,402,358,395,401

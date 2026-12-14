@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|总分多了1例，单个场景能否变差？|[总分提高了，为什么还要看297号](#总分提高了为什么还要看297号)|
 |为什么视频里腿伸直了，评分还是零？|[为什么膝伸直了还没站稳](#为什么膝伸直了还没站稳)|
 |怎么比较两只小鸭的同一个动作阶段？|[接手后20ms看哪一帧](#接手后20ms看哪一帧)|
 |为什么舵机读数能让等待提前结束？|[自己算一次速度计数](#为什么同一个转速会让判断提前)|
@@ -709,6 +710,25 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 总分提高了，为什么还要看297号
+
+**用五分钟复查一次。** 这次给站立策略的速度读数加了刻度。每格约0.077rad/s，读到的转速就近取整，模拟舵机只能报告整数计数时会发生什么。其他控制规则沿用原值。
+
+1. 打开[第401步截图](../../records/reports/stand-velocity-counts/step-401.png)。第一行是297号，第二行是439号。左、中两列各跑一遍原控制，右列用整数转速。两行谁站得更稳？再看[同步慢放](../../records/reports/stand-velocity-counts/rise.mp4)。
+2. 打开[每例的评分](../../records/reports/stand-velocity-counts/cases.csv)，搜索`,297,`。两遍原控制的stable为146，量化组为0。验收看第401至550步是否连续站满150拍。三次都未满足，因此总分看不到这146拍的差别。再搜索`,439,`，这次从0拍变为150拍，才贡献了总分多出的1例。
+3. 在[对照曲线](../../records/reports/stand-velocity-counts/handoff.png)左列找到箭头。第388步297号量化组的倾角重新超过15°。去[逐拍响应](../../records/reports/stand-velocity-counts/response.csv)搜索`297,velocity-counts,388,`。left和right分别约为0.57、0.45，head为0。此时两脚还在支撑。再找第401步，头部已经受力。
+4. 在[交接步号](../../records/reports/stand-velocity-counts/separation.csv)里看439号的entry。甲乙是355，量化组是357。它在读到第一条取整反馈之前，接手时刻就已经不同了。下一次要把试验起点移到更靠近接手的地方，再看439号是否仍有改善。
+
+**自己动手。** 在VS Code中打开XGO-Duck目录，新建或复用PowerShell终端，复制以下命令。前两行只读表，最后一行重新计算。
+
+```powershell
+$cases = Import-Csv -LiteralPath records/reports/stand-velocity-counts/cases.csv
+$cases | Where-Object { $_.world -in '297','439' } | Format-Table role,world,entry,stable,first_checks
+python scripts/validation/contrast_stand_velocity_counts.py
+```
+
+应看到6行评分和711个状态核对通过。继续读[脚下短暂变轻和持续减载的区别](../../records/reports/rise-after-hold/README.md)。打开[680ms截图](../../records/reports/rise-after-hold/after-680ms.png)，比较中、下两行右侧小鸭的头部载荷。这里换成了上次双膝试验，时间起点也换成首次保持膝角的那一拍。
 
 ### 为什么膝伸直了还没站稳
 
