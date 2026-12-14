@@ -1,0 +1,4 @@
+variant,frames,tp,fp,fn,tn,exact,early,missed,false_alarm,silent
+ideal,187,16,44,0,127,9,7,0,0,4
+observed_gravity,187,6,35,10,136,4,3,9,0,4
+observed_both,187,7,33,9,138,5,3,8,0,4

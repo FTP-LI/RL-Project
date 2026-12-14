@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|为什么多等了一拍，指令却没变？|[对齐等待时刻](#读懂一拍等待)|
 |站立策略要转很多，为什么最后只动一点？|[自己算一次右髋目标](#关节目标算出来了为什么还要限速)|
 |相同指令也会出现不同接触吗？|[按步号读三列数据](#同一道指令脚部接触为什么会不同)|
 |目标越界，指令真的被改了吗？|[跟着223号查三列数据](#目标越界了控制器真的动手改了吗)|
@@ -705,6 +706,36 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 读懂一拍等待
+
+小鸭准备从起身切换到站立时，会检查脚下是否有支撑、关节是否转得足够慢。有些动作可以提前结束等待。下面的例子分两次实验，先找影响决定的条件，再看改变决定有没有帮助。
+
+**第一步，读346号的转速。** 打开[上一轮两遍原控制的逐拍表](../../records/reports/rise-second-wait/gates.csv)，搜索`346,317,`。甲的左膝为0.10349rad/s，乙的左髋俯仰为0.09916rad/s。这是各自14个关节中转得最快的一个。门槛是0.10rad/s，甲多等20ms。两遍的两脚载荷都超过0.10倍体重。比较[两条曲线](../../records/reports/rise-second-wait/wait.png)时，转速要向下看，载荷要向上看。
+
+**第二步，换到这次对照。** 打开[同快照交接表](../../records/reports/rise-wait-confirm/handoff.csv)，找`wait-confirm,346,`。按顺序看下面三列，自己算出间隔。两次实验的仿真轨迹分别生成，步号可能有变化。
+
+|列名|读法|
+|---|---|
+|`first_ready`|第一次所有条件都达标|
+|`skip`|真正提前结束等待的步号。空白表示正常等到路径继续|
+|`first_effect`|对同一个输入，实际收到的关节目标第一次与原控制差过0.00002rad|
+
+346号这三列分别为318、319、319。每拍20ms，所以实际指令晚了(319−318)×20=20ms。打开[首次指令差分解](../../records/reports/rise-wait-confirm/effects.csv)，把346号的路径差0.00099909和积分补偿差0.00009991加起来，得到右膝目标差约0.001099rad。两条路径在第318步给出的目标一样，第319步才分开。
+
+打开[三列慢放](../../records/reports/rise-wait-confirm/rise.mp4)。第一行是346号，第二行是465号。黄色提示表示候选正在多等一拍。要判断目标有没有改变，查[逐拍指令](../../records/reports/rise-wait-confirm/gate.csv)里的`delta`。最后到[持稳统计](../../records/reports/rise-wait-confirm/focus.csv)找`stable_controls`，150拍才够连续3秒。
+
+**第三步，自己复算一个高度差。** 在[677号高度表](../../records/reports/stand-head-clearance/floor.csv)里搜索`selected-first,677,347,`。头部与最低脚底的高度差为−0.032−(−0.476)=+0.444mm。虽然头比脚高，头部自身仍低于地面零线。看[同一帧的两种参照](../../records/reports/stand-head-clearance/reference.png)，就能理解为什么直接拿脚底当地面会提前切到站立。
+
+在XGO-Duck目录使用装有NumPy的Python执行下面的命令即可复查。它们只读归档文件，不启动仿真或连接机器人。
+
+```powershell
+python scripts/validation/recount_rise_second_wait.py
+python scripts/validation/recount_rise_wait_confirm.py
+python scripts/validation/recount_stand_observed_gates.py
+python scripts/validation/recount_stand_head_clearance.py
+```
+
 
 ### 关节目标算出来了，为什么还要限速
 

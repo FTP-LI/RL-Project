@@ -4,14 +4,20 @@
 
 ## 滚翻复验与换模检查
 
+**起身多等一拍，346号站稳，固定8例共同恢复0例。** 从第317步同一快照出发，候选只把提前结束等待的条件改成连续两拍达标。标称摩擦下，按时起身、末段持稳、滚翻准入三项同时通过的场景，原控制甲为884/896，乙为885/896，候选为886/896。两种姿态统计均保持。346号在固定组外，固定组要求至少共同恢复2例。保留现用控制和权重，尚未进入九动作复验，实机继续暂停。
+
+8个实际改变指令的场景均在决定多等一拍的20ms后才收到不同目标。297号甲有147拍达标，候选为0拍。电脑端用观测关节角和重力方向估算头部是否离地，在原本16次交接中，5次时机一致、3次提前、8次遗漏。继续保留原有头部保护。
+
+[等待条件](reports/rise-second-wait/README.md) · [同快照验收](reports/rise-wait-confirm/README.md) · [三组同步慢放](reports/rise-wait-confirm/rise.mp4) · [可用信号](reports/stand-observed-gates/README.md) · [头部高度差](reports/stand-head-clearance/README.md)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **两遍原控制均通过886/896例，共同通过885例。** 标称摩擦下，从第175步恢复同一快照，按时起身、末段持稳和滚翻准入三项同时计分。346号仅甲通过，465号仅乙通过。固定8例中，297、439、677号仍是两遍共同失分的场景。保留现用模型，未续训，实机继续暂停。
 
 第176至220步，223、297、439、677号两遍关节目标完全一致。4ms后约束力和速度已出现微小差异，力矩随后分开。223号第203步两遍右脚接触标志不同，最后都站稳。电脑端从20条规划路径复算了16次站立交接。混合阶段5376个最终目标的最大绝对误差约0.00000197rad。载荷仍取自仿真。
 
 [逐步求解复查](reports/rise-restore-steps/README.md) · [两遍原控制慢放](reports/rise-restore-steps/rise.mp4) · [223号载荷曲线](reports/rise-restore-steps/solver.png) · [如何计算关节目标](reports/stand-package-blend/README.md) · [重建交接时刻](reports/stand-package-rise/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **相同指令下，速度差先于接触差出现。** [交接前后的48条记录](reports/rise-blend-window/README.md)显示，现用控制通过的11条记录里，9条也曾在交接的前24拍快速旋转。223号现用甲与候选第176步已有微小速度差，第200步右脚接触标志不同，第300步下发目标才不同。[查看转速和载荷曲线](reports/rise-blend-window/timeline.png)
 

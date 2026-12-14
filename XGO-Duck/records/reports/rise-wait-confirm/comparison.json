@@ -1,0 +1,77 @@
+{
+  "arms": [
+    {
+      "role": "selected-first",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 884,
+      "terminal": 884,
+      "roll": 886,
+      "complete": 884,
+      "missing": [
+        223,
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 885,
+      "terminal": 885,
+      "roll": 886,
+      "complete": 885,
+      "missing": [
+        223,
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "wait-confirm",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 886,
+      "terminal": 886,
+      "roll": 886,
+      "complete": 886,
+      "missing": [
+        223,
+        297,
+        439,
+        677
+      ]
+    }
+  ],
+  "shared_omissions": [
+    223,
+    297,
+    439,
+    677
+  ],
+  "physical": "5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983",
+  "changed": [
+    167,
+    223,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677
+  ],
+  "gains": [],
+  "lost": [],
+  "posture_losses": [],
+  "pass_screen": false,
+  "controller": "c8dce5802c6b95632b5694f734b7d1389c388c2ee6eafa2355b3da620aec2d7a",
+  "memory": "f1845cf3dfbe0f49efca0d03a07f2885218692aa37211a33a2ef70cf9b4801d5",
+  "learning_updates": 0,
+  "hardware_io": false
+}

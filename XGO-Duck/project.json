@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-restore-steps",
+  "current_phase": "rise-wait-confirm",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "restore_steps_reviewed",
+      "status": "wait_confirm_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐346、465号两遍原控制结束第二段等待的时刻，逐拍区分路径、关节转速和足底载荷。用297、439、677号复核，确认哪些条件与失稳有关，再从分歧前同一快照比较两遍现用控制和一项改动。",
+      "next": "从第401步往前对齐297、439号与346号，逐拍核对支撑、头部接触和躯干转速。先比较两遍原控制，再对照候选，以实际指令首次变化为参照，区分已有波动和控制影响。选出有共同证据的一项改动后，在更接近分歧的同一状态复核。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -295,7 +295,9 @@
       "return_axes": "records/reports/rise-return-axes/README.md",
       "pitch_sum": "records/reports/rise-pitch-sum/README.md",
       "blend_window": "records/reports/rise-blend-window/README.md",
-      "restore_steps": "records/reports/rise-restore-steps/README.md"
+      "restore_steps": "records/reports/rise-restore-steps/README.md",
+      "second_wait": "records/reports/rise-second-wait/README.md",
+      "wait_confirm": "records/reports/rise-wait-confirm/README.md"
     },
     {
       "order": 5,
@@ -305,14 +307,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "blend_controller_reviewed",
+      "status": "head_clearance_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "从现有仿真轨迹检查哪些交接条件能由原厂状态包重建。按逐拍和逐例分别核对误触发与漏触发，继续整段扰动及回退演练。",
+      "next": "沿用20条交接记录，核对关节角差分估计转速的误差与延迟，分别统计提前、遗漏和准确交接。继续保留头部接触保护，补齐整段扰动和回退验证。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -338,7 +340,9 @@
       "gate_timing": "records/reports/rise-gate-timing/README.md",
       "support_check": "records/reports/rise-support-gap/README.md",
       "blend": "records/reports/stand-package-blend/README.md",
-      "rise": "records/reports/stand-package-rise/README.md"
+      "rise": "records/reports/stand-package-rise/README.md",
+      "observed_gates": "records/reports/stand-observed-gates/README.md",
+      "head_clearance": "records/reports/stand-head-clearance/README.md"
     },
     {
       "order": 7,
@@ -2729,5 +2733,89 @@
     "protocol_sha256": "ffe56821b381468d9a6863fdd356398473eccd0c65c260f222edb6139020ad80",
     "evidence": "records/reports/stand-package-rise/metrics.json",
     "next": "从现有仿真轨迹检查哪些交接条件能由原厂状态包重建。按逐拍和逐例分别核对误触发与漏触发，继续整段扰动及回退演练。"
+  },
+  "rise_second_wait": {
+    "status": "reviewed",
+    "objective": "对齐346、465号两遍原控制结束第二段等待的时刻，逐拍区分路径、关节转速和足底载荷。用297、439、677号复核，确认哪些条件与失稳有关，再从分歧前同一快照比较两遍现用控制和一项改动。",
+    "acceptance": "以路径时钟352为观察起点，分别列出最慢满足的条件、关节名称、提前结束等待与站立交接时间。保留连续持稳、固定8例共同恢复至少2例、两种姿态统计及整批门槛。",
+    "started": "2026-12-15T01:27:45.469049+08:00",
+    "run_id": "rise-second-wait",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_second_wait.json",
+    "protocol_sha256": "7714006a5e48be88893478c060949526b4de97c565f6cae53672b18c00a5acc1",
+    "evidence": "records/reports/rise-second-wait/summary.csv",
+    "reviewed": "2026-12-15T01:43:40.538999+08:00",
+    "report": "records/reports/rise-second-wait/README.md",
+    "report_sha256": "fab4eee6bec17a74b09afda885962382938863ac5a534f57c38c93f7b4ca2106"
+  },
+  "rise_wait_confirm": {
+    "status": "reviewed",
+    "objective": "第317步决定是否提前结束第二段等待前保存快照。两遍原控制保持单拍判定，候选只把提前结束等待改为连续两拍达标。",
+    "acceptance": "必须确认下发目标确实改变，固定8例中相对两遍原控制共同恢复至少2例。按请求和实际落地分组的四姿态按时起身率均须达到95%且保持原两遍较高值，三项同时通过总数保持。保留原保护，九动作另验。",
+    "started": "2026-12-15T01:29:09.802526+08:00",
+    "run_id": "rise-wait-confirm",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "records/experiments/rise-wait-confirm/parameters.json",
+    "protocol_sha256": "e9efcb43b77b7d14ba10f688d43c77faaaad67b45998126fa7008927291fe035",
+    "effect_audit": "补验8条实际触发轨迹的首个指令差，从相同的关节位置、上次目标和积分状态分开重算路径与积分贡献，核实为何等待当拍和实际变化相差一拍。",
+    "reviewed": "2026-12-15T01:43:40.538999+08:00",
+    "report": "records/reports/rise-wait-confirm/README.md",
+    "report_sha256": "17de8ca02863915bf4e7220db58c3067fa5d5f09319fcfee5a1c3927bd813f80",
+    "complete": [
+      884,
+      885,
+      886
+    ],
+    "shared_fixed_misses": [
+      223,
+      297,
+      439,
+      677
+    ],
+    "shared_recovered": [],
+    "pass_screen": false,
+    "video": "records/reports/rise-wait-confirm/rise.mp4",
+    "next": "从第401步往前对齐297、439号与346号，逐拍核对支撑、头部接触和躯干转速。先比较两遍原控制，再对照候选，以实际指令首次变化为参照，区分已有波动和控制影响。选出有共同证据的一项改动后，在更接近分歧的同一状态复核。",
+    "local_protocol_sha256": "b3812eb9b5d38dbdeaa9998f5657632d2751672e44a2ccd1cffc770848b0ece7",
+    "local_collection": "records/evaluations/rise-wait-confirm/collection.json",
+    "local_collection_sha256": "6563426f6461c0811d9023ddb814f8dd76afe84dc235ebe3762b718d8ceceac3"
+  },
+  "stand_observed_gates": {
+    "status": "reviewed",
+    "objective": "在上轮20条规划记录中，分别检查第二段等待和站立接手时，采用原厂输入中有对应字段的仿真观测会提前还是漏掉触发。",
+    "acceptance": "按逐拍、每条轨迹首次触发两套口径复算。原控制第一次触发后截断观察窗口，分开核对关节速度读数、脚部载荷、头部接触及机身高度。仅使用归档数据。",
+    "run_id": "stand-observed-gates",
+    "started": "2026-12-15T01:31:04.155098+08:00",
+    "learning_updates": 0,
+    "adopted": false,
+    "hardware_io": false,
+    "reviewed": "2026-12-15T01:43:40.538999+08:00",
+    "report": "records/reports/stand-observed-gates/README.md",
+    "report_sha256": "04638d073850ef4c0a8b14408ff398461a346cfa6c96b92860973083d79ca5c8",
+    "protocol": "configs/experiments/stand_observed_gates.json",
+    "protocol_sha256": "f534124655a0f94d3b1dcdde3c1eb919dc9ab7a08410e7d14dbfb24ac239aaea",
+    "evidence": "records/reports/stand-observed-gates/summary.csv",
+    "next": "沿用20条交接记录，核对关节角差分估计转速的误差与延迟，分别统计提前、遗漏和准确交接。继续保留头部接触保护，补齐整段扰动和回退验证。"
+  },
+  "stand_head_clearance": {
+    "status": "reviewed",
+    "objective": "只用关节角、重力方向和机器人几何，估算头部最低点相对两脚最低点的高度差。复查用它代替头部接触时，站立接手提前和遗漏是否减少。",
+    "acceptance": "沿用同一187拍窗口、同一20条轨迹。固定0mm几何分界，对比理想角度与重力、仅换重力、两者都用观测，分别报告逐拍和首次交接。",
+    "run_id": "stand-head-clearance",
+    "started": "2026-12-15T01:32:08.126980+08:00",
+    "learning_updates": 0,
+    "adopted": false,
+    "hardware_io": false,
+    "reviewed": "2026-12-15T01:43:40.538999+08:00",
+    "report": "records/reports/stand-head-clearance/README.md",
+    "report_sha256": "1630a455b0551913c587dbdb8515a894c9cea44e5af7948c1c39135ff261a864",
+    "protocol": "configs/experiments/stand_head_clearance.json",
+    "protocol_sha256": "67536219245976d197467b590152d9942942f599b7789d84449570dfe7b288ef",
+    "evidence": "records/reports/stand-head-clearance/summary.csv",
+    "next": "沿用20条交接记录，核对关节角差分估计转速的误差与延迟，分别统计提前、遗漏和准确交接。继续保留头部接触保护，补齐整段扰动和回退验证。"
   }
 }

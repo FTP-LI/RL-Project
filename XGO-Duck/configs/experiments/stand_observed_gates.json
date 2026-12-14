@@ -1,0 +1,20 @@
+{
+  "stage": "stand-observed-gates",
+  "scope": "recorded states only",
+  "program": "stand-package-rise",
+  "sources": {
+    "records/reports/stand-package-rise/observations.npz": "3b22d4d682ea0ee31920b74490728d1e5ad62f044e3d7e11c4756ebbc60c3ddf",
+    "records/reports/rise-second-wait/gates.csv": "6b787db655612dab7b725b96d92a411fb4ffc8b161b5b4bf729fe4d9ed19fa70",
+    "records/reports/board-support-audit/source-map.json": "528205b9c64cbc822f5f8f2879ee6aebf3177b98a523ac501bc100fc3af1991d"
+  },
+  "entry_gate": {
+    "min_foot_bw": 0.1,
+    "min_height_m": 0.11916,
+    "speed_rad_s": 1.0,
+    "tilt_deg": 19.0,
+    "consecutive": 1,
+    "blend_controls": 25
+  },
+  "hold_speed": 0.1,
+  "hold_load": 0.1
+}

@@ -1,0 +1,79 @@
+{
+  "saved": {
+    "control": 317,
+    "proof": {
+      "physical": {
+        "state_sha256": "5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          317,
+          1585
+        ]
+      },
+      "controller_sha256": "c8dce5802c6b95632b5694f734b7d1389c388c2ee6eafa2355b3da620aec2d7a"
+    },
+    "sha256": "a42e19fac5b661570fe438b7e4db282c264d093ca59aa59f559b69a75f38d150",
+    "paths_sha256": "f178e14724dc28db8fc2dbd6e95d3d6055bb1eb28a23c7ca70aedef8473de032",
+    "memory": "f1845cf3dfbe0f49efca0d03a07f2885218692aa37211a33a2ef70cf9b4801d5",
+    "worlds": [
+      167,
+      223,
+      235,
+      297,
+      346,
+      352,
+      439,
+      465,
+      677,
+      836
+    ]
+  },
+  "receipts": {
+    "selected-first": {
+      "physical": {
+        "physical": {
+          "state_sha256": "5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            317,
+            1585
+          ]
+        },
+        "controller_sha256": "c8dce5802c6b95632b5694f734b7d1389c388c2ee6eafa2355b3da620aec2d7a"
+      },
+      "planner": "f1845cf3dfbe0f49efca0d03a07f2885218692aa37211a33a2ef70cf9b4801d5"
+    },
+    "selected-repeat": {
+      "physical": {
+        "physical": {
+          "state_sha256": "5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            317,
+            1585
+          ]
+        },
+        "controller_sha256": "c8dce5802c6b95632b5694f734b7d1389c388c2ee6eafa2355b3da620aec2d7a"
+      },
+      "planner": "f1845cf3dfbe0f49efca0d03a07f2885218692aa37211a33a2ef70cf9b4801d5"
+    },
+    "wait-confirm": {
+      "physical": {
+        "physical": {
+          "state_sha256": "5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            317,
+            1585
+          ]
+        },
+        "controller_sha256": "c8dce5802c6b95632b5694f734b7d1389c388c2ee6eafa2355b3da620aec2d7a"
+      },
+      "planner": "f1845cf3dfbe0f49efca0d03a07f2885218692aa37211a33a2ef70cf9b4801d5"
+    }
+  }
+}

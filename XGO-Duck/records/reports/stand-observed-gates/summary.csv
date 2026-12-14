@@ -1,0 +1,8 @@
+stage,method,frames,tp,fp,fn,tn,exact,early,missed,false_alarm,silent
+stand,imu_only,187,16,44,0,127,9,7,0,0,4
+stand,no_head,187,16,44,0,127,9,7,0,0,4
+stand,no_height,187,16,0,0,171,16,0,0,0,4
+stand,no_load,187,16,0,0,171,16,0,0,0,4
+wait,measured_velocity_only,164,16,92,0,56,16,0,0,4,0
+wait,observed_only,164,0,0,16,148,0,0,16,0,4
+wait,observed_plus_load,164,0,0,16,148,0,0,16,0,4

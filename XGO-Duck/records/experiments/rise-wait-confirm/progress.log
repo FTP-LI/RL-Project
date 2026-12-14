@@ -1,0 +1,48 @@
+PRE_ROLL_STAND shared 0 0 1600 roll 0
+PRE_ROLL_STAND shared 48 48 1600 roll 0
+PRE_ROLL_STAND shared 96 96 1600 roll 0
+PRE_ROLL_STAND shared 100 100 1600 roll 0
+PRE_ROLL_STAND selected-first 144 144 1600 roll 0
+RESTORED_HANDOFF selected-first [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+PRE_ROLL_STAND selected-first 192 192 1600 roll 0
+PRE_ROLL_STAND selected-first 240 240 1600 roll 0
+PRE_ROLL_STAND selected-first 288 288 1600 roll 0
+DECISION_RESTORED selected-first 5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983
+PRE_ROLL_STAND selected-first 336 336 1600 roll 0
+PRE_ROLL_STAND selected-first 384 384 1600 roll 0
+PRE_ROLL_STAND selected-first 432 432 1600 roll 0
+PRE_ROLL_STAND selected-first 480 480 1600 roll 0
+PRE_ROLL_STAND selected-first 528 528 1600 roll 0
+PRE_ROLL_STAND selected-first 576 576 1600 roll 0
+PRE_ROLL_STAND selected-first 600 600 1600 roll 0
+PRE_ROLL_STAND selected-first 600 600 1600 roll 0
+PRE_ROLL_STAND selected-repeat 144 644 1600 roll 0
+RESTORED_HANDOFF selected-repeat [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+PRE_ROLL_STAND selected-repeat 192 692 1600 roll 0
+PRE_ROLL_STAND selected-repeat 240 740 1600 roll 0
+PRE_ROLL_STAND selected-repeat 288 788 1600 roll 0
+DECISION_RESTORED selected-repeat 5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983
+PRE_ROLL_STAND selected-repeat 336 836 1600 roll 0
+PRE_ROLL_STAND selected-repeat 384 884 1600 roll 0
+PRE_ROLL_STAND selected-repeat 432 932 1600 roll 0
+PRE_ROLL_STAND selected-repeat 480 980 1600 roll 0
+PRE_ROLL_STAND selected-repeat 528 1028 1600 roll 0
+PRE_ROLL_STAND selected-repeat 576 1076 1600 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1600 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 1600 roll 0
+PRE_ROLL_STAND wait-confirm 144 1144 1600 roll 0
+RESTORED_HANDOFF wait-confirm [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+PRE_ROLL_STAND wait-confirm 192 1192 1600 roll 0
+PRE_ROLL_STAND wait-confirm 240 1240 1600 roll 0
+PRE_ROLL_STAND wait-confirm 288 1288 1600 roll 0
+DECISION_RESTORED wait-confirm 5751b73c79398050e42185f844997690035d44d4218d1a050af89fe5db192983
+PRE_ROLL_STAND wait-confirm 336 1336 1600 roll 0
+PRE_ROLL_STAND wait-confirm 384 1384 1600 roll 0
+PRE_ROLL_STAND wait-confirm 432 1432 1600 roll 0
+PRE_ROLL_STAND wait-confirm 480 1480 1600 roll 0
+PRE_ROLL_STAND wait-confirm 528 1528 1600 roll 0
+PRE_ROLL_STAND wait-confirm 576 1576 1600 roll 0
+PRE_ROLL_STAND wait-confirm 600 1600 1600 roll 0
+PRE_ROLL_STAND wait-confirm 600 1600 1600 roll 0
+MATCHED_HANDOFF_RECEIPTS
+SAMPLING_EXIT_CODE=0
