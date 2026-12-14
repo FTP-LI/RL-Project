@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|如何判断修改真的生效了？|[触发了为什么指令没有改变](#触发了为什么指令没有改变)|
 |怎么看清录像帧之间发生了什么？|[右脚有四个接触点为什么还会转](#右脚有四个接触点为什么还会转)|
 |怎样判断改动有没有用？|[同一个动作怎么做公平对照](#同一个动作怎么做公平对照)|
 |看着已经站起来，为什么还失分？|[297号的7拍](#怎么找出297号失分的7拍)|
@@ -749,6 +750,42 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 触发了为什么指令没有改变
+
+打开[四路同步慢放](../../records/reports/rise-turn-clock/clock.mp4)。先看第1次恢复右下角，暂停在第392步。提示“已到阈值，余量不足”时，控制器想把右髋目标再减小0.02rad。试着算一下这一拍能不能做。
+
+在XGO-Duck文件夹的PowerShell终端执行下面三段命令。它们只读表格，不需要运行仿真。
+
+**先查这一拍还能减多少。**
+
+```powershell
+Import-Csv records/reports/rise-turn-clock/room.csv |
+    Where-Object { $_.scene -eq 'p1-advance' } |
+    Format-Table k,previous,proposed,room,actual,changed
+```
+
+前一拍下发角`previous`约为−0.17786rad，每拍允许变化0.04rad，最低可发到−0.21786rad。本拍原目标`proposed`已经是−0.21529rad，因此`room`只剩0.00257rad。原逻辑在第392步检查一次就结束了。第393步有余量，`changed`仍是0。
+
+**再看等一拍有什么不同。**
+
+```powershell
+Import-Csv records/reports/rise-turn-room/motion.csv |
+    Where-Object { $_.scene -eq 'p1-wait' -and $_.k -in '392','393','401' } |
+    Format-Table k,proposed,target,trigger,speed,ok
+```
+
+对照[等待余量的同步慢放](../../records/reports/rise-turn-room/room.mp4)左下角。第392步`trigger`为0，第393步变成1。这时`target`才比`proposed`小约0.02rad。两列都是指令。要看关节实际转了多少，可以在命令最后加上`,angle`，也可以看[力矩和角度曲线](../../records/reports/rise-right-pitch-drive/drive.png)。
+
+**最后看有没有站稳。**
+
+```powershell
+Import-Csv records/reports/rise-turn-room/summary.csv |
+    Where-Object { $_.scene -like '*-wait' } |
+    Format-Table scene,crossed,fired,good,peak,speed_miss
+```
+
+`crossed`是达到转速和支撑条件的步号，`fired`是实际下发步号，`good`是第401至420步里全部条件都合格的拍数，`peak`是这段的总转速峰值。每一行先看是否下发，再看有几拍站稳。20拍全部合格才能继续检查剩余130拍。完整解释见[右髋余量对照](../../records/reports/rise-turn-room/README.md)。
 
 ### 右脚有四个接触点为什么还会转
 

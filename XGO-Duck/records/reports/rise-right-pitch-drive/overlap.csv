@@ -1,0 +1,13 @@
+record,p,early,late,common_states
+response,1,395,399,7
+response,2,399,400,10
+response,3,393,405,0
+response,4,395,404,2
+impulse,1,395,399,7
+impulse,2,399,400,10
+impulse,3,393,405,0
+impulse,4,395,404,2
+drive,1,395,399,7
+drive,2,399,400,10
+drive,3,393,405,0
+drive,4,395,404,2

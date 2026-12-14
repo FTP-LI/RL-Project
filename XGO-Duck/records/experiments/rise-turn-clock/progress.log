@@ -1,0 +1,25 @@
+PREFIX 1 349
+SAVED p1 385 2.9278 ['a', 'b', 'standard', 'advance']
+DONE p1-a None None 2.73076
+DONE p1-b None None 2.78054
+DONE p1-standard 395 395 2.99185
+DONE p1-advance 392 None 2.83671
+PREFIX 2 349
+SAVED p2 385 2.9926 ['advance', 'standard', 'b', 'a']
+DONE p2-advance 392 None 3.87417
+DONE p2-standard 398 398 3.97969
+DONE p2-b None None 3.87519
+DONE p2-a None None 3.82141
+PREFIX 3 349
+SAVED p3 385 2.8902 ['a', 'b', 'standard', 'advance']
+DONE p3-a None None 3.56962
+DONE p3-b None None 3.56947
+DONE p3-standard 399 399 3.54748
+DONE p3-advance 392 None 3.48066
+PREFIX 4 349
+SAVED p4 385 2.8982 ['advance', 'standard', 'b', 'a']
+DONE p4-advance 392 None 3.87853
+DONE p4-standard 399 399 3.83526
+DONE p4-b None None 4.003
+DONE p4-a None None 3.87592
+CLOSED 704 16

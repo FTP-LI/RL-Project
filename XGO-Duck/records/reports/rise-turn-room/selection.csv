@@ -1,0 +1,11 @@
+world,requested,actual,reference,run1,run2,run3,run4
+167,supine,supine,1,150,150,150,150
+223,supine,supine,1,150,150,150,150
+235,right-side,right-side,0,0,0,0,0
+297,supine,supine,0,142,143,136,139
+346,supine,supine,0,0,0,0,0
+352,right-side,right-side,0,0,0,0,0
+439,supine,supine,0,6,4,2,116
+465,supine,supine,1,150,150,150,150
+677,supine,supine,0,0,0,0,0
+836,right-side,right-side,0,0,0,0,0

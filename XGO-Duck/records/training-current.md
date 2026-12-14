@@ -4,11 +4,19 @@
 
 ## 站立交接与反馈精度
 
+### 达到触发条件后右髋有没有执行
+
+8个快照逐4ms补录，右髋均在4ms出现力矩差，8ms测出角速度差。随后把右髋触发转速从−0.60提前到+0.30rad/s，4次都在第392步遇到每拍限速，实际调整0次。保留余量不足时的调整机会后，4次均在第393步下发−0.02rad。第401至420步分别合格11、4、6和4拍，均未连续合格20拍。保持原方案。
+
+此前左髋试验的4次重复中，297号在第365步已出现左髋偏航和右髋侧摆的差异。与167、223和465号的12条同姿态成功轨迹比较，持续转得更快的起点按接手时刻对齐为第369步，按同一步号为第371步。下一步复查髋部运动与支撑的先后关系。
+
+[执行器响应](reports/rise-right-pitch-drive/README.md) · [阈值对照](reports/rise-turn-clock/README.md) · [等待余量的慢放](reports/rise-turn-room/room.mp4) · [评分与复算](reports/rise-turn-room/README.md) · [两种时钟对齐图](reports/rise-turn-room/peer.png)
+
 ### 右髋减小一拍后能慢多久
 
 297号从同一第349步快照恢复4次，每次分别取早晚两个起点。每个起点均有两遍对照，调整组只在第一拍把右髋俯仰目标减小0.02rad。早触发60ms时，首次和补录各有4/4个起点绕竖直轴转得更慢。200ms时分别只有2/4和1/4仍明确减速。首次24条短轨迹在第401步起的观测范围内均有总转速超过1rad/s的记录。
 
-补录的第1次早触发和第2次晚触发中，右脚仍有载荷，脚底远端却晚4ms接地。前者主要在60至140ms积累高差，后者在接地前40ms高差还在增加。保留已验收方案，继续核对两例前60ms的共同变化。
+补录的第1次早触发和第2次晚触发中，右脚仍有载荷，脚底远端却晚4ms接地。前者主要在60至140ms积累高差，后者在接地前40ms高差还在增加。两例前60ms的执行器输出见上方复查。
 
 [同状态对照](reports/rise-right-pitch-response/README.md) · [同步慢放](reports/rise-right-pitch-response/response.mp4) · [整机与关节分解](reports/rise-right-pitch-momentum/README.md) · [接触分布图](reports/rise-right-pitch-impulse/impulse.png) · [4ms复查](reports/rise-right-pitch-impulse/README.md)
 
