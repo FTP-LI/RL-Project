@@ -1,0 +1,11 @@
+{
+  "created": "2026-12-14T08:31:14.021025+08:00",
+  "objective": "以各自交接步为零点，核对两条677号失分路径与三条通过路径在混合结束后左髋请求、左膝角速度、双脚载荷及躯干转速的先后。",
+  "protocol_sha256": "3846101e20126a76ae10af58ec5a6e349d17912a91700e842ad9ead145c2d860",
+  "sources": {
+    "records/reports/rise-hip-request/request.csv": "0129f3570f12bcd0ceb648a34627890e4015070452307559036ec345c85beeef",
+    "records/reports/rise-hip-request/inputs.npz": "d760d9f5b81ef28a50278f21d34373fdb20f527614b1efb5f9fc97ea012ea1b9",
+    "records/reports/rise-late-rebound/motion.csv": "246beb8cfafda4b41659aab618e938c6f9a9587ad0dfd2663656904610725f8f",
+    "records/reports/rise-entry-wait/loads.csv": "e1eae76dacec87cfc5df618924665bf7688e74df583a0038dab924f4b90f4585"
+  }
+}

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-entry-wait",
+  "current_phase": "rise-rebound-sequence",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "entry_wait_reviewed",
+      "status": "rebound_sequence_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "将等待对照677号第392步和倾角对照677号第391步的转速回升按各自交接时刻对齐，以439号与通过的677号作参照。查清左髋侧摆请求增加、左膝转速反向和双脚换重的先后，核对可观测转速、倾角和上一拍动作反馈。根据共同证据做同快照单项对照。",
+      "next": "复查交接后左髋侧摆目标持续增大的区间，核对通过的167号、439号和历史677号，先离线测算单项调整的影响范围，再按同快照配对检验。保留两遍原控制，单独复核等待条件的作用和原验收标准。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -282,7 +282,8 @@
       "late_rebound": "records/reports/rise-late-rebound/README.md",
       "contact_order": "records/reports/rise-contact-order/README.md",
       "hip_request": "records/reports/rise-hip-request/README.md",
-      "entry_wait": "records/reports/rise-entry-wait/README.md"
+      "entry_wait": "records/reports/rise-entry-wait/README.md",
+      "rebound_sequence": "records/reports/rise-rebound-sequence/README.md"
     },
     {
       "order": 5,
@@ -2387,5 +2388,20 @@
     "reviewed": "2026-12-14T08:29:26.670772+08:00",
     "report": "records/reports/rise-observed-tilt/README.md",
     "report_sha256": "dae221c00af49f75130d60af0bd12fc89de7aa356eaf7085d94c4ce891f85b76"
+  },
+  "rise_rebound_sequence": {
+    "status": "reviewed",
+    "started": "2026-12-14T08:31:14.021025+08:00",
+    "objective": "以各自交接步为零点，核对两条677号失分路径与三条通过路径在混合结束后左髋请求、左膝角速度、双脚载荷及躯干转速的先后。",
+    "run_id": "rise-rebound-sequence",
+    "protocol": "configs/experiments/rise_rebound_sequence.json",
+    "protocol_sha256": "8f4a36b526a9babd5694539e818613c92372b4cc340222136d934f1097df5527",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "reviewed": "2026-12-14T08:32:57.600544+08:00",
+    "report": "records/reports/rise-rebound-sequence/README.md",
+    "report_sha256": "84dce6943c62db120f1022469f967fd1b30422cb6221e1ea6d65daea61c3077c",
+    "aligned_rows": 255
   }
 }

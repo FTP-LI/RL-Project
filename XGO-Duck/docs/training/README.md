@@ -8,7 +8,7 @@
 
 **站立交接多等至少80ms，固定8例共同恢复1例，续训要求至少2例。** [标称摩擦同快照对照](../../records/reports/rise-entry-wait/README.md)中，两遍原控制分别有885/896和886/896例同时通过按时起身、末段持稳及滚翻准入，候选为888/896。请求姿态和实际落地姿态的四项通过率均保持。固定名单中只有439号计入共同恢复。保留现用方案。
 
-677号第392步转速先超过1rad/s，第394步右脚载荷才降至零。第396步右脚重新受力，第401、402步仍因转速失分。下一步追查转速回升之前的关节请求与换重过程。
+677号第392步转速先超过1rad/s，第394步右脚载荷才降至零。第396步右脚重新受力，第401、402步仍因转速失分。[五条轨迹对齐](../../records/reports/rise-rebound-sequence/README.md)后，两条失分轨迹从交接后第30、31拍开始持续请求左髋正向侧摆。左膝随后沿原方向加速，躯干转速分别在第36、38拍越过1rad/s。
 
 [三组同步慢放](../../records/reports/rise-entry-wait/rise.mp4) · [677号载荷与转速图](../../records/reports/rise-entry-wait/onset.png) · [左髋请求与实际动作](../../records/reports/rise-hip-request/README.md) · [单拍与五拍倾角比较](../../records/reports/rise-observed-tilt/README.md)
 

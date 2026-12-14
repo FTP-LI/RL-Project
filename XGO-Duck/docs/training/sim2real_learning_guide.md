@@ -668,6 +668,12 @@ python scripts/validation/recount_rise_observed_tilt.py
 
 **自己算一次。** [逐例成绩](../../records/reports/rise-entry-wait/worlds.csv)里，先找两遍原控制都没通过、候选通过的场景，再核对固定名单。439号计入，346号在名单外，最终为1例。接着看[465号第350步](../../records/reports/rise-observed-tilt/README.md)，用15.5°分别判断单拍与五拍读数，理解为什么误差变小仍可能选错交接时刻。
 
+### 把两个视频的时间对齐
+
+打开[交接后的五条曲线](../../records/reports/rise-rebound-sequence/README.md)，把开始交接的一步设为第0拍。等待对照677号第354步交接，第392步超速，经过392−354=38拍，即760ms。倾角对照677号用391−355=36拍，即720ms。比较这两段视频时，先对准各自开始交接的那一帧。
+
+到[逐拍表](../../records/reports/rise-rebound-sequence/aligned.csv)筛选t为34和35，选wait677看knee列。−0.259变成−0.402，两个数都小于零，说明方向没变，转动更快了。再找prior677第33和34拍，观察左髋请求request和实际下发target如何变化。运行`python scripts/validation/recount_rise_rebound_sequence.py`可复核255行。
+
 ### 左转卡在起步还是转得慢
 
 打开[325号同步慢放](../../records/reports/route-drive-tracking/turn325.mp4)，等左上角显示1.84秒。上排已经靠一只脚接地，下排仍双脚接地。在[第2秒的接触表](../../records/reports/route-drive-tracking/contact325.csv)中，both等于50表示这一秒采样50次，每次两只脚都碰到地面。它没有告诉你哪只脚承重更多。
