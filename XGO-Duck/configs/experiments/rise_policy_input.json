@@ -1,0 +1,150 @@
+{
+  "protocol_sha256": "38f2e040608058b82b90d45e06b6fcb7c7bdb3552657ef40152eaa2cf8f61c0c",
+  "sources": {
+    "rise-hip-trial": "8d16efbf1ed64452c655f14dac0c3aba9e63d1e19ba88612b335f716276179d3",
+    "rise-turn-clock": "a6bf12e0ba2978dcb8604cde074788bb4753198c404291b58c303407ac0661c8",
+    "rise-turn-room": "ff171e303386524e3e16b0560cea89d039575d8c47b768d9c6bcff7e20a35de8",
+    "rise-pitch-repeat": "1d795d11bfb73510854f173812f38a050f0287a03ee2e612da1a8b4b7f45f749",
+    "rise-pitch-fork": "bc4f28c7667858554359e701301b910bee1814ea0d463634da46aea3815020a6"
+  },
+  "world": 297,
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "weight_source": "e0b1cdbb613b065b47b08e81e66151ba225acf666865ec060c936fa939bcb2e1",
+  "original_sha256": "7755e214d4d5fbab5b64cc5c4cd898c2148db24cae29249eaf4dcf50dd201d62",
+  "worlds": [
+    297,
+    167,
+    223,
+    465,
+    439,
+    677
+  ],
+  "attempt": "fork-060518",
+  "mdp_sha256": "08ef31ff25107685a50f60d1d5c69c16130cee5fe9d328ea26d9daeb3d5d7287",
+  "physical_sha256": "6666db1d06c5d94f621e7b3c8432778a3b4275cb353e1503b5ab1d7079102719",
+  "mount_sha256": "b7aabb389f1d017d5c633f47537d3f18d4cf3eb0819aadd9397caf96fccec719",
+  "lags_sha256": "098ed8d463907af2ac36f746c255e2d80eeccdb00e8def13d81cd54e74d122c2",
+  "clocks_sha256": "9832974ecddf64263c4935fef2252c8f14276e08d45bc358d154bcdc9bef3d8b",
+  "standup_source": "567bb9e09a97a683e17d201d2b4307b9bb889540d2b9001612ca7a51dbbbeb8a",
+  "queue_source": "845e68da9e681adee1e93f90b4b1937c282a27f82a147f1fe3c19d83204049b5",
+  "model": {
+    "model": "artifacts/delivery/trained/walk-common-base.onnx",
+    "model_sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "seed": 1257
+  },
+  "home": [
+    0.0,
+    -0.087,
+    -0.349,
+    -0.005,
+    0.349,
+    0.349,
+    0.349,
+    0.0,
+    0.0,
+    0.0,
+    0.087,
+    0.349,
+    0.005,
+    -0.349
+  ],
+  "stand": [
+    0.0,
+    -0.087,
+    -0.384,
+    -0.005,
+    0.384,
+    0.349,
+    0.349,
+    0.0,
+    0.0,
+    0.0,
+    0.087,
+    0.384,
+    0.005,
+    -0.384
+  ],
+  "limits": [
+    [
+      -0.22,
+      0.45
+    ],
+    [
+      -0.3839724354387525,
+      0.3839724354387525
+    ],
+    [
+      -1.570796326795005,
+      1.5707963267947882
+    ],
+    [
+      -1.570796326795012,
+      1.570796326794781
+    ],
+    [
+      -1.5707963267949019,
+      1.5707963267948912
+    ],
+    [
+      -2.356194490192345,
+      1.0471975511965976
+    ],
+    [
+      -1.8325957145940461,
+      1.8325957145940461
+    ],
+    [
+      -2.967059728390373,
+      2.967059728390348
+    ],
+    [
+      -0.43633231299859127,
+      0.4363323129985735
+    ],
+    [
+      -0.45,
+      0.22
+    ],
+    [
+      -0.3839724354387525,
+      0.3839724354387525
+    ],
+    [
+      -1.5707963267949268,
+      1.5707963267948664
+    ],
+    [
+      -1.570796326794932,
+      1.570796326794861
+    ],
+    [
+      -1.5707963267949054,
+      1.5707963267948877
+    ]
+  ],
+  "names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "blend": 25,
+  "dependencies": {
+    "records/reports/rise-tilt-direction/periods.csv": "b9a1fc9f316ad24c76069e120e1752b34ac664637fa9c82e8fb79642dd9bc3ad",
+    "records/reports/rise-tilt-direction/filter.csv": "fcbaf6ac17ca1dafcd142ab99ee06b1443e6a1951a70369e6cc98aebd728e5c3",
+    "scripts/validation/filter_rise_tilt_direction.py": "a8f294aab474f63ecbf96284b181d719679f5cfbb07ff1a1ab336715fdb09c63",
+    "records/reports/rise-tilt-direction/directions.csv": "e13117fd94ac39743a169c5efd69155ceb8c3af80d91592fce7aeacd275180ec"
+  }
+}

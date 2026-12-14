@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-sole-tilt",
+  "current_phase": "rise-policy-input",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "在电脑端逐拍复算已保存的站立模型输入与输出，核对第397步附近的重力误差和角速度延迟是否传到实际关节目标。先复原原控制和历史记忆，再分别固定其余输入做单项敏感性复查。用297、439和677号区分误判与确实影响动作的误差。",
+      "next": "继续复查站立接管，比较677号第352至368步和465号第396至400步的角速度变化，分开计算真实运动和噪声对外推误差的贡献。先检查能否仅用连续观测识别适合外推的时段，再决定是否做同快照单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -349,7 +349,8 @@
       "hip_momentum": "records/reports/rise-hip-momentum/README.md",
       "support_tail": "records/reports/rise-support-tail/README.md",
       "tilt_direction": "records/reports/rise-tilt-direction/README.md",
-      "sole_tilt": "records/reports/rise-sole-tilt/README.md"
+      "sole_tilt": "records/reports/rise-sole-tilt/README.md",
+      "policy_input": "records/reports/rise-policy-input/README.md"
     },
     {
       "order": 5,
@@ -417,7 +418,8 @@
       "sole_reference_protocol": "records/experiments/stand-sole-reference/protocol.md",
       "sole_reference": "records/reports/stand-sole-reference/README.md",
       "simulated_clocks": "records/reports/rise-tilt-direction/README.md",
-      "relative_support": "records/reports/rise-sole-tilt/README.md"
+      "relative_support": "records/reports/rise-sole-tilt/README.md",
+      "paired_prediction": "records/reports/rise-policy-input/README.md"
     },
     {
       "order": 7,
@@ -4348,5 +4350,32 @@
     "result": "records/reports/rise-sole-tilt/equal_summary.csv",
     "result_sha256": "edcf16f51193f52e741c7c0c6525923b3e01b805f7034b39fe60d7da1948d0dc",
     "next": "在电脑端逐拍复算已保存的站立模型输入与输出，核对第397步附近的重力误差和角速度延迟是否传到实际关节目标。先复原原控制和历史记忆，再分别固定其余输入做单项敏感性复查。用297、439和677号区分误判与确实影响动作的误差。"
+  },
+  "rise_policy_input": {
+    "status": "reviewed",
+    "run_id": "rise-policy-input",
+    "started": "2026-12-15T07:43:29.149188+08:00",
+    "objective": "在电脑端逐拍复算已保存的站立模型输入与输出，核对第397步附近的重力误差和角速度延迟是否传到实际关节目标。先复原原控制和历史记忆，再分别固定其余输入做单项敏感性复查。用297、439和677号区分误判与确实影响动作的误差。",
+    "acceptance": "核对91条开发轨迹第396至400步的61维输入、14维动作记忆、机械限位、每拍0.04rad限速和右髋反馈。每拍重算模型输出及实际下发目标，逐关节绝对误差小于0.00002rad。单独处理已有的右髋附加调整。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_policy_input.json",
+    "protocol_sha256": "81bab644b4cd465fad8a64d6bb890ab9bc402621bb34eafc675133748389ad4d",
+    "time_review": "records/experiments/rise-policy-input/timing.md",
+    "timing_sha256": "784afccefa1e08b6151c37bdc6c863789936bc6ab02381de1d2db8787809c58c",
+    "time_review_at": "2026-12-15T07:47:13.951345+08:00",
+    "blend_protocol": "records/experiments/rise-policy-input/blend.md",
+    "blend_hash": "cc8436236a9a0d30ee37c43d4bb677a3b854538b216531785137a9abb52bc14a",
+    "blend_started": "2026-12-15T07:53:29.774787+08:00",
+    "pair_protocol": "records/experiments/rise-policy-input/pair.md",
+    "pair_hash": "0929ac526b1a6ff2c1e43515180267e9e73416ec7f7c45f9c213f1033c2e4695",
+    "pair_started": "2026-12-15T07:55:53.761499+08:00",
+    "reviewed": "2026-12-15T07:58:23.377231+08:00",
+    "report": "records/reports/rise-policy-input/README.md",
+    "report_sha256": "7dae9816ac26c62be393b7bacf8a22cc39109c83f9a1e8d0f0df29bf3d9d48d4",
+    "result": "records/reports/rise-policy-input/pair.csv",
+    "result_sha256": "2feea6fdd6fc5afacd4f29b70bb183b6c9381d174efe0e3bdd58a2e373736ec0",
+    "next": "继续复查站立接管，比较677号第352至368步和465号第396至400步的角速度变化，分开计算真实运动和噪声对外推误差的贡献。先检查能否仅用连续观测识别适合外推的时段，再决定是否做同快照单项对照。"
   }
 }

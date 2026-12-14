@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|关节限速怎样算？|[为什么限速0.04rad，两组指令还能相差0.08rad](#为什么限速004rad两组指令还能相差008rad)|
 |怎样分开检查两个传感器？|[怎样查出回正被看成外倾的原因](#怎样查出回正被看成外倾的原因)|
 |能只看双脚承重时间吗？|[双脚更早承重就能站稳吗](#双脚更早承重就能站稳吗)|
 |怎样自己复查接触误判？|[怎样检查一个阈值换个场景还能不能用](#怎样检查一个阈值换个场景还能不能用)|
@@ -755,6 +756,25 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 为什么限速0.04rad，两组指令还能相差0.08rad
+
+打开[关节响应图](../../records/reports/rise-policy-input/response.png)。先看右上角。677号第397步头部已在承重，第398步再出现的左膝指令差解释不了更早的失稳。接下来自己算一次这两组指令。
+
+1. 在VS Code中打开XGO-Duck文件夹，打开PowerShell终端。以下命令只读[逐关节明细](../../records/reports/rise-policy-input/focus.csv)，不需要安装训练环境。
+2. 找677号第398步只调整角速度采样时刻的左膝。这里的sync表示把角速度读数对齐到当前时刻。
+
+```powershell
+Import-Csv records/reports/rise-policy-input/focus.csv |
+  Where-Object { $_.world -eq '677' -and $_.k -eq '398' -and $_.mode -eq 'sync' -and $_.joint -eq 'left_knee' } |
+  Format-Table previous,request,target,action,bounded,limited,cmd
+```
+
+3. 你会看到一行。previous是上拍目标−0.82484rad，request是原模型希望达到的−1.13626rad，target是限速后原控制给出的−0.86484rad。后三个数的含义尤其容易读错。bounded、limited和cmd分别是经过机械限位、每拍限速、最终反馈后的**两组差值**。action是模型输出差值。
+4. 对齐后的模型请求为−1.13626+0.60377≈−0.53249rad。它在上拍目标的另一侧。这次只能向上加0.04rad，得到−0.78484rad。原控制向下减0.04rad，得到−0.86484rad。两者相减正好是cmd列的+0.08rad。实际膝角还要看关节传感器。
+5. 试着读[297号慢放](../../records/reports/rise-hip-trial/trial.mp4)与[逐拍记录](../../records/reports/rise-policy-input/timeline.csv)。筛选p3-cap第397至399步，right是右脚载荷除以体重，speed是总角速度。你会看到右脚载荷先归零再恢复，转速却连续上升。
+
+[查看完整对照和复算命令](../../records/reports/rise-policy-input/README.md)
 
 ### 怎样查出回正被看成外倾的原因
 
