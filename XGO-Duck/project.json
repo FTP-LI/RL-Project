@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-hip-trial",
+  "current_phase": "rise-hip-momentum",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用第362步后48至60ms的同组轨迹，分开核对双脚角冲量、整机角动量和躯干相对四肢的转动。先解释第1、2、4组为何在60ms共同加速，再依据重复证据选择单项对照。",
+      "next": "先用4组同起点轨迹对齐第401步前最后一次双脚持续支撑，比较第1、3组与第2、4组的末段转速差从哪一拍开始持续分开。优先查能预测末段失分的信号，再选一项控制改动。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -345,7 +345,8 @@
       "turn_clock": "records/reports/rise-turn-clock/README.md",
       "turn_room": "records/reports/rise-turn-room/README.md",
       "hip_order": "records/reports/rise-hip-order/README.md",
-      "hip_trial": "records/reports/rise-hip-trial/README.md"
+      "hip_trial": "records/reports/rise-hip-trial/README.md",
+      "hip_momentum": "records/reports/rise-hip-momentum/README.md"
     },
     {
       "order": 5,
@@ -4240,5 +4241,24 @@
     "qualifying_windows": 0,
     "moment_evidence": "records/reports/rise-hip-trial/moments.csv",
     "next": "用第362步后48至60ms的同组轨迹，分开核对双脚角冲量、整机角动量和躯干相对四肢的转动。先解释第1、2、4组为何在60ms共同加速，再依据重复证据选择单项对照。"
+  },
+  "rise_hip_momentum": {
+    "status": "reviewed",
+    "run_id": "rise-hip-momentum",
+    "started": "2026-12-15T07:12:19.415362+08:00",
+    "objective": "用第362步后48至60ms的同组轨迹，分开核对双脚角冲量、整机角动量和躯干相对四肢的转动。先解释第1、2、4组为何在60ms共同加速，再依据重复证据选择单项对照。",
+    "acceptance": "读取已有12条轨迹，每4ms取一次状态，0至80ms共252帧。用原模型重建整机质心角动量，按同组两遍原控制分别计算躯干总角速度差并取均值。验证整机角动量、姿态惯量、关节相对运动三项之和，误差低于0.000001rad/s。列出各组48至60ms双脚角冲量和整机角动量变化的差额。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_hip_momentum.json",
+    "protocol_sha256": "277c513b9ea373f5511d2890dce64c6fc305d6f23f8d0437a9afc2cbad843456",
+    "extra_review": "56至60ms的转速变化主要来自水平轴，追加核对世界坐标X轴的角冲量差。逐脚拆分竖直力、水平力、压力中心相对质心的位置和接触力矩，并与原控制A、B分别比较。",
+    "reviewed": "2026-12-15T07:15:41.468050+08:00",
+    "report": "records/reports/rise-hip-momentum/README.md",
+    "report_sha256": "11749dbb2d383ae47a7384ee5ab8d58dd43d7401a580c328bb2f04ca91ee8fb6",
+    "result": "records/reports/rise-hip-momentum/changes.csv",
+    "result_sha256": "135d139586603b99653756c11f349a9c929e29533b151d1c81a50901538ea94c",
+    "next": "先用4组同起点轨迹对齐第401步前最后一次双脚持续支撑，比较第1、3组与第2、4组的末段转速差从哪一拍开始持续分开。优先查能预测末段失分的信号，再选一项控制改动。"
   }
 }

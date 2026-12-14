@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|怎样看脚底哪里在承重？|[左脚有4个受力点就站稳了吗](#左脚有4个受力点就站稳了吗)|
 |怎样区分一瞬间减速和持续站稳？|[右髋变慢了，为什么还站不稳](#右髋变慢了为什么还站不稳)|
 |如何判断修改真的生效了？|[触发了为什么指令没有改变](#触发了为什么指令没有改变)|
 |怎么看清录像帧之间发生了什么？|[右脚有四个接触点为什么还会转](#右脚有四个接触点为什么还会转)|
@@ -751,6 +752,24 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 左脚有4个受力点就站稳了吗
+
+打开[左右两组对照图](../../records/reports/rise-hip-momentum/contact.png)，从上往下看左脚远侧载荷、压力中心位置、躯干总转速差。压力中心可以想成地面托住左脚的平均位置。先看左边第1组的蓝底区域，再看右边第3组。
+
+在XGO-Duck目录的PowerShell中运行下面的命令。
+
+```powershell
+Import-Csv records/reports/rise-hip-momentum/contact.csv |
+    Where-Object { $_.batch -in '1','3' -and $_.ms -in '56','60' } |
+    Format-Table batch,arm,ms,count,far_count,far_N,cop_mm,speed
+```
+
+1. 找到第1组56ms的三行。arm里的a和b是两遍原控制，cap是限幅组。count都是4，far_count却是2、2、0。原控制有两个点在离质心更远的一侧承重。
+2. 看cop_mm这一列。原控制在约34mm处承重，限幅组只有约6mm。再查60ms，限幅组的远侧也开始受力了，晚了一次4ms求解。
+3. 换到第3组。56ms的三行都有两个远侧受力点。比较两组60ms的speed列，只有第1组的限幅值高于本组两遍原控制。这里比较的是这两组同一时刻的躯干总角速度。
+
+[查看四组的完整核算](../../records/reports/rise-hip-momentum/README.md)。这段时间很短，视频中不容易分辨。可以先读表，再回看[整段慢放](../../records/reports/rise-hip-trial/trial.mp4)。
 
 ### 右髋变慢了，为什么还站不稳
 
