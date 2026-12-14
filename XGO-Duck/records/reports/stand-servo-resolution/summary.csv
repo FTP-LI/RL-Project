@@ -1,0 +1,6 @@
+method,different_frames,exact,early,unresolved,extra,silent
+raw,0,16,0,0,0,4
+smooth,2,14,0,2,0,4
+counts,15,4,12,0,0,4
+counts_smooth,15,4,12,0,0,4
+angle_diff,10,8,4,4,0,4

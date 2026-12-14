@@ -1,0 +1,5 @@
+source,method,exact,early,unresolved,extra,silent
+truth,raw,16,0,0,0,4
+truth,filtered,14,0,2,0,4
+observation,raw,0,0,16,0,4
+observation,filtered,0,0,16,0,4

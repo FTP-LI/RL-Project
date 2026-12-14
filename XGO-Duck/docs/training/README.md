@@ -6,14 +6,20 @@
 
 ## 当前进度
 
+**保留原有线性混合，权重保持不变。** 从第341步同一快照恢复，只改变站立策略在25拍内接手的速度。按时起身、末段持稳与滚翻准入三项同时通过的场景为原控制甲889/896、乙887/896、平滑混合885/896。固定8例里两遍原控制共同失分的只有677号，候选没有恢复它，另失去167号和346号。两套仰卧成绩均下降，九动作全程复验和续训仍待起身通过。实机继续暂停。
+
+按各自站立接手时刻对齐，前40ms内头部重新受力的轨迹，甲乙各0/8，候选7/8。电脑端对照原厂换算常数，假定速度取最近的整数计数时，16次结束等待中12次会提前20至80ms。现场数据仍待测量。
+
+[交接前后载荷](../../records/reports/rise-support-return/README.md) · [平滑混合验收](../../records/reports/rise-blend-ramp/README.md) · [同步慢放](../../records/reports/rise-blend-ramp/entry.mp4) · [从角度估计转速](../../records/reports/stand-rate-estimate/README.md) · [原厂状态包复算](../../records/reports/stand-state-packet/README.md) · [舵机计数精度](../../records/reports/stand-servo-resolution/README.md)
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **起身多等一拍，346号站稳，固定8例共同恢复0例。** 从第317步同一快照出发，候选只把提前结束等待的条件改成连续两拍达标。标称摩擦下，按时起身、末段持稳、滚翻准入三项同时通过的场景，原控制甲为884/896，乙为885/896，候选为886/896。两种姿态统计均保持。346号在固定组外，固定组要求至少共同恢复2例。保留现用控制和权重，尚未进入九动作复验，实机继续暂停。
 
 8个实际改变指令的场景均在决定多等一拍的20ms后才收到不同目标。297号甲有147拍达标，候选为0拍。电脑端用观测关节角和重力方向估算头部是否离地，在原本16次交接中，5次时机一致、3次提前、8次遗漏。继续保留原有头部保护。
 
 [等待条件](../../records/reports/rise-second-wait/README.md) · [同快照验收](../../records/reports/rise-wait-confirm/README.md) · [三组同步慢放](../../records/reports/rise-wait-confirm/rise.mp4) · [可用信号](../../records/reports/stand-observed-gates/README.md) · [头部高度差](../../records/reports/stand-head-clearance/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **两遍原控制均通过886/896例，共同通过885例。** 标称摩擦下，从第175步恢复同一快照，按时起身、末段持稳和滚翻准入三项同时计分。346号仅甲通过，465号仅乙通过。固定8例中，297、439、677号仍是两遍共同失分的场景。保留现用模型，未续训，实机继续暂停。
 

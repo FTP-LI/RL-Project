@@ -1,0 +1,9 @@
+field,value,issue
+mask,16382,servo_missing
+seq,1,sequence
+seq,4294967295,sequence
+imu_us,4294957295,imu_us
+imu_us,4294957294,imu_us
+flags,0,imu_invalid
+sample_us,4294958295,sample_us
+sample_us,4294958294,sample_us

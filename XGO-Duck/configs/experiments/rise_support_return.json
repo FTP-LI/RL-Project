@@ -1,0 +1,15 @@
+{
+  "objective": "从第401步往前对齐297、439号与346号，逐拍核对支撑、头部接触和躯干转速。先比较两遍原控制，再对照候选，以实际指令首次变化为参照，区分已有波动和控制影响。选出有共同证据的一项改动后，在更接近分歧的同一状态复核。",
+  "acceptance": "第317至430步逐拍核对三组、10条规划路径及第401至550步评分。对比第401步前后的首次失分与接触事件，保留按原两遍共同恢复至少2个固定场景和两种四姿态门槛。",
+  "files": {
+    "handoff-traces.npz": "0e8eca72713bdcbc6a5b8bae4d7ddbfacc49b843660cc8e980aa33afa1adce04",
+    "motion.csv": "0c6826b407b4ccc590b3f09ddfa7290cc3531b59512de47061b4b936a1f03cda",
+    "conditions.npz": "5c7f8ad8ba6d74589767789256829c282cb633288389a4c7899a913dc8e66b63",
+    "onsets.csv": "1f9df9b3911ce068f0cc05f362057fa6df2689d95a6758a065a07703af0529c3",
+    "effects.csv": "3bc778d8538fc9b8be9e8ee9ded560bcdab9ccad62cb76bd48a33e3f3c3d3e33",
+    "focus.csv": "43e095cf8e70af15382d34d0f551cd92a42a06e90e79a5d0a7c9e53b3ab4b1ec",
+    "handoff.csv": "29adc16d043d89e4066734a33dc91ac632ef46d94d44f280d4065378664f390d"
+  },
+  "training": false,
+  "hardware": false
+}

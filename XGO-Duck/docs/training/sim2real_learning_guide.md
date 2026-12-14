@@ -419,6 +419,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|怎么比较两只小鸭的同一个动作阶段？|[接手后20ms看哪一帧](#接手后20ms看哪一帧)|
+|为什么舵机读数能让等待提前结束？|[自己算一次速度计数](#为什么同一个转速会让判断提前)|
 |为什么多等了一拍，指令却没变？|[对齐等待时刻](#读懂一拍等待)|
 |站立策略要转很多，为什么最后只动一点？|[自己算一次右髋目标](#关节目标算出来了为什么还要限速)|
 |相同指令也会出现不同接触吗？|[按步号读三列数据](#同一道指令脚部接触为什么会不同)|
@@ -706,6 +708,40 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 接手后20ms看哪一帧
+
+小鸭刚要站直时，起身程序和站立策略会同时给出角度。控制器用25拍逐渐增加站立策略的占比。两种方式都用500ms，只改变每一拍占多少。
+
+**先看画面。** 打开[按接手时刻对齐的7.2秒慢放](../../records/reports/rise-blend-ramp/entry.mp4)。第一行是297号。暂停在[接手后20ms](../../records/reports/rise-blend-ramp/entry-20ms.png)，左、中、右三列写的是第353、351、349步。各自从接手时刻向后数一拍，才是在比较相同动作阶段。右上角小鸭的头部载荷为0.084，即约8.4%的体重。
+
+**再算第一拍的右膝目标。** 在[首拍指令差](../../records/reports/rise-blend-ramp/effects.csv)搜索`297,348,`。起身目标约−0.58873rad，站立目标约0.41080rad。两者相差约0.99953rad。原控制第一拍的站立占比为1÷25=0.04，得到−0.58873+0.99953×0.04≈−0.54875rad。候选把占比改成0.04²×(3−2×0.04)=0.004672，得到约−0.58406rad。下发差为−0.03531rad。实测膝角变化在下一步读取。
+
+**最后看头为什么触地。** 在[高度分解表](../../records/reports/rise-blend-ramp/head.csv)搜索`smooth-ramp,297,348,349,`。单位是毫米，正数向上。接手时离地0.00261，机身下沉0.08314，转动抬高0.08521，颈部降低0.01161，头部关节再抬高约0.00003。用表中未省略的小数相加，得到约−0.00691mm。负数表示仿真碰撞面已经压到地面。这个距离很难用肉眼看清，结合载荷读数更可靠。
+
+打开[整段同步慢放](../../records/reports/rise-blend-ramp/rise.mp4)看第401步。站稳需要从这一拍到第550步连续150拍达标。第401步到第550步两端都要计入，所以是550−401+1=150。再看[计分表](../../records/reports/rise-blend-ramp/focus.csv)的`stable_controls`，297号甲、乙、候选分别为150、149、0。乙差一拍也没有通过。
+
+在XGO-Duck目录运行`python scripts/validation/recount_rise_blend_ramp.py`，最后会显示`gains [] pass False`。这表示固定场景共同恢复名单为空，程序已完成复查。再运行`python scripts/validation/clearance_rise_blend_ramp.py`，可核对48帧高度和受力。完整条件见[混合曲线对照报告](../../records/reports/rise-blend-ramp/README.md)。
+
+### 为什么同一个转速会让判断提前
+
+小鸭准备结束等待时，14个关节里转得最快的一个也要慢到0.10rad/s以内，且每只脚至少承担0.10倍体重。这里转速越小越好，脚下受力越大越容易满足条件。你可以在电脑上用一个例子复查这两个数字。
+
+1. 打开[223号速度图](../../records/reports/stand-servo-resolution/resolution.png)。左图第321步，蓝点在虚线上方，橙点在虚线下方。蓝色是仿真给出的连续转速，橙色把速度换成整数计数再读回来。
+2. 在[逐拍读数](../../records/reports/stand-servo-resolution/frames.csv)搜索`selected-first,223,321,`。这一行的`loaded`是1，表示双脚受力条件满足。看`raw`列的0.1084112，它比转速门槛大。
+3. 用计算器输入0.1084112÷0.076699，约等于1.41。假定舵机报告最接近的整数，1.41就记为1格，换回去只有0.076699rad/s。现在会提前结束等待。
+4. 看下一行第322步，原始读数也降到门槛以内。两种判断相差一拍，即20ms。对照[首次时刻](../../records/reports/stand-servo-resolution/paths.csv)里的`selected-first,223,counts,`，可以读到322、321、20。
+5. 打开[原厂包字段和单位](../../records/reports/board-support-audit/README.md)。原厂固件给出了换算常数，这里的取整与接收时刻属于模拟假设，真机还要单独记录。
+
+在XGO-Duck目录运行以下命令。三项分别复查角度作差、状态包顺序和速度计数，只需要Python和NumPy。
+
+```powershell
+python scripts/validation/recount_stand_rate_estimate.py
+python scripts/validation/recount_stand_state_packet.py
+python scripts/validation/recount_stand_servo_resolution.py
+```
+
+预期依次核对1476个采样、5240个合成状态包和100次路径判断。
 
 ### 读懂一拍等待
 
