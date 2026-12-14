@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|怎么看清录像帧之间发生了什么？|[右脚有四个接触点为什么还会转](#右脚有四个接触点为什么还会转)|
 |怎样判断改动有没有用？|[同一个动作怎么做公平对照](#同一个动作怎么做公平对照)|
 |看着已经站起来，为什么还失分？|[297号的7拍](#怎么找出297号失分的7拍)|
 |接地判断怎么影响落地？|[连续100拍的两个例子](#为什么少报几次接地也可能错过落地)|
@@ -748,6 +749,44 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 右脚有四个接触点为什么还会转
+
+打开[20秒慢放](../../records/reports/rise-right-pitch-response/response.mp4)，在约1.5秒暂停看上排。左中两格是原样重复，右格只把右髋目标减小0.02rad，持续20ms。第1次恢复的早触发写成`p1-s1`。这里看的是297号起身末段。
+
+在VS Code中打开XGO-Duck文件夹，选择PowerShell终端。输入`Test-Path records/reports/rise-right-pitch-impulse/sole.csv`，看到`True`再继续。如果当前目录是RL-Project，先执行`Set-Location XGO-Duck`。下面的命令只读表格，不需要显卡或机器人。
+
+**第一步，看看减速能维持多久。**
+
+```powershell
+Import-Csv records/reports/rise-right-pitch-response/paired.csv |
+    Where-Object { $_.tag -eq 'p1-s1' -and $_.ms -in '60','200' } |
+    Format-Table ms,a,b,trial,result
+```
+
+`a`和`b`是两遍对照，`trial`是调整组，单位为rad/s。首次录像60ms这一行约为1.467、1.467、1.368，结果为`slower`。到200ms变成1.073、1.027、1.120，结果为`faster`。再打开[补录对照表](../../records/reports/rise-right-pitch-impulse/comparison.csv)，同一组200ms的`result`是`overlap`。调整组仍比平均值快，但和较快对照的差已经小于两遍对照之间的差。这里能确认短时减速，长期效果还要复核。
+
+**第二步，找出录像里看不清的4ms。**
+
+```powershell
+Import-Csv records/reports/rise-right-pitch-impulse/sole.csv |
+    Where-Object { $_.scene -like 'p1-s1-*' -and $_.ms -in '180','184' } |
+    Format-Table scene,ms,points,span_mm,near_mm,far_mm
+```
+
+看[接触分布图](../../records/reports/rise-right-pitch-impulse/impulse.png)左半边。180ms时三行的`points`全是4。两遍对照最远两点间距`span_mm`约49mm，调整组`minus`只有2.46mm。想象把两根手指并拢或分开放在桌上，尝试阻止一张纸转动。手指相距多远也会影响效果。
+
+看`far_mm`这一列，正值表示脚底远端离地，负值表示仿真中已压入地面。调整组从180ms时的+0.085mm变到184ms时的−0.243mm，接触间距同时扩大到49mm。两个求解步起点只差4ms，录像每20ms才取一帧。
+
+**第三步，看看两次延迟是否来自同一关节。**
+
+```powershell
+Import-Csv records/reports/rise-right-pitch-impulse/integrated.csv |
+    Where-Object { $_.start_ms -eq '0' -and $_.end_ms -in '180','144' } |
+    Format-Table tag,end_ms,extra_height_mm,hip_pitch,knee,ankle
+```
+
+对同一对脚底点，正值表示该项让远端相对近端更高，负值表示抵消部分高差。第1行右膝`knee`约+0.449mm，右踝`ankle`约−0.290mm。第2行右髋俯仰`hip_pitch`约+0.810mm。总高差还包含躯干和其他关节的贡献。可以用[完整分解](../../records/reports/rise-right-pitch-impulse/README.md)检查自己的读数。
 
 ### 同一个动作怎么做公平对照
 
