@@ -2,6 +2,10 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 什么时候开始转动
+
+[起身转速曲线](../../records/reports/rise-rotation-window/rotation.png)与[逐拍对照](../../records/reports/rise-rotation-window/README.md)显示，移近原点后，439号两遍都在第401步前持续转动，677号两遍的总角速度则在评分开始后第407和409步才首次超限。原位置的677号两遍分别只有0拍和1拍超速。接下来回到原位置核对脚底切向力和绕竖直轴的力矩。
+
 ### 左脚短暂接住后能否持续承重
 
 **保留现有控制和权重。** [677号单拍左踝对照](../../records/reports/rise-ankle-increment/README.md)在第353步只减少0.001rad。移近原点后，候选第358步的左脚载荷由两遍原控制的零提高到0.520倍体重，16ms后再次低于门槛。90次求解中双足达标次数依次为88、87、88，候选与原控制较好的一遍持平。[载荷曲线](../../records/reports/rise-ankle-increment/curve.png)和[逐例结果](../../records/reports/rise-ankle-increment/results.csv)可复查这个差别。

@@ -747,6 +747,18 @@ Import-Csv records/reports/rise-ankle-increment/signals.csv |
 
 预期两行都属于第358步。`left`从约0.484降到0，这里是每4ms求解一次的载荷，按体重归一化。[逐例表](../../records/reports/rise-ankle-increment/results.csv)里的`left_358`约为0.520，取自控制器读入状态的时刻。要判断整段是否更稳，再比较`double_count`，原控制甲、乙和候选分别为88、87、88次。[从快照复算](../../records/reports/rise-ankle-increment/README.md)
 
+#### 再练一次，先看哪条线越过门槛
+
+打开[站立前后转速图](../../records/reports/rise-rotation-window/rotation.png)，先看右下图的蓝点。677号第2遍在第407步总角速度已经超过1rad/s。再看右上图蓝点，单看竖直轴分量要到第408步才越线。这两点差一拍，也就是20ms。用下面的命令查原始读数。
+
+```powershell
+Import-Csv records/reports/rise-rotation-window/aligned.csv |
+    Where-Object { $_.world -eq '677' -and $_.trial -eq '2' -and $_.k -in '407','408' } |
+    Format-Table k,vertical,total,left,right
+```
+
+第407步的`vertical`约为−0.891，`total`约为1.018。判断是否通过看总角速度，找出向哪个方向转再看分量。[对照439号和原位置两遍](../../records/reports/rise-rotation-window/README.md)
+
 ### 间隙为负就代表头部在承重吗
 
 先看[上下两排曲线](../../records/reports/rise-head-boundary/jaw.png)。右上图中439号在40ms时，三组头部最低点都略低于地面。再看右下图，同一时刻只有原控制甲还在承重。高度和力是两个不同的量。

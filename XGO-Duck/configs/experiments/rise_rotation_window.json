@@ -1,0 +1,19 @@
+{
+  "source": "rise-shift-feedback",
+  "hash": "34d5fc5eef94e3fd51557649089f6ebad25acb45a40b571c3d36a3958050bba2",
+  "worlds": [
+    439,
+    677
+  ],
+  "comparison": [
+    223,
+    297
+  ],
+  "threshold": 1.0,
+  "minimum_frames": 3,
+  "score_start": 401,
+  "dt": 0.02,
+  "foot_threshold": 0.1,
+  "hardware_io": false,
+  "learning_updates": 0
+}

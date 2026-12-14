@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-ankle-increment",
+  "current_phase": "rise-rotation-window",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "ankle_increment_reviewed",
+      "status": "rotation_window_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第401步前回看439号和677号，按原位置与移近位置分别对齐转速、双脚支撑和关节目标，找出绕竖直轴转动何时开始积累。先用已有数据验证，再选单项对照。",
+      "next": "优先从原位置复查439号第391至401步和677号第401至416步。先核对快照能否重现原转动，再按4ms补录双脚切向力、接触点及绕质心竖直轴的力矩，和两遍原控制对齐后再决定单项改动。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -318,7 +318,8 @@
       "rise_shift_repeat": "records/reports/rise-shift-repeat/README.md",
       "rise_shift_feedback": "records/reports/rise-shift-feedback/README.md",
       "rise_shift_onset": "records/reports/rise-shift-onset/README.md",
-      "rise_ankle_increment": "records/reports/rise-ankle-increment/README.md"
+      "rise_ankle_increment": "records/reports/rise-ankle-increment/README.md",
+      "rise_rotation_window": "records/reports/rise-rotation-window/README.md"
     },
     {
       "order": 5,
@@ -3500,5 +3501,22 @@
     "report_sha256": "d9be4eceae84ccee91f02492a592df1dd11aeb7f37913ff8781d7f7b14e8e95b",
     "evidence": "records/reports/rise-ankle-increment/decision.json",
     "next": "从第401步前回看439号和677号，按原位置与移近位置分别对齐转速、双脚支撑和关节目标，找出绕竖直轴转动何时开始积累。先用已有数据验证，再选单项对照。"
+  },
+  "rise_rotation_window": {
+    "status": "reviewed",
+    "run_id": "rise-rotation-window",
+    "started": "2026-12-15T04:11:16.524354+08:00",
+    "objective": "从第401步前回看439号和677号，按原位置与移近位置分别对齐转速、双脚支撑和关节目标，找出绕竖直轴转动何时开始积累。先用已有数据验证，再选单项对照。",
+    "acceptance": "按世界竖直轴分解角速度，以连续3拍绝对值超过1rad/s标记持续转动，保留全部短时越线。分别查距401步最近的一段和评分期第一段。以每拍动作下发前的角速度、双脚载荷和目标对齐下一拍转速变化。连续3拍只用于定位，实际评分仍逐拍检查总角速度。",
+    "protocol": "configs/experiments/rise_rotation_window.json",
+    "protocol_sha256": "856c11c5902b2f027eb93ac00c6b4d079b4815d6e480532133c092df617db42f",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T04:13:31.907957+08:00",
+    "report": "records/reports/rise-rotation-window/README.md",
+    "report_sha256": "9da7e9bcf0dc2f3f2e294c5b324dbfa5ab9a80571c97a4ea2dd54112b0beb8ad",
+    "evidence": "records/reports/rise-rotation-window/summary.csv",
+    "next": "优先从原位置复查439号第391至401步和677号第401至416步。先核对快照能否重现原转动，再按4ms补录双脚切向力、接触点及绕质心竖直轴的力矩，和两遍原控制对齐后再决定单项改动。"
   }
 }
