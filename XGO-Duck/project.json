@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-turn-room",
+  "current_phase": "rise-hip-trial",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从第365步前追踪297号左髋偏航速度接近零和右髋侧摆加快的先后，按控制器接手时刻与同一步号对齐167、223和465号。先核对两侧目标、实际力矩、支撑和转身速度，再从分歧前快照验证一项改动。",
+      "next": "用第362步后48至60ms的同组轨迹，分开核对双脚角冲量、整机角动量和躯干相对四肢的转动。先解释第1、2、4组为何在60ms共同加速，再依据重复证据选择单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -343,7 +343,9 @@
       "right_pitch_impulse": "records/reports/rise-right-pitch-impulse/README.md",
       "right_pitch_drive": "records/reports/rise-right-pitch-drive/README.md",
       "turn_clock": "records/reports/rise-turn-clock/README.md",
-      "turn_room": "records/reports/rise-turn-room/README.md"
+      "turn_room": "records/reports/rise-turn-room/README.md",
+      "hip_order": "records/reports/rise-hip-order/README.md",
+      "hip_trial": "records/reports/rise-hip-trial/README.md"
     },
     {
       "order": 5,
@@ -4196,5 +4198,47 @@
     "qualifying_windows": 0,
     "peer_evidence": "records/reports/rise-turn-room/windows.csv",
     "next": "从第365步前追踪297号左髋偏航速度接近零和右髋侧摆加快的先后，按控制器接手时刻与同一步号对齐167、223和465号。先核对两侧目标、实际力矩、支撑和转身速度，再从分歧前快照验证一项改动。"
+  },
+  "rise_hip_order": {
+    "status": "reviewed",
+    "run_id": "rise-hip-order",
+    "started": "2026-12-15T06:57:25.518604+08:00",
+    "objective": "从第365步前追踪297号左髋偏航速度接近零和右髋侧摆加快的先后，按控制器接手时刻与同一步号对齐167、223和465号。先核对两侧目标、实际力矩、支撑和转身速度，再从分歧前快照验证一项改动。",
+    "acceptance": "从第349步快照恢复4次，保留已有左髋俯仰单拍修正。每次下发第349至385步共37拍，记录4个场景每4ms的关节目标、延迟、力矩、关节速度、接触力及绕质心的力矩。以接手时钟和绝对步号分别对齐。比较297号4条轨迹与历史上连续合格150拍的167、223、465号同期12条轨迹。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_hip_order.json",
+    "protocol_sha256": "e606889eb4e5c8e2afb7cf75866f674f994ebb977d0f9910f318a3c22becee85",
+    "result": "records/reports/rise-hip-order/events.csv",
+    "result_sha256": "1e96075f0d0d92c88bf6f03697c2c25065baa57e54734a8dd09e6244a038b0bb",
+    "next": "从297号第362步指令下发前的同一快照做两遍原控制和一组右髋侧摆对照。只把满足条件时首拍正向增量上限从0.04改为0.02rad。检查能否减少左脚卸载和末段转身超限。",
+    "reviewed": "2026-12-15T07:10:40.863800+08:00",
+    "report": "records/reports/rise-hip-order/README.md",
+    "report_sha256": "fd299bd8532619cfb9195d3c69dc0fc102760abbed225450acffb086ce9ba5c0"
+  },
+  "rise_hip_trial": {
+    "status": "reviewed",
+    "run_id": "rise-hip-trial",
+    "objective": "从297号第362步指令下发前的同一快照做两遍原控制和一组右髋侧摆对照。只把满足条件时首拍正向增量上限从0.04改为0.02rad。检查能否减少左脚卸载和末段转身超限。",
+    "acceptance": "第349步恢复4次，保持共同左髋俯仰调整。每次从第362步同状态分三路，两遍对照保持原输出。仅在双脚各承重至少10%体重、头部未触地、估计转速低于−1rad/s、左髋偏航目标上升且右髋侧摆目标增量大于0.02002rad时下调当拍右髋侧摆增量。记录是否实际执行、两侧髋部响应、第365至371步的左脚逐4ms零载次数和第401至420步合格拍数。",
+    "started": "2026-12-15T07:00:31.821942+08:00",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_hip_trial.json",
+    "protocol_sha256": "1646b0cc842d0a9e82288cd3ce0eb4320b1afe393cda7a789459a48433d471d0",
+    "extra_review": "沿第362步后的4ms轨迹分开看右髋侧摆、绕竖直轴转动和躯干总角速度。核对4组调整相对两遍原控制的方向何时从一致变为相反。",
+    "moment_review": "用同批已有数据把左脚绕质心竖直轴力矩差分成压力中心移动、水平合力改变和绕压力中心的力矩改变。逐对验证三项之和，分别比较48、52和56ms，检查相邻帧是否抵消。",
+    "reviewed": "2026-12-15T07:10:40.863800+08:00",
+    "report": "records/reports/rise-hip-trial/README.md",
+    "report_sha256": "010e7e91c2979e2e5381e96f0ab1ef1936453cc60a82149b857cb00bc9f114f2",
+    "result": "records/reports/rise-hip-trial/comparison.csv",
+    "result_sha256": "309dacbfb36d7f5c8e49c020a8f15504db8002d99a86a0aea8dca1ac826c89b8",
+    "controls": 748,
+    "delivered": 4,
+    "qualifying_windows": 0,
+    "moment_evidence": "records/reports/rise-hip-trial/moments.csv",
+    "next": "用第362步后48至60ms的同组轨迹，分开核对双脚角冲量、整机角动量和躯干相对四肢的转动。先解释第1、2、4组为何在60ms共同加速，再依据重复证据选择单项对照。"
   }
 }

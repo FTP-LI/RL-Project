@@ -1,0 +1,5 @@
+signal,lower_ms,higher_ms,split_ms
+Rr,8,88,76
+Ly,,8,88
+yaw,8,,60
+speed,108,8,40

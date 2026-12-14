@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|怎样区分一瞬间减速和持续站稳？|[右髋变慢了，为什么还站不稳](#右髋变慢了为什么还站不稳)|
 |如何判断修改真的生效了？|[触发了为什么指令没有改变](#触发了为什么指令没有改变)|
 |怎么看清录像帧之间发生了什么？|[右脚有四个接触点为什么还会转](#右脚有四个接触点为什么还会转)|
 |怎样判断改动有没有用？|[同一个动作怎么做公平对照](#同一个动作怎么做公平对照)|
@@ -750,6 +751,30 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 右髋变慢了，为什么还站不稳
+
+先打开[297号三路同步慢放](../../records/reports/rise-hip-trial/trial.mp4)。左上和右上是两遍原控制，左下只限制了第362步右髋向外摆动的目标增量。暂停在第1组第369步，左下总角速度约1.29rad/s，另两路约1.37rad/s。先猜一下，这一组最后能站稳吗？
+
+在VS Code打开XGO-Duck目录，在PowerShell粘贴下面的命令。只读取两张表，无需启动仿真。
+
+```powershell
+$folder = 'records/reports/rise-hip-trial'
+Import-Csv "$folder/early.csv" |
+    Where-Object { $_.ms -in '32','40','60' } |
+    Format-Table batch,ms,L_N_change,R_N_change,speed_change
+Import-Csv "$folder/comparison.csv" |
+    Format-Table tag,a,b,cap,zero_a,zero_b,zero_cap,qualifies
+```
+
+**先找变化。** 第一张表中，batch是第几次恢复，ms是距离第362步开始过了多少毫秒。每项差值都用限幅组减去同组两遍原控制的平均值。L_N_change和R_N_change是左右脚载荷差，单位为牛顿。speed_change是总角速度差，负数表示转得更慢。
+
+- 找到32ms的4行。只有第1组的左脚载荷差是正值，约+0.015N。此时4组总角速度差都为正。
+- 再看40ms。第1组总角速度差约−0.00057rad/s，另外3组仍为正。到60ms，第1组已变为约+0.040rad/s。看[前80ms曲线](../../records/reports/rise-hip-trial/early.png)可以复查变化顺序。
+
+**再看能否站稳。** 第二张表中，a、b、cap分别为两遍原控制和限幅组在第401至420步的合格拍数。zero开头的三列是之前35次求解中左脚零载次数。第1组限幅后零载从5次减到4次，合格拍数也达到13拍，但要求连续20拍全部合格。4组的qualifies都是0，所以这项改动暂不采用。
+
+想继续追原因，可以从[左脚力矩为什么会反向](../../records/reports/rise-hip-trial/README.md#左脚力矩为什么会反向)开始。试着把第1组56ms的三项相加，看看哪两项抵消了压力中心位置变化的影响。
 
 ### 触发了为什么指令没有改变
 
