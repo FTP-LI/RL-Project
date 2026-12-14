@@ -1,0 +1,13 @@
+{
+  "objective": "只用延迟时刻的姿态和机身局部角速度，按恒定角速度向当前时刻外推。比较同一延迟下补偿前后783拍、62拍交接窗口和9个实际交接时刻的接触误判，保留机身高度和关节角真值。",
+  "source": "d15187f2aada93f23ddc1a88011306904d8536ec51c60a50c6ce09815ed78892",
+  "prior_results": "41ffb02a72e464cc90227d6cae925120b1a6918233388be4730907147863fc2e",
+  "lag_ms": [
+    4,
+    12,
+    20
+  ],
+  "method": "right multiply body-rate quaternion",
+  "training": false,
+  "hardware": false
+}

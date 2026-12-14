@@ -1,0 +1,41 @@
+{
+  "source": "rise-head-free-streak",
+  "collection_sha256": "1977020de6b109d299252f80a7cfe57611f89cfc840b738310722ac5c4c96387",
+  "worlds": [
+    297,
+    439,
+    677
+  ],
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "head-free"
+  ],
+  "start": 343,
+  "end": 429,
+  "dt_ms": 4,
+  "control_ms": 20,
+  "focus": [
+    [
+      297,
+      351
+    ],
+    [
+      677,
+      345
+    ],
+    [
+      439,
+      345
+    ]
+  ],
+  "sources": {
+    "records/reports/rise-turn-at-428/readings.csv": "50da49f4bb28531aeb7865cd705cbf5ab405d60301a082f6b8a0347dd2e2d2fd",
+    "records/reports/rise-head-free-streak/gate.csv": "935d73d081df02e7b9accfb7bb4fde517b996de9109d11ef45e22e034740aa7b",
+    "records/reports/rise-head-free-streak/handoff-traces.npz": "a23f0c5790daee1c2b75f4d37d5d0595d5030a23c1ac736cffe1569df0042e0b",
+    "records/reports/rise-head-free-streak/intervals.npz": "eda51cc5b8d1d528a65233be8a2c1f25b2900552a284cd76438c586d0477ebd6",
+    "records/reports/rise-turn-at-428/turn.npz": "b4353f85491fc0da356e6064b1713fd6a44522159d65ad50e19e7cb579cc10e8"
+  },
+  "learning_updates": 0,
+  "hardware_io": false
+}

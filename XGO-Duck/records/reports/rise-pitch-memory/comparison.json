@@ -1,0 +1,81 @@
+{
+  "arms": [
+    {
+      "role": "selected-first",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 885,
+      "terminal": 885,
+      "roll": 886,
+      "complete": 885,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 886,
+      "terminal": 886,
+      "roll": 886,
+      "complete": 886,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "pitch-memory",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 887,
+      "terminal": 887,
+      "roll": 887,
+      "complete": 887,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    }
+  ],
+  "gate": {
+    "min_foot_bw": 0.1,
+    "min_height_m": 0.11916,
+    "speed_rad_s": 1.0,
+    "tilt_deg": 19.0,
+    "consecutive": 1,
+    "blend_controls": 25
+  },
+  "shared_omissions": [
+    297,
+    439,
+    677
+  ],
+  "physical": "061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33",
+  "changed": [
+    167,
+    223,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677
+  ],
+  "gains": [],
+  "lost": [],
+  "posture_losses": [],
+  "pass_screen": false,
+  "controller": "e94830baadf6a1f806f7ce9e3a240e2267a1614f00038ff36169b9d4ae65160a",
+  "memory": "d88ec95afe43b649eab03048aa614a72d351dc739434f226fb62bff64c97e26a",
+  "learning_updates": 0,
+  "hardware_io": false
+}

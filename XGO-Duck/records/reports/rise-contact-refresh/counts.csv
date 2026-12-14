@@ -1,0 +1,10 @@
+role,world,N,changed,flag_gap,next_gap,pre_mesh_gap,at_mesh_gap
+selected-first,297,87,3,0,0,0,0
+selected-first,439,87,0,0,0,0,0
+selected-first,677,87,7,0,0,0,0
+selected-repeat,297,87,2,0,0,0,0
+selected-repeat,439,87,0,0,0,0,0
+selected-repeat,677,87,4,0,0,0,0
+head-free,297,87,7,0,0,1,0
+head-free,439,87,5,0,0,0,0
+head-free,677,87,10,0,0,0,0

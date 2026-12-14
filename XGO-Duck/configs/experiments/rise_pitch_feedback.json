@@ -1,0 +1,21 @@
+{
+  "source": "rise-head-free-streak",
+  "source_sha256": "312b3220d796ba3a78a9bbc83394528b452b404ac08c8b8100a22c2bb168ac8b",
+  "collection_sha256": "1977020de6b109d299252f80a7cfe57611f89cfc840b738310722ac5c4c96387",
+  "model": {
+    "model": "artifacts/delivery/trained/walk-common-base.onnx",
+    "model_sha256": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "seed": 1257
+  },
+  "joint": 2,
+  "history_index": 36,
+  "length": 25,
+  "tolerance": 2e-05,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "files": {
+    "records/reports/rise-head-free-streak/blend.npz": "4d404b31246519c91ef6339586df0bf062d8e1ceea7c52b38279a419781bd6f2",
+    "records/reports/rise-head-free-streak/gate.csv": "935d73d081df02e7b9accfb7bb4fde517b996de9109d11ef45e22e034740aa7b",
+    "records/reports/rise-head-free-streak/timing.csv": "09ebdcd381c331c2257a505ac187a0e2c07a450e44d9bf2aba499d736024b4af"
+  }
+}

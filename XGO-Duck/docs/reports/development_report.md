@@ -2,14 +2,28 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 左髋动作记忆与起身结果
+
+**候选共通过887/896例，固定8例共同恢复0例，要求至少2例。** 同一第342步快照的两遍原控制分别有885、886例通过按时起身、末段连续站稳和滚翻准入。候选保持了请求姿态和实际落地姿态两套通过率，多恢复了固定名单外的346号。297、439、677号的末段合格拍数仍均为0/150。保留已验收控制与权重。
+
+唯一输入改动是在站立交接后的24拍，用上次已下发的左髋俯仰目标替代模型原请求的动作记忆。8例中7例首次改动时，变化最大的电机目标是左膝。297、439、677号在24拍内的最大目标差均出现在踝关节。
+
+[联合结果与复查](../../records/reports/rise-pitch-memory/README.md) · [三组慢放](../../records/reports/rise-pitch-memory/rise.mp4) · [第401步截图](../../records/reports/rise-pitch-memory/step-401.png) · [左髋请求、下发与实测曲线](../../records/reports/rise-pitch-memory/pitch.png) · [分姿态统计](../../records/reports/rise-pitch-memory/postures.csv)
+
+### 头部接触与交接输入
+
+[接触刷新复查](../../records/reports/rise-contact-refresh/README.md)核对了783组读数。接触力按积分前的姿态求解，随后身体运动4ms，控制器在新姿态下读取刷新后的接触标志。297号第351步，原控制甲的头部最低点距地面−0.25μm，乙为+2.28μm。两遍选择了不同的交接时刻。
+
+[固定输入复算](../../records/reports/rise-pitch-feedback/README.md)只替换左髋俯仰的上一拍动作记忆。24条轨迹中23条的平均请求偏差变小。600拍中，154拍的左髋目标改变超过0.00002rad。[电脑端角速度补偿](../../records/reports/stand-contact-timing/README.md)在12ms延迟假设下减少误报，但交接窗口内39个有接触的时刻漏掉26个。继续使用原接触保护。
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
+
 **连续三拍读到头部离地，仍有7/8个候选交接窗口出现短暂受力。** 从第342步同一快照复跑，原控制甲、乙和三拍候选同时通过按时起身、末段站稳、滚翻准入的分别为886、887、886例，每组896例。固定8例中共同恢复0例，要求至少2例。按请求和实际落地统计的仰卧起身均比原控制乙少1例。保留原控制和权重。
 
 297号在原控制乙中站稳149/150拍。第428步双脚仍有载荷、头部已卸载，躯干角速率达到1.269rad/s，超过1rad/s。第427至428步的竖轴转速增量为0.369rad/s，整机角动量项占0.352rad/s。见[转动分解和逐步复查](../../records/reports/rise-turn-at-428/README.md)及[交接和转速曲线](../../records/reports/rise-turn-at-428/turn.png)。对齐297号第351步和677号第345步，核对求解结束到控制器取数之间接触数据的刷新顺序，用439号复核。区分同一步的采样差和物理轨迹差，再决定单项对照。
 
 [交接前的差异](../../records/reports/rise-count-onset/README.md) · [三拍离地对照](../../records/reports/rise-head-free-streak/README.md) · [接触慢放](../../records/reports/rise-head-free-streak/contact.mp4) · [五例起身慢放](../../records/reports/rise-head-free-streak/rise.mp4) · [采样时刻复核](../../records/reports/stand-head-sampling/README.md)
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 **站立交接时只把关节转速换成整数读数，固定8例共同恢复1例，要求至少2例。** 以第341步同一快照复跑，原控制甲乙各887/896例通过起身、末段持稳和滚翻准入，量化组888/896例。两套四姿态按时起身率保持。439号站满150拍，但量化前的接手时刻已经不同。297号从146拍降到0拍，677号仍为0拍。继续保留现用方案，权重和实机状态不变。
 

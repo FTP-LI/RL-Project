@@ -419,6 +419,10 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|左髋输入为什么会影响左膝？|[只改左髋输入，为什么要看左膝](#只改左髋输入为什么要看左膝)|
+|同一步的接触信号如何刷新？|[同一步号下，哪个读数决定交接](#同一步号下哪个读数决定交接)|
+|模型请求改变后会下发多少？|[怎样判断一项修改有没有传到电机](#怎样判断一项修改有没有传到电机)|
+|延迟补偿会漏掉接触吗？|[姿态延迟12ms会发生什么](#姿态延迟12ms会发生什么)|
 |同一步号的两个载荷怎么看？|[同一步为什么有两个头部载荷](#同一步为什么有两个头部载荷)|
 |两次读数之间发生了什么？|[为什么两帧都显示离地，中间却碰到了地面](#为什么两帧都显示离地中间却碰到了地面)|
 |总分多了1例，单个场景能否变差？|[总分提高了，为什么还要看297号](#总分提高了为什么还要看297号)|
@@ -712,6 +716,58 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 只改左髋输入，为什么要看左膝
+
+先打开[第401步截图](../../records/reports/rise-pitch-memory/step-401.png)。从左到右是原控制甲、原控制乙、左髋动作记忆候选。第3行的346号在右图站住了。它属于固定名单外的场景。回到第1行的297号，右图头部和右脚接地。用下面两条命令，看看两者的成绩和首次动作变化。
+
+```powershell
+$dir = 'records/reports/rise-pitch-memory'
+Import-Csv "$dir/hold.csv" | Where-Object { $_.world -in '297','346' } | Format-Table role,world,fixed,stable,passed
+Import-Csv "$dir/coupling.csv" | Where-Object { $_.world -in '297','346' } | Format-Table world,first,first_main,peak_step,peak_joint
+```
+
+第一张表的fixed为1才属于固定8例。stable满分150拍，passed为1代表三项同时通过。第二张表的first_main是首次改动时目标变化最大的关节。两行都是left_knee，即左膝。模型一次计算14个关节，一项输入可以同时改变多项输出。
+
+[三组慢放](../../records/reports/rise-pitch-memory/rise.mp4)里找到297号第362步。此时两种输入都会让左髋目标减少0.04rad，达到单拍限速。左踝目标却差约0.05783rad，这是两个不同目标间的距离。分别查看每个目标与上一拍的距离，才能判断有没有违反单拍限速。[试验报告和复查命令](../../records/reports/rise-pitch-memory/README.md)
+
+### 同一步号下，哪个读数决定交接
+
+先看[头部接触刷新图](../../records/reports/rise-contact-refresh/refresh.png)。沿左上角的橙色虚线，从左向右看297号原控制乙。地面是0线。起点在地面以下，终点到了地面以上。1μm是0.001mm，这里看到的是仿真碰撞网格的位置。
+
+在XGO-Duck目录运行下面的PowerShell命令。
+
+```powershell
+$rows = Import-Csv records/reports/rise-contact-refresh/focus.csv
+$rows | Where-Object { $_.world -eq '297' } | Format-Table role,k,prev_bw,decision_bw,flag,next_bw
+python scripts/validation/recount_rise_contact_refresh.py
+```
+
+按时间顺序读第二行。prev_bw约为0.133，说明上一次求解时头部还承担约13.3%的体重。随后身体运动了4ms，仿真器刷新接触，decision_bw和flag都为0。原控制乙在第351步交接。接着下一次求解，next_bw也是0。交接逻辑实际检查的是flag。下一次求解发生得更晚，只能用来复核。
+
+把命令中的297换成677，会看到原控制乙从无载荷变成有载荷。再换成439，两遍都读到0。复算预期看到783组对照，changed为38，pre_mesh_gap为1，at_mesh_gap为0。见[接触更新记录](../../records/reports/rise-contact-refresh/README.md)。
+
+### 怎样判断一项修改有没有传到电机
+
+[左髋俯仰反馈试验](../../records/reports/rise-pitch-feedback/README.md)把站立模型的输入拆成两份。两份都使用同一拍的传感器记录，只有下标36不同。这个数告诉模型上一拍左髋俯仰做了什么。原来填模型上次提出的动作，试验改成上次真正下发的目标相对站立参考角的偏移。
+
+先找原控制甲的297号，看第353步。
+
+```powershell
+Import-Csv records/reports/rise-pitch-feedback/packets.csv | Where-Object { $_.role -eq 'selected-first' -and $_.world -eq '297' -and $_.k -eq '353' } | Format-List request,revised_request,projected,revised_projected,delta
+```
+
+模型请求从−0.32044变为−0.32545rad，差约0.00501rad。混合后准备发给电机的目标只差约0.00040rad。为什么差距变小了？站立模型刚接手，这是第2拍，权重只有2/25。用0.00501乘以2/25，结果约为0.00040。这里单独用旧记录试算。要知道机器人能否站稳，还得真的让它按新目标运动，记录后续的姿态和评分。
+
+### 姿态延迟12ms会发生什么
+
+打开[反馈时刻与误判图](../../records/reports/stand-contact-timing/delay.png)。右图蓝色柱子比红色高，说明补偿让误报变少。再看左图，同一组补偿却漏掉26次接触。下面用两条原控制试着复查原因。
+
+```powershell
+Import-Csv records/reports/stand-contact-timing/forecast.csv | Where-Object { $_.world -eq '297' -and $_.k -eq '351' -and $_.role -like 'selected-*' } | Format-Table role,contact,ideal,imu_lag12,imu_predict12
+```
+
+contact等于1说明头部接触。后三列依次是同步读数、延迟12ms和用旧角速度推算到当前的最低点高度，单位μm。假设大于零就离地，哪一行会从判错变成判对？原控制乙的第二行判对了，甲的第一行又判错了。两行都要保留。这里还借用了仿真提供的机身高度。详见[电脑端采样复查](../../records/reports/stand-contact-timing/README.md)。
 
 ### 同一步为什么有两个头部载荷
 
