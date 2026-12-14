@@ -1,0 +1,13 @@
+method,previous,after,number
+motion,absent,absent,1
+motion,early,absent,1
+motion,early,early,18
+motion,neither,neither,34
+motion,same,absent,18
+motion,same,same,1706
+rounded_motion,absent,absent,1
+rounded_motion,early,absent,1
+rounded_motion,early,early,17
+rounded_motion,neither,neither,34
+rounded_motion,same,absent,17
+rounded_motion,same,same,1708

@@ -419,6 +419,9 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|看着已经站起来，为什么还失分？|[297号的7拍](#怎么找出297号失分的7拍)|
+|接地判断怎么影响落地？|[连续100拍的两个例子](#为什么少报几次接地也可能错过落地)|
 |指令和实际动作怎么分开看？|[右膝收到新目标，就一定按要求动了吗](#右膝收到新目标就一定按要求动了吗)|
 |步末为零就没踩过地吗？|[为什么步末为零，右脚仍然接过力](#为什么步末为零右脚仍然接过力)|
 |膝盖弯到位就能接手吗？|[左膝达到目标，为什么还要等](#左膝达到目标为什么还要等)|
@@ -727,6 +730,55 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 为什么策略想动，左髋却还在往另一边转
+
+看[左髋俯仰的三张曲线](../../records/reports/rise-pitch-delivery/pitch.png)。横轴是交接后经过的拍数，每拍20ms。先看上排297号的红线。左图是站立策略希望到达的角度，中图是控制器实际发出去的角度，右图是这一拍发指令前测得的关节角。不能用同一拍右图的读数判断新指令有没有生效。
+
+在XGO-Duck目录的PowerShell执行。下载公开工程后即可读取，不需要连接小鸭。
+
+```powershell
+$hip = Import-Csv records/reports/rise-pitch-delivery/hip.csv
+$hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
+    Format-Table k,offset,base,request,blend,sent,measured,next_measured,clipped
+```
+
+1. 找第349步，即交接后第2拍。起身给出的角度`base`约为−0.16104rad，站立请求`request`约为−0.12463rad。这一拍站立控制只占12%。
+2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
+3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
+4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 怎么找出297号失分的7拍
+
+打开[左髋单拍慢放](../../records/reports/rise-pitch-guard/rise.mp4)，拖到约11秒，看右下角的297号。第401步它正站着。评分要求从这一步起连续150拍都站稳。用下面的命令列出它在哪些步失分。
+
+```powershell
+$rows = Import-Csv records/reports/rise-pitch-guard/motion.csv
+$miss = @($rows | Where-Object {
+    $_.role -eq 'pitch-guard' -and $_.world -eq '297' -and
+    [int]$_.k -ge 401 -and [int]$_.k -le 550 -and $_.stable -eq '0'
+})
+$miss | Format-Table k,speed_rad_s,left,left_fresh,stable
+150 - $miss.Count
+```
+
+结果应是143。第405至408步和第417至418步的转速超过1rad/s。第409步的转速只有0.943rad/s，为什么也失分？看原评分用的左脚接触标志`left`，0表示没检测到接触。画面用的刷新读数`left_fresh`为1。这两次读数不同，复查时按原评分计数。即使只看6次转速超限，也无法满足连续150拍合格的条件。
+
+再打开[交接表](../../records/reports/rise-pitch-guard/handoff.csv)，查找`pitch-guard,297`这一行。第349步实际下发角约为−0.18528rad。对比[左髋指令与实测角](../../records/reports/rise-pitch-guard/response.csv)中第350步的实测角−0.17706rad。最后查[分姿态结果](../../records/reports/rise-pitch-guard/README.md)，判断仅凭这个画面能否决定续训。
+
+### 为什么少报几次接地也可能错过落地
+
+看[两个落地例子](../../records/reports/roll-sole-motion/motion.png)。同样要求连续100拍站稳，每拍20ms。对于17号，第一拍被错过就会差一拍。对于893号，一次本应归零的计数没有清零，就会提前切换。
+
+```powershell
+Import-Csv records/reports/roll-sole-motion/example.csv |
+    Where-Object { $_.method -in 'original','motion' -and
+        (($_.world -eq '17' -and $_.k -in '667','766') -or
+         ($_.world -eq '893' -and $_.k -in '671','762')) } |
+    Format-Table method,world,k,signed_mm,delta_mm,observed,predicted,count
+```
+
+`original`读取原始接触标志，`motion`从脚底相对位置及变化量估计。第667步17号的高度差绝对值只有0.062mm，最近一拍却变化了1.211mm。它已接地，估计没认出来。到第766步原始计数是100，估计只有99。再看第762步的893号，两个计数是91和100。到[落地复查报告](../../records/reports/roll-sole-motion/README.md)中核对两种误差各自发生的次数。
 
 ### 右膝收到新目标，就一定按要求动了吗
 

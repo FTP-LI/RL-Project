@@ -1,0 +1,18 @@
+{
+  "source": "configs/experiments/roll_sole_gap.json",
+  "source_sha256": "6be66d83aafa89c6a5f7ad5f7d0bdbad840c4c107c8c015d7ac16486db4de120",
+  "dt": 0.02,
+  "limit_mm": 1.0,
+  "max_delta_mm": 1.0,
+  "resolution": 4095,
+  "hold": 100,
+  "deadline": 350,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "methods": [
+    "gap",
+    "motion",
+    "rounded_gap",
+    "rounded_motion"
+  ]
+}

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-after-transfer",
+  "current_phase": "rise-pitch-guard",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先用既有轨迹检查297号和439号交接初期的左髋俯仰，区分目标偏大、每拍限速和实测滞后。只测试一项能由当前观测决定的改动，先离线核对实际下发量，再做同快照两遍原控制和一组候选。677号另查头部侧倾与足底支撑，保留固定8例和两套四姿态要求。",
+      "next": "先复查297号第405至418步的转速、双脚载荷和第409步接触标志差异。核对677号与167号未触发时的自然波动，评估从修改前一拍恢复同一状态能否复现，再选单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -332,7 +332,9 @@
       "handoff_origin": "records/reports/handoff-path-origin/README.md",
       "knee_clock": "records/reports/rise-knee-clock/README.md",
       "fixed_inputs": "records/reports/rise-fixed-input/README.md",
-      "after_transfer": "records/reports/rise-after-transfer/README.md"
+      "after_transfer": "records/reports/rise-after-transfer/README.md",
+      "pitch_delivery": "records/reports/rise-pitch-delivery/README.md",
+      "pitch_guard": "records/reports/rise-pitch-guard/README.md"
     },
     {
       "order": 5,
@@ -349,7 +351,7 @@
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "验证实机可取得的支撑信号或单策略替代，继续复验扰动、模型包与回退。",
+      "next": "用原厂可取得的关节位置、速度与动作历史检查能否识别单脚离地，继续整段扰动与模型回退验收。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -394,7 +396,9 @@
       "support_margin_protocol": "records/experiments/support-delay-margin/protocol.md",
       "support_margin": "records/reports/support-delay-margin/README.md",
       "knee_readback": "冻结候选轨迹，在交接前逐拍对照左膝角取整、偏一格、延迟20ms对等待和交接的影响。只重算已经记录的决策，不在交接后推断新动作。",
-      "knee_clock_readback": "records/reports/rise-knee-clock/sensitivity.csv"
+      "knee_clock_readback": "records/reports/rise-knee-clock/sensitivity.csv",
+      "sole_motion_plan": "records/experiments/roll-sole-motion/protocol.md",
+      "sole_motion": "records/reports/roll-sole-motion/README.md"
     },
     {
       "order": 7,
@@ -3895,5 +3899,78 @@
     "ordered": 6,
     "history_matched": 136,
     "history_ordered": 66
+  },
+  "roll_sole_motion": {
+    "status": "reviewed",
+    "started": "2026-12-15T05:47:52.666497+08:00",
+    "run_id": "roll-sole-motion",
+    "objective": "用两遍已有滚翻轨迹复核双脚接触估计。保持1mm高度差条件，只加一项相邻两拍有符号高度差的变化量限制，再分别检查位置读数取整对两种估计的影响。",
+    "acceptance": "逐例重现原始判定及已有高度差对照。保留原姿态、转角和连续100拍要求，每拍20ms。统计逐拍误判、提前切换、额外切换、同步及原切换点仍未触发。单列893号。只离线重算，不向控制器写入估计量。",
+    "protocol": "configs/experiments/roll_sole_motion.json",
+    "protocol_sha256": "8c013430eb125e5ccecfc592dbfd2091fc17c1acf92b067b5f3f7ab26b4d1c1b",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T05:57:32.718371+08:00",
+    "report": "records/reports/roll-sole-motion/README.md",
+    "report_sha256": "e9953bfd39cfd2fbd21ecae8b405d214b3f1453eb432ad4c7b3d0c5b24ff554d",
+    "result": "records/reports/roll-sole-motion/summary.csv",
+    "result_sha256": "3e1d8274956fde7a46aa3852277128965c3f6ef9b5073ead13a7011bae13b064",
+    "next": "用原厂可取得的关节位置、速度与动作历史检查能否识别单脚离地，继续整段扰动与模型回退验收。"
+  },
+  "rise_pitch_delivery": {
+    "status": "reviewed",
+    "started": "2026-12-15T05:42:31.511484+08:00",
+    "run_id": "rise-pitch-delivery",
+    "objective": "先用既有轨迹检查297号和439号交接初期的左髋俯仰，区分目标偏大、每拍限速和实测滞后。只测试一项能由当前观测决定的改动，先离线核对实际下发量，再做同快照两遍原控制和一组候选。677号另查头部侧倾与足底支撑，保留固定8例和两套四姿态要求。",
+    "acceptance": "对齐两批18条轨迹。在交接后第0至24拍逐拍重建左髋俯仰的站立请求、混合目标、限速后指令和实测角。按两批原控制及候选分别核验，补看677号头部侧倾和支撑。只用决策当拍已有的量离线试算，核实下发变化。配对验收仍要求固定8例共同恢复至少2例，请求与实际落地两套四姿态均保持、各组至少95%，总通过数保持。",
+    "protocol": "records/experiments/rise-pitch-delivery/protocol.md",
+    "protocol_sha256": "4a491a0a241c651f26adc6c4924c2604e9ea49fc806f416bc12e33acc911a1ac",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T05:57:32.718371+08:00",
+    "result": "records/reports/rise-pitch-delivery/preview.csv",
+    "result_sha256": "5e43e8bd16c62480a6a569be8312a0a5c8c2a9d0db3b9058f588c8dca425ea3e",
+    "next": "从第175步同一快照恢复两遍原控制和一组左髋单拍候选。交接后第2拍若左髋俯仰目标由减小转为增大，仅这一拍延续上一次的减小量。核对实际下发、固定8例、总数和两套四姿态。",
+    "report": "records/reports/rise-pitch-delivery/README.md",
+    "report_sha256": "941c6f28cb6ea8736b0ea3a256595eccb7312704d89effae1be2d4b4ad977bd7"
+  },
+  "rise_pitch_guard": {
+    "status": "reviewed",
+    "run_id": "rise-pitch-guard",
+    "started": "2026-12-15T05:45:34.686230+08:00",
+    "objective": "从第175步同一快照恢复两遍原控制和一组左髋单拍候选。交接后第2拍若左髋俯仰目标由减小转为增大，仅这一拍延续上一次的减小量。核对实际下发、固定8例、总数和两套四姿态。",
+    "acceptance": "三组各896例，保持原权重及交接时间判据。原控制两遍均失分、候选当拍确实改变指令并通过的固定场景至少2例。按请求与实际落地各四组，按时起身及三项全过不得低于两遍原控制较高值和95%，总体三项全过须保持。第600步结束，九动作另验。",
+    "protocol": "records/experiments/rise-pitch-guard/parameters.json",
+    "protocol_sha256": "aa6e63a3a143921858be8bde2c9f47598b02237b6380b2b069b120f6c0977eb1",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T05:57:32.718371+08:00",
+    "report": "records/reports/rise-pitch-guard/README.md",
+    "report_sha256": "f97a2a079c37b09946871825044b16fc10cb11ec6ee58ba1d496ea6e5cdcb27f",
+    "result": "records/reports/rise-pitch-guard/comparison.json",
+    "result_sha256": "902c8e256b2de9349474880ac02ab6fe526faa216fc4f6200b6f58b07762a2dd",
+    "pass_screen": false,
+    "complete": [
+      888,
+      886,
+      885
+    ],
+    "gains": [],
+    "shared_omissions": [
+      297,
+      677
+    ],
+    "changed": [
+      297,
+      346,
+      439
+    ],
+    "next": "先复查297号第405至418步的转速、双脚载荷和第409步接触标志差异。核对677号与167号未触发时的自然波动，评估从修改前一拍恢复同一状态能否复现，再选单项对照。",
+    "local_protocol_sha256": "df81e2102f0f938bd268b785163e4c9ea06ed13d64b830ef0cc34525c0eaabcc",
+    "local_collection": "records/evaluations/rise-pitch-guard/collection.json",
+    "local_collection_sha256": "15ddabf769a9825c31d6e0bab6c5b31bcfee23a80f58b50e3941ca9c19c933a1"
   }
 }
