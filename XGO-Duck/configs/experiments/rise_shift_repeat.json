@@ -1,0 +1,85 @@
+{
+  "stage": "rise-shift-repeat",
+  "source": {
+    "records/evaluations/rise-pitch-only/decision.json": "2f6e6017e46b462dc6718e4253ab149738be202b5d24caa75b95887ed1cc3ad3",
+    "records/evaluations/rise-pitch-only/collection.json": "6d1f5a069c5131cebd6c75bbcc32253e7453c5788127bff83f19af3cd7d24151",
+    "configs/experiments/rise_pitch_only.json": "db6cd633eeaf89245b9f55504f30a82a96f7f9f2175be50227ab4f6ef7b99de5",
+    "records/reports/rise-pitch-only/pairs.npz": "e382ae92e57fd987334af91a3c6e8ec91e6a6275f6e775e8da3cd3f1419d8f20",
+    "records/reports/rise-head-boundary/crossings.csv": "e13882e47bf25e18de8835741e58ed35287f224c68cd701177bd080d0fa737e9",
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/training/getup_support_credit_device.py": "fde86ec8d6ebac585ffc6b3964cb438fd1253864ce78f52af9f2d1fe2c2a0080",
+    "records/experiments/rise-native-head/protocol.md": "6872d1bfe18640722c8f53a8d71107a2df514bbd343e10d46d8fa10aa3eca3d5",
+    "scripts/validation/run_rise_native_head.py": "2fb467f38a25696cba8076c3d5085cb16f05a7c5e9eca42a6eca3a2c6b98270d",
+    "records/experiments/rise-native-head/run.sh": "bb5f053303a02a523e0787d312db3e7579cec1088a810f78d53b333180bd0c46",
+    "records/experiments/rise-plane-shift/protocol.md": "691ec205afd5d82bee9c3b521257d5a0b8e19dc3e415efb14d60eb96d3f691f4",
+    "records/reports/rise-native-head/query.csv": "bb33053f8b9062cbed3593fbedc4fc5a3051cfecd412c126f94c7c93005ef1f0",
+    "records/reports/rise-native-head/native.json.gz": "78ac4b4d368783c6bac5ff3f72c84d56e11aa0c0153d7319811d70a1bf20283a",
+    "scripts/validation/run_rise_plane_shift.py": "78dfa63536ea7b5681abfca08ec7b196dfca0f4b86ebf2b2956766c1c1ece9f2",
+    "records/experiments/rise-plane-shift/run.sh": "d0e4a92d1e2f4784523d196548d9458bc892ecfafe18ad6ba46a0462e5111379",
+    "records/experiments/rise-shift-repeat/protocol.md": "77f07f664ea7cb21796824523b9b8fec7e338b690054490bd447ba452336f45c",
+    "records/reports/rise-plane-shift/repeatability.csv": "8a24844b339a7b268dd0bbaf43787220f759757cccd45a3d2eddfef6aec8cc0e",
+    "scripts/validation/run_rise_shift_repeat.py": "2ce321ef8f0bb7c2e7d5e9d0bdd040f0f449cc648514801688f18fa592cbd247",
+    "records/experiments/rise-shift-repeat/run.sh": "db3324199ecd1dc60341d5e0d45aac2431f143fd97b5e318c0e793fa2bf35df1"
+  },
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "start": 342,
+  "steps": 26,
+  "dt": 0.004,
+  "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "role": "selected-first",
+  "learning_updates": 0,
+  "hardware_io": false,
+  "variants": [
+    "original",
+    "x",
+    "y",
+    "xy"
+  ],
+  "order": [
+    [
+      "original",
+      "xy",
+      "xy",
+      "original"
+    ],
+    [
+      "xy",
+      "original",
+      "original",
+      "xy"
+    ],
+    [
+      "original",
+      "xy",
+      "xy",
+      "original"
+    ],
+    [
+      "xy",
+      "original",
+      "original",
+      "xy"
+    ]
+  ]
+}

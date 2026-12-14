@@ -1,0 +1,17 @@
+2026-12-15T04:04:13.113852+08:00
+wsl.exe -d Ubuntu-24.04 --cd "$PWD" -- unshare -Ur -m -- bash records/experiments/rise-ankle-increment/run.sh
+RESTORE_CONFIRMED 061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33 0 7.8263068741960105
+INTERVENTION original A []
+original位置，A组已完成18拍，核对90个求解步。
+INTERVENTION original B []
+original位置，B组已完成18拍，核对90个求解步。
+INTERVENTION original C [223, 677]
+original位置，C组已完成18拍，核对90个求解步。
+INTERVENTION xy A []
+xy位置，A组已完成18拍，核对90个求解步。
+INTERVENTION xy B []
+xy位置，B组已完成18拍，核对90个求解步。
+INTERVENTION xy C [677]
+xy位置，C组已完成18拍，核对90个求解步。
+两个位置的三组对照已完成，等待逐拍复算。
+PROBE_EXIT_CODE=0

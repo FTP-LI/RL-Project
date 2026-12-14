@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|为什么双脚接地还会失分？|[双脚着地就算站稳了吗](#双脚着地就算站稳了吗)|
 |怎样区分头部接触和离地高度？|[间隙为负就代表头部在承重吗](#间隙为负就代表头部在承重吗)|
 |两遍原控制为何都要看？|[对照合格拍，手算一次限速](#两遍原控制为何都要看)|
 |左髋输入为什么会影响左膝？|[只改左髋输入，为什么要看左膝](#只改左髋输入为什么要看左膝)|
@@ -718,6 +719,33 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 双脚着地就算站稳了吗
+
+先打开[四遍起身慢放](../../records/reports/rise-shift-feedback/standing.mp4)，暂停在[第401步](../../records/reports/rise-shift-feedback/step-401.png)。看第二行第三列的439号。它两脚都接触地面，再看评分表为什么还少了6拍。
+
+在VS Code打开XGO-Duck文件夹，选择“终端→新建终端”或复用已有PowerShell。复制下面的命令。它们只读取已经保存的表格。
+
+```powershell
+Import-Csv records/reports/rise-shift-feedback/standing.csv |
+    Where-Object { $_.world -in '223','439','677' } |
+    Format-Table world,trial,location,entry,stable,first,rate,feet
+
+Import-Csv records/reports/rise-shift-onset/excess.csv |
+    Where-Object { $_.world -eq '439' -and $_.trial -eq '2' -and $_.k -eq '401' }
+```
+
+1. 在第一张表找到439号第2遍。`xy`表示移近原点，`stable`为144，表示150拍里合格144拍。`feet`为0表示没有因脚离地失分，`rate`为6表示有6拍转得太快。这里两列都是失分拍数。
+2. 第二条命令只显示第401步。其中`left`和`right`都为1表示双脚都接触地面。`yaw`约为−2.85rad/s，负号表示转向，大小已经超过总角速度上限1rad/s。[转速怎么算](../../records/reports/rise-shift-onset/README.md)
+3. 再看[677号左脚载荷曲线](../../records/reports/rise-ankle-increment/curve.png)的右上图。绿色线在100ms时高于红色门槛，到116ms又掉下去。试着用下面的命令查到这两行。
+
+```powershell
+Import-Csv records/reports/rise-ankle-increment/signals.csv |
+    Where-Object { $_.location -eq 'xy' -and $_.role -eq 'C' -and $_.ms -in '100','116' } |
+    Format-Table k,ms,left,right
+```
+
+预期两行都属于第358步。`left`从约0.484降到0，这里是每4ms求解一次的载荷，按体重归一化。[逐例表](../../records/reports/rise-ankle-increment/results.csv)里的`left_358`约为0.520，取自控制器读入状态的时刻。要判断整段是否更稳，再比较`double_count`，原控制甲、乙和候选分别为88、87、88次。[从快照复算](../../records/reports/rise-ankle-increment/README.md)
 
 ### 间隙为负就代表头部在承重吗
 

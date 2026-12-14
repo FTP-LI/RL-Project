@@ -2,9 +2,20 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 左脚短暂接住后能否持续承重
+
+**保留现有控制和权重。** [677号单拍左踝对照](../../records/reports/rise-ankle-increment/README.md)在第353步只减少0.001rad。移近原点后，候选第358步的左脚载荷由两遍原控制的零提高到0.520倍体重，16ms后再次低于门槛。90次求解中双足达标次数依次为88、87、88，候选与原控制较好的一遍持平。[载荷曲线](../../records/reports/rise-ankle-increment/curve.png)和[逐例结果](../../records/reports/rise-ankle-increment/results.csv)可复查这个差别。
+
+[接触点复查](../../records/reports/rise-native-head/README.md)和[平面位置对照](../../records/reports/rise-plane-shift/README.md)发现，临界接触对水平位置敏感。[固定指令重复试验](../../records/reports/rise-shift-repeat/README.md)中，两位置各比较4160次，移近原点后头部受力有无不一致的次数由104降到0。换成[实时反馈控制](../../records/reports/rise-shift-feedback/README.md)后，第401至550步连续站稳的固定8例在原位置为6例、5例，移近后为6例、6例。223号改善，677号合格拍数减少。原坐标和完整验收规则保持。
+
+[四遍同步慢放](../../records/reports/rise-shift-feedback/standing.mp4) · [第401步截图](../../records/reports/rise-shift-feedback/step-401.png) · [首次差异与转速分解](../../records/reports/rise-shift-onset/README.md)
+
 ### 头部接触与左髋限速复查
 
 [关键曲线](../../records/reports/rise-head-boundary/jaw.png)和[逐帧复查](../../records/reports/rise-head-boundary/README.md)显示，297号152ms和439号40ms出现了3帧网格间隙与求解承重不一致的情况。234个决策时刻的接触标志都与实际受力有无对应。677号三组均在第350至371步连续22拍达到左髋俯仰限速。保留接触判据和限速。
+
+<details>
+<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 单独改变左髋俯仰，能否帮助站稳
 
@@ -15,9 +26,6 @@
 [本次试验报告](../../records/reports/rise-pitch-only/README.md) · [三组同步慢放](../../records/reports/rise-pitch-only/rise.mp4) · [第401步截图](../../records/reports/rise-pitch-only/step-401.png) · [载荷与下发角](../../records/reports/rise-pitch-only/support.png) · [两套姿态统计](../../records/reports/rise-pitch-only/postures.csv)
 
 [状态包时间戳复查](../../records/reports/stand-packet-clock/README.md)用3132个合成包检查时间对齐。模拟采样早于打包12ms、传输4ms的条件下，62个交接窗口采样中有45个出现接触判断分歧。保留原接触保护。
-
-<details>
-<summary>首拍复核、速度跟踪与起身对照</summary>
 
 ### 左髋动作记忆与起身结果
 

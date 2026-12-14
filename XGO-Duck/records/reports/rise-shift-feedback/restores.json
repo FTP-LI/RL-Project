@@ -1,0 +1,110 @@
+[
+  {
+    "restored": {
+      "physical": {
+        "state_sha256": "061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          342,
+          1710
+        ]
+      },
+      "controller_sha256": "e94830baadf6a1f806f7ce9e3a240e2267a1614f00038ff36169b9d4ae65160a"
+    },
+    "planner": "d88ec95afe43b649eab03048aa614a72d351dc739434f226fb62bff64c97e26a",
+    "paths": [
+      167,
+      223,
+      235,
+      297,
+      346,
+      352,
+      439,
+      465,
+      677,
+      836
+    ]
+  },
+  {
+    "restored": {
+      "physical": {
+        "state_sha256": "061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          342,
+          1710
+        ]
+      },
+      "controller_sha256": "e94830baadf6a1f806f7ce9e3a240e2267a1614f00038ff36169b9d4ae65160a"
+    },
+    "planner": "d88ec95afe43b649eab03048aa614a72d351dc739434f226fb62bff64c97e26a",
+    "paths": [
+      167,
+      223,
+      235,
+      297,
+      346,
+      352,
+      439,
+      465,
+      677,
+      836
+    ]
+  },
+  {
+    "restored": {
+      "physical": {
+        "state_sha256": "061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          342,
+          1710
+        ]
+      },
+      "controller_sha256": "e94830baadf6a1f806f7ce9e3a240e2267a1614f00038ff36169b9d4ae65160a"
+    },
+    "planner": "d88ec95afe43b649eab03048aa614a72d351dc739434f226fb62bff64c97e26a",
+    "paths": [
+      167,
+      223,
+      235,
+      297,
+      346,
+      352,
+      439,
+      465,
+      677,
+      836
+    ]
+  },
+  {
+    "restored": {
+      "physical": {
+        "state_sha256": "061ed3e22383006d4bbeffb6e3388f9b85dd283b1fe1b6d062e707807c515a33",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          342,
+          1710
+        ]
+      },
+      "controller_sha256": "e94830baadf6a1f806f7ce9e3a240e2267a1614f00038ff36169b9d4ae65160a"
+    },
+    "planner": "d88ec95afe43b649eab03048aa614a72d351dc739434f226fb62bff64c97e26a",
+    "paths": [
+      167,
+      223,
+      235,
+      297,
+      346,
+      352,
+      439,
+      465,
+      677,
+      836
+    ]
+  }
+]

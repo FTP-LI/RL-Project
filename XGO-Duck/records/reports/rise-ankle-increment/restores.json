@@ -1,0 +1,108 @@
+{
+  "original": [
+    {
+      "proof": {
+        "physical": {
+          "state_sha256": "618fe9a2b0cad8013c374749cc6ae5e0c416e0d78ecca0ae6b9ca54efecb2863",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            353,
+            1765
+          ]
+        },
+        "controller_sha256": "b9d7458a998b3f8f2f274e4abfbda70e5dfa6a966b0fdd60ae9c89995443bdca"
+      },
+      "controller": "948389e5a324eb4a02a8e851990c9cb039a83d5c11db4bd375f28ada6b77f9c7",
+      "physical_sha256": "cf4401b58105a2dfd8c0bbf632ecb4362e25a73b330793fa0c97cf53a56c4f10",
+      "paths_sha256": "9e6339e46e7f492ff40027e1374520c407ed4aae70c5891f8411f6c9d570e4c0"
+    },
+    {
+      "proof": {
+        "physical": {
+          "state_sha256": "618fe9a2b0cad8013c374749cc6ae5e0c416e0d78ecca0ae6b9ca54efecb2863",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            353,
+            1765
+          ]
+        },
+        "controller_sha256": "b9d7458a998b3f8f2f274e4abfbda70e5dfa6a966b0fdd60ae9c89995443bdca"
+      },
+      "controller": "948389e5a324eb4a02a8e851990c9cb039a83d5c11db4bd375f28ada6b77f9c7",
+      "physical_sha256": "cf4401b58105a2dfd8c0bbf632ecb4362e25a73b330793fa0c97cf53a56c4f10",
+      "paths_sha256": "9e6339e46e7f492ff40027e1374520c407ed4aae70c5891f8411f6c9d570e4c0"
+    },
+    {
+      "proof": {
+        "physical": {
+          "state_sha256": "618fe9a2b0cad8013c374749cc6ae5e0c416e0d78ecca0ae6b9ca54efecb2863",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            353,
+            1765
+          ]
+        },
+        "controller_sha256": "b9d7458a998b3f8f2f274e4abfbda70e5dfa6a966b0fdd60ae9c89995443bdca"
+      },
+      "controller": "948389e5a324eb4a02a8e851990c9cb039a83d5c11db4bd375f28ada6b77f9c7",
+      "physical_sha256": "cf4401b58105a2dfd8c0bbf632ecb4362e25a73b330793fa0c97cf53a56c4f10",
+      "paths_sha256": "9e6339e46e7f492ff40027e1374520c407ed4aae70c5891f8411f6c9d570e4c0"
+    }
+  ],
+  "xy": [
+    {
+      "proof": {
+        "physical": {
+          "state_sha256": "2e106cbb03366448535c96d136618fded6aa02c8677df60298b2a460f5679a38",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            353,
+            1765
+          ]
+        },
+        "controller_sha256": "c2f22535eba5f91adb873ac7ec158c3827bdfacd4a54cda1b1c8166f2582d653"
+      },
+      "controller": "3da57c2a46b32254bd02604b0bcc84a05f29cec4fe8afbe51b1c230b18323c77",
+      "physical_sha256": "fe4a754f4ea9379684dcd1577d22a007972b5b77875b405c7099bfef0bd4f470",
+      "paths_sha256": "17914a00ec517704d4d0e86dbff9d46e2665a9d4d6f5ee9c798c323e11224e0b"
+    },
+    {
+      "proof": {
+        "physical": {
+          "state_sha256": "2e106cbb03366448535c96d136618fded6aa02c8677df60298b2a460f5679a38",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            353,
+            1765
+          ]
+        },
+        "controller_sha256": "c2f22535eba5f91adb873ac7ec158c3827bdfacd4a54cda1b1c8166f2582d653"
+      },
+      "controller": "3da57c2a46b32254bd02604b0bcc84a05f29cec4fe8afbe51b1c230b18323c77",
+      "physical_sha256": "fe4a754f4ea9379684dcd1577d22a007972b5b77875b405c7099bfef0bd4f470",
+      "paths_sha256": "17914a00ec517704d4d0e86dbff9d46e2665a9d4d6f5ee9c798c323e11224e0b"
+    },
+    {
+      "proof": {
+        "physical": {
+          "state_sha256": "2e106cbb03366448535c96d136618fded6aa02c8677df60298b2a460f5679a38",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            353,
+            1765
+          ]
+        },
+        "controller_sha256": "c2f22535eba5f91adb873ac7ec158c3827bdfacd4a54cda1b1c8166f2582d653"
+      },
+      "controller": "3da57c2a46b32254bd02604b0bcc84a05f29cec4fe8afbe51b1c230b18323c77",
+      "physical_sha256": "fe4a754f4ea9379684dcd1577d22a007972b5b77875b405c7099bfef0bd4f470",
+      "paths_sha256": "17914a00ec517704d4d0e86dbff9d46e2665a9d4d6f5ee9c798c323e11224e0b"
+    }
+  ]
+}
