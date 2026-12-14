@@ -764,6 +764,8 @@ $miss | Format-Table k,speed_rad_s,left,left_fresh,stable
 
 结果应是143。第405至408步和第417至418步的转速超过1rad/s。第409步的转速只有0.943rad/s，为什么也失分？看原评分用的左脚接触标志`left`，0表示没检测到接触。画面用的刷新读数`left_fresh`为1。这两次读数不同，复查时按原评分计数。即使只看6次转速超限，也无法满足连续150拍合格的条件。
 
+打开[第409步的两只脚](../../records/reports/rise-contact-clock/clock.png)。先看蓝色背景内的左脚载荷，再看最下面两行圆点。左脚载荷约为体重的15.7%，橙色圆点记录的是评分采用的缓存值。试着把这一步算回去，143加1得到144。用[逐拍表](../../records/reports/rise-contact-clock/steps.csv)中第409步的left_points核对，刷新后有3个接触点。保留原成绩，另把144写在自己的试算栏。
+
 再打开[交接表](../../records/reports/rise-pitch-guard/handoff.csv)，查找`pitch-guard,297`这一行。第349步实际下发角约为−0.18528rad。对比[左髋指令与实测角](../../records/reports/rise-pitch-guard/response.csv)中第350步的实测角−0.17706rad。最后查[分姿态结果](../../records/reports/rise-pitch-guard/README.md)，判断仅凭这个画面能否决定续训。
 
 ### 为什么少报几次接地也可能错过落地

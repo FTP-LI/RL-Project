@@ -1,0 +1,4 @@
+role,foot_samples,missing_cached,missing_fresh,stable_steps_changed,timely_changed,terminal_changed,original,sensitivity,gains,losses
+selected-first,806400,2380,2181,157,0,0,888,888,0,0
+selected-repeat,806400,2455,2271,158,0,0,886,886,0,0
+pitch-guard,806400,2435,2226,159,0,0,885,885,0,0

@@ -1,0 +1,16 @@
+role,world,entry,test,changed,first_target_difference,first_speed_over_one,original_stable,sensitivity_stable,admitted
+selected-first,167,344,346,0,,,150,150,1
+selected-first,297,348,350,0,,401,0,0,0
+selected-first,346,346,348,0,,401,0,0,0
+selected-first,439,359,361,0,,,150,150,1
+selected-first,677,347,349,0,,401,0,0,0
+selected-repeat,167,343,345,0,300,,150,150,1
+selected-repeat,297,354,356,0,304,401,0,0,0
+selected-repeat,346,343,345,0,300,,150,150,1
+selected-repeat,439,357,359,0,300,401,0,0,0
+selected-repeat,677,353,355,0,300,401,0,0,0
+pitch-guard,167,342,344,0,300,401,0,0,0
+pitch-guard,297,347,349,1,304,405,143,144,1
+pitch-guard,346,344,346,1,300,401,0,0,0
+pitch-guard,439,343,345,1,300,401,0,0,0
+pitch-guard,677,351,353,0,300,401,0,0,0
