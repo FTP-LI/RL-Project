@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|膝盖弯到位就能接手吗？|[左膝达到目标，为什么还要等](#左膝达到目标为什么还要等)|
 |翻过一圈为什么还不能左转？|[机器人明明翻过去了，为什么没拿到左转资格](#机器人明明翻过去了为什么没拿到左转资格)|
 |回包快就能获得新姿态吗？|[读到两包就等于更新两次吗](#读到两包就等于更新两次吗)|
 |头部是否离地能用姿态估算吗？|[为什么角度只差0.1°就会误判](#为什么角度只差01就会误判)|
@@ -724,6 +725,37 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 左膝达到目标，为什么还要等
+
+先看[起身同步慢放](../../records/reports/rise-knee-clock/rise.mp4)。拖到约11秒，暂停在[第401步画面](../../records/reports/rise-knee-clock/step-401.png)。中间一行是677号。右边的机器人双脚已经着地，头也抬起来了。它算站稳了吗？
+
+**先读画面。** 右下方的2.87rad/s表示躯干还在快速转动。站稳要求每拍不超过1rad/s，还要同时满足角度、高度、双脚接地等条件。看[站稳曲线](../../records/reports/rise-knee-clock/hold.png)第二行，浅绿色的区域从第401步开始。哪怕第401步只有转速超限，也会打断连续150拍的记录。
+
+**自己算等待时间。** 在VS Code中打开XGO-Duck目录，打开PowerShell，复制以下命令。只读取已经保存的表格，下载GitHub工程后也能做。
+
+```powershell
+$folder = 'records/reports/rise-knee-clock'
+Import-Csv "$folder/clock.csv" |
+    Where-Object { $_.role -eq 'knee-clock' -and $_.world -eq '297' -and [int]$_.offset -ge 0 } |
+    Format-Table k,offset,knee,head,tilt,ready,active
+```
+
+1. 找到第347步。这是第一次允许交接的时刻，计时从0开始。每拍20ms。左膝达到0.705rad或者等满4拍，额外计时就结束。
+2. 找第350步。左膝已经达到0.70504rad，但头部仍接地，观测倾角约19.02°，也超过交接允许的19°。这一拍的`ready`为0。
+3. 第351步才真正接手。`active`变成1，从第347步到这里等了4拍，即80ms。交接时允许19°，之后评分要求15°以内。
+
+**再换成677号。** 两次都在第353步交接，就会在同一时刻站稳吗？先猜一次，再运行下面的命令。
+
+```powershell
+Import-Csv "$folder/same-entry.csv" |
+    Where-Object { $_.k -in '204','205','300','353','395','401' } |
+    Format-Table k,load_right,knee_right,target_delta,load_speed,knee_speed
+```
+
+`load`开头是上一轮按支撑等待，`knee`开头是本轮按左膝等待。`right`为1表示右脚接触，`speed`是躯干转速，`target_delta`是同一步所有关节目标角差的最大值。第204步两列接触值不同，目标差仍是0。第300步才首次看到目标差。第401步两条轨迹的转速分别约为0.81和2.87rad/s。[同拍交接曲线](../../records/reports/rise-knee-clock/same-entry.png)把这两段分开画了出来。
+
+**核对总数。** 打开[交接结果](../../records/reports/rise-knee-clock/comparison.json)，看三组的`missing`。甲缺439号和677号，乙缺297号和677号，只有677号在两列都出现。候选仍缺677号，所以共同恢复为0。虽然候选总体比每遍原控制多通过2例，仍未达到固定8例共同恢复至少2例的要求。[完整实验记录](../../records/reports/rise-knee-clock/README.md)还列出了分姿态统计和读数延迟的影响。
 
 ### 机器人明明翻过去了，为什么没拿到左转资格
 

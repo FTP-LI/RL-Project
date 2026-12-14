@@ -1,0 +1,43 @@
+{
+  "sources": {
+    "records/reports/support-delay-route/alignment.csv": "4749fd4355a92c1e352698e690f84143fa71552187bf2aaae6d688c4a0cb6105",
+    "records/reports/support-delay-route/excerpt.npz": "d3b839e8f153027c613353eb4f3043d986d0b1f6ef22d0f06faf4dd3d400ffaa",
+    "records/reports/support-delay-route/plans.csv": "f324d59f175dc9cb9fa01e608e5e8836d6ccaf1baaaa81cb5149fd147105731b",
+    "records/reports/support-delay-route/inputs.csv": "f64ad1aaa47ea897acceeae23ba0d6b7682e3056ac8d2361851282af955b3fdc",
+    "records/reports/support-delay-route/switch.csv": "58c2da03eefdc0a38645de92b8b3bd691dc08f8053ad77bfe41fe625060787a6",
+    "records/reports/support-delay-route/loads.csv": "7025c17d313a99c3506caa6a15f46ac4ecdcde8fd68e2ed358386d9ee0737111",
+    "records/reports/support-delay-route/angles.csv": "63daebc7eb490db9064124f17518364e1d398bdd66fc896848899a3e395b4831",
+    "records/reports/support-delay-route/peaks.csv": "e2c00270ed2a60f7bea19d589297706734658a1c044922cf27ff4609a73588fa",
+    "records/reports/support-delay-route/motion.csv": "6ca8c063e04a975238be76c8c7fd08e3d85b806321619e3044e69256917cbdff",
+    "records/reports/rise-support-delay/loads.csv": "08cd8b3ed8fd18eff8de85413522a377b19993eb0d8532393413956271f8fd4b",
+    "records/reports/support-delay-margin/clock.csv": "97003c216f96521d4654ef2d83a88ff5a304024bca5e4cc382df0311dbe405fd"
+  },
+  "snapshots": {
+    "selected-first": "1e726297857cc7f45891f67ac4edc62ce4f784551398d212c112cf5d131b65a6",
+    "selected-repeat": "afcc065fec44da9ce343df239c1ffd82d4a80faf2dc4f4e92a3618049c4a4617"
+  },
+  "roles": [
+    "screen",
+    "selected-first",
+    "selected-repeat"
+  ],
+  "rise_worlds": [
+    677,
+    439,
+    297
+  ],
+  "roll_worlds": [
+    774,
+    885,
+    649
+  ],
+  "launch": 175,
+  "window": [
+    -10,
+    0
+  ],
+  "dt": 0.02,
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0
+}

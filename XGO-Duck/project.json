@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "support-delay-route",
+  "current_phase": "rise-knee-clock",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "把677号两遍全程与初筛按第175步及首次允许交接对齐。核对头部反复接地前的姿态、关节动作与双脚承重，复查439号。保留两份第600步快照，核对774号和885号接地差异。先找可重复的单项差异，再做同状态两遍原控制与一个候选。",
+      "next": "先从第175步同一快照复查第176步的求解过程，定位原控制首次分歧。对齐677号第204步右脚载荷与第395步前躯干转动，用297号和439号复核。找到可重复的差异后再做单项对照，保留固定8例和两套四姿态门槛。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -326,7 +326,11 @@
       "rise_readiness_signal": "records/reports/rise-readiness-signal/README.md",
       "support_delay_screen": "records/reports/rise-support-delay/comparison.json",
       "rise_support_delay": "records/reports/rise-support-delay/README.md",
-      "support_delay_route": "records/reports/support-delay-route/README.md"
+      "support_delay_route": "records/reports/support-delay-route/README.md",
+      "handoff_origin_protocol": "records/experiments/handoff-path-origin/protocol.md",
+      "knee_clock_protocol": "records/experiments/rise-knee-clock/protocol.md",
+      "handoff_origin": "records/reports/handoff-path-origin/README.md",
+      "knee_clock": "records/reports/rise-knee-clock/README.md"
     },
     {
       "order": 5,
@@ -386,7 +390,9 @@
       "fusion_protocol": "records/experiments/stand-fusion-reference/protocol.md",
       "fusion_report": "records/reports/stand-fusion-reference/README.md",
       "support_margin_protocol": "records/experiments/support-delay-margin/protocol.md",
-      "support_margin": "records/reports/support-delay-margin/README.md"
+      "support_margin": "records/reports/support-delay-margin/README.md",
+      "knee_readback": "冻结候选轨迹，在交接前逐拍对照左膝角取整、偏一格、延迟20ms对等待和交接的影响。只重算已经记录的决策，不在交接后推断新动作。",
+      "knee_clock_readback": "records/reports/rise-knee-clock/sensitivity.csv"
     },
     {
       "order": 7,
@@ -3759,5 +3765,87 @@
     "local_result_sha256": "c2c61db5d337c11dce3655bafe395c8f73a084fa79be9df1da7c851189ccefb5",
     "result": "records/reports/support-delay-route/README.md",
     "result_sha256": "732509b52d20c0e4d27229c0fad69665f810033597c191c96c180de8f1d71e43"
+  },
+  "handoff_path_origin": {
+    "status": "reviewed",
+    "run_id": "handoff-path-origin",
+    "started": "2026-12-15T05:12:03.060147+08:00",
+    "objective": "把677号两遍全程与初筛按第175步及首次允许交接对齐。核对头部反复接地前的姿态、关节动作与双脚承重，复查439号。保留两份第600步快照，核对774号和885号接地差异。先找可重复的单项差异，再做同状态两遍原控制与一个候选。",
+    "acceptance": "核对677号和439号各三条已运行轨迹的第175步起身路径与交接前的角度、目标、实测转速、头部接触和两脚支撑。区分每次交接之前可读取的信号与之后的结果。在774号和885号两份第600步快照上分别复核接地与转角。冻结同状态对照时只变一项。保留两遍原控制、原保护、固定8例共同恢复至少2例、两套四姿态保持和九动作逐组达标要求。",
+    "protocol": "configs/experiments/handoff_path_origin.json",
+    "protocol_sha256": "9676f73e11b26ee4dd48477db0d11a8aa9cf424efd9728fc3b4f96d180580cbb",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "reviewed": "2026-12-15T05:28:16.148101+08:00",
+    "result": "records/reports/handoff-path-origin/history.csv",
+    "result_sha256": "227861daddcbdb341d97fce544d233dcb7d9c291b444a5a65941a5652e7b64a6",
+    "relative_records": 128,
+    "originals": 68,
+    "positive": 12,
+    "knee_median_rad": 0.7053552865982056,
+    "next": "从第175步既有快照恢复两遍原控制与一组候选，各896例。只把最短等待的计算从载荷分档改为读取左膝实测角，保持其余控制和全部保护。",
+    "report": "records/reports/handoff-path-origin/README.md",
+    "report_sha256": "d70254cefb3035f0579ed4f8b32d34b8405acbadaeb13dee3b6d4370979aed2c",
+    "roll_contact_sha256": "53844ac9ba87514f4b91a65e88d084341a061a864102ad17fc016709df2c160d",
+    "roll_contact_samples": 282
+  },
+  "rise_knee_clock": {
+    "status": "reviewed",
+    "run_id": "rise-knee-clock",
+    "started": "2026-12-15T05:15:42.894529+08:00",
+    "objective": "从第175步既有快照恢复两遍原控制与一组候选，各896例。只把最短等待的计算从载荷分档改为读取左膝实测角，保持其余控制和全部保护。",
+    "acceptance": "首次符合条件后至少等1拍，左膝角达到0.705rad或已经等4拍时结束额外计时，以先发生者为准。继续核对原始交接条件，未满足就继续执行原起身路径。第600步按两遍原控制较高值验收。固定8例实际触发并共同恢复至少2例，两套四姿态按时起身和三项全过均保持且各组至少95%，总体三项全过数保持。原有九动作验收另做。",
+    "protocol": "records/experiments/rise-knee-clock/parameters.json",
+    "protocol_sha256": "f6b22217d84ae0049ad86c90df1dce30f04993aa0107ae5429a422774cac3a78",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "offline_check": {
+      "scope": "冻结候选轨迹，在交接前逐拍对照左膝角取整、偏一格、延迟20ms对等待和交接的影响。只重算已经记录的决策，不在交接后推断新动作。",
+      "registered": "2026-12-15T05:22:17.153659+08:00",
+      "reference": "configs/experiments/stand_servo_resolution.json",
+      "arms": [
+        "raw",
+        "rounded",
+        "plus_tick",
+        "minus_tick",
+        "late20",
+        "rounded_late20"
+      ]
+    },
+    "pair_audit": "对齐297号、439号和677号，逐拍检查两遍原控制在首次允许交接前的指令、角度、速度和接触差异。把初始状态一致和后续轨迹一致分开验证。",
+    "preliminary": "两遍原控制和候选三项全过分别887、887、889例。固定8例中共同恢复0例。",
+    "entry_comparison": "对比677号两次都在第353步交接、最后分别站稳150拍和0拍的记录。沿同一快照回查第175步后指令、双脚和头部接触及躯干转动，把微小差异与影响评分的变化分开。",
+    "reviewed": "2026-12-15T05:28:16.148101+08:00",
+    "report": "records/reports/rise-knee-clock/README.md",
+    "report_sha256": "6160b05a7d15b484e43798c37e04227b1649603be628df5c55d32c381c225c86",
+    "result": "records/reports/rise-knee-clock/comparison.json",
+    "result_sha256": "37943c8f7728b6091074309c14671dec0ea3f333976204f592731e01b1154379",
+    "pass_screen": false,
+    "complete": [
+      887,
+      887,
+      889
+    ],
+    "fixed": [
+      6,
+      6,
+      7
+    ],
+    "shared": [
+      677
+    ],
+    "gains": [],
+    "posture_losses": [],
+    "lost": [],
+    "next": "先从第175步同一快照复查第176步的求解过程，定位原控制首次分歧。对齐677号第204步右脚载荷与第395步前躯干转动，用297号和439号复核。找到可重复的差异后再做单项对照，保留固定8例和两套四姿态门槛。",
+    "video_sha256": "b63658c3238d0a2767d0b5308cbb1b7883a91fda58c0aa4fb3092979516b739c",
+    "watch_video_sha256": "918e16c404cc2518049b653db669d43931cba7e4a4b6e16a142ad2b477ee3b81",
+    "offline_readback": "records/reports/rise-knee-clock/sensitivity.csv",
+    "control_differences": "records/reports/rise-knee-clock/paired.csv",
+    "local_protocol_sha256": "0bc16d0b918a6ca9f1ebbc7e97701e1621a8d9d46c817b5af4ca3da1af2b525a",
+    "local_collection": "records/evaluations/rise-knee-clock/collection.json",
+    "local_collection_sha256": "f81a37bb6bae7ee93a48f70fb2da0561451013c574e881a96f75bc59ba5fc3de"
   }
 }

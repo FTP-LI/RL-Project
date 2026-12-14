@@ -1,0 +1,7 @@
+mode,events,timer_changed,timer_open,earlier,same,later
+raw,8,0,0,0,8,0
+rounded,8,0,0,0,8,0
+plus_tick,8,0,0,0,8,0
+minus_tick,8,1,0,0,8,0
+late20,8,4,2,0,6,2
+rounded_late20,8,4,2,0,6,2
