@@ -1,0 +1,47 @@
+{
+  "selected-first": {
+    "physical": {
+      "physical": {
+        "state_sha256": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          175,
+          875
+        ]
+      },
+      "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+    },
+    "planner": "37d537cc1de3e6ad48f617083119c67a811ee0b37eca068ff85e0ce54d4af2a1"
+  },
+  "selected-repeat": {
+    "physical": {
+      "physical": {
+        "state_sha256": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          175,
+          875
+        ]
+      },
+      "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+    },
+    "planner": "37d537cc1de3e6ad48f617083119c67a811ee0b37eca068ff85e0ce54d4af2a1"
+  },
+  "pitch-sum": {
+    "physical": {
+      "physical": {
+        "state_sha256": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          175,
+          875
+        ]
+      },
+      "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+    },
+    "planner": "37d537cc1de3e6ad48f617083119c67a811ee0b37eca068ff85e0ce54d4af2a1"
+  }
+}

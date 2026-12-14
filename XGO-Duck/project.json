@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-pitch-sum",
+  "current_phase": "rise-blend-window",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -221,9 +221,9 @@
     {
       "order": 4,
       "goal": "从跌倒开始验收九动作",
-      "status": "pitch_sum_reviewed",
+      "status": "blend_window_reviewed",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从223、297、439、677号交接的前24拍入手，按交接时刻对齐稳定和失稳记录。区分原始目标、实际下发、求解载荷和接触标志，找出快速旋转前可重复的差异。在分歧前同一状态复核两遍原控制，再决定单项改动。",
+      "next": "从第175步同一快照复核两遍现用控制。逐求解步对齐第176步的微小速度差，追到223号第200步附近的右脚接触变化，用297、439、677号复核。核对混合前请求、下发目标和力矩，定位可重复的分歧后再决定单项改动。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -293,7 +293,8 @@
       "right_roll": "records/reports/rise-right-roll/README.md",
       "late_window": "records/reports/rise-late-window/README.md",
       "return_axes": "records/reports/rise-return-axes/README.md",
-      "pitch_sum": "records/reports/rise-pitch-sum/README.md"
+      "pitch_sum": "records/reports/rise-pitch-sum/README.md",
+      "blend_window": "records/reports/rise-blend-window/README.md"
     },
     {
       "order": 5,
@@ -2645,5 +2646,21 @@
     "reviewed": "2026-12-15T01:04:06.009161+08:00",
     "report": "records/reports/rise-support-gap/README.md",
     "report_sha256": "5ce09e47a1cb6db4d18bdae6b09221bf04d29f5fabf8a55acdfd0679877a7f7c"
+  },
+  "rise_blend_window": {
+    "status": "reviewed",
+    "objective": "逐拍对齐223、297、439、677号起身转站立后的前24拍，检验快速旋转、目标偏差和双脚卸载在稳定案例中是否也会出现。",
+    "acceptance": "按场景区分现用控制和候选，复核下发目标和载荷的时间索引，单列缺失项，再决定近端快照位置。",
+    "started": "2026-12-15T01:05:45.870466+08:00",
+    "run_id": "rise-blend-window",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_blend_window.json",
+    "protocol_sha256": "184928ce6a3c7c0c4a2fbe9d15000119b6f7d4e4e7a70854dbeda661992c784c",
+    "reviewed": "2026-12-15T01:10:03.687906+08:00",
+    "report": "records/reports/rise-blend-window/README.md",
+    "report_sha256": "11da03f16d3af5c21ef883c203c2192d435cccb0867d500337eb622a4d9d8854",
+    "next": "从第175步同一快照复核两遍现用控制。逐求解步对齐第176步的微小速度差，追到223号第200步附近的右脚接触变化，用297、439、677号复核。核对混合前请求、下发目标和力矩，定位可重复的分歧后再决定单项改动。"
   }
 }

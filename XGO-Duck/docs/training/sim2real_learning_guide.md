@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|相同指令也会出现不同接触吗？|[按步号读三列数据](#同一道指令脚部接触为什么会不同)|
 |目标越界，指令真的被改了吗？|[跟着223号查三列数据](#目标越界了控制器真的动手改了吗)|
 |站稳片刻后又摔倒，先看哪一列？|[对照两遍原控制](#站稳了5步为什么最后还是摔了)|
 |视频里两脚都着地，怎么查短暂卸载？|[跟着677号读4ms曲线](#慢放看着没抬脚右脚一直在受力吗)|
@@ -703,6 +704,14 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 同一道指令，脚部接触为什么会不同
+
+打开[223号曲线](../../records/reports/rise-blend-window/timeline.png)。先看第二张图，第200步两组的目标差仍为0。再看第一张图，同一步躯干转速已有差异。只看发给舵机的指令，容易漏掉身体状态的变化。
+
+1. 在[首次分歧表](../../records/reports/rise-blend-window/prefix.csv)中搜索`223,selected-first,pitch-sum`，分别找速度`v`、接触标志`feet`和指令`target`。读`any`列，应得到176、200、300。第176步的差异很小，不能凭它推断最后一定会倒。
+2. 在[逐拍表](../../records/reports/rise-blend-window/ticks.csv)搜索`223,349,0,360,`。左脚接触标志`left`为1，左脚载荷`left_bw`为0。看下一行，第361步载荷回到约0.375倍体重。这里的0是实测值，空白代表这条轨迹没有载荷记录。
+3. 自己核对两遍原控制。在首次分歧表搜索`223,selected-first,selected-repeat`，看看哪一列先不同。答案是速度第176步、接触标志第203步、目标第300步。[复算方法与曲线说明](../../records/reports/rise-blend-window/README.md)
 
 ### 目标越界了，控制器真的动手改了吗
 

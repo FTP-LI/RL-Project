@@ -1,0 +1,30 @@
+{
+  "stage": "rise-blend-window",
+  "offsets": [
+    0,
+    23
+  ],
+  "yaw_rad_s": 1.0,
+  "pitch_sum_rad": 0.45,
+  "foot_bw": 0.1,
+  "split_at": 12,
+  "arms": [
+    "selected-first",
+    "selected-repeat",
+    "pitch-sum"
+  ],
+  "worlds": [
+    223,
+    297,
+    439,
+    677
+  ],
+  "inputs": {
+    "records/reports/rise-return-axes/paths.npz": "08e339aa817109d7f3b0d835354280af1bc0b8546090680b2ede996eb36e5007",
+    "records/reports/rise-return-axes/screen.csv": "707c1c29ee28081060a4eb23061d0d33c6ed4eeb7d3ed06b9a45a149c6296e0e",
+    "records/reports/rise-pitch-sum/timing.npz": "50d81fb05123e542ba460e24ace437c538816054bec836806cb97206ec62b7ec",
+    "records/reports/rise-pitch-sum/motion.csv": "5d8b3cdc0c9fafa9991b52cf32673942f959f7df2148d00cf0f0fbb7628d5d0b",
+    "records/reports/rise-pitch-sum/focus.csv": "1f35c8630c0945d604fd457e588c5981c97a1790fd610fe91e8c34cd9f581d5b",
+    "records/reports/rise-pitch-sum/projection.csv": "23327339e156c9f81345242a36f943240fb75ad68a20b3e836f4510aa2eff2bc"
+  }
+}
