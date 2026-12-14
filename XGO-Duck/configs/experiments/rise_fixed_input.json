@@ -1,0 +1,28 @@
+{
+  "source": {
+    "configs/experiments/rise_knee_clock.json": "0bc16d0b918a6ca9f1ebbc7e97701e1621a8d9d46c817b5af4ca3da1af2b525a",
+    "records/evaluations/rise-knee-clock/collection.json": "f81a37bb6bae7ee93a48f70fb2da0561451013c574e881a96f75bc59ba5fc3de",
+    "records/evaluations/rise-knee-clock/handoff.json": "9bc066040d3726d0b092c2b9337991bc85286479b299eb586162cb6285082efb",
+    "scripts/validation/run_rise_fixed_input.py": "169e159f8bd926b428088f6331eb160fd7c7abf5854273a24fce22b730b5528a",
+    "records/experiments/rise-fixed-input/protocol.md": "5f9a17f9b48fa98a4f5dc7eabb7b477c8687a2d545112b938faecc7f69c530f6",
+    "records/experiments/rise-fixed-input/run.sh": "1c3a368d432a2e716bf09568dfd5f6a094f556b456a70acd5d18d467b28aead1",
+    "scripts/validation/run_rise_restore_steps.py": "9fcfead37b89ed4625d035e2b64b158432afb54dca549e2b4fec8349b51abd89",
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3"
+  },
+  "dt": 0.004,
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "inputs": "selected-first",
+  "start": 175,
+  "end": 206,
+  "hardware_io": false,
+  "learning_updates": 0
+}

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-knee-clock",
+  "current_phase": "rise-fixed-input",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先从第175步同一快照复查第176步的求解过程，定位原控制首次分歧。对齐677号第204步右脚载荷与第395步前躯干转动，用297号和439号复核。找到可重复的差异后再做单项对照，保留固定8例和两套四姿态门槛。",
+      "next": "复查677号第353至401步的转动。按交接后经过的拍数对齐成功与失分记录，找出躯干转速拉开之前颈部、髋膝目标和支撑的先后变化。用297号和439号复核，再选一项做同快照对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -330,7 +330,8 @@
       "handoff_origin_protocol": "records/experiments/handoff-path-origin/protocol.md",
       "knee_clock_protocol": "records/experiments/rise-knee-clock/protocol.md",
       "handoff_origin": "records/reports/handoff-path-origin/README.md",
-      "knee_clock": "records/reports/rise-knee-clock/README.md"
+      "knee_clock": "records/reports/rise-knee-clock/README.md",
+      "fixed_inputs": "records/reports/rise-fixed-input/README.md"
     },
     {
       "order": 5,
@@ -3847,5 +3848,28 @@
     "local_protocol_sha256": "0bc16d0b918a6ca9f1ebbc7e97701e1621a8d9d46c817b5af4ca3da1af2b525a",
     "local_collection": "records/evaluations/rise-knee-clock/collection.json",
     "local_collection_sha256": "f81a37bb6bae7ee93a48f70fb2da0561451013c574e881a96f75bc59ba5fc3de"
+  },
+  "rise_fixed_input": {
+    "status": "reviewed",
+    "run_id": "rise-fixed-input",
+    "started": "2026-12-15T05:31:39.020500+08:00",
+    "objective": "从第175步同一快照恢复两遍，固定原控制甲实际保存的输入，逐4ms记录至第206步，定位297号、439号和677号的求解差异。",
+    "acceptance": "两遍均核对原快照指纹及896例每拍实际目标。区分施加的目标、求解前状态、求解后速度、接触力和刷新后的状态。以完整31拍、155个求解步为限。仅做短段诊断，保留起身与滚翻验收条件。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_fixed_input.json",
+    "protocol_sha256": "03906b843bbb1666b27f8f6691b76bfa801278e54db45485204b4d91afc78c41",
+    "steps": 31,
+    "substeps_per_repeat": 155,
+    "reviewed": "2026-12-15T05:35:15.554975+08:00",
+    "report": "records/reports/rise-fixed-input/README.md",
+    "report_sha256": "5bf2396f515d89081ec5bb9e646dcee10afdefe81328a0ff9642ffcaeca5ecf5",
+    "result": "records/reports/rise-fixed-input/onsets.csv",
+    "result_sha256": "16f0873fe4a0e0bd964f290d0960efbe4f2ab3edf87b8ba18d1d026547567ef9",
+    "fixed_cases": 8,
+    "comparisons": 1240,
+    "full_targets": 896,
+    "next": "复查677号第353至401步的转动。按交接后经过的拍数对齐成功与失分记录，找出躯干转速拉开之前颈部、髋膝目标和支撑的先后变化。用297号和439号复核，再选一项做同快照对照。"
   }
 }

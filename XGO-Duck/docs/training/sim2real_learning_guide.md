@@ -384,7 +384,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 这次记录的答案是15、False、False、False。网页能打开后，现场仍要看IMU数据是否持续更新。下面四步由操作者在实机旁执行。
 
-1. **通信。** 托架支撑机身、腿和头部留出空间，确认卸力。核对板子今天的IP。本机历史地址为`192.168.1.6`。按现场手册在同一Wi-Fi读状态；SSH能连说明板子可达，控制服务还要单独检查。IMU是测量机身运动的惯性测量单元，舵机在线数反映关节通信，两者要分别核对。保存当天的状态原文和时间。
+1. **通信。** 托架支撑机身、腿和头部留出空间，确认卸力。先在Arduino App Lab核对板子当前的IP地址，再按现场手册在同一Wi-Fi下读取状态。SSH能连说明板子可达，控制服务还要单独检查。IMU是测量机身运动的惯性测量单元，舵机在线数反映关节通信，两者要分别核对。保存当天的状态原文和时间。
 2. **关节与IMU。** 对照[逐舵机登记表](../../configs/hardware/commissioning_record_template.csv)核对每个ID、安装位置和方向。按已安装构建的参考姿势摆正，执行相应机械中位流程，拍正面和侧面照片并重启读回。恢复IMU连续读数后，按该构建的参考方向静置标定，复查水平、前倾和侧倾响应。机械中位和策略默认站姿分别记录。
 3. **原厂动作。** 确认机械中位已读回、IMU连续反馈且方向正确后，先在托架检查默认姿势和卸力，再在地面测试原厂站立10秒。前后、左右平移和左右转各输入并回中3次，录像要包含发令、动作和停下。起身与滚翻各自验收，留出完整动作空间。
 4. **飞智黑武士4Pro。** 使用当前运行时支持的连接方式，在托架上看输入监视器，核对前后、平移、转向三轴的方向、回中值和实际卸力键，再测断联与重连。保存手柄识别名、模式和映射截图，然后才在地面短距离走停。[现场验收表](../runbooks/hardware_acceptance_checklist.md)
@@ -419,6 +419,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
+|步末为零就没踩过地吗？|[为什么步末为零，右脚仍然接过力](#为什么步末为零右脚仍然接过力)|
 |膝盖弯到位就能接手吗？|[左膝达到目标，为什么还要等](#左膝达到目标为什么还要等)|
 |翻过一圈为什么还不能左转？|[机器人明明翻过去了，为什么没拿到左转资格](#机器人明明翻过去了为什么没拿到左转资格)|
 |回包快就能获得新姿态吗？|[读到两包就等于更新两次吗](#读到两包就等于更新两次吗)|
@@ -725,6 +726,18 @@ python scripts/validation/recount_stand_package_feedback.py
 3. 在[载荷表](../../records/reports/rise-hip-slew/loads.csv)中筛选677号第400步。单独等待组右脚载荷为零，等待加限速组为0.465倍体重。说明两组进入这一步时的状态已经不同。
 
 运行`python scripts/validation/recount_rise_hip_slew.py`检查实际限速的步号，再运行`python scripts/validation/history_rise_hip_slew.py`对照6对原控制。[完整报告](../../records/reports/rise-hip-slew/README.md)列出了剩余6个失分点和后续验证方法。
+
+### 为什么步末为零，右脚仍然接过力
+
+先看[载荷图](../../records/reports/rise-fixed-input/loads.png)右下角677号的阴影。一次控制指令持续20ms，物理仿真每4ms算一次，所以图中这段阴影包含5次求解。在XGO-Duck目录打开PowerShell，运行下面的命令。
+
+```powershell
+Import-Csv records/reports/rise-fixed-input/samples.csv |
+    Where-Object { $_.world -eq '677' -and $_.step -eq '204' } |
+    Format-Table sub,start_ms,end_ms,right_a,right_b,fresh_right_a
+```
+
+你会看到5行。`right_a`和`right_b`是两遍求解使用的右脚法向力与体重之比。第一行约为0.12，后面4行都是0。最后一列只在最后一行填值，前面留空代表还没刷新。这个0只描述580ms那一刻。换成297号第197步，第二行甲为0、乙约为0.159。两遍下发的关节目标相同，脚底承重仍能不同。对照[逐步复查报告](../../records/reports/rise-fixed-input/README.md)，留意图上用起始时刻，表中用结束时刻。
 
 ### 左膝达到目标，为什么还要等
 
