@@ -5074,7 +5074,7 @@
     "acceptance": "复查右膝和右踝在接手首拍同时触及相反方向限幅的覆盖，逐组列原通过例及固定8例，保留原门槛。",
     "reviewed": "2026-12-15T10:36:29.949924+08:00",
     "protocol": "configs/experiments/rise_knee_ankle_entry.json",
-    "protocol_sha256": "b42377633d652e3e842b747cfedd34e02550f35f30991287704d5b84944d349a",
+    "protocol_sha256": "e559555a9dc8c2bbf792163fc19d429aa6e17346e1813487db5264417edaf8ab",
     "report": "records/reports/rise-knee-ankle-entry/README.md",
     "report_sha256": "b507fc9666511033bafc7633fbd5709ec39cf3f3d81f586bff2c56f6bee1c16e",
     "result": "records/reports/rise-knee-ankle-entry/entry.csv",

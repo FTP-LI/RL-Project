@@ -5,6 +5,11 @@ import numpy as np
 root=Path(__file__).resolve().parents[2]
 out=root/'records/reports/rise-knee-ankle-entry'
 src=out.parent/'rise-wait-floor'
+cfg=json.loads((root/'configs/experiments/rise_knee_ankle_entry.json').read_bytes())
+for name,digest in cfg['sources'].items():
+    f=root/name
+    raw=f.read_bytes() if f.suffix=='.npz' else f.read_text(encoding='utf8').encode('utf8')
+    assert hashlib.sha256(raw).hexdigest()==digest,name
 def rows(n):
     with (src/n).open(encoding='utf8') as f:return list(csv.DictReader(f))
 def emit(n,data):
