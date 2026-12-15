@@ -1,0 +1,15 @@
+{
+  "gained": [],
+  "lost": [
+    "run1a",
+    "run1b",
+    "run4a",
+    "run4b"
+  ],
+  "advance_to_closed_loop": false,
+  "formal_scored": false,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "adopted": false,
+  "both_rounds": false
+}

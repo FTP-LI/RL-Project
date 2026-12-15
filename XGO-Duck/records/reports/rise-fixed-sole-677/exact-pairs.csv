@@ -1,0 +1,9 @@
+tag,base1,base2,change1,change2,gain,loss
+run2a,1,1,1,1,0,0
+run2b,1,1,1,1,0,0
+run1a,0,0,1,1,0,1
+run1b,0,0,1,1,0,1
+run3a,0,0,0,0,0,0
+run3b,0,0,0,0,0,0
+run4a,2,0,1,1,0,1
+run4b,0,0,1,1,0,1

@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 左脚受力区变化与发令前复验
+
+[677号左踝对照](../../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../../records/reports/rise-fixed-sole-677/moment.png)
+
+677号从第365步发令前同状态复验，只把左踝目标减小0.001rad，随后30次求解中左脚连续有力的遍次从11/16降至4/16。第1、4组在56ms都有4个受力点，但两遍接触位置集合相距约36mm，随后实测踝角差反向。保留原有控制和权重。从第363步恢复时，左脚连续有力由4/16变为6/16，但发令前关节角已经分开。把恢复点移到第365步后，两轮的改动效果方向相反。两轮各有8套指令，均来自677号，当前结果只用于诊断。
+
 ### 右踝增量重复试验与反馈停更
 
 [677号右踝增量复验](../../records/reports/rise-ankle-677-repeats/README.md) · [同步慢放](../../records/reports/rise-ankle-677-repeats/ankle.mp4) · [载荷与转速](../../records/reports/rise-ankle-677-repeats/comparison.png) · [反馈停更复查](../../records/reports/stand-repeated-frame/README.md)

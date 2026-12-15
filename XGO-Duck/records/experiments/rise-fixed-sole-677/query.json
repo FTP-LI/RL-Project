@@ -1,0 +1,14 @@
+{
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "sources": {
+    "scripts/validation/query_rise_fixed_sole_677.py": "8c09d3106c2ceec38fc71d2bca652343204fe99bc87f49069eef403de87609fb",
+    "records/experiments/rise-fixed-sole-677/query.sh": "1977373b23b239e31bb5ece503e85a8ab961496fb4dab5a1263cdfd93f51e3af",
+    "records/experiments/rise-fixed-sole-677/geometry.md": "4fcf6a1cc78d51c21177d5de875797512af72a2c9f0af78378215bb27ce074b8",
+    "configs/experiments/rise_fixed_sole_677.json": "4fc2b456bd62951fc1ecae11206f14144bd7732e245c56e192e7efd6b6d883d4",
+    "configs/experiments/rise_wait_floor.json": "55bf90cf5fefdfeb5085d435f21c68fa97a9f2329bd029f758654facbe9736f9",
+    "records/reports/rise-ankle-677-repeats/run1.npz": "01a2bb6a369e15a3401021dd376135fbc7bec76bd3d4a05deeafdb5f1aa858f0",
+    "records/reports/rise-ankle-677-repeats/run2.npz": "a08efa23d40f00a8e41d1c0275b5d86b618969072693ce62a7375fefec41774c",
+    "records/reports/rise-ankle-677-repeats/run3.npz": "b8f2e330e98acfcba25b5295000d8f4feb7303692651fecfd6f699a228dce2d4",
+    "records/reports/rise-ankle-677-repeats/run4.npz": "3c65b67e37738a8c8470e161f3ea43645f0c889e25d8efbd5a29a2b259d7c266"
+  }
+}

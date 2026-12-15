@@ -4,6 +4,12 @@
 
 ## 站立交接与反馈精度
 
+### 左脚受力区变化与发令前复验
+
+[677号左踝对照](../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../records/reports/rise-fixed-sole-677/moment.png)
+
+677号从第365步发令前同状态复验，只把左踝目标减小0.001rad，随后30次求解中左脚连续有力的遍次从11/16降至4/16。第1、4组在56ms都有4个受力点，但两遍接触位置集合相距约36mm，随后实测踝角差反向。保留原有控制和权重。共80遍短回放、904个控制步、4520次物理求解。静态查询1240次，权重更新0次。
+
 ### 右踝增量重复试验与反馈停更
 
 [677号右踝增量复验](../records/reports/rise-ankle-677-repeats/README.md) · [同步慢放](../records/reports/rise-ankle-677-repeats/ankle.mp4) · [载荷与转速](../records/reports/rise-ankle-677-repeats/comparison.png) · [反馈停更复查](../records/reports/stand-repeated-frame/README.md)
