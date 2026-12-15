@@ -1,0 +1,53 @@
+{
+  "local": true,
+  "applied": [
+    439,
+    677,
+    297,
+    465
+  ],
+  "gains": [],
+  "lost": [],
+  "details": [
+    {
+      "world": 439,
+      "fixed": true,
+      "trigger": true,
+      "paired_rescue": [
+        false,
+        false
+      ]
+    },
+    {
+      "world": 677,
+      "fixed": true,
+      "trigger": true,
+      "paired_rescue": [
+        false,
+        false
+      ]
+    },
+    {
+      "world": 297,
+      "fixed": true,
+      "trigger": true,
+      "paired_rescue": [
+        false,
+        false
+      ]
+    },
+    {
+      "world": 465,
+      "fixed": false,
+      "trigger": true,
+      "paired_rescue": [
+        false,
+        false
+      ]
+    }
+  ],
+  "eligible_for_full_recheck": false,
+  "formal_gate_scored": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}

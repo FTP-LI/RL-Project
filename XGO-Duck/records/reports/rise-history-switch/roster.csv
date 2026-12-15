@@ -1,0 +1,49 @@
+role,world,fixed,terminal,entry,first_growth,first_cap,first_switch,all_switches
+selected-first,152,1,1,,,,,
+selected-first,176,1,1,,,,,
+selected-first,223,1,1,347,,,,
+selected-first,297,1,0,355,,28,,
+selected-first,404,1,1,,,,,
+selected-first,428,1,1,,,,,
+selected-first,439,1,0,356,25,26,27,27 30
+selected-first,677,1,0,351,26,26,28,28
+selected-repeat,152,1,1,,,,,
+selected-repeat,176,1,1,,,,,
+selected-repeat,223,1,0,349,25,27,27,27
+selected-repeat,297,1,0,347,25,26,27,27 30
+selected-repeat,404,1,1,,,,,
+selected-repeat,428,1,1,,,,,
+selected-repeat,439,1,0,355,25,27,27,27 30
+selected-repeat,677,1,0,350,25,28,27,27 30
+support-a,152,1,1,,,,,
+support-a,176,1,1,,,,,
+support-a,223,1,1,351,,,,
+support-a,297,1,0,355,,,,
+support-a,404,1,1,,,,,
+support-a,428,1,1,,,,,
+support-a,439,1,1,358,,,,
+support-a,677,1,0,351,25,26,27,27 30
+support-b,152,1,1,,,,,
+support-b,176,1,1,,,,,
+support-b,223,1,0,349,25,27,27,27 30
+support-b,297,1,0,354,25,27,,
+support-b,404,1,1,,,,,
+support-b,428,1,1,,,,,
+support-b,439,1,1,361,,,,
+support-b,677,1,0,351,25,26,27,27 30
+floor-a,152,1,1,,,,,
+floor-a,176,1,1,,,,,
+floor-a,223,1,0,349,25,27,27,27 28
+floor-a,297,1,1,351,,,,
+floor-a,404,1,1,,,,,
+floor-a,428,1,1,,,,,
+floor-a,439,1,0,364,,28,,
+floor-a,677,1,0,351,26,26,28,28
+floor-b,152,1,1,,,,,
+floor-b,176,1,1,,,,,
+floor-b,223,1,1,347,,,,
+floor-b,297,1,0,354,,,,
+floor-b,404,1,1,,,,,
+floor-b,428,1,1,,,,,
+floor-b,439,1,0,344,25,26,27,27 30
+floor-b,677,1,0,353,25,28,27,27 30

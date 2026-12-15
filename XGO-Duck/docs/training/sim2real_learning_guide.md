@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,49 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 为什么单拍看着更好却没有站稳
+
+先打开[原控制的转速曲线](../../records/reports/rise-history-switch/timing.png)。上排的零点是站立控制器开始接管的一拍。曲线向上和向下代表两个相反的转动方向。下两排把第24至30拍放大，圈起来的点表示控制器改用真正发出的膝部目标作为记忆。
+
+**先猜一猜。** 如果是切换引起最早的快速转动，圈出来的点应该在转动之前还是之后？
+
+在VS Code打开XGO-Duck目录，在PowerShell中运行下面的命令。它按场景编号选出原控制的两遍，保留各自接手步号。
+
+```powershell
+$historyDir = 'records/reports/rise-history-switch'
+Import-Csv "$historyDir/roster.csv" |
+  Where-Object { $_.role -like 'selected-*' -and $_.world -in '439','677' } |
+  Format-Table role,world,entry,first_growth,first_cap,first_switch
+Import-Csv "$historyDir/rotation.csv" |
+  Where-Object { $_.role -like 'selected-*' -and $_.world -in '439','677' } |
+  Format-Table role,world,entry,spin3
+```
+
+看439号首遍。entry是第356步，spin3是接手后第7拍，first_switch是第27拍。加上接手步号，就是第363步开始连续快速转动，第383步才切换，相隔400ms。first_cap表示从第25拍起第一次达到左髋偏航限幅。每列的计时起点要先看清。
+
+**再看一次真实的改动。** 在[同步慢放](../../records/reports/rise-left-knee-blend/wait.mp4)里，上两排分别是439、677号。每排左边两列保留原控制，右边两列只在切换时把左膝记忆改到两个目标的中点。视频来自新仿真，所以要重新读切换步号。
+
+```powershell
+$trialDir = 'records/reports/rise-left-knee-blend'
+Import-Csv "$trialDir/summary.csv" |
+  Where-Object { $_.tag -in '439','677' } |
+  Format-Table tag,arm,control,trigger,yaw,stable
+```
+
+看control和trigger确认哪一步真的修改过。yaw表示当拍左髋偏航目标变了多少，单位为rad。stable表示最后150拍中有多少拍同时满足姿态、速度、高度、双脚接触和关节范围要求。用439号比较同一场景的原甲和候选甲，再用677号复查方向是否相同。
+
+**自己查第378步。** 下面这条命令只保留677号两组甲的两拍记录。left_3、left_2、left_1是发令前三拍的左膝请求与实发角度差的绝对值。逐个相减，看是否连续两次都增加超过0.04rad。
+
+```powershell
+Import-Csv "$trialDir/switch.csv" |
+  Where-Object { $_.tag -eq '677' -and $_.arm -like '*-a' } |
+  Format-Table arm,k,modified,left_trigger,left_3,left_2,left_1
+```
+
+第378步两组的modified都是0，说明这一拍没有人为调整。候选甲alternate-a的left_trigger仍为1，原甲original-a为0。一次输入变化会影响下一次自动判断，这就是为什么值得让仿真继续跑到评分结束。
+
+[历史数据复算](../../records/reports/rise-history-switch/README.md) · [闭环实验报告](../../records/reports/rise-left-knee-blend/README.md)
 
 ### 脚先离地还是身体先转起来
 

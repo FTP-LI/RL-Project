@@ -1,0 +1,16 @@
+{
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "sources": {
+    "configs/experiments/rise_wait_floor.json": "55bf90cf5fefdfeb5085d435f21c68fa97a9f2329bd029f758654facbe9736f9",
+    "records/evaluations/rise-wait-floor/collection.json": "29ca01012f19b3c1b99486a8f32bd6b7a218d166af070ab2108550a77059935e",
+    "records/reports/rise-wait-floor/worlds.csv": "a0eec9a3dc39127e6d67a4743cca96cf1d8b39a1d3d8c7e0c103ee6ec132f081",
+    "scripts/validation/run_online_second_dwell_route.py": "f325c2410c187dcc4da3ad61d44a778aec98064c4a510b44421d330ba2271cfc",
+    "scripts/validation/run_rise_wait_floor.py": "74c96e8dcddb71a6525b6b0367496cbda556760abba50f7eb8341907cf3bfbfb",
+    "records/experiments/rise-history-switch/protocol.md": "5b1aecc183709d61c559ec1340769ef105e93c30266f747fde6614ef27103dbf",
+    "records/experiments/rise-history-switch/policy.sh": "45ca7759b6512fe9e2c5cc1068aa6007206f204a7fa78316c20845769d604926",
+    "scripts/validation/recount_rise_history_switch.py": "7c9591c19c5e669fa1c595bfe24245b34f69c61a7bf326959963c332516723b5"
+  },
+  "seed": 1257,
+  "hardware_io": false,
+  "learning_updates": 0
+}

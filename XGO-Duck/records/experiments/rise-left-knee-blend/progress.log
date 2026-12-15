@@ -1,0 +1,136 @@
+RESTORE175 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5 [167, 223, 235, 297, 346, 352, 439, 465, 677, 836]
+PREFIX 1 selected-first 180 []
+PREFIX 1 selected-first 210 []
+PREFIX 1 selected-first 240 []
+PREFIX 1 selected-first 270 []
+PREFIX 1 selected-first 300 []
+PREFIX 1 selected-first 330 []
+PREFIX 1 selected-first 360 []
+SNAPSHOT 297 selected-first 376 True
+SNAPSHOT 677 selected-first 377 False
+SNAPSHOT 465 selected-first 380 False
+SNAPSHOT 439 selected-first 382 True
+PREFIX 1 selected-first 390 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 180 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 210 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 240 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 270 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 300 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 330 ['297', '677', '465', '439']
+PREFIX 2 selected-repeat 360 ['297', '677', '465', '439']
+SNAPSHOT 465 selected-repeat 376 True
+SNAPSHOT 677 selected-repeat 377 True
+PREFIX 2 selected-repeat 390 ['297', '677', '465', '439']
+LIVE 439 original-a 382 [] 2.48991
+LIVE 439 original-a 400 [] 0.91145
+LIVE 439 original-a 425 [] 4.55222
+LIVE 439 original-a 450 [] 1.40062
+LIVE 439 original-a 475 [] 1.58505
+LIVE 439 original-a 500 [] 0.84296
+LIVE 439 original-a 525 [] 0.66057
+LIVE 439 alternate-a 382 [382] 2.48991
+LIVE 439 alternate-a 400 [382] 1.34713
+LIVE 439 alternate-a 425 [382] 4.01366
+LIVE 439 alternate-a 450 [382] 1.00292
+LIVE 439 alternate-a 475 [382] 1.48881
+LIVE 439 alternate-a 500 [382] 1.18515
+LIVE 439 alternate-a 525 [382] 0.54571
+LIVE 439 alternate-b 382 [382] 2.48991
+LIVE 439 alternate-b 400 [382] 1.21637
+LIVE 439 alternate-b 425 [382] 2.64527
+LIVE 439 alternate-b 450 [382] 0.4884
+LIVE 439 alternate-b 475 [382] 1.04213
+LIVE 439 alternate-b 500 [382] 1.83818
+LIVE 439 alternate-b 525 [382] 1.34509
+LIVE 439 original-b 382 [] 2.48991
+LIVE 439 original-b 400 [] 0.88217
+LIVE 439 original-b 425 [] 3.73177
+LIVE 439 original-b 450 [] 1.98774
+LIVE 439 original-b 475 [] 1.01359
+LIVE 439 original-b 500 [] 0.98661
+LIVE 439 original-b 525 [] 1.46123
+LIVE 677 original-a 377 [] 0.61246
+LIVE 677 original-a 400 [] 3.00277
+LIVE 677 original-a 425 [] 1.04293
+LIVE 677 original-a 450 [] 2.65745
+LIVE 677 original-a 475 [] 0.70269
+LIVE 677 original-a 500 [] 2.44464
+LIVE 677 original-a 525 [] 0.72215
+LIVE 677 alternate-a 377 [377] 0.61246
+LIVE 677 alternate-a 400 [377] 3.27796
+LIVE 677 alternate-a 425 [377] 4.15563
+LIVE 677 alternate-a 450 [377] 3.9862
+LIVE 677 alternate-a 475 [377] 0.43653
+LIVE 677 alternate-a 500 [377] 2.54754
+LIVE 677 alternate-a 525 [377] 1.67856
+LIVE 677 alternate-b 377 [377] 0.61246
+LIVE 677 alternate-b 400 [377] 3.78227
+LIVE 677 alternate-b 425 [377] 2.51735
+LIVE 677 alternate-b 450 [377] 5.91176
+LIVE 677 alternate-b 475 [377] 0.54586
+LIVE 677 alternate-b 500 [377] 1.68842
+LIVE 677 alternate-b 525 [377] 1.2711
+LIVE 677 original-b 377 [] 0.61246
+LIVE 677 original-b 400 [] 3.00514
+LIVE 677 original-b 425 [] 0.90063
+LIVE 677 original-b 450 [] 1.94405
+LIVE 677 original-b 475 [] 0.97619
+LIVE 677 original-b 500 [] 1.39944
+LIVE 677 original-b 525 [] 2.3567
+LIVE 297 original-a 376 [] 2.6083
+LIVE 297 original-a 400 [] 0.17667
+LIVE 297 original-a 425 [] 0.23531
+LIVE 297 original-a 450 [] 1.26217
+LIVE 297 original-a 475 [] 1.64983
+LIVE 297 original-a 500 [] 1.20844
+LIVE 297 original-a 525 [] 2.36866
+LIVE 297 alternate-a 376 [376] 2.6083
+LIVE 297 alternate-a 400 [376] 0.61984
+LIVE 297 alternate-a 425 [376] 4.11454
+LIVE 297 alternate-a 450 [376] 0.85535
+LIVE 297 alternate-a 475 [376] 1.64813
+LIVE 297 alternate-a 500 [376] 1.27933
+LIVE 297 alternate-a 525 [376] 1.33294
+LIVE 297 alternate-b 376 [376] 2.6083
+LIVE 297 alternate-b 400 [376] 0.62382
+LIVE 297 alternate-b 425 [376] 4.24547
+LIVE 297 alternate-b 450 [376] 0.76523
+LIVE 297 alternate-b 475 [376] 1.64681
+LIVE 297 alternate-b 500 [376] 0.58917
+LIVE 297 alternate-b 525 [376] 2.37088
+LIVE 297 original-b 376 [] 2.6083
+LIVE 297 original-b 400 [] 0.24901
+LIVE 297 original-b 425 [] 0.17872
+LIVE 297 original-b 450 [] 1.08752
+LIVE 297 original-b 475 [] 1.59265
+LIVE 297 original-b 500 [] 0.41782
+LIVE 297 original-b 525 [] 1.48575
+LIVE 465 original-a 376 [] 1.0737
+LIVE 465 original-a 400 [] 0.22783
+LIVE 465 original-a 425 [] 0.01896
+LIVE 465 original-a 450 [] 0.01202
+LIVE 465 original-a 475 [] 0.00565
+LIVE 465 original-a 500 [] 0.01683
+LIVE 465 original-a 525 [] 0.02345
+LIVE 465 alternate-a 376 [376] 1.0737
+LIVE 465 alternate-a 400 [376] 0.2212
+LIVE 465 alternate-a 425 [376] 0.02194
+LIVE 465 alternate-a 450 [376] 0.01551
+LIVE 465 alternate-a 475 [376] 0.00498
+LIVE 465 alternate-a 500 [376] 0.01634
+LIVE 465 alternate-a 525 [376] 0.03045
+LIVE 465 alternate-b 376 [376] 1.0737
+LIVE 465 alternate-b 400 [376] 0.22118
+LIVE 465 alternate-b 425 [376] 0.02503
+LIVE 465 alternate-b 450 [376] 0.01174
+LIVE 465 alternate-b 475 [376] 0.00497
+LIVE 465 alternate-b 500 [376] 0.01331
+LIVE 465 alternate-b 525 [376] 0.02719
+LIVE 465 original-b 376 [] 1.0737
+LIVE 465 original-b 400 [] 0.21965
+LIVE 465 original-b 425 [] 0.02825
+LIVE 465 original-b 450 [] 0.00397
+LIVE 465 original-b 475 [] 0.0058
+LIVE 465 original-b 500 [] 0.01375
+LIVE 465 original-b 525 [] 0.02695
+CLOSED 3208 16
