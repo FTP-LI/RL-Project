@@ -1,0 +1,38 @@
+{
+  "arms": {
+    "phase-a": {
+      "complete": 887,
+      "fixed_misses": [
+        297,
+        439
+      ],
+      "deferred": [
+        297,
+        677
+      ],
+      "changed": [
+        297,
+        677
+      ]
+    },
+    "phase-b": {
+      "complete": 888,
+      "fixed_misses": [
+        439
+      ],
+      "deferred": [
+        297,
+        677
+      ],
+      "changed": [
+        297,
+        677
+      ]
+    }
+  },
+  "repeat_only": true,
+  "formal_gate_evaluated": false,
+  "adopted": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}

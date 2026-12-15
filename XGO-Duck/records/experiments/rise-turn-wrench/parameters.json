@@ -1,0 +1,73 @@
+{
+  "floor": {
+    "tilt_deg": 15,
+    "samples": 3,
+    "fixed": [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439,
+      677
+    ],
+    "observed_outside_fixed": [
+      167,
+      346,
+      352,
+      465
+    ],
+    "paired": true
+  },
+  "phase_rule": {
+    "degrees": 36.0,
+    "max_wait": 10,
+    "threshold_bw": 0.4,
+    "min_load_samples": 5,
+    "tilt_deg": 15,
+    "angle_samples": 3
+  },
+  "roles": [
+    "phase-a",
+    "phase-b"
+  ],
+  "seed": 1257,
+  "foot_friction": 1.0,
+  "criteria": {
+    "step_dt": 0.02,
+    "max_seconds": 11,
+    "freeze_seconds": 2,
+    "deadline_seconds": 8,
+    "hold_seconds": 3,
+    "nominal_height_m": 0.139158,
+    "height_tolerance_m": 0.02,
+    "tilt_max_deg": 15,
+    "angular_speed_max_rad_s": 1,
+    "release_alignment_min": 0.75
+  },
+  "capture": {
+    "control": 175,
+    "roles": [
+      "phase-a",
+      "phase-b"
+    ],
+    "score_from": 176,
+    "study": "two frozen knee-phase candidates with per-solve ground observations"
+  },
+  "controls": 1100,
+  "physics": 5500,
+  "wrench": {
+    "worlds": [
+      297,
+      677,
+      439,
+      465
+    ],
+    "first": 340,
+    "exclusive_end": 403,
+    "interval_ms": 4,
+    "source": "6d7970e048806d1d4cd35f744eea5fffe852be8a5c83ea26c9d475fa405f1223"
+  },
+  "protocol_sha256": "aa678c999213c181cd02f650cf22c53d28007d73a18e76c93bd96d989c8f9e24"
+}

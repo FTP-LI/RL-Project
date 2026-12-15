@@ -6,6 +6,14 @@
 
 ## 当前进度
 
+### 297号交接后右脚力矩与躯干转速
+
+[接触力矩补录](../../records/reports/rise-turn-wrench/README.md) · [两场景慢放](../../records/reports/rise-turn-wrench/handoff.mp4) · [297号交接后对齐](../../records/reports/rise-turn-wrench/paired297.png) · [677号角冲量](../../records/reports/rise-turn-wrench/impulse.png)
+
+从第175步补录双膝候选，两遍三项通过数为887/896和888/896。677号两遍均合格150拍，297号分别合格0拍和150拍，439号均未通过。297号对齐站立接手后，补录甲右脚力矩从第12拍持续偏离三条通过轨迹，躯干转速从第14拍持续偏离。三档判据的起点均相差2拍。
+
+先看慢放上排右两列，再按手册计算为什么甲、乙都读到路径第405步，实际接手却差1拍。本轮只补录候选。上次正式对照的固定8例共同恢复0例。保留原控制与权重，续训和实机操作暂停。
+
 ### 右脚掌与躯干转动
 
 [677号右脚掌转速分解](../../records/reports/rise-turn-history/README.md) · [两种对齐曲线](../../records/reports/rise-turn-history/spin.png) · [逐拍分量](../../records/reports/rise-turn-history/spin.csv)

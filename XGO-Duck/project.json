@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-turn-history",
+  "current_phase": "rise-turn-wrench",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先核对现有677号第374至402步的接触记录，逐个物理步补查压力中心与切向力矩，比较两遍通过和两遍149拍轨迹的净角冲量。核对297号的头部保护与实际改令，再按共同证据选单项同状态对照。",
+      "next": "对齐297号接手后第8至16拍，分开核对右脚压力中心、水平力和力臂，找出第12拍力矩偏离前最早的关节目标与实测动作差异。用677号和439号复核，再选单项从分歧前同状态做两遍原控制和候选对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -394,7 +394,8 @@
       "head_query": "records/reports/rise-head-query/README.md",
       "knee_phase": "records/reports/rise-knee-phase/README.md",
       "knee_batch": "records/reports/rise-knee-batch/README.md",
-      "turn_history": "records/reports/rise-turn-history/README.md"
+      "turn_history": "records/reports/rise-turn-history/README.md",
+      "turn_wrench": "records/reports/rise-turn-wrench/README.md"
     },
     {
       "order": 5,
@@ -5671,5 +5672,38 @@
     "result": "records/reports/rise-turn-history/onsets.csv",
     "result_sha256": "cff68b7e7dd4a1f30b2c19d58bda01955be58c324e0b7d8925a03e1c4612f17d",
     "formal_gate_evaluated": false
+  },
+  "rise_turn_wrench": {
+    "status": "reviewed",
+    "started": "2026-12-15T14:12:05.422203+08:00",
+    "objective": "保持双膝交接候选和第175步完整快照，独立重放896个场景两遍，补录677号每4ms的双脚接触位置、力和力矩，另查297号头部保护与实际改令。按真实结果分组，检查第380步转动和第401步超速能否重复。",
+    "protocol_sha256": "93faf48fd90a69f064bf51f6b1d18eed09f9205dea2c761b01fbfa891345ae4a",
+    "run_id": "rise-turn-wrench",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "formal_gate_evaluated": false,
+    "protocol": "records/experiments/rise-turn-wrench/parameters.json",
+    "analysis": "用297号四条全批记录核对第321步的关节转速、第二段等待结束步和实际交接步，区分路径时钟与运动结果。",
+    "alignment": "用实际交接为0按路径时钟对齐297号的三条满分轨迹和本轮甲，比较接手后第8至50拍两脚绕世界竖直轴力矩、压力中心、载荷与躯干转动。",
+    "reviewed": "2026-12-15T14:24:44.106117+08:00",
+    "exit_code": 0,
+    "controls": 1100,
+    "physics_steps": 5500,
+    "worlds": 896,
+    "repeats": 2,
+    "score_samples": 806400,
+    "actual_complete": [
+      887,
+      888
+    ],
+    "report": "records/reports/rise-turn-wrench/README.md",
+    "report_sha256": "6361c07845a701fa3dd1520c145c47fed849f6c50d3310ed2f84512adb4a7b3d",
+    "result": "records/reports/rise-turn-wrench/repeats.json",
+    "result_sha256": "7a850718c20c98f5768a2978ccee0d1f71fcd008d470f916ac2ba231b844b29e",
+    "video_sha256": "02bda7d17497844a1902bb861fc966afcb0af3634d6168770ac2c24ea8fbf988",
+    "conclusion": "从第175步补录双膝候选，两遍三项通过数为887/896和888/896。677号两遍均合格150拍，297号分别合格0拍和150拍，439号均未通过。297号对齐站立接手后，补录甲右脚力矩从第12拍持续偏离三条通过轨迹，躯干转速从第14拍持续偏离。三档判据的起点均相差2拍。本轮只补录候选。上次正式对照的固定8例共同恢复0例。保留原控制与权重，续训和实机操作暂停。",
+    "next": "对齐297号接手后第8至16拍，分开核对右脚压力中心、水平力和力臂，找出第12拍力矩偏离前最早的关节目标与实测动作差异。用677号和439号复核，再选单项从分歧前同状态做两遍原控制和候选对照。",
+    "eligible_for_route": false
   }
 }

@@ -1,0 +1,9 @@
+series,role,world,first,entry,changed,hold,omega_401,jump,skip,advance_before,entry_clock,check_step,fastest,max_speed,speed_gate
+prior,phase-a,297,352,352,0,150,0.34136,322,22,31,405,321,right_ankle,0.1059471,0
+prior,phase-a,677,350,354,1,149,1.20148,322,18,35,407,322,left_ankle,0.07891387,1
+prior,phase-b,297,348,356,1,0,2.5470731,322,22,31,409,321,right_ankle,0.10469718,0
+prior,phase-b,677,347,355,1,149,1.1377754,322,18,35,408,322,left_ankle,0.0928568,1
+observed,phase-a,297,347,352,1,0,4.3532586,322,22,31,405,321,right_ankle,0.10246347,0
+observed,phase-a,677,347,354,1,150,0.31467634,322,18,35,407,322,left_ankle,0.09243943,1
+observed,phase-b,297,348,351,1,150,0.37189284,321,23,31,405,321,left_hip_pitch,0.08877641,1
+observed,phase-b,677,347,354,1,150,0.6155344,322,18,35,407,322,left_ankle,0.09561224,1

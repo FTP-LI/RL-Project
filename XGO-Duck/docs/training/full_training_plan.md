@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 297号交接后右脚力矩与躯干转速
+
+[接触力矩补录](../../records/reports/rise-turn-wrench/README.md) · [两场景慢放](../../records/reports/rise-turn-wrench/handoff.mp4) · [297号交接后对齐](../../records/reports/rise-turn-wrench/paired297.png) · [677号角冲量](../../records/reports/rise-turn-wrench/impulse.png)
+
+从第175步补录双膝候选，两遍三项通过数为887/896和888/896。677号两遍均合格150拍，297号分别合格0拍和150拍，439号均未通过。297号对齐站立接手后，补录甲右脚力矩从第12拍持续偏离三条通过轨迹，躯干转速从第14拍持续偏离。三档判据的起点均相差2拍。
+
+对齐297号接手后第8至16拍，分开核对右脚压力中心、水平力和力臂，找出第12拍力矩偏离前最早的关节目标与实测动作差异。用677号和439号复核，再选单项从分歧前同状态做两遍原控制和候选对照。本轮只补录候选。上次正式对照的固定8例共同恢复0例。保留原控制与权重，续训和实机操作暂停。
+
 ### 右脚掌与躯干转动
 
 [677号右脚掌转速分解](../../records/reports/rise-turn-history/README.md) · [两种对齐曲线](../../records/reports/rise-turn-history/spin.png) · [逐拍分量](../../records/reports/rise-turn-history/spin.csv)
