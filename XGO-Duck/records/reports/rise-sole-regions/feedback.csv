@@ -1,0 +1,13 @@
+kind,threshold,predicted,n,switched,matched,gains,losses
+exact,10,0,8,0,8,0,0
+exact,10,1,8,8,8,0,7
+exact,20,0,8,0,8,0,0
+exact,20,1,8,8,8,0,7
+exact,30,0,8,0,8,0,0
+exact,30,1,8,8,8,0,7
+pulse,10,0,8,0,8,1,0
+pulse,10,1,8,5,5,2,1
+pulse,20,0,8,0,8,1,0
+pulse,20,1,8,5,5,2,1
+pulse,30,0,8,0,8,1,0
+pulse,30,1,8,5,5,2,1

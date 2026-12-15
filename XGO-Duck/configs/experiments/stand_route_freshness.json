@@ -1,0 +1,21 @@
+{
+  "collection": "52620076f4801c7ca627954fcc7ac391cd987864d2ef24c3417510411363d8cd",
+  "batch": "a973c2f749d3938724d4491261b2bac4bc39ba98bb36e875d5ee1afe026e8b44",
+  "roles": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "checks": [
+    550,
+    600,
+    1100,
+    1125
+  ],
+  "length": 150,
+  "period_ms": 20,
+  "hardware_io": false,
+  "inputs": {
+    "selected-first.npz": "4fad06f417a0c7e3c9638cfd5bbe4b7cc8981f61d6d3c1ea14cbaf1c1e02af77",
+    "selected-repeat.npz": "91b9e911ffce603992c536d6ee7d496abfcdb81f4406f6f76b83de9759547ee2"
+  }
+}

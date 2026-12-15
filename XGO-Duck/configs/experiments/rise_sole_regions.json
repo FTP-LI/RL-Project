@@ -1,0 +1,48 @@
+{
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "created": "2026-12-15T15:58:26.752874+08:00",
+  "seed": 1257,
+  "tags": [
+    "run1a",
+    "run1b",
+    "run2a",
+    "run2b",
+    "run3a",
+    "run3b",
+    "run4a",
+    "run4b"
+  ],
+  "sources": {
+    "configs/experiments/rise_wait_floor.json": "55bf90cf5fefdfeb5085d435f21c68fa97a9f2329bd029f758654facbe9736f9",
+    "scripts/validation/query_rise_sole_regions.py": "57eaf33ceefcb49aa6d2e33e4a71a3b34bcd131d8ef8e82fe1242ee19eb57219",
+    "scripts/validation/regions_rise_sole_regions.py": "19058f43f21d82b6dbf837d161428c6c0e084d3651fc3c73698d4f65696002c4",
+    "records/experiments/rise-sole-regions/protocol.md": "eed0ec31449de6abec83627091c0decaf5db64929ce93157cfba64f218536034",
+    "records/experiments/rise-sole-regions/query.sh": "f14d7ebe894f260a85a2c197bdbf4324d17c712fce4569505256d18b64348d4d",
+    "records/reports/rise-fixed-sole-677/exact.json": "e08c82b98f92054feb7513c0d850ee49700849da2508d349e5cca50baaf14fc2",
+    "records/reports/rise-fixed-sole-677/pressure.csv": "e9f010d092c8c94f8404a36359074b95125e8fd0a69e89e44c89c7ea2421b761",
+    "scripts/validation/sole_rise_fixed_sole_677.py": "f3ea654c5342076f2fb659195b4c03fe4c006f5bc474a828496626f20fa4d2b2",
+    "records/reports/rise-contact-phase/geometry.npz": "6d176bb73ba7d0a2ff4991789770a0343df88cfc6a2d4a1caf0aa0935f17be3d",
+    "records/reports/rise-fixed-sole-677/exact-run1a.npz": "2114d9140ebc14d0cef2df1af8dfd8b53acfbcb75445df80aa591ab9f7e95cb0",
+    "records/reports/rise-fixed-sole-677/exact-run1b.npz": "2c514e7f76c2f62e8ec098e3b3c2dcec0d18d650e8d07904f7339eab55698434",
+    "records/reports/rise-fixed-sole-677/exact-run2a.npz": "5bd9f3f2a9fc49969c7500bcd8aa2f2334f1487473fe48de5e627f704beb7853",
+    "records/reports/rise-fixed-sole-677/exact-run2b.npz": "52e73be3d56d2138b145f2db293278eeba60e5cc920cc1b5821fd7817c4a51e6",
+    "records/reports/rise-fixed-sole-677/exact-run3a.npz": "46d362f3595ae4504a339e83f3efc91c4955abf52b283b481942d2fca5b5b95f",
+    "records/reports/rise-fixed-sole-677/exact-run3b.npz": "b9121469d3ebe084655632b859c8cdec8e53c24a0a6ef246e9697aede01e90b9",
+    "records/reports/rise-fixed-sole-677/exact-run4a.npz": "e91e2fb79b5ac8e56b0da0fdd2d1e3f5bacf693bdb8ffb8bb9d73db910279153",
+    "records/reports/rise-fixed-sole-677/exact-run4b.npz": "5f5e4d8278b83836ab5ff2ca9de0c6dec613053082b7fb639c8ab80f24facfbf"
+  },
+  "world": 677,
+  "inspection_ms": [
+    52,
+    56
+  ],
+  "thresholds_mm": [
+    10,
+    20,
+    30
+  ],
+  "query_count": 3056,
+  "physics": 0,
+  "hardware_io": false,
+  "learning_updates": 0
+}

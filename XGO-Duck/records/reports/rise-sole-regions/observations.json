@@ -1,0 +1,18 @@
+{
+  "exact-run1a-input.npz": "93aff05c72799bc556ab6f079c333c4af3b9e799a0f461791418bc36d1ee02ec",
+  "exact-run1b-input.npz": "93aff05c72799bc556ab6f079c333c4af3b9e799a0f461791418bc36d1ee02ec",
+  "exact-run2a-input.npz": "58851b9a18e87aefe08a82ced3758ddf596b66decd2b7008258cca11c0fa5aca",
+  "exact-run2b-input.npz": "58851b9a18e87aefe08a82ced3758ddf596b66decd2b7008258cca11c0fa5aca",
+  "exact-run3a-input.npz": "b75794d1ab75d15ab10b1b1606b757f992fca5d8c1ee140f379d3310381eb2ec",
+  "exact-run3b-input.npz": "b75794d1ab75d15ab10b1b1606b757f992fca5d8c1ee140f379d3310381eb2ec",
+  "exact-run4a-input.npz": "1c001c3f3da8b1b65372a10131ea87046fbe0e48e1ff02adbe909c97e7c430f4",
+  "exact-run4b-input.npz": "1c001c3f3da8b1b65372a10131ea87046fbe0e48e1ff02adbe909c97e7c430f4",
+  "pulse-run1a-input.npz": "8b837974d9286831ec86689ec1e92aa7597e9def1d9e705d3980de783d2d6934",
+  "pulse-run1b-input.npz": "1a91ee99c0635cc0aa00719437ad64138219b4e344087e064badba9253cec37d",
+  "pulse-run2a-input.npz": "eb592167ad1d54661ab56192e91d1d2e18ef0cb7902021727d8680617eee27db",
+  "pulse-run2b-input.npz": "f949efd5918389fff17ac2440bca78e73b08fb5ac2c0adc7d5a03e2ca46450da",
+  "pulse-run3a-input.npz": "7130e8f96fcbad7c62a3cd76c5778e9832026c9618a7a0846ecd3bf0a37b1640",
+  "pulse-run3b-input.npz": "f18e774155d7745f022c907cba7ff1ffe6935aab31d5c4397f1e4bc2d8acc764",
+  "pulse-run4a-input.npz": "65434ae28e03a7684981cb7c0a9999ed82591c97353547da200fa6b642be8afc",
+  "pulse-run4b-input.npz": "7f507629f796852c1de519713f6ec3833f34cfcbedfd68991d21f5a15b496d5f"
+}

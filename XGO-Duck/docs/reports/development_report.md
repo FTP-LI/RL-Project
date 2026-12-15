@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 足底接触区与连续站稳判断
+
+[677号左脚受力区](../../records/reports/rise-sole-regions/README.md) · [分区曲线](../../records/reports/rise-sole-regions/comparison.png) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [连续路线反馈停更](../../records/reports/stand-route-freshness/README.md) · [逐拍示例](../../records/reports/stand-route-freshness/comparison.png)
+
+677号在56ms保持4个触点时，左脚外侧的受力位置仍会改变。发令前角速度在较早恢复的16对回放中能预测13对是否换区，预测换区的8对里有2对改善、1对退步。保留原控制和权重。
+
+连续路线复遍第401至550步的支撑与姿态判断逐例相符。检查全部51个重叠窗口，584号和677号共误确认59个，316号漏确认2个。参考场景从最近3个增至4个后结果相同。第1组甲第一对原样的后外侧最低点高于地面0.46微米，改动后低于地面0.84微米。静态查询复现了几何接触位置的差异。连续路线复遍中，若第408、409步关节数据都沿用上一拍，316号在第409步的左脚接触中断会被漏掉。
+
 ### 左脚受力区变化与发令前复验
 
 [677号左踝对照](../../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../../records/reports/rise-fixed-sole-677/moment.png)

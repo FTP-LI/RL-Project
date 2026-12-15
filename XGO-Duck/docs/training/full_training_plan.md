@@ -2,6 +2,16 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 足底接触区与连续站稳判断
+
+[677号左脚受力区](../../records/reports/rise-sole-regions/README.md) · [分区曲线](../../records/reports/rise-sole-regions/comparison.png) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [连续路线反馈停更](../../records/reports/stand-route-freshness/README.md) · [逐拍示例](../../records/reports/stand-route-freshness/comparison.png)
+
+677号在56ms保持4个触点时，左脚外侧的受力位置仍会改变。发令前角速度在较早恢复的16对回放中能预测13对是否换区，预测换区的8对里有2对改善、1对退步。保留原控制和权重。
+
+连续路线复遍第401至550步的支撑与姿态判断逐例相符。检查全部51个重叠窗口，584号和677号共误确认59个，316号漏确认2个。参考场景从最近3个增至4个后结果相同。回到全批起身对照，先按落地姿态和交接前状态给297、439、677号配成功例。查第350步前头部支撑、交接许可和首次实际改令，分开统计未交接、交接晚和第401步残余转速超限。共同证据支持后只改一项，从分歧前同一状态配对复验。固定8例共同恢复至少2例、原通过例和请求与实际落地四姿态通过率保持后，复验速度与九动作再决定是否续训。
+
+对齐584号第555步、677号第414和424步的离地与正常支撑读数，用316号复核。先查关节反馈能否区分短暂离地，再查反馈恢复、闭环切换与回退。
+
 ### 左脚受力区变化与发令前复验
 
 [677号左踝对照](../../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../../records/reports/rise-fixed-sole-677/moment.png)

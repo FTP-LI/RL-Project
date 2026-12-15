@@ -1,0 +1,7 @@
+role,rule,issue,world,count,first,last
+selected-repeat,three,fp,584,46,555,600
+selected-repeat,three,fp,677,13,561,573
+selected-repeat,three,miss,316,2,559,560
+selected-repeat,four,fp,584,46,555,600
+selected-repeat,four,fp,677,13,561,573
+selected-repeat,four,miss,316,2,559,560
