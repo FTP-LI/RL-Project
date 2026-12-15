@@ -1,0 +1,15 @@
+{
+  "started": "2026-12-15T12:16:17.922588+08:00",
+  "source": "records/evaluations/rise-wait-floor/collection.json",
+  "sha256": "29ca01012f19b3c1b99486a8f32bd6b7a218d166af070ab2108550a77059935e",
+  "sources": {
+    "records/reports/rise-wait-floor/decisions.csv": "40972bf61bbf58d635fc9e4b010a677e57885b7656976eaa84fe7498847cf64e",
+    "records/reports/rise-wait-floor/conditions.npz": "58fd3d38c84f40739cbb22ece767c746493310ace012fab47816db1236954f9e",
+    "records/reports/rise-wait-floor/loads.csv": "b331f5a2748fc9b91ff485498dc13c65abd6e4de03c97c1a8e124c7c71cd8428",
+    "records/reports/rise-wait-floor/handoff.csv": "a5473b404ec51430d0551602992e5c9a33e324cfa91f07162bf2f1ce31fdeda7",
+    "records/reports/rise-patch-pair/history.npz": "776a67afcc0be24f090e9a4ed457c9cdca51050a9c6e523d2e201309045fd515",
+    "records/experiments/rise-ready-alignment/protocol.md": "6582f82674a65fc4d8df5130733f1cb16125dcb2101ccbf8083a56900fe2a2d5"
+  },
+  "learning_updates": 0,
+  "hardware_io": false
+}

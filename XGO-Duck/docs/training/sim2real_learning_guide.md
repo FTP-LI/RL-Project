@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[脚掌受力位置](#怎么看脚掌到底压在哪里) · [短时减速与最终站稳](#为什么看着转慢了最后仍没站稳) · [单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[等待和实际交接](#等了3拍为什么还要等到第9拍) · [脚掌受力位置](#怎么看脚掌到底压在哪里) · [短时减速与最终站稳](#为什么看着转慢了最后仍没站稳) · [单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,36 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 等了3拍，为什么还要等到第9拍
+
+打开[677号的接手图](../../records/reports/rise-load-timing/head.png)。蓝色和橙色是同一条规则从同一起点跑的两遍。第347步首次允许接手，记成第0拍。每拍20ms，**至少等3拍**意味着第350步可以重新检查。你可以先猜猜两遍会不会一起接手。
+
+在VS Code打开XGO-Duck文件夹，用PowerShell运行下面的命令。只读表格就可以做这道练习。
+
+```powershell
+$timing = 'records/reports/rise-load-timing'
+Import-Csv "$timing/guard.csv" |
+  Where-Object { $_.tag -eq '677' -and $_.arm -eq 'alternate-a' } |
+  Format-Table k,age,observed_tilt,actual_tilt,head,blocked,entry
+```
+
+- 找到第348步。控制器看到的倾角约19.87°，仿真中实际约16.04°。控制器用前者判断，超过19°就得等。第349步也一样。所以即使把最短等待改成1拍，这两步仍然不能交接。
+- 从第350步往下看。head为1表示头部接触地面。甲组到第356步才重新满足条件。用356减去347，实际等了9拍，合计180ms。把命令里的alternate-a换成alternate-b，乙组在第354步接手，实际等7拍。
+- 打开[同步慢放](../../records/reports/rise-load-timing/wait.mp4)，找第二排右边两格。肉眼很难分辨4ms的接触变化，接着读下表。
+
+```powershell
+Import-Csv "$timing/repeat.csv" |
+  Where-Object { $_.tag -eq '677' -and $_.head_positive_diff -eq '1' } |
+  Select-Object -First 2 k,end_ms,a_head,b_head,max_command_delta
+Import-Csv "$timing/pairs.csv" |
+  Where-Object { $_.tag -eq '677' } |
+  Format-Table tag,original_a,original_b,alternate_a,alternate_b,gain
+```
+
+第一行是第352步内、距起点116ms。a_head约0.124，表示这一小步头部承担了约12.4%的体重，b_head为0。再过4ms，两边对调。短暂出现一次0和控制器确认可以交接是两件事。看最后一张表，原控制甲乙都是0拍，候选甲0拍、乙150拍。要两遍都站稳才算共同恢复，因此gain为0。
+
+[逐拍评分图](../../records/reports/rise-load-timing/windows.png) · [试验报告](../../records/reports/rise-load-timing/README.md) · [首次允许与实际交接的区别](../../records/reports/rise-ready-alignment/README.md)
 
 ### 怎么看脚掌到底压在哪里
 

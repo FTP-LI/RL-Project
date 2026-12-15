@@ -1,0 +1,17 @@
+tag,trial,reference,requested,first_command,largest_joint,max_delta,first_torque_end_ms,first_velocity_end_ms
+439,a,original,3,343,right_knee,0.040778935,8,8
+439,a,legacy,3,344,right_knee,0.045375586,28,28
+439,b,original,3,343,right_knee,0.040778935,8,8
+439,b,legacy,3,344,right_knee,0.045375705,28,28
+677,a,original,3,347,right_knee,0.041000962,8,8
+677,a,legacy,3,354,right_knee,0.04448366,108,104
+677,b,original,3,347,right_knee,0.041000962,8,8
+677,b,legacy,3,356,left_knee,4.2438507e-05,,48
+297,a,original,3,347,left_knee,0.040540814,8,8
+297,a,legacy,3,349,right_knee,0.043002605,40,36
+297,b,original,3,347,left_knee,0.040540814,8,8
+297,b,legacy,3,350,right_knee,3.963709e-05,40,36
+223,a,original,0,364,right_hip_yaw,2.901256e-05,,
+223,b,original,0,377,right_knee,5.6922436e-05,,
+465,a,original,0,356,left_ankle,3.5345554e-05,,
+465,b,original,0,352,right_knee,5.352497e-05,20,16

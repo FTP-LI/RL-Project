@@ -1,0 +1,27 @@
+{
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "sampled": [
+    439,
+    677,
+    297,
+    223,
+    465
+  ],
+  "gains": [],
+  "losses": [],
+  "eligible_for_full_recheck": false,
+  "formal_gate_scored": false,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "scored": 3900,
+  "solves_observed": 4290
+}

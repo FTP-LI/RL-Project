@@ -1,0 +1,13 @@
+tag,arm,earliest_wait_difference,entry
+439,alternate-a,344,349
+439,legacy-a,344,344
+439,legacy-b,344,344
+439,alternate-b,344,349
+677,alternate-a,,356
+677,legacy-a,,354
+677,legacy-b,,354
+677,alternate-b,,354
+297,alternate-a,,351
+297,legacy-a,349,349
+297,legacy-b,,352
+297,alternate-b,,351

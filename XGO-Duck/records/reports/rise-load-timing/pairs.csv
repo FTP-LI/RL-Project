@@ -1,0 +1,6 @@
+tag,fixed,trigger,changed,original_a,original_b,alternate_a,alternate_b,legacy_a,legacy_b,gain,lost
+439,1,1,1,0,0,0,0,0,0,0,0
+677,1,1,1,0,0,0,150,150,148,0,0
+297,1,1,1,145,120,147,146,0,150,0,0
+223,1,0,0,0,0,0,0,,,0,0
+465,0,0,0,150,150,150,150,,,0,0
