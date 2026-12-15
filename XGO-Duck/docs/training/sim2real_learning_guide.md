@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,41 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 设置少等一拍为什么反而更晚接手
+
+打开[四行同步慢放](../../records/reports/rise-wait-transfer/wait.mp4)。看第二行297号高载。原规则至少等4拍，改后至少等3拍。第401步暂停，最左边站稳了，右边两列都失分。先别急着认定改动有害，查查两条规则在同一段输入上究竟会不会作出不同选择。
+
+**第一步，比较同一行里的两个数字。** 在VS Code里打开XGO-Duck文件夹，把下面命令粘贴到PowerShell终端。只读表格即可。
+
+```powershell
+Import-Csv records/reports/rise-wait-transfer/prefix.csv |
+  Where-Object { $_.tag -eq '297-high' } |
+  Format-Table arm,wait,entry,original_on_prefix,three_on_prefix,good
+```
+
+wait是设置的最短等待拍数，entry是实际接手步号，good是150拍里合格了几拍。中间两个长列名表示把同一段输入分别交给原规则和3拍规则。四行依次得到351与351、354与354、357与357、355与355。同一行的结果都相同，换规则也不会让该段输入提前交接。
+
+**第二步，找出为什么要等。**
+
+```powershell
+Import-Csv records/reports/rise-wait-transfer/guards.csv |
+  Where-Object { $_.tag -eq '297-high' -and $_.k -eq '350' } |
+  Format-Table arm,wait,phase,guards,head,sensed_tilt
+```
+
+第347步第一次有机会接手。等3拍到第350步，四行的观测倾角sensed_tilt都超过19°。其中三行还有头部接触，head为1。等到下一拍，最短等待要求两组都已满足，接下来取决于保护条件。
+
+**第三步，固定指令看结果还会不会变。**
+
+```powershell
+Import-Csv records/reports/rise-contact-split/summary.csv |
+  Format-Table run,head20,head40
+```
+
+这次是单独重放的四遍，依次编号。20ms时四遍头部都在接触，40ms时只有第3遍仍接触。对照[几何图](../../records/reports/rise-contact-split/clearance.png)最后两点，曲线上升越过零表示头部离地。再看[分析报告](../../records/reports/rise-contact-split/README.md)中36至40ms的一行，区分这一步求解时的支撑力与结束后的接触状态。
+
+**自己练习。** 把第一条命令里的297-high改成677。会看到原规则在第352步接手，统一3拍在第354步接手，两遍合格拍数都从0变成150。表格中的空白表示已经切换控制，旧轨迹不能回答另一规则之后会怎样。再试读[惯性延迟例子](../../records/reports/stand-imu-shift/README.md)，查第409步判断错在哪里。
 
 ### 等3拍能让677号站稳吗
 

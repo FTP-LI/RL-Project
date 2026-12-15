@@ -1,0 +1,9 @@
+RUN 1 end_ms 20 head 1
+RUN 1 end_ms 40 head 0
+RUN 2 end_ms 20 head 1
+RUN 2 end_ms 40 head 0
+RUN 3 end_ms 20 head 1
+RUN 3 end_ms 40 head 1
+RUN 4 end_ms 20 head 1
+RUN 4 end_ms 40 head 0
+CLOSED 4 8

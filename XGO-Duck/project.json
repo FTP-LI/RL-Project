@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-wait-third",
+  "current_phase": "rise-contact-split",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先从297号低载快照对照原1拍和3拍，再查高载及439号的4拍与3拍。保留677号复核，逐项确认原先通过的场景仍能持稳。局部复验后再从第175步比较两遍原控制和候选。",
+      "next": "从297号高载第348步相同快照和两拍命令出发，逐个4ms对齐，先固定电机输入以区分求解差异和执行器反馈，再对照第12至16ms与36至40ms的头部支撑和躯干转动。按证据只改一项，复验四份快照后再做第175步全批对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -370,7 +370,9 @@
       ],
       "wait_floor": "records/reports/rise-wait-floor/README.md",
       "wait_pair": "records/reports/rise-wait-pair/README.md",
-      "wait_third": "records/reports/rise-wait-third/README.md"
+      "wait_third": "records/reports/rise-wait-third/README.md",
+      "wait_transfer": "records/reports/rise-wait-transfer/README.md",
+      "contact_split": "records/reports/rise-contact-split/README.md"
     },
     {
       "order": 5,
@@ -387,7 +389,7 @@
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "复查677号第409至421步角速度延迟和短暂失去接触，用同一批记录检查扰动下的交接和完整持稳。",
+      "next": "对照第421步刷新前后的脚部接触和载荷，复核第405步223号转速延迟。随后用闭环仿真核对交接变化和整段回退。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -447,7 +449,8 @@
       "extension": "把同一套关节邻例与惯性检查用于第175步六组全批复验。锁定参考库和判据，检查全部896个场景的错误确认和连续持稳。",
       "foot_history": "records/reports/stand-foot-history/README.md",
       "foot_batch": "records/reports/stand-foot-batch/README.md",
-      "slot_recovery": "records/reports/slot-runtime-recovery/README.md"
+      "slot_recovery": "records/reports/slot-runtime-recovery/README.md",
+      "imu_shift": "records/reports/stand-imu-shift/README.md"
     },
     {
       "order": 7,
@@ -4847,5 +4850,78 @@
     "screen": "records/reports/rise-wait-third/screen.csv",
     "screen_sha256": "de8f5677dcdc6bdb6a0d5d0615e741a08f5925f856c89ccda3b6fbbcbfc43891",
     "conclusion": "677号同一快照把最短等待从4拍改为3拍，交接提前20ms。第401至550步两遍均合格150拍，同轮4拍参照分别合格149和148拍。固定8例与九动作仍需全批复验，保留原控制和权重，续训与实机暂停。"
+  },
+  "rise_wait_transfer": {
+    "status": "reviewed",
+    "started": "2026-12-15T09:35:18.849572+08:00",
+    "run_id": "rise-wait-transfer",
+    "objective": "从297号低载和高载、439号、677号的原快照分别比较按载荷等1或4拍和统一等3拍。核对真实交接、左右脚接触和150拍持稳，原先通过的场景逐例保留。",
+    "acceptance": "每个快照从同一状态恢复四次。候选两遍各连续合格150拍，实际变更须核对实收目标。全批仍要求固定8例共同恢复至少2例，逐项保持两套四姿态、原通过场景和九动作要求。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "launched": "2026-12-15T09:35:35.729730+08:00",
+    "protocol": "configs/experiments/rise_wait_transfer.json",
+    "protocol_sha256": "fe547b007f2283e84863d99d92d84f4bf84495667c9b74f75c5d05b4100f91e9",
+    "closed": "2026-12-15T09:41:41.592096+08:00",
+    "exit_code": 0,
+    "elapsed_controls": 3184,
+    "physics_steps": 15920,
+    "reviewed": "2026-12-15T09:47:27.403788+08:00",
+    "report": "records/reports/rise-wait-transfer/README.md",
+    "report_sha256": "12f386a62376dc1de7b669af1135033808c28b51ac13e3a6c9d700977f992120",
+    "result": "records/reports/rise-wait-transfer/summary.csv",
+    "result_sha256": "7080a47bc2a6e0465aea6032c740c3300526a763947068876473d0cdfc271274",
+    "next": "从297号高载第348步相同快照和两拍命令出发，逐个4ms对齐，先固定电机输入以区分求解差异和执行器反馈，再对照第12至16ms与36至40ms的头部支撑和躯干转动。按证据只改一项，复验四份快照后再做第175步全批对照。",
+    "video_sha256": "f5561b5b5c44a4abb7e3012c7e86fef20390f3dfd78991072c708143c014d344",
+    "local_repeated_gains": [
+      677
+    ],
+    "lost": [
+      "297-high-a"
+    ],
+    "formal_gate_evaluated": false
+  },
+  "stand_imu_shift": {
+    "status": "reviewed",
+    "started": "2026-12-15T09:36:36.322394+08:00",
+    "run_id": "stand-imu-shift",
+    "objective": "在六组完整持稳记录中分别给转速、重力方向或整包惯性读数多加20ms延迟。复查677号第409至421步和原交接时刻，逐拍及连续150拍分开统计。",
+    "acceptance": "保留原双脚支撑、转速和倾角标准。逐拍统计误确认和漏确认，连续150拍核对每个场景，单列旧交接决定改变的时刻。只复用历史输入。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/stand_imu_shift.json",
+    "protocol_sha256": "8ff833df43f12afc4cc40a66bc744c5b3acb334a6ed50c72fd055f2c16501053",
+    "reviewed": "2026-12-15T09:47:27.403788+08:00",
+    "report": "records/reports/stand-imu-shift/README.md",
+    "report_sha256": "917116efaaefbf046b868b6588abc7e9482387941830e82abfc9becb5df01466",
+    "result": "records/reports/stand-imu-shift/summary.csv",
+    "result_sha256": "5d7845bd9d82beedd66d01a8b072309854de7341236e220679429326f02555c7",
+    "next": "对照第421步刷新前后的脚部接触和载荷，复核第405步223号转速延迟。随后用闭环仿真核对交接变化和整段回退。"
+  },
+  "rise_contact_split": {
+    "status": "reviewed",
+    "started": "2026-12-15T09:39:52.260243+08:00",
+    "run_id": "rise-contact-split",
+    "objective": "从297号高载第348步快照恢复四次，固定全部896例连续两拍的关节命令，每4ms核对求解前后的电机输入、速度、约束力和头部接触，定位第350步前的最早差异。",
+    "acceptance": "四次初始状态和全部实收目标逐项相同。逐步比较六对记录，分开报告更新前控制输入、更新后速度和接触刷新。只诊断40ms，不计正式恢复。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "launched": "2026-12-15T09:41:51.374303+08:00",
+    "protocol": "configs/experiments/rise_contact_split.json",
+    "protocol_sha256": "0befb11d0e0b4e6be67ff25029c26cace0a8cc33c374062f7a810895da82b8cb",
+    "closed": "2026-12-15T09:42:47.752486+08:00",
+    "exit_code": 0,
+    "elapsed_controls": 8,
+    "physics_steps": 40,
+    "reviewed": "2026-12-15T09:47:27.403788+08:00",
+    "report": "records/reports/rise-contact-split/README.md",
+    "report_sha256": "20effb6c395314b09b1446214d919e0fb7c719380ab99e925356ec616f8592f6",
+    "result": "records/reports/rise-contact-split/summary.csv",
+    "result_sha256": "559b27b0041e92bd610746bd2c56a6d56ec28d1af7fbc4fb89bcc54731d577ec",
+    "next": "从297号高载第348步相同快照和两拍命令出发，逐个4ms对齐，先固定电机输入以区分求解差异和执行器反馈，再对照第12至16ms与36至40ms的头部支撑和躯干转动。按证据只改一项，复验四份快照后再做第175步全批对照。",
+    "conclusion": "统一等3拍只在677号重复改善，297号高载丢失原先通过的一遍。固定两拍关节目标后，四遍中仍有一遍在第350步头部接触。保留已验收控制和权重，续训与实机暂停。"
   }
 }

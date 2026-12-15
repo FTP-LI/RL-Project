@@ -1,0 +1,11 @@
+{
+  "inertial_sha256": "de924414989347bfe87409059c4b069b5fe5a99119181e108ee1c1c4ab1ce5ab",
+  "references": {
+    "selected-first": "f9e11eab219ea17842d7fd23f31bb6a84df28342cccf1ff7ec57777a45d1595a",
+    "selected-repeat": "885e07eea8d535aec484ade670fa129e5cb5a59d157128b885787d4c9df0e476",
+    "support-a": "b29c63cc67f3778821a503f605fa95c6b6d6a861f3294c3cacf8287536e54df1",
+    "floor-a": "2c1b9a9a23f65e12ed37be4f50f069eb2de0d9b2f0762a9dee14dd6bac7663d5",
+    "floor-b": "f56ded4d85ce16241589c0a5f15a6dab0e0065fdeea90485a00d12eb2b9b803b",
+    "support-b": "69448566f78aeefe66fa08d05ba12163a54edc18ac5566fa907fd9b8bf29327b"
+  }
+}

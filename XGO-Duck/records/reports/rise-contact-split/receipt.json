@@ -1,0 +1,44 @@
+{
+  "raw_sha": "26901110fabc7ec92594cae9ec01616ed8fa69bd9ad55c886568a68827925868",
+  "snapshot": {
+    "state_sha256": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0",
+    "fields": 346,
+    "warp_bytes": 249227808,
+    "counters": [
+      348,
+      1740
+    ]
+  },
+  "replays": [
+    {
+      "file": "repeat-1.npz",
+      "sha": "e8dfd481254fc231e7e1ca54a61621b8f062da57f129a7f79ac30f6477466aef",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "file": "repeat-2.npz",
+      "sha": "7a132299620802cf96f33cf849245c7005a7e0eb44a418dfa404e45488addd3a",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "file": "repeat-3.npz",
+      "sha": "e68fce443a2ffec5661ed348dcdc1fbb81640fd870942e580315d86beaaafa32",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "file": "repeat-4.npz",
+      "sha": "888beb6400c312f85bb3f09954d65c949c8b99c134104d4875fc63c1363f0355",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    }
+  ],
+  "world": 297,
+  "seed": 1257,
+  "physics_ms": 4,
+  "controls": 8,
+  "hardware_io": false,
+  "learning_updates": 0
+}

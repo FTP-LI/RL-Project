@@ -1,0 +1,46 @@
+{
+  "created": "2026-12-15T09:36:36.322394+08:00",
+  "sources": {
+    "configs/experiments/stand_foot_batch.json": "a973c2f749d3938724d4491261b2bac4bc39ba98bb36e875d5ee1afe026e8b44",
+    "records/reports/stand-foot-batch/peers.npz": "40646738f5119f2bd5c4d5cd5e17ed365a972e6752ffb1b7f40e1e8542927a5c",
+    "records/reports/rise-wait-floor/conditions.npz": "58fd3d38c84f40739cbb22ece767c746493310ace012fab47816db1236954f9e",
+    "records/reports/rise-wait-floor/motion.csv": "b167132c90d2ef565b0e3a5d9ea8723716ef5132b5bcf971ce8e3f1a385d9ad4",
+    "records/reports/rise-wait-floor/loads.csv": "e62d36cd312602ef16ebfd4307be2599c9972335dedc64dd240d825dd770136b",
+    "records/reports/rise-wait-floor/decisions.csv": "40972bf61bbf58d635fc9e4b010a677e57885b7656976eaa84fe7498847cf64e",
+    "records/reports/stand-foot-batch/summary.csv": "f0b00a66b788d8e20dcbf41433da3304dc0c0ed843d9b95cb74b7f01367058f4",
+    "records/experiments/stand-imu-shift/protocol.md": "7177219a9c71c7cbe9fe6b01fe6e670b03541319ca13d0941c37b00d1e14afa8"
+  },
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "support-a",
+    "floor-a",
+    "floor-b",
+    "support-b"
+  ],
+  "modes": {
+    "normal": [
+      0,
+      0
+    ],
+    "gyro": [
+      1,
+      0
+    ],
+    "gravity": [
+      0,
+      1
+    ],
+    "both": [
+      1,
+      1
+    ]
+  },
+  "first": 401,
+  "last": 550,
+  "step_ms": 20,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "text_hash": "LF",
+  "hash_normalized": "2026-12-15T09:37:55.664118+08:00"
+}

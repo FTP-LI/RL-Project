@@ -1,0 +1,17 @@
+tag,arm,wait,entry,original_on_prefix,three_on_prefix,decision_changes,first_change,at_three,good
+297-low,original-a,1,349,349,,1,349,after_entry,150
+297-low,alternate-a,3,350,349,350,1,349,ready,150
+297-low,alternate-b,3,350,349,350,1,349,ready,150
+297-low,original-b,1,349,349,,1,349,after_entry,150
+297-high,original-a,4,351,351,351,0,,tilt,150
+297-high,alternate-a,3,354,354,354,0,,head+tilt,0
+297-high,alternate-b,3,357,357,357,0,,head+tilt,0
+297-high,original-b,4,355,355,355,0,,head+tilt,0
+439,original-a,4,361,361,361,0,,head,150
+439,alternate-a,3,361,361,361,0,,head,150
+439,alternate-b,3,361,361,361,0,,head,150
+439,original-b,4,361,361,361,0,,head,150
+677,original-a,1,352,352,,1,352,after_entry,0
+677,alternate-a,3,354,352,354,1,352,ready,150
+677,alternate-b,3,354,352,354,1,352,ready,150
+677,original-b,1,352,352,,1,352,after_entry,0
