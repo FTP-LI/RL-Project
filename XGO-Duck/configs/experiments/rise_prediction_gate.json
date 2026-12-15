@@ -1,0 +1,24 @@
+{
+  "protocol_sha256": "c4687bdccb250aec738e899542e08406fd5c2d02593e8866a0c87a475c5ed57f",
+  "source_sha256": "37a5097b4cbbbccab2a94bf0db41ddba1cca1ddfdcb32f3e94932f373d1f7272",
+  "noise": 0.06,
+  "eval_windows": [
+    [
+      677,
+      352,
+      368
+    ],
+    [
+      677,
+      369,
+      381
+    ],
+    [
+      465,
+      396,
+      400
+    ]
+  ],
+  "hardware_io": false,
+  "learning_updates": 0
+}

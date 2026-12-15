@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|没有柱子的时刻是什么意思？|[怎样区分改善和保持原输入](#怎样区分改善和保持原输入)|
 |关节限速怎样算？|[为什么限速0.04rad，两组指令还能相差0.08rad](#为什么限速004rad两组指令还能相差008rad)|
 |怎样分开检查两个传感器？|[怎样查出回正被看成外倾的原因](#怎样查出回正被看成外倾的原因)|
 |能只看双脚承重时间吗？|[双脚更早承重就能站稳吗](#双脚更早承重就能站稳吗)|
@@ -756,6 +757,20 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 怎样区分改善和保持原输入
+
+看[465号的误差图](../../records/reports/rise-prediction-gate/gate.png)。第373步没有柱子，下面写着0次。这表示8次回放都没有启用预测。第376步则有8次触发，橙柱比蓝柱高，预测后的关节目标偏离参考值更多。
+
+在XGO-Duck目录的PowerShell里试一遍。
+
+```powershell
+Import-Csv records/reports/rise-prediction-gate/extra-windows.csv |
+  Where-Object { $_.start -eq '369' } |
+  Format-Table scene,fired,old_min,new_max,passed
+```
+
+结果有8行。先看fired，它是触发拍数。若为0，原样保持。若大于0，再比较新误差上界new_max和原误差下界old_min。用第一遍原控制original-1练习，右边的值应比左边小。换到original-2，这两个区间就重叠了。最后找到passed为0的3行，打开[完整区间](../../records/reports/rise-prediction-gate/README.md)复核。这里的passed只说明预测条件是否合格。
 
 ### 为什么限速0.04rad，两组指令还能相差0.08rad
 

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-policy-input",
+  "current_phase": "rise-prediction-gate",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "继续复查站立接管，比较677号第352至368步和465号第396至400步的角速度变化，分开计算真实运动和噪声对外推误差的贡献。先检查能否仅用连续观测识别适合外推的时段，再决定是否做同快照单项对照。",
+      "next": "比较465号第374至379步与677号接管阶段，分开核对角速度预测、重力旋转和限幅。重点检查第376步左踝和第378步头部侧倾。仅使用当时可获得的读数选择候选，保留现行验收条件。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -350,7 +350,8 @@
       "support_tail": "records/reports/rise-support-tail/README.md",
       "tilt_direction": "records/reports/rise-tilt-direction/README.md",
       "sole_tilt": "records/reports/rise-sole-tilt/README.md",
-      "policy_input": "records/reports/rise-policy-input/README.md"
+      "policy_input": "records/reports/rise-policy-input/README.md",
+      "prediction_gate": "records/reports/rise-prediction-gate/README.md"
     },
     {
       "order": 5,
@@ -419,7 +420,8 @@
       "sole_reference": "records/reports/stand-sole-reference/README.md",
       "simulated_clocks": "records/reports/rise-tilt-direction/README.md",
       "relative_support": "records/reports/rise-sole-tilt/README.md",
-      "paired_prediction": "records/reports/rise-policy-input/README.md"
+      "paired_prediction": "records/reports/rise-policy-input/README.md",
+      "prediction_timing": "records/reports/rise-prediction-gate/README.md"
     },
     {
       "order": 7,
@@ -4377,5 +4379,27 @@
     "result": "records/reports/rise-policy-input/pair.csv",
     "result_sha256": "2feea6fdd6fc5afacd4f29b70bb183b6c9381d174efe0e3bdd58a2e373736ec0",
     "next": "继续复查站立接管，比较677号第352至368步和465号第396至400步的角速度变化，分开计算真实运动和噪声对外推误差的贡献。先检查能否仅用连续观测识别适合外推的时段，再决定是否做同快照单项对照。"
+  },
+  "rise_prediction_gate": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:01:35.769413+08:00",
+    "run_id": "rise-prediction-gate",
+    "objective": "检查连续两次同轴角速度增量能否区分运动和噪声，按已知噪声范围决定是否外推20ms。677号和465号分开复核，保留原控制和全部验收门槛。",
+    "protocol": "configs/experiments/rise_prediction_gate.json",
+    "protocol_sha256": "64d01cfddf5f605b7d0ff10743f247bd68b5956f136d24f3ca80113a9309dab7",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "sign_protocol": "records/experiments/rise-prediction-gate/sign.md",
+    "sign_sha256": "bfe31256f5c5f5e38f3e76f9c71774e355994a220cb2b021ea52bbdf66fdca84",
+    "sign_started": "2026-12-15T08:02:35.070586+08:00",
+    "joint_review": "records/experiments/rise-prediction-gate/joints.md",
+    "joint_started": "2026-12-15T08:03:06.466573+08:00",
+    "reviewed": "2026-12-15T08:05:14.521962+08:00",
+    "report": "records/reports/rise-prediction-gate/README.md",
+    "report_sha256": "490636b4aab738d67b461a3a286a80a9b00e8a15e57849851e159b5455070978",
+    "result": "records/reports/rise-prediction-gate/extra-windows.csv",
+    "result_sha256": "d3f74c89f34451293f6923139eb4bebc74e6dc3a05d5662d9f533ca8daa6e1f8",
+    "next": "比较465号第374至379步与677号接管阶段，分开核对角速度预测、重力旋转和限幅。重点检查第376步左踝和第378步头部侧倾。仅使用当时可获得的读数选择候选，保留现行验收条件。"
   }
 }
