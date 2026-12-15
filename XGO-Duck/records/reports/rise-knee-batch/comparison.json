@@ -1,0 +1,47 @@
+{
+  "shared_omissions": [
+    297,
+    439,
+    677
+  ],
+  "groups": {
+    "phase": {
+      "arms": {
+        "phase-a": {
+          "count": 888,
+          "changed": [
+            677
+          ],
+          "deferred": [
+            677
+          ],
+          "gains": [],
+          "lost_both": [],
+          "lost_either": [],
+          "pose_losses": []
+        },
+        "phase-b": {
+          "count": 888,
+          "changed": [
+            223,
+            297,
+            439,
+            677
+          ],
+          "deferred": [
+            223,
+            297,
+            439,
+            677
+          ],
+          "gains": [],
+          "lost_both": [],
+          "lost_either": [],
+          "pose_losses": []
+        }
+      },
+      "common": [],
+      "eligible": false
+    }
+  }
+}

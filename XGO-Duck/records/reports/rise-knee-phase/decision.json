@@ -1,0 +1,28 @@
+{
+  "gains": [
+    297,
+    677
+  ],
+  "losses": [],
+  "eligible_for_full_recheck": true,
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "selected": [
+    297,
+    677,
+    439,
+    465
+  ],
+  "formal_gate_scored": false,
+  "adopted": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}
