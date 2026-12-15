@@ -1,0 +1,16 @@
+source,missed,both_warn,both_positive,possible
+rise-blend-ramp,677,677,,0
+rise-entry-tilt,297 439 677,439 677,439,1
+rise-entry-wait,439 677,439 677,439,1
+rise-head-free-streak,297 677,,,0
+rise-hip-slew,,,,0
+rise-knee-balance,439 677,439 677,439,1
+rise-knee-clock,677,677,,0
+rise-pitch-guard,297 677,297,,0
+rise-pitch-memory,297 439 677,297 439 677,439,1
+rise-pitch-only,677,677,677,1
+rise-pitch-sum,297 439 677,297 677,,0
+rise-restore-steps,297 439 677,297 439,297,1
+rise-support-delay,297 439 677,677,,0
+rise-wait-confirm,223 297 439 677,297 677,297,1
+rise-wait-floor,297 439 677,297,,0

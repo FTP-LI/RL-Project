@@ -1,0 +1,25 @@
+{
+  "stage": "rise-sagittal-return",
+  "started": "2026-12-15T18:42:37.690868+08:00",
+  "age_min": 20,
+  "confirmation": 3,
+  "projected_deg": 10.0,
+  "total_deg": 15.0,
+  "limit": 400,
+  "sources": {
+    "records/reports/rise-early-spin/batch.npz": "dffcaec72eb38023869728fd6a077ce9a6691d203a36e9189dc229393b34fed2",
+    "records/reports/rise-early-spin/alerts.csv": "f1d2c128f0eee2fc84f89128e124d757892b521c72f339ad5780494587973a0c",
+    "records/reports/rise-early-spin/alignment.csv": "fb828ab8f032300cef5b4d7f319a08679af4223e0fe39e0b8f82f7f59378097b",
+    "records/reports/rise-early-spin/replays.csv": "761e0d7f00a0eaa907d4d60242686b4028537a589b4baaa12b79657df62929f7",
+    "records/experiments/rise-sagittal-return/protocol.md": "b577e27c37fefeaf2bf65f38a93754f121118fff41b1e4a129603e8d7e2d1837"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "alert": {
+    "age": 30,
+    "reads": 2,
+    "pitch": 10,
+    "locked": "2026-12-15T18:43:05.934901+08:00",
+    "plan": "775e2d9af3667a4ef847f7224f071a4a76c75ab4cc8d81a191dd2a63bcbfdb2a"
+  }
+}

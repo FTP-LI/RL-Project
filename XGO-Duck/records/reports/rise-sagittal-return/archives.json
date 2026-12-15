@@ -1,0 +1,200 @@
+{
+  "hash": "5d6d027c68762accd8e9a21e13fcbdd5126249a41ca580af2ce2ad356d155c1f",
+  "proof": {
+    "physical": {
+      "physical": {
+        "state_sha256": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+        "fields": 346,
+        "warp_bytes": 249227808,
+        "counters": [
+          175,
+          875
+        ]
+      },
+      "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+    },
+    "planner": "37d537cc1de3e6ad48f617083119c67a811ee0b37eca068ff85e0ce54d4af2a1"
+  },
+  "source": {
+    "rise-blend-ramp": {
+      "meta": "d17a369833654eb8f8332aeb895fd4fae6429a1e2189e2bbcccd6089e1d1281b",
+      "masks": "a016438b9192d40fc1d6332368bd701d6c457f21dc79d2019e7e399b45f8ea3f",
+      "selected-first": [
+        "129dcd4e4f1dc7728664a63ca4b400e847e9e10a32148cd257c0438bb94e8a77",
+        "a9e07481df6a2a7801f9b0c811431cf918ac0e34c5dc0106f603a17590e8a148"
+      ],
+      "selected-repeat": [
+        "7a3459902c3a4457828d5e6ceb3baf74cbba8f49e752d737d993b1b2dcfe8cef",
+        "089fc0c14a4fe9c2010e6f26a998e11134b5664536d05dff6c44ca5747fdd6de"
+      ]
+    },
+    "rise-entry-tilt": {
+      "meta": "1c71a651c26315dac710e06f92f5cae8d617e0b4028a46e0cdb283892875c15d",
+      "masks": "5baf64e4fe47ba4b0b57062b1896a1667fc4587ef4f6e47e6b62e664bbedcc90",
+      "selected-first": [
+        "855a532ca6ac24ee9e6f2dd732a4bc41250c606515368b5e2b0036bb31c5dcc5",
+        "4e327e159c5b34eadc4e5869b872b73ed434debe3f0fb5c234d98ed95762173e"
+      ],
+      "selected-repeat": [
+        "6f640b54c911300ea34b340860258738a5bd71aa921d3fba31b237fc9e8e1ecd",
+        "b791a521d2543b93c9be187ef91934313a429e743a92d863d11a5b9f7311d73b"
+      ]
+    },
+    "rise-entry-wait": {
+      "meta": "d9faa94eab92bc3da26569d1ca1d08f4dccb00d575d105dddf7b79fea4959454",
+      "masks": "b3754ea007216e9c68b9337104a621ada33fc48b5955abf5d9f1f573fed6e4b1",
+      "selected-first": [
+        "e8df8f353cabb2f6970791dc4e697203119ace1e08697b7f614a8fd4c6e9625b",
+        "75a79860da5fe65c1bbcbc37196f11d6daf2483f1349ab1c0bbf2801c6ad0e39"
+      ],
+      "selected-repeat": [
+        "5355f00b64aa75d12e455812de298d9e534f0f0d0736f417f099df4368a02677",
+        "7bf1e1d94ffe16fa9643f778b5e58064c8e36cf26567950e0a2bb21965aec77b"
+      ]
+    },
+    "rise-head-free-streak": {
+      "meta": "1977020de6b109d299252f80a7cfe57611f89cfc840b738310722ac5c4c96387",
+      "masks": "10268b1f90148ddc82340f2770f3d6d101237482e8cc08141bdfda8f3d662427",
+      "selected-first": [
+        "83df30775a974c873a6dc2f8db111e5c8354070f0f4bd6bf718a188c9c5f5b66",
+        "3a9a71a1de0009b336de0af3bee23487747281cfec0e15e52d764a5f163b773b"
+      ],
+      "selected-repeat": [
+        "945f7c2d56532627d4ea51da6370de12ecc42584a52939b4d70fc6983bbc6fc4",
+        "22a76045956e76f623a8077a64b00fff84bace2f167d516fad57a396b6b5e392"
+      ]
+    },
+    "rise-hip-slew": {
+      "meta": "4931cbdbe6a1cf097ce089657f17829e9fd88edee66638e648e0442e55d1a7bf",
+      "masks": "62b1dc746f005455db2eb822d6a57869f0437a37d1123701c65bd3493fbaccbd",
+      "selected-first": [
+        "05b2e25f65e36efd3156d33ae9c358ff184b7278183aac1e4a8057cdaa48ccf6",
+        "fe53c053a4230c9215a592e19d58eebfe39c3b7b38c1f5d71ea8797a3b2b4913"
+      ],
+      "selected-repeat": [
+        "93adc1ff43a2576094a4040a37d2023ff5f9f6624fc867f8aa1b7c3f82423c13",
+        "eff583cc546829aee8e61ee76a4979b309b45464139afabe8d9fdc4c4d083d60"
+      ]
+    },
+    "rise-knee-balance": {
+      "meta": "02adcb03b7e6f48f5ff5a08df486bec03f1397b5cd060d836c0a25d319351c6d",
+      "masks": "e9e496cd3b33d12511eded4851fce8103c9135dd73596cd3874e25a6749de4b1",
+      "selected-first": [
+        "693758c5d38c53a1386f25db42fe4791be728e02d74d06fd204105fce2f2e7ea",
+        "ed4351d2a8e9b138417f402ada28fa7bb79e0d36144059851215758f200c40c1"
+      ],
+      "selected-repeat": [
+        "c08e0317639e95c23231cec472302b0f7c5e9c43851136adccf1b999e550a917",
+        "2a2f91f6aa63db114c77d1937451367509fdcf35ddf17d9eaf543721df873be9"
+      ]
+    },
+    "rise-knee-clock": {
+      "meta": "f81a37bb6bae7ee93a48f70fb2da0561451013c574e881a96f75bc59ba5fc3de",
+      "masks": "172025a8b1e916fd585d6a460b0d64d2616a0ad65a25ec8fb16ba68681ba2d2d",
+      "selected-first": [
+        "745b927bf1d2e6769d1c3fb40dcd25161a3a76ea3904510aad4f225f8caa6d4e",
+        "c1b69e0738a594cb14c66a1ddac26b2de6456522ec81f1058a402d15fa785ac8"
+      ],
+      "selected-repeat": [
+        "9e11fb1b184906c4a3718ed9a09ff592246edc9a57beb1a253bb6fb44617a70f",
+        "bc2f087115fcfc1393ec543cb78fd021f6b74b4ed375998dcb172291bf097007"
+      ]
+    },
+    "rise-pitch-guard": {
+      "meta": "15ddabf769a9825c31d6e0bab6c5b31bcfee23a80f58b50e3941ca9c19c933a1",
+      "masks": "089db075a3b28b106c44b2294d4aa4fc7f499737bb41b79c35a72a4894053101",
+      "selected-first": [
+        "42c3bfd4243e080b444f36a5ea371a43f6bc06bfe528b09d310a00c9cddb5d11",
+        "63294a922eb88fc461aa3b770c20af272de5a3d97265ae5d044c036f4879ba97"
+      ],
+      "selected-repeat": [
+        "1f85fedc1c363ba0f3aa7d1ab93ec204d374bf05f86b115f5b3d86baaf609bfa",
+        "a7089f9a5b774cb57f36e8ed9b34ca74c127560248f576f0286969ffb37674a1"
+      ]
+    },
+    "rise-pitch-memory": {
+      "meta": "6d1cdc7b84d3584f73ed220de280762c98ac3d0828cdf2071a50a16814e6e6de",
+      "masks": "a17416913be9553e3f7d32993449d429bc0348565b9455ed1a01f121b6e1212c",
+      "selected-first": [
+        "70c7e0e7fe7f3eb53764d68070f1525632ffffd003b6772f4f44ddd33c995dfa",
+        "0196732f0ce69c6d23ff92afdfbaf99fd7ac5f7c94b5390bd6ec4c53b8e73469"
+      ],
+      "selected-repeat": [
+        "3e2529d505d4e992520a48cf2bd433973d3587f1890e3d7810f2054ee46ceea7",
+        "1307b04187aaf78a983ce05845f798d6d2450f89bd59c93aa8dc7a3184516789"
+      ]
+    },
+    "rise-pitch-only": {
+      "meta": "6d1f5a069c5131cebd6c75bbcc32253e7453c5788127bff83f19af3cd7d24151",
+      "masks": "40f9c2ff9ef7b949b5904b7c15ba4346d3e4a3883fc61bc072a9afe63fe49561",
+      "selected-first": [
+        "023e20ae1e2197497290ad385ecaa9939a5f15837e4c976f411423fca1b21c1b",
+        "99040dc0bc2d9fa9dcfe83ab04c41229e3d4fe1de2fd41ac8e356c187b4b0dfc"
+      ],
+      "selected-repeat": [
+        "d0603c6f49b0db8b8bff3d997fce4b345d2b9ab58cc4ccdcc887a0627c6eff74",
+        "acc6aa740be4bad3266f4fcb7436c46f49a8d83a61f81ec7ede6b1958dd2f121"
+      ]
+    },
+    "rise-pitch-sum": {
+      "meta": "3c49518d5e6008a4fbb972bf65a6b8e6a51f1aba159e89ba12515b4b8368886c",
+      "masks": "2ffe6027227004e869e843b5cacf4d9b2e4864a1f8a2b0bb922bca2e9daa6ea1",
+      "selected-first": [
+        "143c504de481bbf892012006cbf9defe60c226a021bb719dd9dffbbd84ec82af",
+        "19123dea8f6f874eb632b90ef9036304a068acbcf440d810ed2da4660630fb56"
+      ],
+      "selected-repeat": [
+        "7848b60154d81ba67fdc8f75526c777e0e865a9961977110e5f87eb5cd24d374",
+        "2fa73676beadc4efc678d20306a7a27f17011360805a60e6ded96df6883358ba"
+      ]
+    },
+    "rise-restore-steps": {
+      "meta": "9ab1b2065dc439fde2a31bf191dbc42ce895e10d07757dbf42470adbf4f8700c",
+      "masks": "1148880c90cdaa48679ad6aae332ef28d9d83731264ace131f2a2fc0dfc0eb34",
+      "selected-first": [
+        "9221436def57083285924f998ac10d560e9873a643a31ef39e5bcee9948874a2",
+        "e963514aa848889fa08b9b7f5a753f2389d24475fbe826163bfd5fc5f06121ca"
+      ],
+      "selected-repeat": [
+        "75d00d3c7823d580f9ae3ac31f49860db2e0cbfa73877469bd8c850c9ab6991a",
+        "220e6de190b05288153baa4d029ee29b183fb920137931efb4cf760b134d519b"
+      ]
+    },
+    "rise-support-delay": {
+      "meta": "c014089a8c6dc5f3c36b65f369794eaebe43f2888137b4196fce69c0e49f4128",
+      "masks": "6e2aa81f9cfdc841fdc25342559b1187329031a14cecbe2a201674575b1da006",
+      "selected-first": [
+        "ac9ced23cc93018abfd51cd75c1a3765b5e64e72d12fe0c01e5e0eace666363d",
+        "80ac6e065bca2a1d6ab68587de3e1bca0fb0eee275c52da8bdd8412ab8d7495b"
+      ],
+      "selected-repeat": [
+        "fe78a05526a30fd6399f18399150f12447139205c2941b38cd2feb281dab70e6",
+        "de73dcc64f46be893a9ae14e05c0930382b86cfa259bd1167fbfb93e7dce0716"
+      ]
+    },
+    "rise-wait-confirm": {
+      "meta": "6563426f6461c0811d9023ddb814f8dd76afe84dc235ebe3762b718d8ceceac3",
+      "masks": "5c7f8ad8ba6d74589767789256829c282cb633288389a4c7899a913dc8e66b63",
+      "selected-first": [
+        "e080ec2db6121bf5c17b81462009170ec730e49bed2659e1a6054959e54dc3fd",
+        "f9d46e47a68a043be08292ecbac97c14835c1cad1cf163b7c71e44e7bb5f4855"
+      ],
+      "selected-repeat": [
+        "1ff54e8cef7dcb817a7f558fa6ecbf8269b432aa915d71467e9163c39e07f6a7",
+        "f39d77ef68a7b136b12d9240e8072f681ccca408337c35feabbbc51e4ead523f"
+      ]
+    },
+    "rise-wait-floor": {
+      "meta": "29ca01012f19b3c1b99486a8f32bd6b7a218d166af070ab2108550a77059935e",
+      "masks": "58fd3d38c84f40739cbb22ece767c746493310ace012fab47816db1236954f9e",
+      "selected-first": [
+        "f9e11eab219ea17842d7fd23f31bb6a84df28342cccf1ff7ec57777a45d1595a",
+        "94f359f67408ad25cc12b7addae49f78e2454c4e3bea05df4e39086687ffc75a"
+      ],
+      "selected-repeat": [
+        "885e07eea8d535aec484ade670fa129e5cb5a59d157128b885787d4c9df0e476",
+        "ca7dac0ba1075529901a9392980b1afd14a864f56f8a943811573d01b7f206c7"
+      ]
+    }
+  }
+}

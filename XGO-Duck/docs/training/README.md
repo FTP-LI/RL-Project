@@ -6,6 +6,14 @@
 
 ## 当前进度
 
+### 前倾时暂缓右踝目标增加
+
+[前倾与右踝对照](../../records/reports/rise-sagittal-return/README.md) · [离线逐拍复查](../../records/reports/rise-sagittal-return/review.html) · [四组慢放](../../records/reports/rise-sagittal-return/matched.mp4) · [持稳成绩](../../records/reports/rise-sagittal-return/comparison.png)
+
+右踝对照两遍分别通过885/896和884/896，原控制为887/896和886/896。固定8例共同恢复0例，两套仰卧分组均低于原控制较高值。
+
+677号提示比最后一次满足支撑条件且右踝目标正在增加晚160ms和180ms。另15组同快照存档中，没有一组能在两个共同失分编号上重复找到右踝正增量。未更换权重或操作实机。
+
 ### 交接后800ms的转速提醒
 
 [交接后转速与持稳](../../records/reports/rise-early-spin/README.md) · [六格同步慢放](../../records/reports/rise-early-spin/aligned.mp4) · [转速与俯仰曲线](../../records/reports/rise-early-spin/comparison.png) · [第395步](../../records/reports/rise-early-spin/step-395.png)

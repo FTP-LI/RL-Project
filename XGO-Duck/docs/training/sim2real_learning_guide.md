@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[为什么出现提示却没有改动作](#为什么出现提示却没有改动作)
+
 [为什么同一声提醒有时可以不改动作](#为什么同一声提醒有时可以不改动作)
 
 [为什么能提前预警却挽不回成绩](#为什么能提前预警却挽不回成绩)
@@ -798,6 +800,27 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 为什么出现提示却没有改动作
+
+这次只看右踝。把关节目标想成你要拨到的刻度，把实测角想成指针现在的位置。控制器可以临时把目标保持在上一拍，指针还会继续动。
+
+1. 下载工程后，进入XGO-Duck目录，双击打开[右踝逐拍复查页](../../records/reports/rise-sagittal-return/review.html)。网页直接读取内置数据。若GitHub只显示代码，先下载工程再打开本地文件。
+2. 选择297号，点“下一次改令”。第379步的右踝对照甲一行变橙。原始目标是−0.705rad，实发目标是−0.745rad，实测角是−0.814rad。负数从−0.745变成−0.705，数值增加了0.040。控制器取消了这次增加。
+3. 点“下一拍”。前倾读数已经降到9.36°，这一拍恢复原令。实际角从−0.814走到−0.786rad。保持目标一拍没有让踝关节立即停下。
+4. 选择677号，点“评分起点”，退3拍到第398步。右踝对照甲有提示，左脚却是0%，右踝目标也在减小。右踝对照乙第394步也有同样情况。观察[同步慢放](../../records/reports/rise-sagittal-return/matched.mp4)第一段第三行，看看两个候选的脚什么时候离地。
+
+**自己算提前量。** 在XGO-Duck目录打开PowerShell运行以下命令。这条命令只读表格，不会启动训练。
+
+```powershell
+Import-Csv records/reports/rise-sagittal-return/opportunities.csv |
+    Where-Object { $_.world -eq '677' -and $_.role -like 'phase-*' } |
+    Format-Table role,warning,support,support_and_positive,opportunity_gap_ms,edited
+```
+
+warning是提示步，support是截至提示时最后一次头部未接触且双脚各承担至少10%体重的步号。support_and_positive还要求右踝目标在增加。每拍20ms，甲为(398−390)×20=160ms，乙为(394−385)×20=180ms。edited两行都是0。要是把这两条算成已改动作，就会把其他原因造成的波动记到右踝身上。
+
+[查看完整结果和跨批复核](../../records/reports/rise-sagittal-return/README.md) · [首次改令截图](../../records/reports/rise-sagittal-return/group-1-step-379.png)
 
 ### 为什么同一声提醒有时可以不改动作
 
