@@ -8,6 +8,10 @@
 
 ### 仰卧交接与双膝反馈复验
 
+[头部受力分解](../../records/reports/rise-feedback-head/README.md) · [高度与接触点](../../records/reports/rise-feedback-head/comparison.png) · [原始慢放](../../records/reports/rise-knee-feedback/phase.mp4)
+
+对齐两遍双膝反馈候选，297号在接手前68ms有一处头部碰撞判断随水平位置改变。677号接手前100ms的最低点高度差主要来自机身旋转与升降。原位190个求解样本的接触有无与历史受力全部相符。本次仅查历史状态，未推进物理时钟。
+
 [同姿态交接配对](../../records/reports/rise-handoff-peers/README.md) · [双膝反馈对照](../../records/reports/rise-knee-feedback/README.md) · [同步慢放](../../records/reports/rise-knee-feedback/phase.mp4) · [第355步](../../records/reports/rise-knee-feedback/step-355.png) · [头部载荷](../../records/reports/rise-knee-feedback/contact.png)
 
 复查同一第175步快照的28条仰卧规划路径，全部完成交接。439号候选甲到第356步才允许检查，297号候选乙第348步首次获准后等到第356步才接手。双膝反馈均值比上一拍目标均值高1.25°至2.61°。

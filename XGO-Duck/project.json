@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-knee-feedback",
+  "current_phase": "rise-feedback-head",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先用两遍反馈候选的4ms记录，对齐297号第352步前68ms、677号第355步前100ms的头部受力分歧。分解机身、颈部和头部对最近点高度与竖向速度的贡献。用439号和465号复核，查明发令前能否识别重复触地，再从同状态验证一项改动。保留全部保护。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
+      "next": "用已有的4ms记录，把677号接手前100ms的高度差追到首次升降与旋转分开的求解步。用297号和439号检验是否同向，分别检查足底载荷、机身角动量和控制器实际可见的反馈。先用固定指令对照区分接触波动与控制作用，只对有共同证据的一项做同快照复验。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -405,7 +405,8 @@
       "fixed_sole_677": "records/reports/rise-fixed-sole-677/README.md",
       "sole_regions": "records/reports/rise-sole-regions/README.md",
       "handoff_peers": "records/reports/rise-handoff-peers/README.md",
-      "knee_feedback": "records/reports/rise-knee-feedback/README.md"
+      "knee_feedback": "records/reports/rise-knee-feedback/README.md",
+      "feedback_head": "records/reports/rise-feedback-head/README.md"
     },
     {
       "order": 5,
@@ -6084,5 +6085,29 @@
     "common_gains": [],
     "losses": [],
     "same_state_disagreements": 4
+  },
+  "rise_feedback_head": {
+    "status": "reviewed",
+    "objective": "先用两遍反馈候选的4ms记录，对齐297号第352步前68ms、677号第355步前100ms的头部受力分歧。分解机身、颈部和头部对最近点高度与竖向速度的贡献。用439号和465号复核，查明发令前能否识别重复触地，再从同状态验证一项改动。保留全部保护。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
+    "protocol": "records/experiments/rise-feedback-head/protocol.md",
+    "protocol_sha256": "bd070067a250125d626711e71318b63c9811405588c5b3392e7e2d450f49b1b4",
+    "started": "2026-12-15T16:34:20.797437+08:00",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "query": "configs/experiments/rise_feedback_head.json",
+    "query_sha256": "a3f0df2f140ec14296f9c2a93bfaea253f1b11dc3647345b1be1add3fffb6fee",
+    "launched": "2026-12-15T16:36:15.641507+08:00",
+    "query_exit_code": 0,
+    "ended": "2026-12-15T16:37:02.969831+08:00",
+    "reviewed": "2026-12-15T16:38:43.515942+08:00",
+    "report": "records/reports/rise-feedback-head/README.md",
+    "report_sha256": "f21441471f4bd8a8fd7fed0f4ddb193cd13e465c3092a318174f0a5b8be58108",
+    "result": "records/reports/rise-feedback-head/first.csv",
+    "result_sha256": "7cc21aa2df47bb9c2f75896f6d63d272b3709b21e9f6ef9765cf2616a14d71c8",
+    "next": "用已有的4ms记录，把677号接手前100ms的高度差追到首次升降与旋转分开的求解步。用297号和439号检验是否同向，分别检查足底载荷、机身角动量和控制器实际可见的反馈。先用固定指令对照区分接触波动与控制作用，只对有共同证据的一项做同快照复验。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
+    "conclusion": "对齐两遍双膝反馈候选，297号在接手前68ms有一处头部碰撞判断随水平位置改变。677号接手前100ms的最低点高度差主要来自机身旋转与升降。原位190个求解样本的接触有无与历史受力全部相符。",
+    "queries": 792,
+    "physics_steps": 0,
+    "adopted": false
   }
 }

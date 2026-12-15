@@ -1,0 +1,48 @@
+{
+  "head": "d613a925762cd964875e3e59221961c6a76fcdce03ace043ebd4dfd8e4b7f1dc",
+  "traces": {
+    "297": "8918929f4c192ab57894e8874742cebfff586e5892ba019b12b5f527ce0154a1",
+    "677": "76d5a978e4e5f26605073eee0b737084e7c2ab33a973927920863211305454b0",
+    "439": "0e20dd392e89b9a1f966f2b7dd639ec7b3228ccd45ad961851c1cc315a8151c9",
+    "465": "566bc940fc7134cea39676ed5bf7b2ad1244c90021b44efa243a04c17ae93c40"
+  },
+  "first": {
+    "297": 347,
+    "677": 347,
+    "439": 343,
+    "465": 351
+  },
+  "end": {
+    "297": 352,
+    "677": 355,
+    "439": 349,
+    "465": 351
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "shifts": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "sources": {
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/training/getup_support_credit_device.py": "fde86ec8d6ebac585ffc6b3964cb438fd1253864ce78f52af9f2d1fe2c2a0080",
+    "records/reports/rise-load-timing/receipt.json": "a3f0b326766b3c1b961666905b6aa61f16d683793813d4334295000cfcc71a97",
+    "records/reports/rise-load-timing/summary.csv": "a5124309c0fe46b903f3dcaed352c5e8348270d2e8debdebc63e566b15125845",
+    "records/reports/rise-contact-phase/head.csv": "81aa42944e8cf8b8b2fb4c06590a93fdb12baea5b1d3a41b048160dc851604d6",
+    "records/experiments/rise-head-query/run.sh": "5a41390d332b36f6a045978972a01b54a99d1271abc2018bf1042993cb7e83cf",
+    "records/experiments/rise-head-query/protocol.md": "2bcee72bd82574614af7d6606c1901201dcaf016832fa29c516f12325621042e",
+    "scripts/validation/run_rise_head_query.py": "65735f2fc4dc59745b95a49b15744560dc4abfb572868ad734c7decccf7a9907",
+    "configs/experiments/rise_load_timing.json": "9dc2a4c85bdd06b4b4aa2744009ea0f30b861273db6f0b9e876a2f1d64d80994",
+    "configs/experiments/rise_wait_floor.json": "55bf90cf5fefdfeb5085d435f21c68fa97a9f2329bd029f758654facbe9736f9",
+    "records/evaluations/rise-wait-floor/handoff.json": "9bc066040d3726d0b092c2b9337991bc85286479b299eb586162cb6285082efb",
+    "scripts/validation/query_rise_feedback_head.py": "06920cf2c0c5c24159a71006142444a63ded8f037473af914c0c36b7f1b6bbe5",
+    "records/experiments/rise-feedback-head/query.md": "1793489ae31936da89235771db07ca0ade9dfe60e3938adbadd1903345307211",
+    "records/reports/rise-knee-feedback/receipt.json": "a4f471e2bd7c4b80048d2b79f1d479e8b6cf2cbf1a62d70c2d476778eabad945"
+  },
+  "queries": 792
+}

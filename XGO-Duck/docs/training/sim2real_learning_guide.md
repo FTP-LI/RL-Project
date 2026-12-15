@@ -811,6 +811,8 @@ Import-Csv "$folder/pairs.csv" |
 
 [完整反馈角复验](../../records/reports/rise-knee-feedback/README.md) · [从第175步开始的交接配对](../../records/reports/rise-handoff-peers/README.md)
 
+**进阶练习**　打开[头部几何表](../../records/reports/rise-feedback-head/geometry.csv)，找297号在−68ms的两行。两行height_um都小于0，意味着按网格计算头部最低点都略低于地面。原位的count却是0和2。只平移水平坐标后，shift_count都变成2。再看677号−100ms，两列都是甲2、乙0。两个场景出现相似的头部受力差，原因可能不同。[对照图和复查命令](../../records/reports/rise-feedback-head/README.md)
+
 ### 四个触点为什么撑不住
 
 用时约3分钟。先看[左脚受力图](../../records/reports/rise-sole-regions/comparison.png)右上角。蓝色是原样，橙色是左踝目标减小0.001rad。想象把左脚底分成田字格，靠小脚趾的是前外侧，靠脚跟外缘的是后外侧。看哪一格受力，再看整只脚有没有离地。

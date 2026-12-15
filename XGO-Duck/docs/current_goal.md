@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 用当拍双膝反馈38°替代上一拍目标36°。297号局部持稳为0和150拍，677号为150和0拍，439号两遍均为0拍。两遍共同新增0例，465号四遍都通过。保留原控制和权重。本次是局部复查，续训和实机操作暂停。
+**2026年12月15日进度。** 对齐两遍双膝反馈候选，297号在接手前68ms有一处头部碰撞判断随水平位置改变。677号接手前100ms的最低点高度差主要来自机身旋转与升降。原位190个求解样本的接触有无与历史受力全部相符。双膝反馈局部复验共同新增0例，保留原控制和权重。续训与实机操作暂停。
+
+[头部受力分解](../records/reports/rise-feedback-head/README.md) · [高度与接触点](../records/reports/rise-feedback-head/comparison.png) · [原始慢放](../records/reports/rise-knee-feedback/phase.mp4)
 
 [同姿态交接配对](../records/reports/rise-handoff-peers/README.md) · [双膝反馈对照](../records/reports/rise-knee-feedback/README.md) · [同步慢放](../records/reports/rise-knee-feedback/phase.mp4) · [第355步](../records/reports/rise-knee-feedback/step-355.png) · [头部载荷](../records/reports/rise-knee-feedback/contact.png)
 
@@ -43,7 +45,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　先用两遍反馈候选的4ms记录，对齐297号第352步前68ms、677号第355步前100ms的头部受力分歧。分解机身、颈部和头部对最近点高度与竖向速度的贡献。用439号和465号复核，查明发令前能否识别重复触地，再从同状态验证一项改动。保留全部保护。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+**第四阶段当前任务**　用已有的4ms记录，把677号接手前100ms的高度差追到首次升降与旋转分开的求解步。用297号和439号检验是否同向，分别检查足底载荷、机身角动量和控制器实际可见的反馈。先用固定指令对照区分接触波动与控制作用，只对有共同证据的一项做同快照复验。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -141,7 +143,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　此前已核验的[受力区和连续站稳复查提交](https://github.com/FTP-LI/RL-Project/commit/881d96546a1571433676a0d9e66cfce5a3b5c089)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[仰卧配对与双膝反馈复验提交](https://github.com/FTP-LI/RL-Project/commit/e1f2dca12353c242f463d9396dd4084ad786a896)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 
@@ -450,6 +452,8 @@
 
 ### 本轮安排
 
+[头部受力分解](../records/experiments/rise-feedback-head/protocol.md) · [几何复查](../records/experiments/rise-feedback-head/query.md)
+
 [双膝反馈对照](../records/experiments/rise-knee-feedback/protocol.md) · [运行进度](../records/experiments/rise-knee-feedback/monitor.md)
 
 [全批起身配对复查](../records/experiments/rise-handoff-peers/protocol.md) · [进度](../records/experiments/rise-handoff-peers/monitor.md)
@@ -460,7 +464,7 @@
 
 [677号左踝对照](../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../records/reports/rise-fixed-sole-677/moment.png)
 
-先用两遍反馈候选的4ms记录，对齐297号第352步前68ms、677号第355步前100ms的头部受力分歧。分解机身、颈部和头部对最近点高度与竖向速度的贡献。用439号和465号复核，查明发令前能否识别重复触地，再从同状态验证一项改动。保留全部保护。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+用已有的4ms记录，把677号接手前100ms的高度差追到首次升降与旋转分开的求解步。用297号和439号检验是否同向，分别检查足底载荷、机身角动量和控制器实际可见的反馈。先用固定指令对照区分接触波动与控制作用，只对有共同证据的一项做同快照复验。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
 
 [第365步左踝单项对照](../records/experiments/rise-fixed-sole-677/probe.md) · [发令前共同恢复](../records/experiments/rise-fixed-sole-677/exact.md)
 
