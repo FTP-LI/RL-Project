@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 右踝目标只改一拍
+
+[右踝单拍对照](../../records/reports/rise-ankle-ninth/README.md) · [同步慢放](../../records/reports/rise-ankle-ninth/ankle.mp4) · [转速与左脚载荷](../../records/reports/rise-ankle-ninth/timing.png)
+
+同一发令前快照下，右踝第9拍正增量减半，677号两遍分别从148、149拍增至150、150拍。439号两遍均为0拍。297号和465号未触发，四遍各合格150拍。局部共同新增1例，正式固定8例仍沿用上次全批结果。保留原控制和权重，续训与实机操作暂停。439号原样两遍均在第375步开始连续两拍绕世界竖直轴转速绝对值超过1rad/s，第385步左脚失去接触。改令后分别为第376步和第386步。两组都是躯干转速先越线，200ms后左脚失去接触。
+
 ### 右脚力矩为何分开
 
 [右脚水平力与关节响应](../../records/reports/rise-shear-terms/README.md) · [分解曲线](../../records/reports/rise-shear-terms/terms.png) · [40条交接筛查](../../records/reports/rise-shear-terms/proposal.csv)
