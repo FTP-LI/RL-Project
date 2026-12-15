@@ -1,0 +1,220 @@
+{
+  "worlds": [
+    167,
+    223,
+    235,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677,
+    836
+  ],
+  "seed": 1257,
+  "simulated": 896,
+  "other_playback": 886,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "starts": [],
+  "arms": {
+    "live-a": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "a865c8adf05c5d8828818ee15b0af06005fd41d64e9a17b77193ea84eafc9a87",
+      "entry": 354,
+      "mode": "live"
+    },
+    "ankle-a": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "6c40b9be7e5ecebbc157e5046e452028251d2d9512a3fdc43fa25130e6f2f43d",
+      "entry": 354,
+      "mode": "ankle"
+    },
+    "knee-a": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "278e0cc446f27fc0b17be7d543632ed004c718af917d5bb23c5f1fa781dba2d3",
+      "entry": 354,
+      "mode": "knee"
+    },
+    "live-b": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "ddef1b6376ed15d742287746e184534e1a964a3e9a65802364a401661760bf7c",
+      "entry": 354,
+      "mode": "live"
+    },
+    "live-c": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "d55a15d301ae94eadebe24dd222ccd98dea5189ceb0113f68c63df17288a3073",
+      "entry": 354,
+      "mode": "live"
+    },
+    "knee-b": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "db547b40d7aab38d79aa612afbb7831f93e8a7c8f058a1f333e2d01d87b029dc",
+      "entry": 354,
+      "mode": "knee"
+    },
+    "ankle-b": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 2.9802322387695312e-08
+      },
+      "sha256": "24217e0bd011757178fe3dd4654e925926a616f0679f2809e4e628222664ebbe",
+      "entry": 354,
+      "mode": "ankle"
+    },
+    "live-d": {
+      "restore": {
+        "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50",
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "max_load_delta": 2.9802322387695312e-08
+      },
+      "sha256": "31c399814e5e7c2754fef7af46b32c431d8db791417f94585df183af938fa49b",
+      "entry": 354,
+      "mode": "live"
+    }
+  },
+  "elapsed_controls": 136,
+  "snapshots": {
+    "677": {
+      "world": 677,
+      "attempt": 1,
+      "playback": "selected-first",
+      "clock": 347,
+      "stem": "677-selected-first",
+      "first": 347,
+      "original": 0,
+      "eligible": true,
+      "minimum": 0.35915082693099976,
+      "wait": 0,
+      "order": [
+        "live-a",
+        "ankle-a",
+        "knee-a",
+        "live-b",
+        "live-c",
+        "knee-b",
+        "ankle-b",
+        "live-d"
+      ],
+      "command": "ed0331e155f0e1629117d673f0543433df17ecb346670449d88841fc8281601c",
+      "proof": {
+        "physical": {
+          "state_sha256": "ce8fbba80ac98b2a1e6567b5eb857014f7af713d7011f0ab19cfe914adff3390",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            347,
+            1735
+          ]
+        },
+        "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+      },
+      "physical_sha256": "c60d4ec6b464aca461e20ff611996ba1a22e65bd2e14de4ae674e375d07435a0",
+      "memory_sha256": "683741d01606182e2b6ec8cc618fb50eac7e90545d895ab84af9389a9be6453e",
+      "controller_inputs": "c5c39147142df96815d5f3c7163bf411b10a00d89285e40d2ddc9f9f748ed056",
+      "motion": "1bc99d8be275d5cff6f5f008e7ee5aad5682ad23aad83f271a971d4725565f50"
+    }
+  },
+  "parent": "a3f0b326766b3c1b961666905b6aa61f16d683793813d4334295000cfcc71a97",
+  "order": [
+    "live-a",
+    "ankle-a",
+    "knee-a",
+    "live-b",
+    "live-c",
+    "knee-b",
+    "ankle-b",
+    "live-d"
+  ],
+  "physics_steps": 680
+}

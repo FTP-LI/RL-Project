@@ -1,0 +1,12 @@
+{
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "sources": {
+    "scripts/validation/query_rise_head_onset_677.py": "85ef46fe45e4971fc3ad72ac69f7e9c507ace798504888d86a405926c12bdfae",
+    "records/experiments/rise-head-onset-677/geometry.md": "3326fbae1789bdbe8d37656d17584bb5a8d3cdc802313cba52b27ca87900329d",
+    "records/experiments/rise-head-onset-677/query.sh": "0f5f5d3cd072f5b300772b429a400c3138367ba6ec7537051b60d9852b2ada7c",
+    "records/reports/rise-head-onset-677/ankle-a.npz": "6c40b9be7e5ecebbc157e5046e452028251d2d9512a3fdc43fa25130e6f2f43d",
+    "records/reports/rise-head-onset-677/ankle-b.npz": "24217e0bd011757178fe3dd4654e925926a616f0679f2809e4e628222664ebbe",
+    "records/reports/rise-knee-brake-probe/439.npz": "612fc83979826ade7b580b45b5381858588207e1e10b10b1552d461fbebf9359",
+    "configs/experiments/rise_head_onset_677.json": "718901b241e4e35ced97ef4e14b3c769b84f27b09bef13adf5684dc2a2e384d9"
+  }
+}

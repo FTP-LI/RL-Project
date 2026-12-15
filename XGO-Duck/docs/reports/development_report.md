@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 头部载荷的两次读数与左脚接触变化
+
+[677号接触求解与439号左脚支撑](../../records/reports/rise-head-onset-677/README.md) · [接触慢放](../../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../../records/reports/rise-head-onset-677/onset.png)
+
+677号固定同一套指令后，第28ms左脚受力点分布已不同。第350步前末次求解8遍头部均承重，刷新后仅2遍仍有载荷。439号第370步的左脚角冲量差主要来自接触区力偶，机身高度改变约0.04mm即可改变远侧接触。本轮为136个控制步、680次物理求解，另有2712次不推进时间的几何查询，未更新权重。
+
 ### 右膝下调与左脚支撑
 
 [右膝下调对照](../../records/reports/rise-knee-brake-probe/README.md) · [同步慢放](../../records/reports/rise-knee-brake-probe/knee.mp4) · [两轮起点对照](../../records/reports/rise-knee-brake-probe/prefix.csv)

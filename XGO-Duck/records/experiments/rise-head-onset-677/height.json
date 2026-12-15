@@ -1,0 +1,16 @@
+{
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "sources": {
+    "scripts/validation/query_rise_head_onset_677.py": "85ef46fe45e4971fc3ad72ac69f7e9c507ace798504888d86a405926c12bdfae",
+    "records/experiments/rise-head-onset-677/geometry.md": "3326fbae1789bdbe8d37656d17584bb5a8d3cdc802313cba52b27ca87900329d",
+    "records/experiments/rise-head-onset-677/query.sh": "0f5f5d3cd072f5b300772b429a400c3138367ba6ec7537051b60d9852b2ada7c",
+    "records/reports/rise-head-onset-677/ankle-a.npz": "6c40b9be7e5ecebbc157e5046e452028251d2d9512a3fdc43fa25130e6f2f43d",
+    "records/reports/rise-head-onset-677/ankle-b.npz": "24217e0bd011757178fe3dd4654e925926a616f0679f2809e4e628222664ebbe",
+    "records/reports/rise-knee-brake-probe/439.npz": "612fc83979826ade7b580b45b5381858588207e1e10b10b1552d461fbebf9359",
+    "configs/experiments/rise_head_onset_677.json": "718901b241e4e35ced97ef4e14b3c769b84f27b09bef13adf5684dc2a2e384d9",
+    "records/experiments/rise-head-onset-677/height.sh": "39d1e045e82163d0003982a1da4b7135c73dfa7751b1967df8fed373d1b5b28b",
+    "scripts/validation/height_rise_head_onset_677.py": "761c726e2d17402cce795d97658fbf6f20c2dfbce045625a0a3befc051c10f7b",
+    "records/experiments/rise-head-onset-677/height.md": "e1e53502db5c906dff9a4837152d9741e98d4eb0d0adbdb5027a9724dc66c166",
+    "records/reports/rise-head-onset-677/geometry.json.gz": "55baae689bbf96892a23aa49bbc0710cbf007c3031b59e459f8e3aca9d89a43a"
+  }
+}

@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 439号第367步右膝目标下调量从0.04rad减至0.02rad，两次改令均生效，四遍末段仍为0/150拍。677号未触发右膝改令，四遍仅147至148拍，上次右踝对照的150拍未能跨运行复现。保留原控制和权重。续训与实机操作暂停。
+**2026年12月15日进度。** 677号固定同一套指令后，第28ms左脚受力点分布已不同。第350步前末次求解8遍头部均承重，刷新后仅2遍仍有载荷。439号第370步的左脚角冲量差主要来自接触区力偶，机身高度改变约0.04mm即可改变远侧接触。本轮仅诊断，尚未达到续训条件。保留原控制，实机暂停。
 
 [七阶段进度](#七阶段进度) · [恢复顺序](#本轮安排) · [零基础学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
@@ -33,7 +33,9 @@
 
 [右膝下调对照](../records/reports/rise-knee-brake-probe/README.md) · [同步慢放](../records/reports/rise-knee-brake-probe/knee.mp4) · [两轮起点对照](../records/reports/rise-knee-brake-probe/prefix.csv)
 
-**第四阶段当前任务**　对齐677号第347步同一快照后的第349至350步，补录每次4ms接触求解，核对头部接触点、法向力和右踝速度的变化先后。复查439号第367至370步左脚负向力矩增加的来源，再决定单项对照。保留原控制，固定8例至少共同恢复2例并维持已通过例和双口径四姿态通过率后复验九动作。
+[677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
+
+**第四阶段当前任务**　从677号第347步生成多条独立前段，保留第350步头部读数，在第363步发令前分别保存共享状态。各状态原样与右踝上调量减半各跑两遍，保留未触发和全部重复记录，对比150拍持稳。固定8例共同恢复至少2例、已有通过例和双口径四姿态通过率保持后再复验九动作。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -439,6 +441,8 @@
 [原方案独立验收](../records/reports/standing-transfer-independent/README.md) · [训练记录](../records/training-current.md) · [学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
 ### 本轮安排
+
+[677号接触求解与439号力矩复查](../records/experiments/rise-head-onset-677/protocol.md)
 
 [右踝单拍对照](../records/reports/rise-ankle-ninth/README.md) · [同步慢放](../records/reports/rise-ankle-ninth/ankle.mp4) · [转速与左脚载荷](../records/reports/rise-ankle-ninth/timing.png)
 
