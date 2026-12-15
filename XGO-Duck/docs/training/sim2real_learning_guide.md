@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[短时减速与最终站稳](#为什么看着转慢了最后仍没站稳) · [单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[脚掌受力位置](#怎么看脚掌到底压在哪里) · [短时减速与最终站稳](#为什么看着转慢了最后仍没站稳) · [单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,46 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 怎么看脚掌到底压在哪里
+
+打开[左脚受力图](../../records/reports/rise-sole-patch/sole.png)，只看左上角439号的橙框。原甲和候选甲各有4行，代表左脚前内、前外、后内、后外。内侧靠近另一只脚。橙框覆盖快照后的第76至80ms。颜色越深，地面向上托这块脚掌的力越大。
+
+**先猜一下。** 3个点都有力，脚掌就一定踩得很平吗？
+
+在VS Code打开XGO-Duck文件夹，选择PowerShell粘贴下面整段命令。只需要下载的表格。
+
+```powershell
+$footDir = 'records/reports/rise-sole-patch'
+Import-Csv "$footDir/feet.csv" |
+  Where-Object { $_.tag -eq '439' -and $_.ms -eq '80' } |
+  Format-Table arm,count,width,front_inner_N,front_outer_N,rear_inner_N,rear_outer_N
+```
+
+找original-a和alternate-a两行，分别是原甲和候选甲。count是受力点数，width是最远两个点之间的水平距离，单位mm。原甲有4个点，跨度36.39mm。候选甲有3个点，跨度只有1.16mm。看最后4列，候选甲只有rear_inner_N约为3.71N，说明这些点挤在后内侧。把439换成677，看看是不是同一侧。答案是后外侧。
+
+**再试一次。** 打开[右踝对照慢放](../../records/reports/rise-patch-pair/wait.mp4)。第一排是439号，左两格为原控制，右两格只调整右踝。视频主要看整段动作，4ms的一次受力要看[右踝对照受力图](../../records/reports/rise-patch-pair/sole.png)。两张图都是自己的原控制和候选配对。
+
+```powershell
+$trialDir = 'records/reports/rise-patch-pair'
+Import-Csv "$trialDir/cross.csv" |
+  Where-Object { $_.tag -eq '439' } |
+  Format-Table test,arm,at80,front_ms,empty_ms,spin200,good
+```
+
+test为hip的4行来自右髋对照，ankle的4行来自右踝对照。先在同一组内把original-a和alternate-a配成一对，再看末尾为b的两行。at80是80ms那次求解中左脚受力的位置，front_ms和empty_ms分别是前200ms内前掌有力和整脚无力的累计时长。spin200是200ms时机身绕竖直轴转速的绝对值。good是评分期内合格的拍数，满分150。
+
+右踝候选的前掌有力时间从172、172ms增加到180、184ms，但good仍为0。再对照[较早的起身慢放](../../records/reports/rise-wait-floor/rise.mp4)，看439号按支撑等待甲组和原控制首遍。两段的前端都略微下降，却只有按支撑等待甲组站稳。可以这样核对。
+
+```powershell
+Import-Csv 'records/reports/rise-patch-pair/history.csv' |
+  Where-Object { $_.world -eq '439' -and $_.role -in 'selected-first','support-a' } |
+  Format-Table role,entry,step30,step35,angle30,angle35,stable
+```
+
+这里的entry是站立接手步号。按支撑等待甲组在第358步接手，所以第30拍就是第388步。angle30约为+12.62°，前端朝上。原控制首遍第356步接手，第30拍是第386步，angle30约为−7.04°，前端朝下。两者到第35拍都减少了约半度。看清从什么姿态开始变化，比只记住“上升”或“下降”更有用。
+
+[对照结果与复查入口](../../records/reports/rise-patch-pair/README.md) · [原控制的重复范围](../../records/reports/rise-patch-pair/repeat.png)
 
 ### 为什么看着转慢了最后仍没站稳
 

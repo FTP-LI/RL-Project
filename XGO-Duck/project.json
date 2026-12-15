@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-early-pair",
+  "current_phase": "rise-patch-pair",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从439号第360步快照后60至156ms检查左脚各接触位置的切向力、脚底姿态和关节响应。比较两遍在116ms接触中断前的共同变化，用677、223和未触发的465号复核。按证据选择一个能在当拍判断的变量做同快照对照。",
+      "next": "按接手时刻对齐439号按支撑等待两遍与原控制两遍，从第30拍之前追查前向轴仰角差最早出现的时刻。用677号接近通过的148拍记录及223、465号复核。比较躯干角速度、脚底支撑和关节响应，区分重复波动与可控制的差异后再做单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -383,7 +383,9 @@
       "history_switch": "records/reports/rise-history-switch/README.md",
       "left_knee_blend": "records/reports/rise-left-knee-blend/README.md",
       "early_wrench": "records/reports/rise-early-wrench/README.md",
-      "early_pair": "records/reports/rise-early-pair/README.md"
+      "early_pair": "records/reports/rise-early-pair/README.md",
+      "sole_patch": "records/reports/rise-sole-patch/README.md",
+      "patch_pair": "records/reports/rise-patch-pair/README.md"
     },
     {
       "order": 5,
@@ -5279,5 +5281,69 @@
     "earlier": 4,
     "pending": 6,
     "same": 38
+  },
+  "rise_sole_patch": {
+    "status": "reviewed",
+    "started": "2026-12-15T11:53:37.651360+08:00",
+    "objective": "从439号第360步快照后60至156ms检查左脚各接触位置的切向力、脚底姿态和关节响应。比较两遍在116ms接触中断前的共同变化，用677、223和未触发的465号复核。按证据选择一个能在当拍判断的变量做同快照对照。",
+    "protocol": "configs/experiments/rise_sole_patch.json",
+    "protocol_sha256": "579711c1e13e503bfa45872469583509a360428b3e21f3a4a547a46c40275049",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "result": "records/reports/rise-sole-patch/summary.csv",
+    "result_sha256": "4bdb5c0e3899e3b91ec5ffafbc44b6f458a389b7c17ae1435c266d18a1c48d66",
+    "next": "直接恢复439、677、223、465号上次的快照。保留原控制与触发窗口，仅在右踝同时要求满幅下调时将下调量减半，补录4ms关节姿态，核对左脚前掌、机身转速与150拍持稳。",
+    "reviewed": "2026-12-15T12:10:20.664371+08:00",
+    "report": "records/reports/rise-sole-patch/README.md",
+    "report_sha256": "96873d2adea9c9566b312ee7728b85c544484e977d83cae9feaddb2c0deae13b",
+    "foot_poses": 176,
+    "solves": 800,
+    "contacts": 2848
+  },
+  "rise_patch_pair": {
+    "status": "reviewed",
+    "started": "2026-12-15T11:57:05.802072+08:00",
+    "objective": "直接恢复439、677、223、465号上次的快照。保留原控制与触发窗口，仅在右踝同时要求满幅下调时将下调量减半，补录4ms关节姿态，核对左脚前掌、机身转速与150拍持稳。",
+    "acceptance": "同快照原控制和候选各两遍，确认首拍实收目标与触发。固定8例中至少2例局部重复改善并保留通过场景，再做第175步全批验收。保留原颈部等待、关节限位、交接条件、请求与实际落地各四姿态及九动作标准。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "launched": "2026-12-15T11:58:41.068854+08:00",
+    "run_id": "ankle-115740",
+    "protocol": "configs/experiments/rise_patch_pair.json",
+    "protocol_sha256": "ce7ed8517731b525df3e070777811c3625a33402aae82892eef93428c84905a7",
+    "preflight": {
+      "exit_code": 1,
+      "controls": 0,
+      "repaired": "2026-12-15T11:58:41.068854+08:00",
+      "issue": "前段文件路径被旧回放目录覆盖，改用独立目录变量。两份前段哈希已核对。"
+    },
+    "closed": "2026-12-15T12:04:29.193770+08:00",
+    "exit_code": 0,
+    "elapsed_controls": 3088,
+    "physics_steps": 15440,
+    "secondary_audit": "在既有六组48条起身记录上，固定比较站立接手后第30至35拍机身前向轴仰角的增减与第401至550步持稳。分开原四个编号和其余编号，列出反例。保持原控制与全部门槛。",
+    "secondary_started": "2026-12-15T12:06:27.478501+08:00",
+    "reviewed": "2026-12-15T12:10:20.664371+08:00",
+    "report": "records/reports/rise-patch-pair/README.md",
+    "report_sha256": "4a68b5516e61fed0482cf1346f017d1d2bcb31d9eba98eb7b05c3bdc2430fdec",
+    "result": "records/reports/rise-patch-pair/summary.csv",
+    "result_sha256": "c44f108b476f77061d567093c5327de76ef2f950cf57ea8d0744b58ad87f00ee",
+    "next": "按接手时刻对齐439号按支撑等待两遍与原控制两遍，从第30拍之前追查前向轴仰角差最早出现的时刻。用677号接近通过的148拍记录及223、465号复核。比较躯干角速度、脚底支撑和关节响应，区分重复波动与可控制的差异后再做单项对照。",
+    "video_sha256": "2432cc0824adc8badc8aa81486a6e0bdb5f2540a84c72c89139d4eff51dc43f3",
+    "local_repeated_gains": [],
+    "lost": [],
+    "formal_gate_evaluated": false,
+    "conclusion": "右踝下调量减半后，439号左脚前掌受力时间增加，两遍在第401步的倾角却增加22.79°和25.36°。新增共同站稳0例，保留原控制与权重，续训和实机暂停。",
+    "applied": [
+      223,
+      439,
+      677
+    ],
+    "previous_entries": 48,
+    "exceptions": 17,
+    "pre_scoring_entries": 47,
+    "pre_scoring_exceptions": 16
   }
 }
