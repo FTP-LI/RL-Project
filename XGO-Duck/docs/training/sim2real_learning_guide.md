@@ -807,6 +807,25 @@ Import-Csv records/reports/rise-replay-momentum/distribution.csv |
 
 [接触慢放](../../records/reports/rise-replay-momentum/contacts.gif) · [方法和完整结果](../../records/reports/rise-replay-momentum/README.md)
 
+**判断接触点为什么改变。** 打开[原位与平移对照图](../../records/reports/rise-contact-translation/comparison.png)，看上排蓝圈和橙叉。左图有一处蓝圈找不到附近的橙叉，移近坐标原点后两者几乎重合。自己查一次同一对记录。
+
+```powershell
+Import-Csv records/reports/rise-contact-translation/pairs.csv |
+    Where-Object { $_.one -eq '677-1-1-a' -and $_.region -eq 'left' -and $_.ms -in '24','40' } |
+    Format-Table ms,orig_mm,shift_mm,sensor_equal_34
+```
+
+24ms那一行，原位点集距离约35.71mm，平移后不足0.00005mm。最后一列为1，表示这对记录在本拍发令前的34项反馈完全相同。40ms那一行，两种位置都相差约1.99mm。每一行都是单独取原记录重算，不能当作平移后小鸭接着走了16ms。[详细条件和结果](../../records/reports/rise-contact-translation/README.md)
+
+**试着判断是否应该加快转动。** 打开[逐遍读数](../../records/reports/rise-contact-translation/observations.csv)，只看mode为fixed的行。gyro是第349步的转速大小，good是随后三拍里头部无力且两脚达到载荷要求的次数，最多15次。
+
+|第1组甲|第一次转速与次数|第二次转速与次数|
+|---|---|---|
+|677号|0.117150rad/s，6次|0.117137rad/s，7次|
+|297号|0.071328rad/s，7次|0.081593rad/s，8次|
+
+两组都增加1次，但一组转速略降，另一组上升。仅凭这张表就统一加快转动，缺少共同依据。再看[全部配对](../../records/reports/rise-contact-translation/screen.csv)中的gyro_higher和gyro_lower，分别数出同一对里转速更高的那遍有多少次表现更好或更差。这里比较的是样本中的对应关系，不能证明转速变化导致了支撑差异。
+
 ### 两遍膝角都够了为什么晚一步接手
 
 **先看图。** 打开[677号第355步](../../records/reports/rise-knee-feedback/step-355.png)。第2行是677号，右边两格分别是反馈甲和反馈乙。看画面上方的“接手”和“等待中”。[同步慢放](../../records/reports/rise-knee-feedback/phase.mp4)会在关键步多停一会儿。

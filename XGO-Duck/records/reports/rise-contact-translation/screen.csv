@@ -1,0 +1,13 @@
+tag,mode,kind,n,unequal,max_gap,minimum,maximum,gyro_higher,gyro_lower,gyro_tie,tilt_higher,tilt_lower,tilt_tie,knee_higher,knee_lower,knee_tie
+677,fixed,same,8,3,1,6,7,0,3,0,0,3,0,3,0,0
+677,fixed,different,8,1,1,6,7,1,0,0,0,0,1,1,0,0
+677,motor,same,8,3,1,6,7,1,2,0,0,0,3,1,2,0
+677,motor,different,8,3,1,6,7,0,3,0,0,1,2,0,3,0
+297,fixed,same,8,4,1,7,9,4,0,0,3,1,0,3,1,0
+297,fixed,different,8,6,1,7,9,2,4,0,1,5,0,2,4,0
+297,motor,same,8,2,1,7,9,2,0,0,0,2,0,0,2,0
+297,motor,different,8,7,2,7,9,4,3,0,4,3,0,0,7,0
+439,fixed,same,8,0,0,15,15,0,0,0,0,0,0,0,0,0
+439,fixed,different,8,0,0,15,15,0,0,0,0,0,0,0,0,0
+439,motor,same,8,0,0,15,15,0,0,0,0,0,0,0,0,0
+439,motor,different,8,0,0,15,15,0,0,0,0,0,0,0,0,0

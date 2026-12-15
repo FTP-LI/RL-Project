@@ -6,6 +6,10 @@
 
 ### 相同输入下的支撑差异
 
+[固定姿态接触复查](../records/reports/rise-contact-translation/README.md) · [原位与平移对照图](../records/reports/rise-contact-translation/comparison.png)
+
+固定求解前姿态只平移水平坐标，677号24ms左脚的明显接触分歧由4/8对变为0/8对，297号32ms头部由3/8对变为0/8对。两例在40ms仍各有4/8对分歧。第349步的转速、倾角和双膝反馈对随后三拍的支撑次数没有一致的提示。1440个重放时刻中双脚均满足载荷要求，次数差来自头部。每帧单独查询，未推进动作。保留原坐标。
+
 [固定输入对照](../records/reports/rise-replay-momentum/README.md) · [接触慢放](../records/reports/rise-replay-momentum/contacts.gif) · [角动量曲线](../records/reports/rise-replay-momentum/comparison.png)
 
 同一快照逐次固定执行器输入后，677号有4/8对在24ms出现约6.01mm的左脚压力中心距离，297号有3/8对在32ms出现头部受力点数量差异。439号8对在交接前头部有无受力均一致。两组各48遍局部重放，不能据此把支撑差异归因于膝角。保留原控制和权重。

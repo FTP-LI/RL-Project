@@ -1,0 +1,47 @@
+{
+  "hardware_io": false,
+  "learning_updates": 0,
+  "source_plan": "configs/experiments/rise_wait_floor.json",
+  "shifts": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "sources": {
+    "scripts/validation/getup_disk_fork.py": "b2a2e49b487a0405e65924f4126e02dbb3faf55821aed05b944f652de4c3f8e3",
+    "scripts/validation/run_walk_speed_tracking.py": "45c7b3bdf24cce975bf0eac5c97f8eaaf058de618bf8e73c67bfe059696bb4e3",
+    "scripts/training/getup_support_credit_device.py": "fde86ec8d6ebac585ffc6b3964cb438fd1253864ce78f52af9f2d1fe2c2a0080",
+    "scripts/validation/run_rise_head_query.py": "65735f2fc4dc59745b95a49b15744560dc4abfb572868ad734c7decccf7a9907",
+    "scripts/validation/query_rise_feedback_head.py": "06920cf2c0c5c24159a71006142444a63ded8f037473af914c0c36b7f1b6bbe5"
+  },
+  "traces": {
+    "677": "16af96fa9bbfb359b5c4112448d5fa4678301f968366620b89c0271435e63ae6",
+    "297": "68cbfe4ad142a2f5020e964b488889512a7a28d5e018b9fc924df708898e099d",
+    "439": "f94ef6b101b77d12c649e18d491d53295b55b36c3f4e5fd49da3aa0315b945c5"
+  },
+  "steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "tags": [
+    "677",
+    "297",
+    "439"
+  ],
+  "order": [
+    "abba",
+    "baab",
+    "abba",
+    "baab"
+  ]
+}

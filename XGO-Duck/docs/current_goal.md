@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 同一快照逐次固定执行器输入后，677号有4/8对在24ms出现约6.01mm的左脚压力中心距离，297号有3/8对在32ms出现头部受力点数量差异。439号8对在交接前头部有无受力均一致。本轮96遍局部重放只用于诊断，保留已验收方案，续训与实机操作暂停。
+**2026年12月15日进度。** 固定求解前姿态只平移水平坐标，677号24ms左脚的明显接触分歧由4/8对变为0/8对，297号32ms头部由3/8对变为0/8对。两例在40ms仍各有4/8对分歧。第349步的转速、倾角和双膝反馈对随后三拍的支撑次数没有一致的提示。1440个重放时刻中双脚均满足载荷要求，次数差来自头部。保留原验收坐标和控制。续训与实机操作暂停。
+
+[固定姿态接触复查](../records/reports/rise-contact-translation/README.md) · [原位与平移对照图](../records/reports/rise-contact-translation/comparison.png)
 
 [固定输入对照](../records/reports/rise-replay-momentum/README.md) · [接触慢放](../records/reports/rise-replay-momentum/contacts.gif) · [角动量曲线](../records/reports/rise-replay-momentum/comparison.png)
 
@@ -47,7 +49,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　用固定输入重放的求解前姿态复查677号24ms的左脚与297号32ms的头部。先核对原位重复生成的接触点，再只平移水平坐标，区分碰撞点变化与载荷重分配。以439号复核。只对发令前可见且跨场景一致的信号做单项配对。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+**第四阶段当前任务**　用原位已有轨迹比较头部无力的总次数与最长连续时间，对齐第352至356步原闭环交接保护。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -145,7 +147,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　此前已核验的[头部受力分解提交](https://github.com/FTP-LI/RL-Project/commit/7841c5b131bd219714ae73d6f1bc86fddff515a5)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[固定输入重放提交](https://github.com/FTP-LI/RL-Project/commit/623ebba34e695d63a118d27b10e359bbde6a8e48)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 
@@ -454,6 +456,10 @@
 
 ### 本轮安排
 
+[第349步可读反馈](../records/experiments/rise-contact-translation/feedback.md)
+
+[固定姿态接触点复查](../records/experiments/rise-contact-translation/protocol.md) · [查询进度](../records/experiments/rise-contact-translation/monitor.md)
+
 [固定指令重放与角动量](../records/experiments/rise-replay-momentum/protocol.md) · [运行进度](../records/experiments/rise-replay-momentum/monitor.md)
 
 [头部受力分解](../records/experiments/rise-feedback-head/protocol.md) · [几何复查](../records/experiments/rise-feedback-head/query.md)
@@ -468,7 +474,7 @@
 
 [677号左踝对照](../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../records/reports/rise-fixed-sole-677/moment.png)
 
-用固定输入重放的求解前姿态复查677号24ms的左脚与297号32ms的头部。先核对原位重复生成的接触点，再只平移水平坐标，区分碰撞点变化与载荷重分配。以439号复核。只对发令前可见且跨场景一致的信号做单项配对。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+用原位已有轨迹比较头部无力的总次数与最长连续时间，对齐第352至356步原闭环交接保护。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
 
 [第365步左踝单项对照](../records/experiments/rise-fixed-sole-677/probe.md) · [发令前共同恢复](../records/experiments/rise-fixed-sole-677/exact.md)
 
