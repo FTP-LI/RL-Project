@@ -1,0 +1,18 @@
+{
+  "legacy_checked": {
+    "configs/experiments/rise_knee_reversal.json": "136b4b24830623cd40e05ac2b8b54484fba5b0a950af93b562627506ab9d0fa4",
+    "records/experiments/rise-knee-reversal/protocol.md": "db738931aacce06841fd81cf1be320b90ba98905b9f0920a076422faef005f20",
+    "records/experiments/rise-knee-reversal/run.sh": "f3a7e1b1e8dc81c70aa9d079ce8fac53cbf4955771edca933de86b3208c7abd0",
+    "records/experiments/rise-knee-reversal/progress.log": "ae9fa9caf8e1d768eec247f3746494a3a67b2f12ba645f3321f0c0ebe22920ad",
+    "records/reports/rise-knee-reversal/comparison.json": "f1cddfe07df5ee5ecac9bc25aa940f88750fcc7771e44a4bc1887488ad3157ea",
+    "records/reports/rise-knee-reversal/README.md": "4cba93a2430c14ecd98896ea0cbf3bcd687d4e27083e88d44562e633ec7cb5ec",
+    "records/evaluations/rise-knee-reversal/collection.json": "e561b7b6d2ace9f761f504f6153b756642326c039e26b4acf6c30902856d8713"
+  },
+  "old_main": "f94702492515749cc78d958f0f9f3ffb97fcc3a1",
+  "launch_sha256": "d87eec00485d17233f60ce3befef9608940c6c2e6458376a2cfd57c2444bcea5",
+  "archived_protocol_sha256": "b00ecb03d3ea25b452c7f5f0ccb672844b210d791c3f3fe54de88d2a7df3d059",
+  "launched_runner_sha256": "a652ada54084c7f3e0fdc414ae05dead32b94e7f75d3ce09157bfcd303e88332",
+  "runner_sha256": "811597570b9023a70e83da0fde1490f3fed3b3ed02c1d5bdb44dbea76a297e69",
+  "equivalence": "Stage key and directory names normalized after launch. Identical control logic and parameters.",
+  "raw_packet_hashes": 16
+}

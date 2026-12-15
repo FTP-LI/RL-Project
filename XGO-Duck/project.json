@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-spin-reversal",
+  "current_phase": "rise-knee-brake-probe",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "保留两组相同的右踝规则，在交接后第10至29拍内，若右膝反馈转速超过+2rad/s且目标相对上拍下调0.04rad，仅将首次这样的下调量减半。先从439号与677号同一发令前状态各做两遍原样、两遍对照，检查右脚水平力、合力矩、左脚接触与末段150拍。",
+      "next": "优先对齐677号从第347步同一快照到第363步右踝改令前的两轮轨迹，核对第348步双脚载荷、关节转速和反馈延迟，查清哪项差异先放大。复查439号第367至370步左脚负向力矩增加的来源，再决定单项对照。保留原控制，固定8例至少共同恢复2例并维持已通过例和双口径四姿态通过率后复验九动作。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -398,7 +398,8 @@
       "turn_wrench": "records/reports/rise-turn-wrench/README.md",
       "shear_terms": "records/reports/rise-shear-terms/README.md",
       "ankle_ninth": "records/reports/rise-ankle-ninth/README.md",
-      "spin_reversal": "records/reports/rise-spin-reversal/README.md"
+      "spin_reversal": "records/reports/rise-spin-reversal/README.md",
+      "knee_brake_probe": "records/reports/rise-knee-brake-probe/README.md"
     },
     {
       "order": 5,
@@ -5786,5 +5787,37 @@
     "next": "保留两组相同的右踝规则，在交接后第10至29拍内，若右膝反馈转速超过+2rad/s且目标相对上拍下调0.04rad，仅将首次这样的下调量减半。先从439号与677号同一发令前状态各做两遍原样、两遍对照，检查右脚水平力、合力矩、左脚接触与末段150拍。",
     "conclusion": "439号与677号分别在第367、371步转向反转。反转后第5、6拍，677号四遍地面合力矩均转正，439号均为负。第5拍右脚力矩差主要来自水平力。439号右膝在反转当拍先下调目标，实测关节仍朝正方向运动。",
     "physics_steps": 0
+  },
+  "rise_knee_brake_probe": {
+    "status": "reviewed",
+    "started": "2026-12-15T14:52:21.351306+08:00",
+    "objective": "保留两组相同的右踝规则，在交接后第10至29拍内，若右膝反馈转速超过+2rad/s且目标相对上拍下调0.04rad，仅将首次这样的下调量减半。先从439号与677号同一发令前状态各做两遍原样、两遍对照，检查右脚水平力、合力矩、左脚接触与末段150拍。",
+    "formal_gate_evaluated": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_knee_brake_probe.json",
+    "protocol_sha256": "b00ecb03d3ea25b452c7f5f0ccb672844b210d791c3f3fe54de88d2a7df3d059",
+    "run_id": "knee-145251",
+    "launched": "2026-12-15T14:52:51.441397+08:00",
+    "launch_sha256": "d87eec00485d17233f60ce3befef9608940c6c2e6458376a2cfd57c2444bcea5",
+    "ended": "2026-12-15T14:57:48.619061+08:00",
+    "exit_code": 0,
+    "elapsed_controls": 1460,
+    "physics_steps": 7300,
+    "reviewed": "2026-12-15T14:59:47.018852+08:00",
+    "report": "records/reports/rise-knee-brake-probe/README.md",
+    "report_sha256": "da6ba1d58858ad1c5d909157d5235823883d1f51b32b68d2d395c9ab5169b0e9",
+    "result": "records/reports/rise-knee-brake-probe/receipt.json",
+    "result_sha256": "a59a0c1dbe3ea900ef7f7ea80551f1b5effb60990937ecc667a4fb36709cfe32",
+    "next": "优先对齐677号从第347步同一快照到第363步右踝改令前的两轮轨迹，核对第348步双脚载荷、关节转速和反馈延迟，查清哪项差异先放大。复查439号第367至370步左脚负向力矩增加的来源，再决定单项对照。保留原控制，固定8例至少共同恢复2例并维持已通过例和双口径四姿态通过率后复验九动作。",
+    "conclusion": "439号第367步右膝目标下调量从0.04rad减至0.02rad，两次改令均生效，四遍末段仍为0/150拍。677号未触发右膝改令，四遍仅147至148拍，上次右踝对照的150拍未能跨运行复现。",
+    "scored": 1200,
+    "solves_observed": 960,
+    "local_repeated_gains": [],
+    "full_recheck": false,
+    "video_sha256": "168693c2e8adc9d51bcc251e988305ca273c5b9d11a78822194d67da75b99406",
+    "decision": "records/reports/rise-knee-brake-probe/decision.json",
+    "decision_sha256": "d98f6ffb07e47c4b8dfb4eed28c6bfce555e54f76a5744e07e178606ad4d0284"
   }
 }

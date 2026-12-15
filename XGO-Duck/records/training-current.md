@@ -4,6 +4,12 @@
 
 ## 站立交接与反馈精度
 
+### 右膝下调与左脚支撑
+
+[右膝下调对照](../records/reports/rise-knee-brake-probe/README.md) · [同步慢放](../records/reports/rise-knee-brake-probe/knee.mp4) · [两轮起点对照](../records/reports/rise-knee-brake-probe/prefix.csv)
+
+439号第367步右膝目标下调量从0.04rad减至0.02rad，两次改令均生效，四遍末段仍为0/150拍。677号未触发右膝改令，四遍仅147至148拍，上次右踝对照的150拍未能跨运行复现。两轮677号从第347步同一快照开始，第348步载荷与速度已有数值差异。
+
 ### 躯干反转后的双脚作用
 
 [反转前后的双脚力矩](../records/reports/rise-spin-reversal/README.md) · [四遍对齐图](../records/reports/rise-spin-reversal/reversal.png)
