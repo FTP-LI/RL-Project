@@ -1,0 +1,17 @@
+tag,a,b,target,joint,gap,rate,feet,head
+297-low,original-a,original-b,354,left_ankle,6.63e-05,359,,
+297-low,alternate-a,alternate-b,356,left_knee,2.28e-05,377,389,402
+297-low,original-a,alternate-a,348,neck_pitch,0.0364168,353,379,350
+297-low,original-b,alternate-b,348,neck_pitch,0.0364168,353,379,350
+297-high,original-a,original-b,351,right_knee,0.046236,350,392,350
+297-high,alternate-a,alternate-b,363,left_ankle,0.0077503,368,398,399
+297-high,original-a,alternate-a,348,neck_pitch,0.0340164,350,380,350
+297-high,original-b,alternate-b,348,neck_pitch,0.0340164,351,380,353
+439,original-a,original-b,362,left_knee,6.23e-05,,,
+439,alternate-a,alternate-b,359,left_knee,4.18e-05,366,,
+439,original-a,alternate-a,356,neck_pitch,0.0118051,360,,358
+439,original-b,alternate-b,356,neck_pitch,0.0118051,360,,358
+677,original-a,original-b,356,left_knee,2.23e-05,368,368,
+677,alternate-a,alternate-b,362,head_pitch,2.08e-05,365,416,
+677,original-a,alternate-a,364,right_hip_pitch,2.64e-05,389,,
+677,original-b,alternate-b,363,right_hip_yaw,0.0002474,365,368,

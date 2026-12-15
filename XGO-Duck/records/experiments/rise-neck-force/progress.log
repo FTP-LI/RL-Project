@@ -1,0 +1,18 @@
+GEOMS {'12': 'robot/ankle_left', '20': 'robot/jaw_soft', '30': 'robot/ankle_right'}
+RUN 297-low-original-a neck16 -0.03886248171329498 head40 0 M (20, 20)
+RUN 297-low-alternate-a neck16 -0.037079472094774246 head40 0 M (20, 20)
+RUN 297-low-alternate-b neck16 -0.03707947954535484 head40 0 M (20, 20)
+RUN 297-low-original-b neck16 -0.03886246681213379 head40 0 M (20, 20)
+RUN 297-high-original-a neck16 -0.006649915594607592 head40 0 M (20, 20)
+RUN 297-high-alternate-a neck16 -0.07134422659873962 head40 1 M (20, 20)
+RUN 297-high-alternate-b neck16 -0.07134441286325455 head40 1 M (20, 20)
+RUN 297-high-original-b neck16 -0.0066500636748969555 head40 0 M (20, 20)
+RUN 439-original-a neck16 -0.009263298474252224 head40 1 M (20, 20)
+RUN 439-alternate-a neck16 -0.00750234117731452 head40 0 M (20, 20)
+RUN 439-alternate-b neck16 -0.007502336986362934 head40 0 M (20, 20)
+RUN 439-original-b neck16 -0.009266884066164494 head40 1 M (20, 20)
+RUN 677-original-a neck16 -0.069450244307518 head40 0 M (20, 20)
+RUN 677-alternate-a neck16 -0.06945046782493591 head40 0 M (20, 20)
+RUN 677-alternate-b neck16 -0.0694502741098404 head40 0 M (20, 20)
+RUN 677-original-b neck16 -0.06945031136274338 head40 0 M (20, 20)
+CLOSED 16 32

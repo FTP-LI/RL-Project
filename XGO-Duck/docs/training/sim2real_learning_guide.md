@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,44 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 为什么只改一拍还要看下一拍
+
+假设你把颈部目标轻轻抬高一次，20ms后停止干预。控制器会沿用上一拍发出的目标来判断颈部是否还在下限。如果判断变了，下一拍的指令也可能变。我们用297号高载做一次不需要训练的复查。
+
+**先看程序发了什么。** 在VS Code里打开XGO-Duck文件夹，用PowerShell运行下面的命令。只会读取项目里的表格。
+
+```powershell
+Import-Csv records/reports/rise-neck-hold/carry.csv |
+  Where-Object { $_.tag -eq '297-high' } |
+  Format-Table mode,rep,k,first_delta,second_delta,old_wait,new_wait
+```
+
+你会看到4行。tick表示目标只提高一个刻度，hold表示目标设为当时测到的颈部角度。a和b代表从同一快照重新跑的两遍。每行都与各自那一轮的原控制相比。first_delta与second_delta分别是首拍和下一拍的目标角差，单位为弧度。
+
+看tick的a行。第一拍只差约0.00153rad，第二拍已经差约0.04153rad。为什么多了0.04rad？原控制上一拍的目标还在下限，old_wait为1，继续等。改过的目标已离开下限，new_wait为0，程序按原来的每拍限幅向下一处目标移动。用第二个数减第一个数，可以算出约0.04rad。
+
+**再看小鸭实际做了什么。** 打开[指令和载荷图](../../records/reports/rise-neck-hold/response.png)。上排的0ms指令对应中、下排20ms的读数。先看中间一列，对照下表。
+
+```powershell
+Import-Csv records/reports/rise-neck-hold/response.csv |
+  Where-Object { $_.mode -eq 'hold' -and $_.tag -eq '297-high' -and $_.arm -like '*-a' } |
+  Format-Table arm,issued_ms,ms,requested,angle,head_bw
+```
+
+original-a是原控制甲，alternate-a是保持实测角甲。issued_ms是下发时刻，ms是读回时刻。requested是希望达到的角度，angle是实际角度。读回40ms时，原控制的head_bw为0，保持实测角一组约为0.1275，说明头部还在承担大约12.75%的体重。不能仅凭指令判断小鸭已经抬起了头。
+
+**最后看接手与站稳。** 打开[同步慢放](../../records/reports/rise-neck-hold/wait.mp4)，找第二行左边的两遍原控制。再用下面的命令比较两轮均未调颈的记录。head是头部接触标志第一次不一致的步号，command是关节目标差第一次超过0.00002rad的步号。空白表示这项差异没有出现。
+
+```powershell
+Import-Csv records/reports/rise-neck-hold/repeat.csv |
+  Where-Object { $_.tag -eq '297-high' } |
+  Format-Table arm,head,command,tick_entry,hold_entry,tick_good,hold_good
+```
+
+original-b在第350步就有头部接触差异，指令到第351步才明显不同。两轮都没调颈，也能出现这种差异。比较新方法时，要先确认原控制有多稳定，再看新方法能否持续改善。
+
+想继续追到4ms的物理求解过程，可以看[接触力与转速图](../../records/reports/rise-neck-force/balance.png)。沿第一列黄色区域往下看，下颌触地的时间不同，颈部和躯干转速差方向相反。[求解记录](../../records/reports/rise-neck-force/README.md)给出了分项计算，[保持实测角的试验报告](../../records/reports/rise-neck-hold/README.md)给出了完整成绩。
 
 ### 早接手就一定站得稳吗
 

@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-neck-tick",
+  "current_phase": "rise-neck-hold",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从297号高载和439号原快照补录前40ms，每4ms对齐两遍原控制和两遍调颈。先查8至20ms颈部实测角差为何方向相反，再对照头脚受力、机身角加速度与转动。按共同证据只改一项，先复验四份快照，再做第175步全批对照。",
+      "next": "保留颈部原控制。以第一次允许交接为零点，对齐第175步全批的297、439和677号及原通过的223号。比较前5拍到接手后10拍的双脚载荷变化、躯干俯仰角速度和髋膝踝限幅，区分接手前后。优先筛查两遍都覆盖至少2个共同失分例的可测条件，再做同快照单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -374,7 +374,9 @@
       "wait_transfer": "records/reports/rise-wait-transfer/README.md",
       "contact_split": "records/reports/rise-contact-split/README.md",
       "motor_replay": "records/reports/rise-motor-replay/README.md",
-      "neck_tick": "records/reports/rise-neck-tick/README.md"
+      "neck_tick": "records/reports/rise-neck-tick/README.md",
+      "neck_force": "records/reports/rise-neck-force/README.md",
+      "neck_hold": "records/reports/rise-neck-hold/README.md"
     },
     {
       "order": 5,
@@ -4999,5 +5001,66 @@
     "result": "records/reports/stand-contact-refresh/summary.csv",
     "result_sha256": "c9e319f7de019a43589747fb0b74b7ac33d2e11540708b58baba01c64d91caa0",
     "next": "六组记录刷新前后有3拍改变双脚、转速与倾角的联合判断，5376段整段结论相同。下一步从重力方向延迟改变交接判断的时刻做闭环复验，检查整段持稳和回退。"
+  },
+  "rise_neck_force": {
+    "status": "reviewed",
+    "started": "2026-12-15T10:15:07.437082+08:00",
+    "run_id": "rise-neck-force",
+    "objective": "从297号高载和439号原快照补录前40ms，每4ms对齐两遍原控制和两遍调颈。先查8至20ms颈部实测角差为何方向相反，再对照头脚受力、机身角加速度与转动。按共同证据只改一项，先复验四份快照，再做第175步全批对照。",
+    "acceptance": "同一物理状态和原始指令逐一校验。用4ms的速度增量、约束力分解、头脚载荷和机身转动区分接触变化与执行器作用，297号低载与677号作复核。保留原门槛、保护、权重和原厂方案。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "launched": "2026-12-15T10:15:38.783914+08:00",
+    "protocol": "configs/experiments/rise_neck_force.json",
+    "protocol_sha256": "52b5f193adc11866f652eb4285a2349634713339f64e1c0b4eab8e03fe0c96ae",
+    "closed": "2026-12-15T10:17:29.601776+08:00",
+    "exit_code": 0,
+    "elapsed_controls": 32,
+    "physics_steps": 160,
+    "result": "records/reports/rise-neck-force/summary.csv",
+    "result_sha256": "1e05b8ee875bcff49e93b1a8f50b6b1113e8e420e28556b0508cea371636938e",
+    "next": "保持交接和触发条件不变，在头部重新接触且颈部俯仰目标位于下限时，只将该拍目标设为当前实测颈角，检验减少颈部向下施力能否持续卸载。四份完整快照各做原控制和候选各两遍。",
+    "reviewed": "2026-12-15T10:30:20.496853+08:00",
+    "report": "records/reports/rise-neck-force/README.md",
+    "report_sha256": "f7542de59c4b5562f014cadae3ec82e0e4cac0e0144f1fe9e2fb2eb6bc9acfdc"
+  },
+  "rise_neck_hold": {
+    "status": "reviewed",
+    "started": "2026-12-15T10:19:01.957618+08:00",
+    "run_id": "rise-neck-hold",
+    "objective": "保持交接和触发条件不变，在头部重新接触且颈部俯仰目标位于下限时，只将该拍目标设为当前实测颈角，检验减少颈部向下施力能否持续卸载。四份完整快照各做原控制和候选各两遍。",
+    "acceptance": "首拍只改颈部俯仰，保持每拍0.04rad限幅及所有保护。比较20、40和60ms实测力矩、头部载荷和躯干角速度。第401至550步连续合格150拍，保留原通过例，确认两遍共同改善后再做全批。固定8例共同恢复至少2例，保持两套四姿态、原通过数和九动作要求。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "launched": "2026-12-15T10:19:22.017330+08:00",
+    "protocol": "configs/experiments/rise_neck_hold.json",
+    "protocol_sha256": "dfd452474ed5d2af267c813a363326260f736381cd557084314aff828c635ca4",
+    "inspection": "核对外加一拍结束后，下一拍原控制对前次颈部目标的读取。只复算已存快照和真实指令，保留原验收与保护。",
+    "coverage": "用此前六组记录复算固定8例各自的交接路径和颈部触发可达性，仅统计原轨迹。",
+    "closed": "2026-12-15T10:27:23.632772+08:00",
+    "exit_code": 0,
+    "elapsed_controls": 3184,
+    "physics_steps": 15920,
+    "reviewed": "2026-12-15T10:30:20.496853+08:00",
+    "report": "records/reports/rise-neck-hold/README.md",
+    "report_sha256": "5acf323f9d646c1a35a3913fcf08346b2e59f246ac23207611e6ba9e33345f8f",
+    "result": "records/reports/rise-neck-hold/summary.csv",
+    "result_sha256": "dc1cf9c64c062182a88ad896b537c4ae5174232f047bf89bfcfae4653f279f23",
+    "next": "保留颈部原控制。以第一次允许交接为零点，对齐第175步全批的297、439和677号及原通过的223号。比较前5拍到接手后10拍的双脚载荷变化、躯干俯仰角速度和髋膝踝限幅，区分接手前后。优先筛查两遍都覆盖至少2个共同失分例的可测条件，再做同快照单项对照。",
+    "video_sha256": "78d7dced2384ab42aa5b35742fd2a11bccf39be5465d479b0ed5fd67dce16945",
+    "local_repeated_gains": [],
+    "lost": [
+      "297-low-a",
+      "297-low-b",
+      "297-high-a",
+      "677-b"
+    ],
+    "untriggered_miss": [
+      "677-b"
+    ],
+    "formal_gate_evaluated": false,
+    "conclusion": "颈部只改一拍也会改变下一拍的等待判断。保持实测角后，297号低载两遍合格拍数均由150变为0。保留原控制和权重，续训与实机暂停。"
   }
 }

@@ -1,0 +1,218 @@
+{
+  "seed": 1257,
+  "physics_ms": 4,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "replays": [
+    {
+      "tag": "297-low",
+      "arm": "original-a",
+      "world": 297,
+      "start": 348,
+      "file": "297-low-original-a.npz",
+      "sha": "229afdb3bcb620ddfae768adc44c72cb8041b4e59c3f0a6dc054c4499d0b7a64",
+      "raw_sha": "1b6a9b56c078caf469b7f9a5d7bced868d1c638d34b2ecac14d24954e500af67",
+      "received": "bd0b72ed02160919be859189095fa723317984b3fae81c78a6f9585c0a4df481",
+      "applied": [],
+      "physical": "e9f0368e014b4f6f79f9090e261c63303554f4d21917fe890ee0f7cd3b55db3a"
+    },
+    {
+      "tag": "297-low",
+      "arm": "alternate-a",
+      "world": 297,
+      "start": 348,
+      "file": "297-low-alternate-a.npz",
+      "sha": "7e87427746265ee6c980ac16e9f010ac52b33e9c9ed0233008cadb1520ea7649",
+      "raw_sha": "5f1bb7c20fd4fd59587d86bfa8a06fc040b3e02662fd930a780373356f6b5998",
+      "received": "9fa204e157afb219cfb3336d7485c9e6f3a8f975bced61aa94c55f1b36688699",
+      "applied": [
+        348
+      ],
+      "physical": "e9f0368e014b4f6f79f9090e261c63303554f4d21917fe890ee0f7cd3b55db3a"
+    },
+    {
+      "tag": "297-low",
+      "arm": "alternate-b",
+      "world": 297,
+      "start": 348,
+      "file": "297-low-alternate-b.npz",
+      "sha": "093e425d6af2d957cc5841c7bf0f0db6c97cc87889b82290d9fa964fe85322c6",
+      "raw_sha": "66259c457583157276ebe75b2bb81b75db393bd4d5d7e6bf3f1609270de16fca",
+      "received": "190fd9eba72440f06f86b500e78be8838741bca0a1f0648bd580e7d1731ca29a",
+      "applied": [
+        348
+      ],
+      "physical": "e9f0368e014b4f6f79f9090e261c63303554f4d21917fe890ee0f7cd3b55db3a"
+    },
+    {
+      "tag": "297-low",
+      "arm": "original-b",
+      "world": 297,
+      "start": 348,
+      "file": "297-low-original-b.npz",
+      "sha": "5a01f3acb27f0ea0696e49fed8d3d5a56db253b8a48e49646176209a74c7fa60",
+      "raw_sha": "bcdad485bc9c9f9b167cd2a87c8235d5d80fb7d188ba96a3256254faf5d33c3a",
+      "received": "4500dce1fff859430c0bd5096d1a7cdae03d6bf28cddadb591853fad349f560c",
+      "applied": [],
+      "physical": "e9f0368e014b4f6f79f9090e261c63303554f4d21917fe890ee0f7cd3b55db3a"
+    },
+    {
+      "tag": "297-high",
+      "arm": "original-a",
+      "world": 297,
+      "start": 348,
+      "file": "297-high-original-a.npz",
+      "sha": "331ba9e7a11aaf30785d9fc420dd5e9437b615b929d13eefcfa86cd091b46ce0",
+      "raw_sha": "77bb9f1f22e8645969aa70d1d119c6886a51180f3cdea65343b7f3c1806859b7",
+      "received": "cc8761c50d0a7aeddc22f13633643773da9a85f4ab27239cbb8b83da08c0335b",
+      "applied": [],
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "tag": "297-high",
+      "arm": "alternate-a",
+      "world": 297,
+      "start": 348,
+      "file": "297-high-alternate-a.npz",
+      "sha": "b20a1e561dfc1e57d9eeeca7276b6b5df7244c08ea9cbb463e9abdb86e766d4f",
+      "raw_sha": "f1e9a0bcaec57bd88873b5ab53d75be534d0a31afa496ff582f6cb52ee1319d8",
+      "received": "75bb9173f96c42b6d3be5ac9b2157b2167c5a6c08cf12df4053e413466f42489",
+      "applied": [
+        348
+      ],
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "tag": "297-high",
+      "arm": "alternate-b",
+      "world": 297,
+      "start": 348,
+      "file": "297-high-alternate-b.npz",
+      "sha": "512880a2b9aeaf72a667b2c9d30c00954edaac85a9229890f2c485d3c8bfb38a",
+      "raw_sha": "cbe9e9c6c9ad89daf48a06ad3c38557d42948e63ef7ed1faf8d4176207b1bbb3",
+      "received": "97e48a15aee4be493a158cd861dec824cf36589c7deba4116bfb8899da53bf58",
+      "applied": [
+        348
+      ],
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "tag": "297-high",
+      "arm": "original-b",
+      "world": 297,
+      "start": 348,
+      "file": "297-high-original-b.npz",
+      "sha": "722d9e35a093c519edda64d7bfa48793a559d7436101de10396963f3cb1f2e1a",
+      "raw_sha": "3e24a5567224078ab498f203a3267e126a6fe7e40cd1203d78ded10f08d9b28e",
+      "received": "5299452d08e248241e55c9ce83e744baa64f9268c638e877c052902e967b9ba9",
+      "applied": [],
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "tag": "439",
+      "arm": "original-a",
+      "world": 439,
+      "start": 356,
+      "file": "439-original-a.npz",
+      "sha": "33239318e3b69bb97b28c0b63c9464e637e5c5c8d7b3b382021805087e6b041d",
+      "raw_sha": "bec738645f9e4c8eef586716a9d09a863898ba67e93279a4110a287a1cb6228d",
+      "received": "3ab9f097c0f4246b00f1b707fd329b2482bb74c3098bc2e1e5e05a41cfe37cc8",
+      "applied": [],
+      "physical": "e5fca26e40035bee8fcc5a5419cbf063397ba8fe04daa7182ea1004aac20ba9d"
+    },
+    {
+      "tag": "439",
+      "arm": "alternate-a",
+      "world": 439,
+      "start": 356,
+      "file": "439-alternate-a.npz",
+      "sha": "7bf92590efa6b1c56cf12e7092b23d610a1fd49cbc9967baefb8c9619a8414e6",
+      "raw_sha": "d4d543dfce111d6fb782f9bb8242f71f4708307b85d2a1b22d1f34ba00dd5221",
+      "received": "79f5e0e352bd61b6bb35cb5f5692bce1208fe08945fa92f541163ccfe0e175f5",
+      "applied": [
+        356
+      ],
+      "physical": "e5fca26e40035bee8fcc5a5419cbf063397ba8fe04daa7182ea1004aac20ba9d"
+    },
+    {
+      "tag": "439",
+      "arm": "alternate-b",
+      "world": 439,
+      "start": 356,
+      "file": "439-alternate-b.npz",
+      "sha": "254f93df653c93fc183ed67a3236cc39a4ca40a60f028fdc70202e45d2cddec4",
+      "raw_sha": "25d5adedcc820dd5f4e0ca5a30c396ecf113cdd5cb14348dc2b1311de333bc7c",
+      "received": "08046442a373e13f9534e2735e160bbcc6078100f0e2e405875f521360bbfff6",
+      "applied": [
+        356
+      ],
+      "physical": "e5fca26e40035bee8fcc5a5419cbf063397ba8fe04daa7182ea1004aac20ba9d"
+    },
+    {
+      "tag": "439",
+      "arm": "original-b",
+      "world": 439,
+      "start": 356,
+      "file": "439-original-b.npz",
+      "sha": "4b4ed1b62f29ad840840d133572a6a97231f2d648049733daadd09115e2371d6",
+      "raw_sha": "5a4515067dee89533611a2f7d523db31155da97fa1033836456b518d5f46c4d2",
+      "received": "a869adee85bc281f41950f8a6294008b3fcfdf7e981d08318ab5a2c668c226f2",
+      "applied": [],
+      "physical": "e5fca26e40035bee8fcc5a5419cbf063397ba8fe04daa7182ea1004aac20ba9d"
+    },
+    {
+      "tag": "677",
+      "arm": "original-a",
+      "world": 677,
+      "start": 352,
+      "file": "677-original-a.npz",
+      "sha": "8895200b79e2816c5a1ba9798f150a9302e77c44d705f37d067fff04caa9ecaa",
+      "raw_sha": "a21e0a03686f2c85b4c92add00b38601f12c96e8047e0a8abc038814f57efa44",
+      "received": "aaa1bc10f3f7c70379ed5c4a2686ff4ceaec280c297477ebd6ef9f085d5dab91",
+      "applied": [],
+      "physical": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0"
+    },
+    {
+      "tag": "677",
+      "arm": "alternate-a",
+      "world": 677,
+      "start": 352,
+      "file": "677-alternate-a.npz",
+      "sha": "db8cee56276db18c688218c3486a583498e1f2d0b87cc9865f5180caaf65108b",
+      "raw_sha": "2695e6000334d73d9ad52656d940452364455b9036366be39a2fca141b1907ff",
+      "received": "0823f386c27c104b06f44fbdbc33856f5c383e2be9d0ac874125956291cb86fe",
+      "applied": [],
+      "physical": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0"
+    },
+    {
+      "tag": "677",
+      "arm": "alternate-b",
+      "world": 677,
+      "start": 352,
+      "file": "677-alternate-b.npz",
+      "sha": "d84d5eca1782538a6399fda3d94b6b292497888404cf48c17e7be09574d59aa4",
+      "raw_sha": "2c22511f6805ed2a51a52dc5cfdececbc2073c70a59d3e7b226c3f568613eb87",
+      "received": "779ae40b5cc5925cb45e18554ac58e58ad449263e3c1310c99ed5f266ebd0ccc",
+      "applied": [],
+      "physical": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0"
+    },
+    {
+      "tag": "677",
+      "arm": "original-b",
+      "world": 677,
+      "start": 352,
+      "file": "677-original-b.npz",
+      "sha": "23a9d7eb26626ef079fc2d99bbab83c01d70172920abca7affd5f699654ea8a8",
+      "raw_sha": "3ff18fa23ad100c6c86c1c394f2969f9ade98bdbbf3a98ef0248886ecda543ed",
+      "received": "7507afc03a3c98ee5c076fbc285c687d335c03b4443d648720daf51bf848fa1f",
+      "applied": [],
+      "physical": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0"
+    }
+  ],
+  "controls": 32,
+  "geom": {
+    "12": "robot/ankle_left",
+    "20": "robot/jaw_soft",
+    "30": "robot/ankle_right"
+  }
+}
