@@ -1,0 +1,4 @@
+schedule,arm,k,first_k,sub,index,zero_ms,last,flag,fresh,next_solve,contact_return,before_rate,before_spin,return_force,stable
+ABBA,1-probe-a,419,418,4,313,72,0.0,0,0.0,0.0,423,1.07343692,-0.95777984,0.83705258,4
+ABBA,2-probe-a,418,417,2,306,56,0.0,0,0.0,0.0,421,0.87623891,-0.73428007,1.01934958,1
+BAAB,1-probe-b,421,420,5,324,4,0.0,0,0.27839974,0.26384774,422,0.64272532,0.21488005,0.26384774,146

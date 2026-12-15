@@ -1,0 +1,17 @@
+schedule,arm,kind,first,count,in_window,lead_ms
+ABBA,1-baseline-a,none,,0,,
+ABBA,1-probe-a,long,401,13,1,32
+ABBA,1-probe-b,none,401,4,,
+ABBA,1-baseline-b,none,401,3,,
+ABBA,2-baseline-a,none,401,6,,
+ABBA,2-probe-a,long,401,16,1,24
+ABBA,2-probe-b,none,401,3,,
+ABBA,2-baseline-b,none,401,4,,
+BAAB,1-probe-a,brief,401,11,0,
+BAAB,1-baseline-a,none,401,3,,
+BAAB,1-baseline-b,none,401,3,,
+BAAB,1-probe-b,brief,401,4,0,
+BAAB,2-probe-a,none,,0,,
+BAAB,2-baseline-a,none,,0,,
+BAAB,2-baseline-b,none,401,3,,
+BAAB,2-probe-b,brief,401,4,0,

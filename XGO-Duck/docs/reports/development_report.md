@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 677号的转身与左脚支撑中断
+
+[逐次求解](../../records/reports/rise-spin-steps/README.md) · [四路同步慢放](../../records/reports/rise-spin-steps/solves.mp4) · [交换运行顺序](../../records/reports/rise-spin-order/README.md) · [站稳评分](../../records/reports/rise-spin-order/comparison.png) · [左脚中断慢放](../../records/reports/rise-spin-order/contact.mp4)
+
+677号原顺序下，两组候选的脚底载荷差均比转速差早44ms达到预设阈值，但左脚变化方向相反。交换运行顺序后，两组差异均在同一次4ms求解中达到阈值。两种顺序合计，实验基准8遍中2遍站满，右膝候选8遍中1遍站满。只用连续两拍转速预警，会误拦11遍始终有左脚载荷的记录中的8遍。保留原保护与现有权重。两次长中断分别持续72和56ms。对照仅覆盖一个场景，未重测固定8例和整段九动作。
+
 ### 交接第二拍的右膝改令与站稳评分
 
 [交接后100ms](../../records/reports/rise-first-hundred/README.md) · [右膝单拍复验](../../records/reports/rise-second-knee/README.md) · [载荷与转速曲线](../../records/reports/rise-second-knee/comparison.png) · [同步慢放](../../records/reports/rise-second-knee/phase.mp4) · [第401步](../../records/reports/rise-second-knee/step-401.png)

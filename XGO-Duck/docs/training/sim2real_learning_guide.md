@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[左脚载荷明明大于零为什么还扣分](#左脚载荷明明大于零为什么还扣分) · [为什么同一条命令还要换顺序再跑](#为什么同一条命令还要换顺序再跑)
+
 [看着已经站住为什么还丢两拍](#看着已经站住为什么还丢两拍) · [模型多要了一个角度为什么关节目标没变](#模型多要了一个角度为什么关节目标没变)
 
 [看懂接手时刻](#为什么最后一个色块不能决定是否接手) · [自己算第415步并核对异常包](#为什么少了七个错误窗口仍不采用新方法)
@@ -792,6 +794,37 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 左脚载荷明明大于零为什么还扣分
+
+先打开[三路同步慢放](../../records/reports/rise-spin-order/contact.mp4)。白线是当前时刻，下面的橙色格代表左脚没有受力。看最右边的机器人，它在0ms时只有一格橙色。每格4ms，左脚很快又接住了。再看左边两格，橙色持续多久？
+
+在VS Code的PowerShell中进入XGO-Duck目录，复制下面一段。只需要已经下载的表格。
+
+```powershell
+Import-Csv records/reports/rise-spin-order/loss.csv |
+    Format-Table schedule,arm,k,zero_ms,last,flag,fresh,next_solve,stable
+```
+
+按顺序看最后一行的三个时刻。
+
+1. **刚才发生了什么**　last为0。第420步最后一次物理求解时，左脚没有受力。
+2. **这一拍怎么评分**　第421步接触标志flag仍然为0，这一拍扣分。按新姿态刷新得到的fresh约0.278，说明此刻左脚已经可以承担约27.8%的体重。
+3. **下一次有没有接住**　next_solve约0.264，左脚在接下来的求解中也确实受力。整段合格146拍，另外3拍因机身转得太快失分。
+
+第一、二行的zero_ms是72和56。算一下，分别是18和14个连续零载荷采样。试着在[零点前40ms](../../records/reports/rise-spin-order/contact--40.png)找出哪两遍机身仍在上升。打开[全部5遍记录](../../records/reports/rise-spin-order/unloaded.csv)还会发现两次只发生在控制器两次读数之间的短暂卸力。
+
+### 为什么同一条命令还要换顺序再跑
+
+[运行顺序对照图](../../records/reports/rise-spin-order/comparison.png)上方的每格是一遍。A是实验基准，B是右膝单拍减量。左图把候选排在中间，右图把候选排在两端。只看左图，两次候选甲都没站住。再看右图，同一个候选甲有一遍站满。只挑最好的一遍会漏掉什么？
+
+```powershell
+Import-Csv records/reports/rise-spin-order/comparison.csv |
+    Where-Object { $_.one -like '*probe*' } |
+    Format-Table schedule,one,two,load_ms,rate_ms,delta_ms
+```
+
+从第356步起计时。load_ms指两遍候选的脚底载荷差首次达到体重1%的时间，rate_ms指转速差首次达到0.02rad/s的时间。前两行算出208−164=44ms。后两行分别是252−252和216−216，都是0ms。说明在4ms采样下，交换运行顺序后看不到同样的提前量。最后对照[完整评分表](../../records/reports/rise-spin-order/README.md)，判断是否值得继续改右膝。
 
 ### 看着已经站住为什么还丢两拍
 

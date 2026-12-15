@@ -1,0 +1,5 @@
+arm,stable,max_force_error,meter_checked,included
+1-baseline-a,150,2.42e-06,0,0
+1-probe-a,147,2.21e-06,0,0
+1-probe-b,148,2.24e-06,0,0
+1-baseline-b,148,2.19e-06,0,0

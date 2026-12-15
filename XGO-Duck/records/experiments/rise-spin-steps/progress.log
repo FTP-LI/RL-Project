@@ -1,0 +1,88 @@
+RESTORE 677 1-baseline-a 356 0.0367103 0.0367103
+LIVE 677 1-baseline-a 360 0.5227
+LIVE 677 1-baseline-a 400 0.6346
+LIVE 677 1-baseline-a 440 0.153
+LIVE 677 1-baseline-a 480 0.0221
+LIVE 677 1-baseline-a 520 0.0148
+END 1-baseline-a 194
+RESTORE 677 1-probe-a 356 0.0367103 0.0327103
+LIVE 677 1-probe-a 360 0.5212
+LIVE 677 1-probe-a 400 3.1328
+LIVE 677 1-probe-a 440 0.0789
+LIVE 677 1-probe-a 480 0.0185
+LIVE 677 1-probe-a 520 0.0725
+END 1-probe-a 388
+RESTORE 677 1-probe-b 356 0.0367103 0.0327103
+LIVE 677 1-probe-b 360 0.5211
+LIVE 677 1-probe-b 400 2.0243
+LIVE 677 1-probe-b 440 0.1054
+LIVE 677 1-probe-b 480 0.0139
+LIVE 677 1-probe-b 520 0.0256
+END 1-probe-b 582
+RESTORE 677 1-baseline-b 356 0.0367103 0.0367103
+LIVE 677 1-baseline-b 360 0.523
+LIVE 677 1-baseline-b 400 2.378
+LIVE 677 1-baseline-b 440 0.0647
+LIVE 677 1-baseline-b 480 0.0122
+LIVE 677 1-baseline-b 520 0.056
+END 1-baseline-b 776
+
+STOP 4 groups_completed=1 premature_fork_release
+RESTART 2 complete groups from verified fork
+RESTORE 677 1-baseline-a 356 0.0367103 0.0367103
+LIVE 677 1-baseline-a 360 0.5229
+LIVE 677 1-baseline-a 400 0.57
+LIVE 677 1-baseline-a 440 0.1548
+LIVE 677 1-baseline-a 480 0.0173
+LIVE 677 1-baseline-a 520 0.0205
+END 1-baseline-a 194
+RESTORE 677 1-probe-a 356 0.0367103 0.0327103
+LIVE 677 1-probe-a 360 0.5211
+LIVE 677 1-probe-a 400 3.1812
+LIVE 677 1-probe-a 440 2.6224
+LIVE 677 1-probe-a 480 1.4073
+LIVE 677 1-probe-a 520 0.0688
+END 1-probe-a 388
+RESTORE 677 1-probe-b 356 0.0367103 0.0327103
+LIVE 677 1-probe-b 360 0.5211
+LIVE 677 1-probe-b 400 2.9322
+LIVE 677 1-probe-b 440 0.0623
+LIVE 677 1-probe-b 480 0.0484
+LIVE 677 1-probe-b 520 0.0635
+END 1-probe-b 582
+RESTORE 677 1-baseline-b 356 0.0367103 0.0367103
+LIVE 677 1-baseline-b 360 0.5227
+LIVE 677 1-baseline-b 400 2.4111
+LIVE 677 1-baseline-b 440 0.0646
+LIVE 677 1-baseline-b 480 0.0128
+LIVE 677 1-baseline-b 520 0.0562
+END 1-baseline-b 776
+RESTORE 677 2-baseline-a 356 0.0367103 0.0367103
+LIVE 677 2-baseline-a 360 0.523
+LIVE 677 2-baseline-a 400 2.3974
+LIVE 677 2-baseline-a 440 0.3068
+LIVE 677 2-baseline-a 480 0.0331
+LIVE 677 2-baseline-a 520 0.0394
+END 2-baseline-a 970
+RESTORE 677 2-probe-a 356 0.0367103 0.0327103
+LIVE 677 2-probe-a 360 0.5211
+LIVE 677 2-probe-a 400 1.9962
+LIVE 677 2-probe-a 440 5.2331
+LIVE 677 2-probe-a 480 3.7474
+LIVE 677 2-probe-a 520 1.209
+END 2-probe-a 1164
+RESTORE 677 2-probe-b 356 0.0367103 0.0327103
+LIVE 677 2-probe-b 360 0.5211
+LIVE 677 2-probe-b 400 2.7971
+LIVE 677 2-probe-b 440 0.068
+LIVE 677 2-probe-b 480 0.0169
+LIVE 677 2-probe-b 520 0.0615
+END 2-probe-b 1358
+RESTORE 677 2-baseline-b 356 0.0367103 0.0367103
+LIVE 677 2-baseline-b 360 0.5229
+LIVE 677 2-baseline-b 400 2.6886
+LIVE 677 2-baseline-b 440 0.067
+LIVE 677 2-baseline-b 480 0.0138
+LIVE 677 2-baseline-b 520 0.0628
+END 2-baseline-b 1552
+CLOSED 1552 8

@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 从各自交接第二拍前恢复，只将右膝正向增量减少0.004rad。677号基准两遍均148拍，候选为148和150拍。甲在第401、402步绕竖直方向转得过快。297号四遍均通过，439号四遍均为0拍，465号未干预且四遍通过。局部共同新增0例，保留原方案。权重不变，实机继续暂停。
+**2026年12月15日进度。** 677号原顺序下，两组候选的脚底载荷差均比转速差早44ms达到预设阈值，但左脚变化方向相反。交换运行顺序后，两组差异均在同一次4ms求解中达到阈值。两种顺序合计，实验基准8遍中2遍站满，右膝候选8遍中1遍站满。只用连续两拍转速预警，会误拦11遍始终有左脚载荷的记录中的8遍。保留原保护与现有权重。实机继续暂停。
+
+[逐次求解](../records/reports/rise-spin-steps/README.md) · [四路同步慢放](../records/reports/rise-spin-steps/solves.mp4) · [交换运行顺序](../records/reports/rise-spin-order/README.md) · [站稳评分](../records/reports/rise-spin-order/comparison.png) · [左脚中断慢放](../records/reports/rise-spin-order/contact.mp4)
 
 [交接后100ms](../records/reports/rise-first-hundred/README.md) · [右膝单拍复验](../records/reports/rise-second-knee/README.md) · [载荷与转速曲线](../records/reports/rise-second-knee/comparison.png) · [同步慢放](../records/reports/rise-second-knee/phase.mp4) · [第401步](../records/reports/rise-second-knee/step-401.png)
 
@@ -53,7 +55,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　从677号第356步同一快照补录第365至370步和第391至402步的4ms接触、躯干角速度和反馈时序，判断两遍候选的差异能否复现，再按证据选择单项对照。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+**第四阶段当前任务**　对齐677号两次长中断和两次再次出现转速提醒的对照，从第二段提醒之前比较支撑转移、躯干转速与实际关节响应。先用独立轨迹复核可用信号，再做同快照单项对照。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -151,7 +153,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　此前已核验的[交接时机与电脑端回退验证提交](https://github.com/FTP-LI/RL-Project/commit/056fa88b5fe4e3e184f9d2f237a6664026ec4c3c)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[右膝单拍复验提交](https://github.com/FTP-LI/RL-Project/commit/4f0b96b3042c77416cdc802b0bf66702255ed1fd)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 
@@ -459,6 +461,10 @@
 [原方案独立验收](../records/reports/standing-transfer-independent/README.md) · [训练记录](../records/training-current.md) · [学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
 ### 本轮安排
+
+[677号交换运行顺序](../records/experiments/rise-spin-order/protocol.md)
+
+[677号每4ms重放方案](../records/experiments/rise-spin-steps/protocol.md)
 
 [右膝单拍复验](../records/experiments/rise-second-knee/protocol.md) · [运行进度](../records/experiments/rise-second-knee/monitor.md)
 
