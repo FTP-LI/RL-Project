@@ -1,6 +1,6 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 第353步同状态复核，分路方案恢复346号。双路方案下677号仅第407步失去左脚接触。固定8例仍需同一方案共同恢复至少2例。续训和实机暂停。
+**2026年12月15日进度。** 已核对正式名单。按延迟修正后677号两遍为150、148拍，第二遍第406、408步左脚失去接触。保留已验收控制和权重，续训和实机暂停。
 
 [七阶段进度](#七阶段进度) · [恢复顺序](#本轮安排) · [零基础学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
@@ -13,9 +13,9 @@
 |能否采用新控制|[按支撑等待](../records/reports/rise-support-delay/comparison.json)|固定8例共同恢复439号与677号，346号新增失分。全程仅复遍通过，继续使用原方案。|
 |是否可以换到实机|[模型包演练](../records/reports/offline-slot-rehearsal/README.md)和[时间戳对照](../records/reports/stand-packet-clock/README.md)|原厂状态包没有头部接触标志，姿态外推可能漏报。继续做电脑端验证。|
 
-**第四阶段当前任务**　复查677号两候选从第353至362步的接触、增量和关节响应，以及第407步左脚短暂卸载。核对346号同一触发条件。根据证据从分歧前同一状态做单项对照，保留原验收门槛。
+**第四阶段当前任务**　回到第175步的全批按支撑等待对照，核实439、677号的改善和346号的退步从哪次交接开始。先核对正式8例与额外观察例、实际指令和传感器时间，再决定单项对照。
 
-[第353步同状态复核](../records/reports/rise-gyro-fork/README.md) · [四组同步慢放](../records/reports/rise-gyro-fork/handoff.mp4) · [677号载荷曲线](../records/reports/rise-gyro-fork/timing.png) · [第349步三组对照](../records/reports/rise-gyro-trial/README.md) · [关节误差分解](../records/reports/rise-prediction-axes/README.md)
+[正式名单与覆盖范围](../records/reports/rise-roster-audit/README.md) · [六组同步慢放](../records/reports/rise-switch-response/handoff.mp4) · [按延迟修正的同步慢放](../records/reports/rise-lag-pair/handoff.mp4) · [第406、408步接触与载荷](../records/reports/rise-lag-pair/contact.png)
 
 [预测条件与误差分解](../records/reports/rise-prediction-gate/README.md) · [465号关节误差图](../records/reports/rise-prediction-gate/gate.png) · [扩展窗口逐次结果](../records/reports/rise-prediction-gate/extra-windows.csv)
 
@@ -79,13 +79,21 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/6ebf78d4004dbd4b3dca2facb9a43a32fed2fe7c)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/df5b1a9a21d16401d991210d9c772e2aa8b2b010)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+
+### 677号为什么第二遍差两拍
+
+[临界区渐增修正](../records/reports/rise-switch-response/README.md)使677号两遍分别合格131和148拍。改为[只在两路都延迟时渐增](../records/reports/rise-lag-pair/README.md)，第353步同一快照下两遍原控制均为0拍，候选分别为150和148拍。第二遍第406、408步左脚接触标志为0。载荷显示取自刷新后的状态，评分取自此前的接触记录。保持每拍均需合格的要求。
+
+**名单更正。** 最近四轮把重点观察组误称为固定8例。正式8例中只有223、297、439、677号闭环运行，只有677号实际应用修正。152、176、404、428号仅回放，346号单列观察。保留原权重。下一步复查[第175步全批交接](../records/reports/rise-support-delay/README.md)。
+
+[正式名单与覆盖范围](../records/reports/rise-roster-audit/README.md) · [六组同步慢放](../records/reports/rise-switch-response/handoff.mp4) · [按延迟修正的同步慢放](../records/reports/rise-lag-pair/handoff.mp4) · [第406、408步接触与载荷](../records/reports/rise-lag-pair/contact.png)
 
 ### 677号站起后为什么还差一拍
 
 465号第376步左踝和第378步头部侧倾的目标偏差主要来自角速度外推。将送给控制器的角速度预测增量减半后，离线48组中37组误差缩小、11组保持原输入。随后在GPU中分别恢复两批仿真，原权重、限速和持稳要求保持不变。
 
-第349步同快照对照中，双路都滞后才考虑预测的方案恢复677号。改到第353步首次应用前重新保存状态，双路方案在677号通过149/150拍，唯一失分是第407步左脚失去接触。增加仅角速度滞后时的处理后，分路方案恢复346号，677号为0拍。固定8例中同一候选最多共同恢复1例。保持现有权重，续训和实机暂停。
+第349步同快照对照中，双路都滞后才考虑预测的方案恢复677号。改到第353步首次应用前重新保存状态，双路方案在677号通过149/150拍，唯一失分是第407步左脚失去接触。增加仅角速度滞后时的处理后，分路方案下观察组346号合格150拍，677号为0拍。各轮只统计局部持稳。保持现有权重，续训和实机暂停。
 
 [第353步同状态复核](../records/reports/rise-gyro-fork/README.md) · [四组同步慢放](../records/reports/rise-gyro-fork/handoff.mp4) · [677号载荷曲线](../records/reports/rise-gyro-fork/timing.png) · [第349步三组对照](../records/reports/rise-gyro-trial/README.md) · [关节误差分解](../records/reports/rise-prediction-axes/README.md)
 
@@ -363,7 +371,7 @@
 |1．滚翻差异定位|已复查|[77号求解边界](../records/reports/roll-boundary-77/README.md)，并追踪196号和775号的接地与支撑|
 |2．滚翻重复性|两个快照入口通过|[按接稳时刻调整双髋](../records/reports/roll-stance-amplitude/README.md)，保留原有效转角、头部保护和落地要求|
 |3．运动速度|配对复验通过|[前进和左右平移](../records/reports/walk-speed-retest/README.md)及[左转限幅](../records/reports/turn-left-instant/cap-decision.json)，整段另验|
-|4．九动作全程|进行中|标称摩擦全程仅复遍通过。左髋单拍共同恢复0例，右髋侧摆限幅连续20拍合格0/4组，第353步分路方案仅共同恢复346号，双路方案677号149/150拍|
+|4．九动作全程|进行中|标称摩擦全程仅复遍通过。左髋单拍共同恢复0例，右髋侧摆限幅连续20拍合格0/4组，按延迟修正后677号为150、148拍。正式8例仅4例闭环，346号单列观察|
 |5．续训与独立验收|待第四阶段结果|根据可重复的速度偏差决定是否等预算续训。新方案用未参与调参的独立初态验收|
 |6．电脑端迁移验证|待补验|已核对[反馈误差](../records/reports/stand-feedback-sensitivity/README.md)，已复放[原厂姿态融合](../records/reports/stand-fusion-reference/README.md)，已查[足底相对运动](../records/reports/roll-sole-motion/README.md)，已查[头部相对脚底间隙](../records/reports/stand-sole-reference/README.md)，待验单脚识别、扰动和回退|
 |7．现场验收|按要求暂停|保留[原厂标定、手柄、换模与回退清单](runbooks/hardware_acceptance_checklist.md)，等待明确恢复|
@@ -378,7 +386,7 @@
 
 **反馈精度核对**　[角度精度与反馈时刻](../records/reports/stand-contact-timing/README.md)保留了783个决策时刻的原始判断及逐项对照。
 
-1. 复查677号两候选从第353至362步的接触、增量和关节响应，以及第407步左脚短暂卸载。核对346号同一触发条件。根据证据从分歧前同一状态做单项对照，保留原验收门槛。
+1. 回到第175步的全批按支撑等待对照，核实439、677号的改善和346号的退步从哪次交接开始。先核对正式8例与额外观察例、实际指令和传感器时间，再决定单项对照。
 2. 起身改动要求固定8例中实际触发且相对原控制两遍共同恢复至少2例。按请求和实际落地各四姿态逐项保持，核对现用路线与总通过数，再复验完整九动作。
 3. 已完成[模拟供电和执行延迟预检](../records/reports/route-drive-preflight/README.md)。已核对[跌倒释放时的带载电压与延迟](../records/reports/route-drive-release/README.md)，[7.4V模拟供电整段路线](../records/experiments/route-supply-full/protocol.md)两遍完成883和885例。已完成[8ms执行延迟](../records/reports/route-lag-full/README.md)和[相同场景的起步与稳态速度比较](../records/reports/route-drive-tracking/README.md)。保留落地判据。已完成[附加20ms关节速度延迟复验](../records/reports/roll-velocity-delay/README.md)。已完成[左右侧扰、供电和摩擦](../records/reports/roll-factor-check/README.md)与[躯干附加质量](../records/reports/roll-center-mass/README.md)的短段复查。已完成[滚翻落地信号复查](../records/reports/roll-support-signals/README.md)，[脚底高度差对照](../records/reports/roll-sole-gap/README.md)仍有提前切换。已核对[原厂状态包与时间戳](../records/reports/board-support-audit/README.md)。[已验收方案标称摩擦回归](../records/reports/accepted-route-nominal/README.md)已按原规则执行两遍，左转组未达标。其他扰动仍需整段验证。实机暂停。
 4. 调速候选的标称摩擦已完成[初始参数预检](../records/experiments/walk-stance-nominal/protocol.md)。低摩擦整段达到逐项保持要求后推进标称回归，再按第五阶段决定续训或独立验收。

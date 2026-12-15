@@ -109,9 +109,11 @@ for j,role in enumerate(roles):
         summary[-1].update(eligible=len(eligible),applied=len(applied),first=applied[0] if applied else '',last=applied[-1] if applied else '')
 assert hashlib.sha256((base/'scripts/validation/filter_rise_prediction_axes.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==meta['filter_sha256']
 emit('summary.csv',summary);emit('motion.csv',trace)
-fixed=[167,223,297,346,352,439,465,677]
+# Diagnostic paths only. Read rise-roster-audit/coverage.csv for the formal roster.
+print("Local observation group only. This is not the fixed rise acceptance test.")
+tracked=[167,223,297,346,352,439,465,677]
 comparison=[]
-for w in fixed:
+for w in tracked:
     a,c,b=[r for r in summary if r['world']==w]
     gain=c['applied']>0 and c['stable']==150 and max(a['stable'],b['stable'])<150
     loss=c['stable']<150 and max(a['stable'],b['stable'])==150

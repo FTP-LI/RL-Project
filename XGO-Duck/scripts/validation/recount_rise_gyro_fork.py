@@ -125,10 +125,12 @@ for j,role in enumerate(roles):
         summary[-1].update(eligible=len(eligible),applied=len(applied),first=applied[0] if applied else '',last=applied[-1] if applied else '')
 assert hashlib.sha256((base/'scripts/validation/filter_rise_prediction_axes.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==meta['filter_sha256']
 emit('summary.csv',summary);emit('motion.csv',trace)
-fixed=[167,223,297,346,352,439,465,677]
+# Diagnostic paths only. Read rise-roster-audit/coverage.csv for the formal roster.
+print("Local observation group only. This is not the fixed rise acceptance test.")
+tracked=[167,223,297,346,352,439,465,677]
 assert hashlib.sha256((base/'scripts/validation/filter_rise_gyro_fork.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest()==meta['selective_sha256']
 comparison=[]
-for w in fixed:
+for w in tracked:
     a,b,c1,c2=[r for r in summary if r['world']==w]
     for c in [c1,c2]:
         gain=c['applied']>0 and c['stable']==150 and max(a['stable'],b['stable'])<150
@@ -138,7 +140,7 @@ for w in fixed:
 emit('comparison.csv',comparison)
 first=[]
 for h,w in enumerate(meta['worlds']):
-    if w not in fixed:continue
+    if w not in tracked:continue
     for j in [2,3]:
         delta=data['received'][j,4,h]-data['received'][0,4,h]
         first.append(dict(world=w,role=roles[j],k=353,applied=int(data['used'][j,4,h]),

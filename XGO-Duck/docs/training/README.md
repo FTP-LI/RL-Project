@@ -6,11 +6,19 @@
 
 ## 当前进度
 
+### 677号为什么第二遍差两拍
+
+[临界区渐增修正](../../records/reports/rise-switch-response/README.md)使677号两遍分别合格131和148拍。改为[只在两路都延迟时渐增](../../records/reports/rise-lag-pair/README.md)，第353步同一快照下两遍原控制均为0拍，候选分别为150和148拍。第二遍第406、408步左脚接触标志为0。载荷显示取自刷新后的状态，评分取自此前的接触记录。保持每拍均需合格的要求。
+
+**名单更正。** 最近四轮把重点观察组误称为固定8例。正式8例中只有223、297、439、677号闭环运行，只有677号实际应用修正。152、176、404、428号仅回放，346号单列观察。保留原权重。下一步复查[第175步全批交接](../../records/reports/rise-support-delay/README.md)。
+
+[正式名单与覆盖范围](../../records/reports/rise-roster-audit/README.md) · [六组同步慢放](../../records/reports/rise-switch-response/handoff.mp4) · [按延迟修正的同步慢放](../../records/reports/rise-lag-pair/handoff.mp4) · [第406、408步接触与载荷](../../records/reports/rise-lag-pair/contact.png)
+
 ### 677号站起后为什么还差一拍
 
 465号第376步左踝和第378步头部侧倾的目标偏差主要来自角速度外推。将送给控制器的角速度预测增量减半后，离线48组中37组误差缩小、11组保持原输入。随后在GPU中分别恢复两批仿真，原权重、限速和持稳要求保持不变。
 
-第349步同快照对照中，双路都滞后才考虑预测的方案恢复677号。改到第353步首次应用前重新保存状态，双路方案在677号通过149/150拍，唯一失分是第407步左脚失去接触。增加仅角速度滞后时的处理后，分路方案恢复346号，677号为0拍。固定8例中同一候选最多共同恢复1例。保持现有权重，续训和实机暂停。
+第349步同快照对照中，双路都滞后才考虑预测的方案恢复677号。改到第353步首次应用前重新保存状态，双路方案在677号通过149/150拍，唯一失分是第407步左脚失去接触。增加仅角速度滞后时的处理后，分路方案下观察组346号合格150拍，677号为0拍。各轮只统计局部持稳。保持现有权重，续训和实机暂停。
 
 [第353步同状态复核](../../records/reports/rise-gyro-fork/README.md) · [四组同步慢放](../../records/reports/rise-gyro-fork/handoff.mp4) · [677号载荷曲线](../../records/reports/rise-gyro-fork/timing.png) · [第349步三组对照](../../records/reports/rise-gyro-trial/README.md) · [关节误差分解](../../records/reports/rise-prediction-axes/README.md)
 

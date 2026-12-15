@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-gyro-fork",
+  "current_phase": "rise-roster-audit",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "复查677号两候选从第353至362步的接触、增量和关节响应，以及第407步左脚短暂卸载。核对346号同一触发条件。根据证据从分歧前同一状态做单项对照，保留原验收门槛。",
+      "next": "回到第175步的全批按支撑等待对照，核实439、677号的改善和346号的退步从哪次交接开始。先核对正式8例与额外观察例、实际指令和传感器时间，再决定单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -354,7 +354,20 @@
       "prediction_gate": "records/reports/rise-prediction-gate/README.md",
       "prediction_axes": "records/reports/rise-prediction-axes/README.md",
       "gyro_trial": "records/reports/rise-gyro-trial/README.md",
-      "gyro_fork": "records/reports/rise-gyro-fork/README.md"
+      "gyro_fork": "records/reports/rise-gyro-fork/README.md",
+      "switch_response": "records/reports/rise-switch-response/README.md",
+      "lag_pair": "records/reports/rise-lag-pair/README.md",
+      "roster_audit": "records/reports/rise-roster-audit/README.md",
+      "official_rise": [
+        152,
+        176,
+        223,
+        297,
+        404,
+        428,
+        439,
+        677
+      ]
     },
     {
       "order": 5,
@@ -425,7 +438,7 @@
       "relative_support": "records/reports/rise-sole-tilt/README.md",
       "paired_prediction": "records/reports/rise-policy-input/README.md",
       "prediction_timing": "records/reports/rise-prediction-gate/README.md",
-      "simulated_sensor_ages": "records/reports/rise-gyro-fork/README.md"
+      "simulated_sensor_ages": "records/reports/rise-lag-pair/README.md"
     },
     {
       "order": 7,
@@ -4446,7 +4459,9 @@
     "result_sha256": "7391b397a40ca34a42837f43e31ee5aea93e36f6cbc4bdccb8315fa7acee68d2",
     "next": "在第353步首次应用前保存完整快照和前两拍观测，固定输入复核677号。同步检查346和352号角速度旧一拍而重力已更新的时段，检验只修正旧读数能否覆盖第二个失分场景。",
     "report": "records/reports/rise-gyro-trial/README.md",
-    "report_sha256": "1cca3e5f65a0626885914c4201643af64ff3113f00ae019fe572bf9f283da3f2"
+    "report_sha256": "55422ce595ecbbf10d8098a356662ebc1099f4f30b3ca81b91d0d6db76d4e86f",
+    "scope": "local observation only, historical fixed denotes tracked, 4 of 8 formal cases observed",
+    "scope_correction": "records/reports/rise-roster-audit/README.md"
   },
   "rise_gyro_fork": {
     "status": "reviewed",
@@ -4467,9 +4482,94 @@
     "timing_started": "2026-12-15T08:21:11.680343+08:00",
     "reviewed": "2026-12-15T08:24:24.979024+08:00",
     "report": "records/reports/rise-gyro-fork/README.md",
-    "report_sha256": "74a0724796b03fb5f92ba4c54c7a042577cbdb788dd9c6057bf625cdb4fcbd42",
+    "report_sha256": "566d5a4c3fca92686dd7c91128a2d8a83db32630fe8269ca5b9656885f733e72",
     "result": "records/reports/rise-gyro-fork/comparison.csv",
     "result_sha256": "8d46c8a8ae27baf5af12f6f9ff29fceaa32cd0d4932830222b71967274c08264",
-    "next": "复查677号两候选从第353至362步的接触、增量和关节响应，以及第407步左脚短暂卸载。核对346号同一触发条件。根据证据从分歧前同一状态做单项对照，保留原验收门槛。"
+    "next": "复查677号两候选从第353至362步的接触、增量和关节响应，以及第407步左脚短暂卸载。核对346号同一触发条件。根据证据从分歧前同一状态做单项对照，保留原验收门槛。",
+    "scope": "local observation only, historical fixed denotes tracked, 4 of 8 formal cases observed",
+    "scope_correction": "records/reports/rise-roster-audit/README.md"
+  },
+  "rise_switch_response": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:27:20.760532+08:00",
+    "run_id": "rise-switch-response",
+    "objective": "复查677号两候选从第353至362步的接触、增量和关节响应，以及第407步左脚短暂卸载。核对346号同一触发条件。根据证据从分歧前同一状态做单项对照，保留原验收门槛。",
+    "acceptance": "先按20ms原记录复算触发阈值余量、头脚支撑、实际动作和下发差，区分第362步前已经出现的差异与开关本身。保持现有保护、固定8例两遍共同恢复至少2例、请求和实际落地各四姿态保持及九动作原验收。",
+    "protocol": "configs/experiments/rise_switch_response.json",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol_sha256": "83f641d801d2fa65850e0771646df5174b48a2471f72de62e141ae8b78c3738a",
+    "candidate_protocol": "records/experiments/rise-switch-response/trial.md",
+    "candidate_hash": "aff39dbc3cc56eab5a5a6ee31c3e5f3010fff04d96351a7ffcdb8b84da1d52af",
+    "candidate_started": "2026-12-15T08:28:30.727475+08:00",
+    "launched": "2026-12-15T08:30:04.665332+08:00",
+    "exit_code": 0,
+    "closed": "2026-12-15T08:33:15.079005+08:00",
+    "reviewed": "2026-12-15T08:43:29.852109+08:00",
+    "result": "records/reports/rise-switch-response/comparison.csv",
+    "result_sha256": "d7b072ff1d62c8498163e4607b4cee55483e734c1ad399271d8b9b217de540f8",
+    "next": "只在角速度和重力都滞后时逐渐增加修正权重，仅角速度滞后时保留原分路修正。从第353步同一快照对照两遍原控制和两遍候选，核对346、677号的实际触发与连续持稳。",
+    "report": "records/reports/rise-switch-response/README.md",
+    "report_sha256": "4ec846a5dfbd06b5abbd1438e305634372acc0e4a7651026405f478d5d104d45",
+    "scope_correction": "records/reports/rise-roster-audit/README.md",
+    "scope": "local observation only, historical fixed denotes tracked, 4 of 8 formal cases observed"
+  },
+  "rise_lag_pair": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:34:07.339586+08:00",
+    "run_id": "rise-lag-pair",
+    "objective": "只在角速度和重力都滞后时逐渐增加修正权重，仅角速度滞后时保留原分路修正。从第353步同一快照对照两遍原控制和两遍候选，核对346、677号的实际触发与连续持稳。",
+    "acceptance": "同一候选两遍分别相对两遍原控制共同恢复固定8例中至少2例，交集至少2例，原通过场景保持。按请求与落地四姿态、九动作全程、独立验收门槛不变。",
+    "protocol": "configs/experiments/rise_lag_pair.json",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol_sha256": "a100bfac8921aeb4cbd0d46c314bc02baac03d26605b647b3701995a3f7d97bc",
+    "launched": "2026-12-15T08:34:45.527162+08:00",
+    "exit_code": 0,
+    "closed": "2026-12-15T08:37:20.857384+08:00",
+    "reviewed": "2026-12-15T08:43:29.852109+08:00",
+    "report": "records/reports/rise-lag-pair/README.md",
+    "report_sha256": "85fd3b6f1d43fe04b4a192e1aab552528cf381c065db73ffaccebe51fe963dea",
+    "result": "records/reports/rise-lag-pair/comparison.csv",
+    "result_sha256": "0fc5b10e060d8769d99290a38c1f70978ffe1fe8c33a0889044cfcfb3d49f160",
+    "scope_correction": "records/reports/rise-roster-audit/README.md",
+    "scope": "local observation only, historical fixed denotes tracked, 4 of 8 formal cases observed",
+    "next": "按原始验收名单复核最近四轮局部起身对照，逐例分开记录闭环覆盖、实际应用和连续持稳。"
+  },
+  "rise_roster_audit": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:39:53.984507+08:00",
+    "run_id": "rise-roster-audit",
+    "objective": "按原始验收名单复核最近四轮局部起身对照，逐例分开记录闭环覆盖、实际应用和连续持稳。",
+    "acceptance": "正式8例为152、176、223、297、404、428、439、677。同一候选两遍相对两遍原控制共同恢复至少2例，原通过场景保持，请求和落地四姿态及九动作全程门槛保持。",
+    "protocol": "configs/experiments/rise_roster_audit.json",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "reviewed": "2026-12-15T08:43:29.852109+08:00",
+    "report": "records/reports/rise-roster-audit/README.md",
+    "report_sha256": "6c06159ba34c03f1e0ed061dafea329386da8ed71efd82cda8c6c9d25831716d",
+    "result": "records/reports/rise-roster-audit/coverage.csv",
+    "result_sha256": "18a86ba5fc6d1111349d5d737916a9adac6ad64bc8758b0f2685019feca66bc1",
+    "next": "回到第175步的全批按支撑等待对照，核实439、677号的改善和346号的退步从哪次交接开始。先核对正式8例与额外观察例、实际指令和传感器时间，再决定单项对照。",
+    "protocol_sha256": "9bab6520e602d11b09e79f4d235ea637af370b02e2bdcc464085a3227c6855d2",
+    "official": [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439,
+      677
+    ],
+    "unobserved": [
+      152,
+      176,
+      404,
+      428
+    ]
   }
 }

@@ -1,0 +1,7 @@
+stage,group,repeats,tested,unobserved,acted,repeated_local_gain,formal_eligible
+rise-gyro-trial,half,1,4,4,1,,0
+rise-gyro-fork,half,1,4,4,1,,0
+rise-gyro-fork,selective,1,4,4,1,,0
+rise-switch-response,selective,2,4,4,1,0,0
+rise-switch-response,gradual,2,4,4,1,0,0
+rise-lag-pair,paired,2,4,4,1,0,0

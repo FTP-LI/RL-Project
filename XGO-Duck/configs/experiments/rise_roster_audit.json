@@ -1,0 +1,32 @@
+{
+  "official": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "tracked": [
+    167,
+    223,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677
+  ],
+  "stages": [
+    "rise-gyro-trial",
+    "rise-gyro-fork",
+    "rise-switch-response",
+    "rise-lag-pair"
+  ],
+  "sources": [
+    "configs/experiments/rise_original_variance.json",
+    "records/reports/rise-pitch-guard/worlds.csv"
+  ]
+}

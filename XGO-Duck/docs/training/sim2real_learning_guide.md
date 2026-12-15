@@ -759,6 +759,28 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
 
+### 画面上有载荷为什么仍然扣分
+
+打开[同步慢放](../../records/reports/rise-lag-pair/handoff.mp4)，看第二行右侧的677号。每20ms控制一次，仿真在这段时间里分5次计算运动。先看[第407步截图](../../records/reports/rise-lag-pair/step-407.png)，再在VS Code中打开XGO-Duck文件夹，选“终端→新建终端”，用PowerShell读取这四步。只需要下载工程文件。
+
+```powershell
+Import-Csv records/reports/rise-lag-pair/load_pairs.csv |
+  Where-Object { $_.world -eq '677' -and $_.role -eq 'paired-b' -and [int]$_.k -in 406,407,408,409 } |
+  Format-Table k,solved_left,decision_left,score_left
+```
+
+从左往右看控制步、最后一次求解的左脚载荷、下一次决策前刷新的左脚载荷、评分使用的接触标志。载荷为1表示承受整机重量。[曲线](../../records/reports/rise-lag-pair/contact.png)中第408步最后一次求解为0，刷新后约为0.370。评分标志依次是0、1、0、1，所以第406、408步都扣分。150拍中合格148拍。
+
+**自己检查谁能计入正式验收。** 闭环表示策略每一步都根据新状态重新做决定。只回放原指令的场景无法检验新控制。读下面的表格，先看是否闭环，再看实际修正次数，最后看两遍各合格多少拍。
+
+```powershell
+Import-Csv records/reports/rise-roster-audit/coverage.csv |
+  Where-Object { $_.stage -eq 'rise-lag-pair' } |
+  Format-Table world,closed_loop,applied_a,applied_b,stable_a,stable_b
+```
+
+应有8行。152、176、404、428号的成绩空白，表示未测。677号实际修正30次和32次，成绩150和148。346号在视频里站稳了，却没有出现在这张表中。打开[名单复核](../../records/reports/rise-roster-audit/README.md)，看它属于哪一组。
+
 ### 只差一拍为什么还不能算站稳
 
 打开[四组同步慢放](../../records/reports/rise-gyro-fork/handoff.mp4)，看最上面677号这一行。左边两列是原控制重复两遍，第三列只在两路观测都滞后时考虑预测，第四列还处理只有角速度滞后的情况。先拖到[第401步](../../records/reports/rise-gyro-fork/step-401.png)，你会看到第三列已经站起来了。
@@ -773,7 +795,7 @@ Import-Csv records/reports/rise-gyro-fork/motion.csv |
 
 你会看到stable依次为1、0、1。left_bw是左脚承受的力除以体重，从约0.30变成0，再回到约0.44。第407步倾角只有1.58°，总角速度也在限值内。打开[评分明细](../../records/reports/rise-gyro-fork/summary.csv)，在half、677这一行找到left等于1，说明这一拍左脚接触标记消失。评分需要第401至550步每一拍都合格。
 
-**再分清两个起点。** [第349步的三组试验](../../records/reports/rise-gyro-trial/README.md)里677号合格150拍。[第353步的四组试验](../../records/reports/rise-gyro-fork/README.md)里，346号用分路条件合格150拍。它们来自不同试验的不同方案。只有同一个候选在同一批对照中实际修正并恢复至少2例，才能继续下一轮验收。
+**再分清两个起点。** [第349步的三组试验](../../records/reports/rise-gyro-trial/README.md)里677号合格150拍。[第353步的四组试验](../../records/reports/rise-gyro-fork/README.md)里，346号用分路条件合格150拍。346号属于额外观察组。正式8例要在同一批对照中由同一候选两遍共同恢复至少2例，并保持原有通过场景与两套四姿态通过率。
 
 [看曲线再按时间复核](../../records/reports/rise-gyro-fork/timing.png) · [从模型请求追到最后下发](../../records/reports/rise-prediction-axes/README.md)
 

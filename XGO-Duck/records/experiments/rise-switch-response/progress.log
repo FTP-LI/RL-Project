@@ -1,0 +1,69 @@
+RESTORE349 fbf30260e8954e6d25012a297052531862161f929e0623c63a79eafb4e8d3970 [167, 223, 235, 297, 346, 352, 439, 465, 677, 836]
+VERIFIED353 a35543cfba1819bc7fc1860ddf04b9cc68863af9e21678620853571f062f658b
+RESTORING 1 original-a
+LIVE 1/6 original-a 353 0.94274 0
+LIVE 1/6 original-a 373 2.5814 0
+LIVE 1/6 original-a 393 4.39212 0
+LIVE 1/6 original-a 413 1.50961 0
+LIVE 1/6 original-a 433 2.01324 0
+LIVE 1/6 original-a 453 3.09799 0
+LIVE 1/6 original-a 473 0.83693 0
+LIVE 1/6 original-a 493 1.94657 0
+LIVE 1/6 original-a 513 0.30224 0
+LIVE 1/6 original-a 533 2.40887 0
+RESTORING 2 selective-a
+LIVE 2/6 selective-a 353 0.94274 1
+LIVE 2/6 selective-a 373 2.16255 37
+LIVE 2/6 selective-a 393 1.47957 72
+LIVE 2/6 selective-a 413 5.4732 96
+LIVE 2/6 selective-a 433 1.07932 112
+LIVE 2/6 selective-a 453 5.12939 125
+LIVE 2/6 selective-a 473 0.8576 134
+LIVE 2/6 selective-a 493 1.03881 143
+LIVE 2/6 selective-a 513 2.1912 153
+LIVE 2/6 selective-a 533 5.68801 162
+RESTORING 3 gradual-a
+LIVE 3/6 gradual-a 353 0.94274 1
+LIVE 3/6 gradual-a 373 2.16595 38
+LIVE 3/6 gradual-a 393 0.69983 75
+LIVE 3/6 gradual-a 413 2.12794 94
+LIVE 3/6 gradual-a 433 0.76742 109
+LIVE 3/6 gradual-a 453 0.16391 113
+LIVE 3/6 gradual-a 473 0.03005 124
+LIVE 3/6 gradual-a 493 0.01734 148
+LIVE 3/6 gradual-a 513 0.01698 163
+LIVE 3/6 gradual-a 533 0.01348 179
+RESTORING 4 gradual-b
+LIVE 4/6 gradual-b 353 0.94274 1
+LIVE 4/6 gradual-b 373 1.94959 37
+LIVE 4/6 gradual-b 393 0.80907 76
+LIVE 4/6 gradual-b 413 0.48591 90
+LIVE 4/6 gradual-b 433 0.06125 93
+LIVE 4/6 gradual-b 453 0.02194 93
+LIVE 4/6 gradual-b 473 0.02417 93
+LIVE 4/6 gradual-b 493 0.02204 104
+LIVE 4/6 gradual-b 513 0.01011 113
+LIVE 4/6 gradual-b 533 0.01309 121
+RESTORING 5 selective-b
+LIVE 5/6 selective-b 353 0.94274 1
+LIVE 5/6 selective-b 373 2.65708 41
+LIVE 5/6 selective-b 393 4.92975 82
+LIVE 5/6 selective-b 413 3.90156 109
+LIVE 5/6 selective-b 433 2.17917 125
+LIVE 5/6 selective-b 453 0.38349 134
+LIVE 5/6 selective-b 473 1.37077 146
+LIVE 5/6 selective-b 493 1.38673 161
+LIVE 5/6 selective-b 513 1.82268 174
+LIVE 5/6 selective-b 533 2.91414 190
+RESTORING 6 original-b
+LIVE 6/6 original-b 353 0.94274 0
+LIVE 6/6 original-b 373 2.60332 0
+LIVE 6/6 original-b 393 5.48927 0
+LIVE 6/6 original-b 413 0.59261 0
+LIVE 6/6 original-b 433 1.87829 0
+LIVE 6/6 original-b 453 1.60858 0
+LIVE 6/6 original-b 473 2.43511 0
+LIVE 6/6 original-b 493 0.72783 0
+LIVE 6/6 original-b 513 0.96008 0
+LIVE 6/6 original-b 533 1.7422 0
+CLOSED 1182 6
