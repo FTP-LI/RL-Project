@@ -1,0 +1,45 @@
+{
+  "floor": {
+    "tilt_deg": 15,
+    "samples": 3,
+    "fixed": [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439,
+      677
+    ],
+    "observed_outside_fixed": [
+      167,
+      346,
+      352,
+      465
+    ],
+    "paired": true
+  },
+  "hip_rule": {
+    "first": 12,
+    "last": 33,
+    "delay": 30,
+    "pitch": 5.0,
+    "ticks": 1,
+    "minimum": 0.1,
+    "epsilon": 2e-05
+  },
+  "entry_capture": {
+    "control": 175,
+    "roles": [
+      "selected-first",
+      "selected-repeat",
+      "phase-a",
+      "phase-b"
+    ],
+    "score_from": 176,
+    "study": "two originals plus two left-hip reversal comparisons"
+  },
+  "maximum_unique_controls": 2100,
+  "maximum_physics_substeps": 10500
+}

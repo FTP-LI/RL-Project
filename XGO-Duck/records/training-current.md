@@ -4,6 +4,14 @@
 
 ## 站立交接与反馈精度
 
+### 左髋转向时保持一拍
+
+[左髋转向单拍对照](../records/reports/rise-before-unload/README.md) · [离线逐拍复查](../records/reports/rise-before-unload/review.html) · [四组慢放](../records/reports/rise-before-unload/trial.mp4) · [历史重复运行](../records/reports/rise-before-unload/repeats.png)
+
+按时起身、末段持稳与滚翻准入三项均通过的原控制为888/896和887/896，左髋对照为886/896和887/896。两套仰卧分组均低于原控制较高值。
+
+固定8例中只有677号两遍原控制均未通过。左髋单拍对照共改令4次，共同恢复0例。未更换权重或操作实机。
+
 ### 前倾时暂缓右踝目标增加
 
 [前倾与右踝对照](../records/reports/rise-sagittal-return/README.md) · [离线逐拍复查](../records/reports/rise-sagittal-return/review.html) · [四组慢放](../records/reports/rise-sagittal-return/matched.mp4) · [持稳成绩](../records/reports/rise-sagittal-return/comparison.png)

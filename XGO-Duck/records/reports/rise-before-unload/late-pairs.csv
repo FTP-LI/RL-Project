@@ -1,0 +1,52 @@
+min_pitch,source,arm,known,possible,known_count,max_count
+-180,rise-blend-ramp,original,,,0,0
+-180,rise-entry-tilt,original,,297 439,0,2
+-180,rise-entry-wait,original,439,439,1,1
+-180,rise-head-free-streak,original,,,0,0
+-180,rise-hip-slew,original,,,0,0
+-180,rise-knee-balance,original,,439 677,0,2
+-180,rise-knee-clock,original,,,0,0
+-180,rise-pitch-guard,original,297,297,1,1
+-180,rise-pitch-memory,original,,439,0,1
+-180,rise-pitch-only,original,,677,0,1
+-180,rise-pitch-sum,original,,,0,0
+-180,rise-restore-steps,original,297 439,297 439,2,2
+-180,rise-support-delay,original,297 439,297 439,2,2
+-180,rise-wait-confirm,original,,297,0,1
+-180,rise-wait-floor,original,297 439,297 439,2,2
+-180,rise-sagittal-return,original,,,0,0
+-180,rise-sagittal-return,previous_probe,439,439,1,1
+5,rise-blend-ramp,original,,,0,0
+5,rise-entry-tilt,original,,297 439,0,2
+5,rise-entry-wait,original,439,439,1,1
+5,rise-head-free-streak,original,,,0,0
+5,rise-hip-slew,original,,,0,0
+5,rise-knee-balance,original,,439 677,0,2
+5,rise-knee-clock,original,,,0,0
+5,rise-pitch-guard,original,297,297,1,1
+5,rise-pitch-memory,original,,439,0,1
+5,rise-pitch-only,original,,677,0,1
+5,rise-pitch-sum,original,,,0,0
+5,rise-restore-steps,original,297 439,297 439,2,2
+5,rise-support-delay,original,297 439,297 439,2,2
+5,rise-wait-confirm,original,,297,0,1
+5,rise-wait-floor,original,297 439,297 439,2,2
+5,rise-sagittal-return,original,,,0,0
+5,rise-sagittal-return,previous_probe,439,439,1,1
+10,rise-blend-ramp,original,,,0,0
+10,rise-entry-tilt,original,,,0,0
+10,rise-entry-wait,original,,,0,0
+10,rise-head-free-streak,original,,,0,0
+10,rise-hip-slew,original,,,0,0
+10,rise-knee-balance,original,,677,0,1
+10,rise-knee-clock,original,,,0,0
+10,rise-pitch-guard,original,,,0,0
+10,rise-pitch-memory,original,,439,0,1
+10,rise-pitch-only,original,,,0,0
+10,rise-pitch-sum,original,,,0,0
+10,rise-restore-steps,original,297,297,1,1
+10,rise-support-delay,original,,,0,0
+10,rise-wait-confirm,original,,,0,0
+10,rise-wait-floor,original,297,297,1,1
+10,rise-sagittal-return,original,,,0,0
+10,rise-sagittal-return,previous_probe,,,0,0

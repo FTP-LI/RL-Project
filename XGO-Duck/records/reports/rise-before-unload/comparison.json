@@ -1,0 +1,84 @@
+{
+  "shared_omissions": [
+    677
+  ],
+  "groups": {
+    "hip": {
+      "arms": {
+        "phase-a": {
+          "count": 886,
+          "changed": [
+            439,
+            677
+          ],
+          "gains": [],
+          "lost_both": [],
+          "lost_either": [
+            297,
+            346,
+            439
+          ],
+          "pose_losses": [
+            [
+              "requested",
+              "supine",
+              "timely"
+            ],
+            [
+              "requested",
+              "supine",
+              "complete"
+            ],
+            [
+              "actual",
+              "supine",
+              "timely"
+            ],
+            [
+              "actual",
+              "supine",
+              "complete"
+            ]
+          ]
+        },
+        "phase-b": {
+          "count": 887,
+          "changed": [
+            297,
+            439
+          ],
+          "gains": [],
+          "lost_both": [],
+          "lost_either": [
+            297,
+            439
+          ],
+          "pose_losses": [
+            [
+              "requested",
+              "supine",
+              "timely"
+            ],
+            [
+              "requested",
+              "supine",
+              "complete"
+            ],
+            [
+              "actual",
+              "supine",
+              "timely"
+            ],
+            [
+              "actual",
+              "supine",
+              "complete"
+            ]
+          ]
+        }
+      },
+      "common": [],
+      "eligible": false
+    }
+  }
+}

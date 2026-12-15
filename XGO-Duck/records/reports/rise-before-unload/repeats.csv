@@ -1,0 +1,16 @@
+source,pass_a,pass_b,difference,fixed_switch,switch,missing,available
+rise-blend-ramp,889,887,2,297 439,297 439,677,1
+rise-entry-tilt,886,886,2,,167 346,297 439 677,3
+rise-entry-wait,885,886,3,297,167 297 465,439 677,2
+rise-head-free-streak,886,887,1,,465,297 677,2
+rise-hip-slew,888,887,5,297 677,167 297 346 465 677,,0
+rise-knee-balance,886,887,1,,465,439 677,2
+rise-knee-clock,887,887,4,297 439,297 346 439 465,677,1
+rise-pitch-guard,888,886,4,439,346 352 439 465,297 677,2
+rise-pitch-memory,885,886,1,,167,297 439 677,3
+rise-pitch-only,887,887,4,297 439,167 297 346 439,677,1
+rise-pitch-sum,885,886,3,,167 346 465,297 439 677,3
+rise-restore-steps,886,886,2,,346 465,297 439 677,3
+rise-support-delay,887,886,1,,465,297 439 677,3
+rise-wait-confirm,884,885,1,,167,223 297 439 677,4
+rise-wait-floor,885,885,2,223,167 223,297 439 677,3

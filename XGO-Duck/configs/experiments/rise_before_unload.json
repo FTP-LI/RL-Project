@@ -1,0 +1,79 @@
+{
+  "stage": "rise-before-unload",
+  "started": "2026-12-15T19:10:04.774269+08:00",
+  "worlds": [
+    167,
+    223,
+    235,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677,
+    836
+  ],
+  "clock": [
+    342,
+    400
+  ],
+  "scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "tolerances": {
+    "force": 0.1,
+    "angle": 0.04,
+    "rate": 0.5,
+    "degree": 3
+  },
+  "hold": 3,
+  "reference": [
+    "rise-hip-slew",
+    "selected-first",
+    677
+  ],
+  "sources": {
+    "records/reports/rise-sagittal-return/packet.json": "404d9ddfbb65e011c9d5098fdf3ec10ecc037344728c6e229df0d8ba355d930f",
+    "records/reports/rise-sagittal-return/archives.json": "6afc975e6e0f09df0b38aa8514aae021fd8ae3c8c56c0d320a7ab6eee7ca7aba",
+    "records/reports/rise-sagittal-return/archive-cases.csv": "f13a80a629890409c9c3088c5d871150a801f556b0b4b4aab1658ac759c1a7c9",
+    "records/reports/rise-sagittal-return/commands.csv": "381602fee1aa846d2a3536524aded84fe8cca13099b33d573bef7080d0cbdb40",
+    "records/reports/rise-sagittal-return/response.csv": "b9c9654dadc8b0875a8de27730feea731ca014a28e15ac1b5fcbaa5a1f43369d",
+    "records/experiments/rise-before-unload/protocol.md": "131ec830539c82eee1adc522d3afa27237433ec1214431661c6e5947853efbbf",
+    "records/experiments/rise-before-unload/screen.md": "53b9b44ce46ab2f846554e76c227f35f5cc6dc0bbf34e263e1c78218a4313408",
+    "records/experiments/rise-before-unload/reversal.md": "9021f62c9af25b882ad9e94b947546ffc32bf06dd74d5e86c1d148fa985ea7d0",
+    "records/experiments/rise-before-unload/event.md": "b38718d87ee32b4b185562f8380dd702e9733d2a6aa7b02212b0d1bf96aa23e8",
+    "records/experiments/rise-before-unload/late.md": "108c5d1bf0b714bc47d8aba1d1eb2cb79b1fd8fea852f66eb0e3082b66a5e266"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "screen": {
+    "locked": "2026-12-15T19:14:47.343723+08:00",
+    "cap": 1.08,
+    "stop_age": 20,
+    "fixed": [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439,
+      677
+    ]
+  },
+  "reversal": {
+    "locked": "2026-12-15T19:15:40.671250+08:00",
+    "age": 21
+  },
+  "window": [
+    12,
+    33
+  ],
+  "late": {
+    "age": 30,
+    "pitch": 5,
+    "locked": "2026-12-15T19:18:23.676088+08:00"
+  }
+}

@@ -1,0 +1,211 @@
+first,second,gained,n_gained,lost,n_lost,fixed_lost
+rise-blend-ramp,rise-entry-tilt,,0,167 297 346 439,4,297 439
+rise-blend-ramp,rise-entry-wait,,0,167 297 346 439 465,5,297 439
+rise-blend-ramp,rise-head-free-streak,,0,297 346 465,3,297
+rise-blend-ramp,rise-hip-slew,,0,167 297 346 465,4,297
+rise-blend-ramp,rise-knee-balance,,0,346 439 465,3,439
+rise-blend-ramp,rise-knee-clock,,0,297 346 439 465,4,297 439
+rise-blend-ramp,rise-pitch-guard,,0,297 346 439 465,4,297 439
+rise-blend-ramp,rise-pitch-memory,,0,167 297 346 439,4,297 439
+rise-blend-ramp,rise-pitch-only,,0,167 297 346 439,4,297 439
+rise-blend-ramp,rise-pitch-sum,,0,167 297 346 439 465,5,297 439
+rise-blend-ramp,rise-restore-steps,,0,297 346 439 465,4,297 439
+rise-blend-ramp,rise-support-delay,,0,297 439 465,3,297 439
+rise-blend-ramp,rise-wait-confirm,,0,167 223 297 346 439,5,223 297 439
+rise-blend-ramp,rise-wait-floor,,0,167 223 297 346 439,5,223 297 439
+rise-entry-tilt,rise-blend-ramp,,0,,0,
+rise-entry-tilt,rise-entry-wait,,0,167 346 465,3,
+rise-entry-tilt,rise-head-free-streak,439,1,346 465,2,
+rise-entry-tilt,rise-hip-slew,439,1,167 346 465,3,
+rise-entry-tilt,rise-knee-balance,297,1,346 465,2,
+rise-entry-tilt,rise-knee-clock,,0,346 465,2,
+rise-entry-tilt,rise-pitch-guard,,0,346 465,2,
+rise-entry-tilt,rise-pitch-memory,,0,167 346,2,
+rise-entry-tilt,rise-pitch-only,,0,167 346,2,
+rise-entry-tilt,rise-pitch-sum,,0,167 346 465,3,
+rise-entry-tilt,rise-restore-steps,,0,346 465,2,
+rise-entry-tilt,rise-support-delay,,0,465,1,
+rise-entry-tilt,rise-wait-confirm,,0,167 223 346,3,223
+rise-entry-tilt,rise-wait-floor,,0,167 223 346,3,223
+rise-entry-wait,rise-blend-ramp,,0,297,1,297
+rise-entry-wait,rise-entry-tilt,,0,167 297,2,297
+rise-entry-wait,rise-head-free-streak,439,1,297 465,2,297
+rise-entry-wait,rise-hip-slew,439,1,167 297 465,3,297
+rise-entry-wait,rise-knee-balance,,0,465,1,
+rise-entry-wait,rise-knee-clock,,0,297 465,2,297
+rise-entry-wait,rise-pitch-guard,,0,297 465,2,297
+rise-entry-wait,rise-pitch-memory,,0,167 297,2,297
+rise-entry-wait,rise-pitch-only,,0,167 297,2,297
+rise-entry-wait,rise-pitch-sum,,0,167 297 465,3,297
+rise-entry-wait,rise-restore-steps,,0,297 465,2,297
+rise-entry-wait,rise-support-delay,,0,297 465,2,297
+rise-entry-wait,rise-wait-confirm,,0,167 223 297,3,223 297
+rise-entry-wait,rise-wait-floor,,0,167 223 297,3,223 297
+rise-head-free-streak,rise-blend-ramp,,0,439,1,439
+rise-head-free-streak,rise-entry-tilt,,0,167 439,2,439
+rise-head-free-streak,rise-entry-wait,,0,167 439 465,3,439
+rise-head-free-streak,rise-hip-slew,,0,167 465,2,
+rise-head-free-streak,rise-knee-balance,297,1,439 465,2,439
+rise-head-free-streak,rise-knee-clock,,0,439 465,2,439
+rise-head-free-streak,rise-pitch-guard,,0,439 465,2,439
+rise-head-free-streak,rise-pitch-memory,,0,167 439,2,439
+rise-head-free-streak,rise-pitch-only,,0,167 439,2,439
+rise-head-free-streak,rise-pitch-sum,,0,167 439 465,3,439
+rise-head-free-streak,rise-restore-steps,,0,439 465,2,439
+rise-head-free-streak,rise-support-delay,,0,439 465,2,439
+rise-head-free-streak,rise-wait-confirm,,0,167 223 439,3,223 439
+rise-head-free-streak,rise-wait-floor,,0,167 223 439,3,223 439
+rise-hip-slew,rise-blend-ramp,,0,297 439 677,3,297 439 677
+rise-hip-slew,rise-entry-tilt,,0,167 297 346 439 677,5,297 439 677
+rise-hip-slew,rise-entry-wait,,0,167 297 346 439 465 677,6,297 439 677
+rise-hip-slew,rise-head-free-streak,,0,297 346 465 677,4,297 677
+rise-hip-slew,rise-knee-balance,,0,346 439 465 677,4,439 677
+rise-hip-slew,rise-knee-clock,,0,297 346 439 465 677,5,297 439 677
+rise-hip-slew,rise-pitch-guard,,0,297 346 439 465 677,5,297 439 677
+rise-hip-slew,rise-pitch-memory,,0,167 297 346 439 677,5,297 439 677
+rise-hip-slew,rise-pitch-only,,0,167 297 346 439 677,5,297 439 677
+rise-hip-slew,rise-pitch-sum,,0,167 297 346 439 465 677,6,297 439 677
+rise-hip-slew,rise-restore-steps,,0,297 346 439 465 677,5,297 439 677
+rise-hip-slew,rise-support-delay,,0,297 439 465 677,4,297 439 677
+rise-hip-slew,rise-wait-confirm,,0,167 223 297 346 439 677,6,223 297 439 677
+rise-hip-slew,rise-wait-floor,,0,167 223 297 346 439 677,6,223 297 439 677
+rise-knee-balance,rise-blend-ramp,,0,297,1,297
+rise-knee-balance,rise-entry-tilt,,0,167 297,2,297
+rise-knee-balance,rise-entry-wait,,0,167 297 465,3,297
+rise-knee-balance,rise-head-free-streak,439,1,297 465,2,297
+rise-knee-balance,rise-hip-slew,439,1,167 297 465,3,297
+rise-knee-balance,rise-knee-clock,,0,297 465,2,297
+rise-knee-balance,rise-pitch-guard,,0,297 465,2,297
+rise-knee-balance,rise-pitch-memory,,0,167 297,2,297
+rise-knee-balance,rise-pitch-only,,0,167 297,2,297
+rise-knee-balance,rise-pitch-sum,,0,167 297 465,3,297
+rise-knee-balance,rise-restore-steps,,0,297 465,2,297
+rise-knee-balance,rise-support-delay,,0,297 465,2,297
+rise-knee-balance,rise-wait-confirm,,0,167 223 297,3,223 297
+rise-knee-balance,rise-wait-floor,,0,167 223 297,3,223 297
+rise-knee-clock,rise-blend-ramp,,0,297 439,2,297 439
+rise-knee-clock,rise-entry-tilt,,0,167 297 346 439,4,297 439
+rise-knee-clock,rise-entry-wait,,0,167 297 346 439 465,5,297 439
+rise-knee-clock,rise-head-free-streak,,0,297 346 465,3,297
+rise-knee-clock,rise-hip-slew,,0,167 297 346 465,4,297
+rise-knee-clock,rise-knee-balance,,0,346 439 465,3,439
+rise-knee-clock,rise-pitch-guard,,0,297 346 439 465,4,297 439
+rise-knee-clock,rise-pitch-memory,,0,167 297 346 439,4,297 439
+rise-knee-clock,rise-pitch-only,,0,167 297 346 439,4,297 439
+rise-knee-clock,rise-pitch-sum,,0,167 297 346 439 465,5,297 439
+rise-knee-clock,rise-restore-steps,,0,297 346 439 465,4,297 439
+rise-knee-clock,rise-support-delay,,0,297 439 465,3,297 439
+rise-knee-clock,rise-wait-confirm,,0,167 223 297 346 439,5,223 297 439
+rise-knee-clock,rise-wait-floor,,0,167 223 297 346 439,5,223 297 439
+rise-pitch-guard,rise-blend-ramp,,0,352 439,2,439
+rise-pitch-guard,rise-entry-tilt,,0,167 346 352 439,4,439
+rise-pitch-guard,rise-entry-wait,,0,167 346 352 439 465,5,439
+rise-pitch-guard,rise-head-free-streak,,0,346 352 465,3,
+rise-pitch-guard,rise-hip-slew,,0,167 346 352 465,4,
+rise-pitch-guard,rise-knee-balance,297,1,346 352 439 465,4,439
+rise-pitch-guard,rise-knee-clock,,0,346 352 439 465,4,439
+rise-pitch-guard,rise-pitch-memory,,0,167 346 352 439,4,439
+rise-pitch-guard,rise-pitch-only,,0,167 346 352 439,4,439
+rise-pitch-guard,rise-pitch-sum,,0,167 346 352 439 465,5,439
+rise-pitch-guard,rise-restore-steps,,0,346 352 439 465,4,439
+rise-pitch-guard,rise-support-delay,,0,352 439 465,3,439
+rise-pitch-guard,rise-wait-confirm,,0,167 223 346 352 439,5,223 439
+rise-pitch-guard,rise-wait-floor,,0,167 223 346 352 439,5,223 439
+rise-pitch-memory,rise-blend-ramp,,0,,0,
+rise-pitch-memory,rise-entry-tilt,,0,167,1,
+rise-pitch-memory,rise-entry-wait,,0,167 465,2,
+rise-pitch-memory,rise-head-free-streak,439,1,465,1,
+rise-pitch-memory,rise-hip-slew,439,1,167 465,2,
+rise-pitch-memory,rise-knee-balance,297,1,465,1,
+rise-pitch-memory,rise-knee-clock,,0,465,1,
+rise-pitch-memory,rise-pitch-guard,,0,465,1,
+rise-pitch-memory,rise-pitch-only,,0,167,1,
+rise-pitch-memory,rise-pitch-sum,,0,167 465,2,
+rise-pitch-memory,rise-restore-steps,,0,465,1,
+rise-pitch-memory,rise-support-delay,,0,465,1,
+rise-pitch-memory,rise-wait-confirm,,0,167 223,2,223
+rise-pitch-memory,rise-wait-floor,,0,167 223,2,223
+rise-pitch-only,rise-blend-ramp,,0,297 439,2,297 439
+rise-pitch-only,rise-entry-tilt,,0,167 297 346 439,4,297 439
+rise-pitch-only,rise-entry-wait,,0,167 297 346 439 465,5,297 439
+rise-pitch-only,rise-head-free-streak,,0,297 346 465,3,297
+rise-pitch-only,rise-hip-slew,,0,167 297 346 465,4,297
+rise-pitch-only,rise-knee-balance,,0,346 439 465,3,439
+rise-pitch-only,rise-knee-clock,,0,297 346 439 465,4,297 439
+rise-pitch-only,rise-pitch-guard,,0,297 346 439 465,4,297 439
+rise-pitch-only,rise-pitch-memory,,0,167 297 346 439,4,297 439
+rise-pitch-only,rise-pitch-sum,,0,167 297 346 439 465,5,297 439
+rise-pitch-only,rise-restore-steps,,0,297 346 439 465,4,297 439
+rise-pitch-only,rise-support-delay,,0,297 439 465,3,297 439
+rise-pitch-only,rise-wait-confirm,,0,167 223 297 346 439,5,223 297 439
+rise-pitch-only,rise-wait-floor,,0,167 223 297 346 439,5,223 297 439
+rise-pitch-sum,rise-blend-ramp,,0,,0,
+rise-pitch-sum,rise-entry-tilt,,0,167 346,2,
+rise-pitch-sum,rise-entry-wait,,0,167 346 465,3,
+rise-pitch-sum,rise-head-free-streak,439,1,346 465,2,
+rise-pitch-sum,rise-hip-slew,439,1,167 346 465,3,
+rise-pitch-sum,rise-knee-balance,297,1,346 465,2,
+rise-pitch-sum,rise-knee-clock,,0,346 465,2,
+rise-pitch-sum,rise-pitch-guard,,0,346 465,2,
+rise-pitch-sum,rise-pitch-memory,,0,167 346,2,
+rise-pitch-sum,rise-pitch-only,,0,167 346,2,
+rise-pitch-sum,rise-restore-steps,,0,346 465,2,
+rise-pitch-sum,rise-support-delay,,0,465,1,
+rise-pitch-sum,rise-wait-confirm,,0,167 223 346,3,223
+rise-pitch-sum,rise-wait-floor,,0,167 223 346,3,223
+rise-restore-steps,rise-blend-ramp,,0,,0,
+rise-restore-steps,rise-entry-tilt,,0,167 346,2,
+rise-restore-steps,rise-entry-wait,,0,167 346 465,3,
+rise-restore-steps,rise-head-free-streak,439,1,346 465,2,
+rise-restore-steps,rise-hip-slew,439,1,167 346 465,3,
+rise-restore-steps,rise-knee-balance,297,1,346 465,2,
+rise-restore-steps,rise-knee-clock,,0,346 465,2,
+rise-restore-steps,rise-pitch-guard,,0,346 465,2,
+rise-restore-steps,rise-pitch-memory,,0,167 346,2,
+rise-restore-steps,rise-pitch-only,,0,167 346,2,
+rise-restore-steps,rise-pitch-sum,,0,167 346 465,3,
+rise-restore-steps,rise-support-delay,,0,465,1,
+rise-restore-steps,rise-wait-confirm,,0,167 223 346,3,223
+rise-restore-steps,rise-wait-floor,,0,167 223 346,3,223
+rise-support-delay,rise-blend-ramp,,0,,0,
+rise-support-delay,rise-entry-tilt,,0,167 346,2,
+rise-support-delay,rise-entry-wait,,0,167 346 465,3,
+rise-support-delay,rise-head-free-streak,439,1,346 465,2,
+rise-support-delay,rise-hip-slew,439,1,167 346 465,3,
+rise-support-delay,rise-knee-balance,297,1,346 465,2,
+rise-support-delay,rise-knee-clock,,0,346 465,2,
+rise-support-delay,rise-pitch-guard,,0,346 465,2,
+rise-support-delay,rise-pitch-memory,,0,167 346,2,
+rise-support-delay,rise-pitch-only,,0,167 346,2,
+rise-support-delay,rise-pitch-sum,,0,167 346 465,3,
+rise-support-delay,rise-restore-steps,,0,346 465,2,
+rise-support-delay,rise-wait-confirm,,0,167 223 346,3,223
+rise-support-delay,rise-wait-floor,,0,167 223 346,3,223
+rise-wait-confirm,rise-blend-ramp,223,1,,0,
+rise-wait-confirm,rise-entry-tilt,223,1,167,1,
+rise-wait-confirm,rise-entry-wait,223,1,167 465,2,
+rise-wait-confirm,rise-head-free-streak,223 439,2,465,1,
+rise-wait-confirm,rise-hip-slew,223 439,2,167 465,2,
+rise-wait-confirm,rise-knee-balance,223 297,2,465,1,
+rise-wait-confirm,rise-knee-clock,223,1,465,1,
+rise-wait-confirm,rise-pitch-guard,223,1,465,1,
+rise-wait-confirm,rise-pitch-memory,223,1,167,1,
+rise-wait-confirm,rise-pitch-only,223,1,167,1,
+rise-wait-confirm,rise-pitch-sum,223,1,167 465,2,
+rise-wait-confirm,rise-restore-steps,223,1,465,1,
+rise-wait-confirm,rise-support-delay,223,1,465,1,
+rise-wait-confirm,rise-wait-floor,,0,167,1,
+rise-wait-floor,rise-blend-ramp,,0,,0,
+rise-wait-floor,rise-entry-tilt,,0,167,1,
+rise-wait-floor,rise-entry-wait,,0,167 465,2,
+rise-wait-floor,rise-head-free-streak,439,1,465,1,
+rise-wait-floor,rise-hip-slew,439,1,167 465,2,
+rise-wait-floor,rise-knee-balance,297,1,465,1,
+rise-wait-floor,rise-knee-clock,,0,465,1,
+rise-wait-floor,rise-pitch-guard,,0,465,1,
+rise-wait-floor,rise-pitch-memory,,0,167,1,
+rise-wait-floor,rise-pitch-only,,0,167,1,
+rise-wait-floor,rise-pitch-sum,,0,167 465,2,
+rise-wait-floor,rise-restore-steps,,0,465,1,
+rise-wait-floor,rise-support-delay,,0,465,1,
+rise-wait-floor,rise-wait-confirm,,0,167 223,2,223

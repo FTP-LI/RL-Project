@@ -1,0 +1,76 @@
+{
+  "pose_sha256": "e41d67e03e49a0ffaeee241632da556611c21b7b08c118522a0af3ac3a048b6b",
+  "collection": "e31cd96b7e01d5221ddb2443fb07d9d10f36d8ce0e823eaea603685063af0199",
+  "stable": {
+    "selected-first": {
+      "167": 150,
+      "223": 150,
+      "235": 0,
+      "297": 0,
+      "346": 150,
+      "352": 0,
+      "439": 150,
+      "465": 150,
+      "677": 0,
+      "836": 0
+    },
+    "selected-repeat": {
+      "167": 150,
+      "223": 150,
+      "235": 0,
+      "297": 150,
+      "346": 0,
+      "352": 0,
+      "439": 3,
+      "465": 150,
+      "677": 0,
+      "836": 0
+    },
+    "phase-a": {
+      "167": 150,
+      "223": 150,
+      "235": 0,
+      "297": 0,
+      "346": 0,
+      "352": 0,
+      "439": 3,
+      "465": 150,
+      "677": 0,
+      "836": 0
+    },
+    "phase-b": {
+      "167": 150,
+      "223": 150,
+      "235": 0,
+      "297": 0,
+      "346": 150,
+      "352": 0,
+      "439": 0,
+      "465": 150,
+      "677": 0,
+      "836": 0
+    }
+  },
+  "sources": {
+    "selected-first": {
+      "standing_sha256": "2516b8f1def4598b84f499da2c91ebe4bb0e443ab6333cee2b96bf2af4954cfc",
+      "support.json": "23f4970a43fa5f91a8a1d63baa20f26a718775cbbe4e86ec484ba3542d58c292",
+      "measured-targets.npz": "4b4c5eb51ca1d2cb90ae8d6fdd65523562680cbb9c1fd540e630a4d5bb503810"
+    },
+    "selected-repeat": {
+      "standing_sha256": "3e947ab39e9b402d479a8a51b227600ae45927a94aae702dbdc273ef654004f8",
+      "support.json": "d9d02c5268a974dcc2abf6819ffddfcb935d277a7e79fedfd02581f3ed144da0",
+      "measured-targets.npz": "fcca21537d279c9cae9871dd81873a63ecdbabb3822f7a330bc89c93aa297381"
+    },
+    "phase-a": {
+      "standing_sha256": "ae8bc7702f082867953d9b097896cff3b66c5004b50e6b786e50f40335733709",
+      "support.json": "f69a1c211cf869754895991a661e06a35755daee35ce5d659c613504b685b2c4",
+      "measured-targets.npz": "55fe91eb9ef0bafede831ca8bbe6f72cb374843ebbd021c1c0abd81f01bd8f80"
+    },
+    "phase-b": {
+      "standing_sha256": "94d1c2c6dd0accfbec71aa4265a67ff6569bfd09ac6a5cd117b383d7bd735c47",
+      "support.json": "1eab6027664755971b75c99b319bb761f3c73da7d45abb8c3640469ce26acfa7",
+      "measured-targets.npz": "48d2b2a3caee9efe2946125302ecb2c1fda7e5e0983e8c35886f850d8d14f726"
+    }
+  }
+}

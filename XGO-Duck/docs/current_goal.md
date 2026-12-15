@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 677号提示比最后一次满足支撑条件且右踝目标正在增加晚160ms和180ms。另15组同快照存档中，没有一组能在两个共同失分编号上重复找到右踝正增量。右踝对照两遍分别通过885/896和884/896，原控制为887/896和886/896。固定8例共同恢复0例，两套仰卧分组均低于原控制较高值。保留原控制和权重，实机继续暂停。
+**2026年12月15日进度。** 固定8例中只有677号两遍原控制均未通过。左髋单拍对照共改令4次，共同恢复0例。按时起身、末段持稳与滚翻准入三项均通过的原控制为888/896和887/896，左髋对照为886/896和887/896。两套仰卧分组均低于原控制较高值。保留原控制和权重，实机继续暂停。
+
+[左髋转向单拍对照](../records/reports/rise-before-unload/README.md) · [离线逐拍复查](../records/reports/rise-before-unload/review.html) · [四组慢放](../records/reports/rise-before-unload/trial.mp4) · [历史重复运行](../records/reports/rise-before-unload/repeats.png)
 
 [前倾与右踝对照](../records/reports/rise-sagittal-return/README.md) · [离线逐拍复查](../records/reports/rise-sagittal-return/review.html) · [四组慢放](../records/reports/rise-sagittal-return/matched.mp4) · [持稳成绩](../records/reports/rise-sagittal-return/comparison.png)
 
@@ -61,7 +63,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　先用677号第390、385步与同姿态通过例对齐，追踪左脚减载前的髋膝踝目标、实际角速度与双脚载荷。对297号核对第379步前的同状态响应。用15组同快照存档复查调整机会及通过例覆盖情况，再选一项可执行的同快照对照。
+**第四阶段当前任务**　先对齐439号原控制甲乙与两遍左髋对照，从交接后第19拍之前追踪右脚载荷、左髋转速和目标差的先后。用297号复核。对465和167号检查未改令时的波动。优先验证改令前同状态能否重复，再做单因素对照，保持固定8例和两套四姿态门槛。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -159,7 +161,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　此前已核验的[交接转速预警提交](https://github.com/FTP-LI/RL-Project/commit/c70d875de6c54c9c528fe26ee9d77dd8da036c17)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[右踝对照提交](https://github.com/FTP-LI/RL-Project/commit/07210efb576f52d38938a8dfa5c228d937a89200)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 

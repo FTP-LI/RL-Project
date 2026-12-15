@@ -1,0 +1,18 @@
+{
+  "covered": [
+    297,
+    439
+  ],
+  "history_pass_alerts": 0,
+  "history_pass": 98,
+  "historical": 300,
+  "eligible": true,
+  "selected_pairs": 3,
+  "pairs": [
+    "rise-restore-steps",
+    "rise-support-delay",
+    "rise-wait-floor"
+  ],
+  "source": "bb1f228f032592a14046c47f8ae43b0746159dd612f4830f919ac89f9278e413",
+  "trial": "ac09b814503e895ab705e6ecc456b99b57cbec240c23f2f867ce4352278fdccf"
+}

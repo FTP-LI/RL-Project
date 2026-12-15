@@ -1,0 +1,86 @@
+mode,source,arm,known,possible,known_count,max_count
+20,rise-blend-ramp,original,,,0,0
+20,rise-entry-tilt,original,,,0,0
+20,rise-entry-wait,original,,,0,0
+20,rise-head-free-streak,original,,,0,0
+20,rise-hip-slew,original,,,0,0
+20,rise-knee-balance,original,,,0,0
+20,rise-knee-clock,original,,,0,0
+20,rise-pitch-guard,original,,,0,0
+20,rise-pitch-memory,original,,,0,0
+20,rise-pitch-only,original,,,0,0
+20,rise-pitch-sum,original,,,0,0
+20,rise-restore-steps,original,,,0,0
+20,rise-support-delay,original,,,0,0
+20,rise-wait-confirm,original,,,0,0
+20,rise-wait-floor,original,,,0,0
+20,rise-sagittal-return,original,,,0,0
+20,rise-sagittal-return,previous_probe,,,0,0
+21,rise-blend-ramp,original,,,0,0
+21,rise-entry-tilt,original,,,0,0
+21,rise-entry-wait,original,,,0,0
+21,rise-head-free-streak,original,,,0,0
+21,rise-hip-slew,original,,,0,0
+21,rise-knee-balance,original,,,0,0
+21,rise-knee-clock,original,,,0,0
+21,rise-pitch-guard,original,,,0,0
+21,rise-pitch-memory,original,,,0,0
+21,rise-pitch-only,original,,,0,0
+21,rise-pitch-sum,original,,,0,0
+21,rise-restore-steps,original,,,0,0
+21,rise-support-delay,original,,,0,0
+21,rise-wait-confirm,original,,,0,0
+21,rise-wait-floor,original,677,677,1,1
+21,rise-sagittal-return,original,677,677,1,1
+21,rise-sagittal-return,previous_probe,677,677,1,1
+22,rise-blend-ramp,original,,,0,0
+22,rise-entry-tilt,original,,,0,0
+22,rise-entry-wait,original,,,0,0
+22,rise-head-free-streak,original,,,0,0
+22,rise-hip-slew,original,,,0,0
+22,rise-knee-balance,original,,,0,0
+22,rise-knee-clock,original,,,0,0
+22,rise-pitch-guard,original,,,0,0
+22,rise-pitch-memory,original,,,0,0
+22,rise-pitch-only,original,,,0,0
+22,rise-pitch-sum,original,,,0,0
+22,rise-restore-steps,original,,,0,0
+22,rise-support-delay,original,,,0,0
+22,rise-wait-confirm,original,,677,0,1
+22,rise-wait-floor,original,,,0,0
+22,rise-sagittal-return,original,,,0,0
+22,rise-sagittal-return,previous_probe,,,0,0
+first,rise-blend-ramp,original,,677,0,1
+first,rise-entry-tilt,original,,297 439 677,0,3
+first,rise-entry-wait,original,439 677,439 677,2,2
+first,rise-head-free-streak,original,,297 677,0,2
+first,rise-hip-slew,original,,,0,0
+first,rise-knee-balance,original,,439 677,0,2
+first,rise-knee-clock,original,677,677,1,1
+first,rise-pitch-guard,original,297 677,297 677,2,2
+first,rise-pitch-memory,original,,297 439 677,0,3
+first,rise-pitch-only,original,,677,0,1
+first,rise-pitch-sum,original,297 439 677,297 439 677,3,3
+first,rise-restore-steps,original,297 439 677,297 439 677,3,3
+first,rise-support-delay,original,297 439 677,297 439 677,3,3
+first,rise-wait-confirm,original,,297 439 677,0,3
+first,rise-wait-floor,original,297 439 677,297 439 677,3,3
+first,rise-sagittal-return,original,297 677,297 677,2,2
+first,rise-sagittal-return,previous_probe,297 439 677,297 439 677,3,3
+any,rise-blend-ramp,original,,677,0,1
+any,rise-entry-tilt,original,,297 439 677,0,3
+any,rise-entry-wait,original,439 677,439 677,2,2
+any,rise-head-free-streak,original,,297 677,0,2
+any,rise-hip-slew,original,,,0,0
+any,rise-knee-balance,original,,439 677,0,2
+any,rise-knee-clock,original,677,677,1,1
+any,rise-pitch-guard,original,297 677,297 677,2,2
+any,rise-pitch-memory,original,,297 439 677,0,3
+any,rise-pitch-only,original,,677,0,1
+any,rise-pitch-sum,original,297 439 677,297 439 677,3,3
+any,rise-restore-steps,original,297 439 677,297 439 677,3,3
+any,rise-support-delay,original,297 439 677,297 439 677,3,3
+any,rise-wait-confirm,original,,297 439 677,0,3
+any,rise-wait-floor,original,297 439 677,297 439 677,3,3
+any,rise-sagittal-return,original,297 677,297 677,2,2
+any,rise-sagittal-return,previous_probe,297 439 677,297 439 677,3,3

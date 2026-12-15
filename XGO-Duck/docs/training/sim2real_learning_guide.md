@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[为什么同一拍的动作要看两个时间](#为什么同一拍的动作要看两个时间)
+
 [为什么出现提示却没有改动作](#为什么出现提示却没有改动作)
 
 [为什么同一声提醒有时可以不改动作](#为什么同一声提醒有时可以不改动作)
@@ -800,6 +802,39 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 为什么同一拍的动作要看两个时间
+
+先看[677号三路慢放](../../records/reports/rise-before-unload/matched.mp4)。画面停在420ms时，先遮住底部成绩，读每列顶部的步号。左边374，中间372，右边371。三列都在站立控制接手后的第21拍。就像三个人错开时间出发，比较谁先迈第二步要从各自出发时开始计时。核对第401步是否站稳，三列又要回到同一个步号。
+
+**自己算一次左髋转向。** 在VS Code打开XGO-Duck目录，在PowerShell运行下面的只读命令。只需工程里的表格。
+
+```powershell
+$folder = 'records/reports/rise-before-unload'
+Import-Csv "$folder/aligned.csv" |
+    Where-Object { $_.age -eq '21' } |
+    Select-Object path,k,age,@{Name='目标变化';Expression={
+        [math]::Round(([double]$_.left_hip_pitch_target - [double]$_.left_hip_pitch_previous),3)
+    }},left_hip_pitch_speed
+```
+
+预期有三行。reference是历史通过例，A和B是上一轮右踝对照的两次记录。目标变化依次为+0.025、−0.040和−0.011rad。看最后一列，三路实际转速仍为正。指令已经开始减小，关节仍可能继续向原方向转。[对照截图](../../records/reports/rise-before-unload/age-21.png)
+
+**再看新试验有没有真的改动作。** 打开[左髋逐拍复查页](../../records/reports/rise-before-unload/review.html)，选297号，点击跳到改令的按钮。也可以用下列命令查看所有发生改动的行。
+
+```powershell
+Import-Csv "$folder/commands.csv" |
+    Where-Object { [math]::Abs([double]$_.received - [double]$_.normal) -gt 0.00002 } |
+    Select-Object role,world,k,age,normal,received,angle
+```
+
+normal是当前状态下原控制想发的目标，received是仿真实际收到的目标，angle是发令前已经测到的角度。比较前两列目标能确认改动是否送到。再到[转向前后记录](../../records/reports/rise-before-unload/around-turn.csv)找同一组、同一编号，比较ms为0与60时的angle，才能看出随后三拍实际转了多少。
+
+预期输出4行。phase-a对应左髋对照甲，在439号第386步和677号第377步改令。phase-b对应左髋对照乙，在297号第378步和439号第385步改令。以439号甲为例，第386步发令前实测−0.3190rad，实发−0.2708rad，先算出约+0.048rad的差。40ms后再算，这个差变成−0.030rad。[第386步截图](../../records/reports/rise-before-unload/group-1-step-386.png) · [实测曲线](../../records/reports/rise-before-unload/trial.png)
+
+**最后判成绩。** 在[逐例判定表](../../records/reports/rise-before-unload/decisions.csv)找439号。原控制甲已站满150拍，乙只合格3拍，所以它属于要保住的编号。两遍都缺的是677号。即使这次能把677号救回来，也只有1个编号，达不到共同恢复2例的要求。看[历史重复运行图](../../records/reports/rise-before-unload/repeats.png)第7组，两遍总分相同，四个编号的通过情况却不同。这就是要核对编号的原因。
+
+[完整复查步骤](../../records/reports/rise-before-unload/README.md#自己复算) · [四组慢放](../../records/reports/rise-before-unload/trial.mp4)
 
 ### 为什么出现提示却没有改动作
 
