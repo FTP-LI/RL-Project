@@ -1,0 +1,17 @@
+tag,a,b,first_velocity_bit,first_target_bit,target_over_tol,head,rate_over_tol,controller,head_before_any_target,head_before_effect,entry_a,entry_b,stable_a,stable_b
+297-low,original-a,original-b,349,351,354,,360,,0,0,350,350,150,150
+297-low,alternate-a,alternate-b,349,350,353,,361,,0,0,350,350,150,150
+297-low,original-a,alternate-a,349,348,348,,350,,0,0,350,350,150,150
+297-low,original-b,alternate-b,349,348,348,,350,,0,0,350,350,150,150
+297-high,original-a,original-b,349,351,355,,361,,0,0,351,351,149,150
+297-high,alternate-a,alternate-b,349,350,351,351,351,351,0,1,351,354,146,0
+297-high,original-a,alternate-a,349,348,348,350,350,,0,0,351,351,149,146
+297-high,original-b,alternate-b,349,348,348,350,350,351,0,0,351,354,150,0
+439,original-a,original-b,357,360,363,,379,,0,0,361,361,150,150
+439,alternate-a,alternate-b,357,358,362,,372,,0,0,358,358,150,150
+439,original-a,alternate-a,357,356,356,358,358,358,0,0,361,358,150,150
+439,original-b,alternate-b,357,356,356,358,358,358,0,0,361,358,150,150
+677,original-a,original-b,353,354,359,,364,,0,0,354,354,150,150
+677,alternate-a,alternate-b,353,355,359,,365,,0,0,354,354,150,150
+677,original-a,alternate-a,353,354,361,,364,,0,0,354,354,150,150
+677,original-b,alternate-b,353,355,364,,365,,0,0,354,354,150,150

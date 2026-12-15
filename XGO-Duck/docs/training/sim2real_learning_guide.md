@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,47 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 早接手就一定站得稳吗
+
+先看[第401步截图](../../records/reports/rise-neck-tick/step-401.png)的第二行。左两格是原控制，右两格是只调了一次颈部角度的结果。每组都从相同姿态跑甲、乙两遍。右边最后一格已经倒下，为什么画面还写着“已接手”？因为接手只说明控制程序从起身切换到了站立。接下来还要连续站稳3秒。
+
+**第一步，找出谁真的提前了。** 用VS Code打开XGO-Duck文件夹，选择“终端→新建终端”，把下面一段粘到PowerShell执行。命令只读文件，无须启动训练或连接小鸭。
+
+```powershell
+Import-Csv records/reports/rise-neck-tick/pairs.csv |
+  Format-Table tag,rep,trigger,old_entry,new_entry,old_stable,new_stable
+```
+
+应该看到8行。tag是场景，rep的a、b代表甲、乙，trigger为1才表示真正改了指令。entry是接手步号，stable是第401至550步的合格拍数。每拍20ms，150拍全部合格才算通过。
+
+* 看439号。两行都从361变成358，提前3拍即60ms，原来和现在都得150。提前接手没有增加通过数。
+* 看297-high的b行。接手从351推迟到354，合格拍数从150变为0。打开[同步慢放](../../records/reports/rise-neck-tick/wait.mp4)，在第354步附近观察第二行最右格，再看到第401步。
+* 看677号。两行trigger都是0。它能站稳，这次没有用到改动。
+
+**第二步，找另一次失分。** 同一行第三格看上去站得挺好，为什么只有146拍合格？执行下列命令筛出从第401步开始不合格的拍。
+
+```powershell
+Import-Csv records/reports/rise-neck-tick/motion.csv |
+  Where-Object { $_.tag -eq '297-high' -and $_.arm -eq 'alternate-a' -and [int]$_.k -ge 401 -and $_.good -eq '0' } |
+  Format-Table k,speed,left,right
+```
+
+应看到第413、419、424、425步。第419步left为0，说明左脚没有接触地面。另三行的speed是机身转速，都超过了1rad/s。150减4就是146。可以对照[持稳曲线](../../records/reports/rise-neck-tick/handoff.png)复查。
+
+**第三步，目标加了一个刻度，头为什么反而更低？** 打开[颈部响应图](../../records/reports/rise-neck-tick/response.png)，再按下列命令比较发出命令40ms后的甲组。数值均为调整后减原控制，单位为微米，1微米等于0.001毫米。
+
+```powershell
+Import-Csv records/reports/rise-neck-tick/geometry.csv |
+  Where-Object { $_.ms -eq '40' -and $_.rep -eq 'a' } |
+  Format-Table tag,base_um,rotation_um,neck_um,difference_um,old_head,new_head
+```
+
+297-high的头部最低点下降约21.46微米，其中机身转动对应下降18.36微米，颈部角度只对应下降0.22微米。439号的机身转动则对应上升26.36微米。要弄清头为什么碰地，需要把整个身体的姿态一起看。表里能读出各部分对高度差的贡献，哪股力先改变了转动还要看更密的采样。
+
+**再练一次。** 打开[677号脚部接触记录](../../records/reports/stand-contact-refresh/changed.csv)，找到第421和422步。第421步刷新后左脚有4个接触点，第422步变成0个。把两拍一起看，就知道左脚离地的标记移到了下一拍。[接触刷新图](../../records/reports/stand-contact-refresh/refresh.png)也标出了这两拍。
+
+[试验完整记录](../../records/reports/rise-neck-tick/README.md) · [固定电机输入的例子](../../records/reports/rise-motor-replay/README.md) · [脚部接触的两种时刻](../../records/reports/stand-contact-refresh/README.md)
 
 ### 设置少等一拍为什么反而更晚接手
 

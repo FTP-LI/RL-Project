@@ -1,0 +1,104 @@
+{
+  "raw_sha": "26901110fabc7ec92594cae9ec01616ed8fa69bd9ad55c886568a68827925868",
+  "snapshot": {
+    "state_sha256": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0",
+    "fields": 346,
+    "warp_bytes": 249227808,
+    "counters": [
+      348,
+      1740
+    ]
+  },
+  "replays": [
+    {
+      "track": 0,
+      "file": "repeat-1.npz",
+      "sha": "3861e6ede3c799bebe0b8ede68dbf5a5b6b88a59cb862d34446673234c3efba8",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 1,
+      "file": "repeat-2.npz",
+      "sha": "7396d2d5f424dd1ec61974ac5262b404a5c36c077526413ab640683d06b074f8",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 3,
+      "file": "repeat-3.npz",
+      "sha": "c19c07b6411302fce54ac1af0bd717e34b28e784b34ba800701e4614161f2e1a",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 3,
+      "file": "repeat-4.npz",
+      "sha": "e7cc0a7678712027ae46d4aa302a0bb522e7cab647eacc4659b0eaa69a7a3c44",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 1,
+      "file": "repeat-5.npz",
+      "sha": "0218a9f5df268472540a39e5f5bd92f64a8042f35921ef00016ab944ca6e2c45",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 0,
+      "file": "repeat-6.npz",
+      "sha": "1fc7155e1842b24a851af24e4b621d9fdcae20e7a29826f1ce83b4c8f2c4eed1",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 1,
+      "file": "repeat-7.npz",
+      "sha": "65fc7ea5a4cfce78bee4a8a30cde7489fd66a2d069edbe6982bcf6d62b0d77ce",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 0,
+      "file": "repeat-8.npz",
+      "sha": "e5f3361d3e28024df5edc6200c0b85919fa2cbd50d88a856a1bf24dc5761cb89",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 3,
+      "file": "repeat-9.npz",
+      "sha": "94ac6d2802d45630949dd66510895af5e27d9200cabe5d95bb97e4a9b71d3d6d",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 3,
+      "file": "repeat-10.npz",
+      "sha": "609588ee71f3062826d71a4407d60379d51cb674b7257c3f7506ce818b7f7ac4",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 0,
+      "file": "repeat-11.npz",
+      "sha": "e08f1b4384524f3b2bd58928feba878db00a1ad6f5dff10ed7f7be3d34270032",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    },
+    {
+      "track": 1,
+      "file": "repeat-12.npz",
+      "sha": "5c1e1c5a407bb5aadf81001a266f2d1f14fd151fb145521e5a8a99eab7de91c2",
+      "received": "590dddd2439b3560099dfb3e86df967ae1f160146a1ec08875998db40cc434ab",
+      "physical": "e919ab463830213fafca9af2d0fd859f0bdc346bfa8b9fe593cf5ad51db413e0"
+    }
+  ],
+  "world": 297,
+  "seed": 1257,
+  "physics_ms": 4,
+  "controls": 24,
+  "hardware_io": false,
+  "learning_updates": 0
+}

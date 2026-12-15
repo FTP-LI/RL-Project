@@ -1,0 +1,25 @@
+RUN 1 track 0 end_ms 20 head 1
+RUN 1 track 0 end_ms 40 head 1
+RUN 2 track 1 end_ms 20 head 1
+RUN 2 track 1 end_ms 40 head 0
+RUN 3 track 3 end_ms 20 head 1
+RUN 3 track 3 end_ms 40 head 0
+RUN 4 track 3 end_ms 20 head 1
+RUN 4 track 3 end_ms 40 head 0
+RUN 5 track 1 end_ms 20 head 1
+RUN 5 track 1 end_ms 40 head 0
+RUN 6 track 0 end_ms 20 head 1
+RUN 6 track 0 end_ms 40 head 0
+RUN 7 track 1 end_ms 20 head 1
+RUN 7 track 1 end_ms 40 head 0
+RUN 8 track 0 end_ms 20 head 1
+RUN 8 track 0 end_ms 40 head 0
+RUN 9 track 3 end_ms 20 head 1
+RUN 9 track 3 end_ms 40 head 0
+RUN 10 track 3 end_ms 20 head 1
+RUN 10 track 3 end_ms 40 head 0
+RUN 11 track 0 end_ms 20 head 1
+RUN 11 track 0 end_ms 40 head 0
+RUN 12 track 1 end_ms 20 head 1
+RUN 12 track 1 end_ms 40 head 0
+CLOSED 12 24

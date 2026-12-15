@@ -1,0 +1,23 @@
+{
+  "created": "2026-12-15T09:58:24.205414+08:00",
+  "query": "rise-wait-floor",
+  "sources": {
+    "records/reports/rise-wait-floor/conditions.npz": "58fd3d38c84f40739cbb22ece767c746493310ace012fab47816db1236954f9e",
+    "records/reports/rise-wait-floor/motion.csv": "b167132c90d2ef565b0e3a5d9ea8723716ef5132b5bcf971ce8e3f1a385d9ad4",
+    "records/reports/stand-imu-shift/events.csv": "fe2a05b034d65e006fa59b5934bdcc9570099358c12d815a8fc28452cb570e76",
+    "records/reports/stand-imu-shift/summary.csv": "5d7845bd9d82beedd66d01a8b072309854de7341236e220679429326f02555c7",
+    "records/experiments/stand-contact-refresh/protocol.md": "9833b5df0496bb4fc6ad44633e845d14708430a31434de9d72d3890f7885c715"
+  },
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "support-a",
+    "floor-a",
+    "floor-b",
+    "support-b"
+  ],
+  "first": 401,
+  "last": 550,
+  "hardware_io": false,
+  "learning_updates": 0
+}

@@ -1,0 +1,4 @@
+role,world,k,old,fresh,old_left,old_right,new_left,new_right,points_left,points_right
+floor-b,677,421,0,1,0,1,1,1,4,4
+floor-b,677,422,1,0,1,1,0,1,0,4
+floor-b,677,427,1,0,1,1,1,0,4,0
