@@ -1,0 +1,16 @@
+{
+  "fixed": "4104219b8f4e275ea681341444a72602bcad94779e51c060dafa5299ece7a53b",
+  "motor": "e2a3f2724480af3e0923c4e8f0cab81f3365083d1280560dcd16a523af6d436c",
+  "feedback": "a4f471e2bd7c4b80048d2b79f1d479e8b6cf2cbf1a62d70c2d476778eabad945",
+  "home": "0f4f33f50e04a1e5cbfedf622c998f005eebe9c3290041a838b2b19f69efad5e",
+  "window": [
+    350,
+    352
+  ],
+  "decision": [
+    352,
+    356
+  ],
+  "learning_updates": 0,
+  "hardware_io": false
+}

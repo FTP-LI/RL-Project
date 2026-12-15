@@ -1,0 +1,9 @@
+test_world,test_step,role,limit_exclusive,affected_frames,affected_worlds,affected_windows
+584,555,selected-first,1.0,47681,888,45237
+677,414,selected-first,2.0004883,316,260,10873
+677,424,selected-first,2.0002441,508,393,15985
+316,409,selected-first,1.9980469,1514,678,28721
+584,555,selected-repeat,1.0,47862,891,45360
+677,414,selected-repeat,2.0004883,366,276,11556
+677,424,selected-repeat,2.0002441,548,395,16141
+316,409,selected-repeat,1.9980469,1574,699,29292

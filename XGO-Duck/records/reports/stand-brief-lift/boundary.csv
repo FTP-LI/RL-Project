@@ -1,0 +1,9 @@
+role,fault,states,requested,timely,both,requested_without_timely,timely_without_request,invalid,locked,trial
+selected-first,normal,896,887,887,887,0,0,0,0,887
+selected-first,whole,896,887,887,887,0,0,896,896,0
+selected-first,imu,896,887,887,887,0,0,896,896,0
+selected-first,joint,896,887,887,887,0,0,896,896,0
+selected-repeat,normal,896,891,889,889,2,0,0,0,889
+selected-repeat,whole,896,891,889,889,2,0,896,896,0
+selected-repeat,imu,896,891,889,889,2,0,896,896,0
+selected-repeat,joint,896,891,889,889,2,0,896,896,0

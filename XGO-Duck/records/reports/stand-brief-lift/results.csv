@@ -1,0 +1,13 @@
+role,method,scope,limit,n,actual,accepted,false_accept,miss
+selected-first,original,frame,3.001709,179200,177417,177417,0,0
+selected-first,original,step550,3.001709,896,887,887,0,0
+selected-first,original,window,3.001709,45696,45237,45237,0,0
+selected-first,screen,frame,3.001709,179200,177417,177417,0,0
+selected-first,screen,step550,3.001709,896,887,887,0,0
+selected-first,screen,window,3.001709,45696,45237,45237,0,0
+selected-repeat,original,frame,3.001709,179200,178188,178189,5,4
+selected-repeat,original,step550,3.001709,896,889,889,0,0
+selected-repeat,original,window,3.001709,45696,45362,45419,59,2
+selected-repeat,screen,frame,3.001709,179200,178188,178187,5,6
+selected-repeat,screen,step550,3.001709,896,889,889,0,0
+selected-repeat,screen,window,3.001709,45696,45362,45412,52,2

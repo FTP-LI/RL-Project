@@ -1,0 +1,50 @@
+{
+  "hardware_io": false,
+  "worlds": [
+    316,
+    428,
+    584,
+    677
+  ],
+  "roles": [
+    "selected-first",
+    "selected-repeat"
+  ],
+  "runtime": "1.22.1",
+  "project": {
+    "walk": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+    "getup": "4b7218626246bb89aa0f6e2015a502e9e094d614b9b3d11ef5df16785cff20bf",
+    "roulade": "78ce60f9e9c8752a8689a47825938a0dbeff02bca9079b2667409542b97e3e7a"
+  },
+  "whole": {
+    "restored": {
+      "walk": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+      "getup": "0aa9466310dddc17438e42a28d9fa20bd869b4ee0568c7b6d5bfef85e53cbb94",
+      "roulade": "4244090442d4025817d3c041174206ab4f91bc07294ef5fbc4e5643ffdb76e1a"
+    },
+    "rejected": true,
+    "locked": 8,
+    "verified": 8
+  },
+  "imu": {
+    "restored": {
+      "walk": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+      "getup": "0aa9466310dddc17438e42a28d9fa20bd869b4ee0568c7b6d5bfef85e53cbb94",
+      "roulade": "4244090442d4025817d3c041174206ab4f91bc07294ef5fbc4e5643ffdb76e1a"
+    },
+    "rejected": true,
+    "locked": 8,
+    "verified": 8
+  },
+  "joint": {
+    "restored": {
+      "walk": "1fc079512fe3fe23e274e7a9d8c9ad007e88439f0385ecf20c9596e57886249f",
+      "getup": "0aa9466310dddc17438e42a28d9fa20bd869b4ee0568c7b6d5bfef85e53cbb94",
+      "roulade": "4244090442d4025817d3c041174206ab4f91bc07294ef5fbc4e5643ffdb76e1a"
+    },
+    "rejected": true,
+    "locked": 8,
+    "verified": 8
+  },
+  "requests": "74e361d632857598204bb03a8bb6a65db349a0ad6b0e5b9ceab483c8ce130239"
+}

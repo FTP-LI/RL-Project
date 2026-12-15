@@ -1,0 +1,26 @@
+{
+  "parent": "90a6e7ffb5224b380e4046eaef262f9f277b3db6f58a9eef6c0065b18f03ef3b",
+  "events": [
+    [
+      584,
+      555
+    ],
+    [
+      677,
+      414
+    ],
+    [
+      677,
+      424
+    ],
+    [
+      316,
+      409
+    ]
+  ],
+  "positions": 4095,
+  "speeds": 4096,
+  "period_ms": 20,
+  "source": "3478bd1dd57a1cbde842fb9bef2cc63228b85612b3e974075ce66cfb7bdcbda7",
+  "hardware_io": false
+}

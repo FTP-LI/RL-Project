@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[看懂接手时刻](#为什么最后一个色块不能决定是否接手) · [自己算第415步并核对异常包](#为什么少了七个错误窗口仍不采用新方法)
+
 [同样四个点为什么支撑位置会变](#同样四个点为什么支撑位置会变)
 
 [同一拍为什么没接手](#两遍膝角都够了为什么晚一步接手) · [四个触点](#四个触点为什么撑不住) · [重叠窗口](#只离地一拍为什么会错46次)
@@ -788,6 +790,46 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 为什么最后一个色块不能决定是否接手
+
+打开[交接前60ms图](../../records/reports/rise-unload-duration/comparison.png)，看上面两行。每个色块代表4ms，蓝色表示头部没有垂直力。297号两遍各有6格蓝色，累计都是24ms。数一数最长连在一起的蓝色，甲有3格，乙有2格。两遍最后一格都是橙色。为什么乙可以交接？
+
+在XGO-Duck目录的PowerShell运行下面一段，只读取表格。
+
+```powershell
+Import-Csv records/reports/rise-unload-duration/decisions.csv |
+    Where-Object { $_.tag -eq '297' -and $_.arm -like 'alternate-*' -and $_.k -eq '352' } |
+    Format-Table arm,total,longest,prior_bw,head_bw,role
+```
+
+**预期结果**　prior_bw是上一次求解记录，两个数都大于0。head_bw是发令时读到的载荷占体重的比例，甲约0.101，乙为0。查看role，甲是wait，乙是enter。其他条件已经满足，控制器按当前接触标记决定是否接手。比较[第352步画面](../../records/reports/rise-knee-feedback/step-352.png)和[动作慢放](../../records/reports/rise-knee-feedback/phase.mp4)，试着找出甲实际接手的步号。[核对答案](../../records/reports/rise-unload-duration/README.md)
+
+### 为什么少了七个错误窗口仍不采用新方法
+
+先打开[复遍677号曲线](../../records/reports/stand-brief-lift/comparison.png)。横轴为控制步，橙色叉号表示一只脚失去接触，空心圆是新检查拦下的时刻。看第414步和第415步，哪一步更需要被拦下？
+
+```powershell
+Import-Csv records/reports/stand-brief-lift/cases.csv |
+    Where-Object { $_.world -eq '677' -and $_.event -eq '414' -and $_.group -eq 'repeat' } |
+    Format-Table k,left,right,original,screen,peak,error
+```
+
+**先看脚，再看判断。** left为0表示左脚失去接触。original为1表示原方法确认支撑，screen为1表示加检查后仍确认。第414步左脚接触为0，两种方法都判为1。第415步两只脚都已恢复接触，新检查反而判为0。
+
+**自己算一遍。** [关节明细](../../records/reports/stand-brief-lift/joints.csv)中第415步的左髋侧摆关节left_hip_roll从41格变为31格，实际走了−10格。本拍末速度为−15个计数，按[刻度换算](../../records/reports/stand-servo-resolution/README.md)推算约−14.996格，两者相差4.996格，超过首遍上限3.002格。位移变化很大时，脚已经重新着地了。
+
+第415和418步被错误拦下，连带影响末步为561到567的7个窗口。不能把这些窗口算成找回了7次离地。[查看全部对照](../../records/reports/stand-brief-lift/README.md)
+
+**再查一次切换。** 把下面命令的最后一列trial理解成“允许在电脑上试算”。它不向机器人发送命令。
+
+```powershell
+Import-Csv records/reports/stand-brief-lift/focus.csv |
+    Where-Object { $_.role -eq 'selected-repeat' -and $_.world -eq '428' } |
+    Format-Table fault,requested,timely,errors,locked,trial
+```
+
+正常包normal的trial为1。重复整包whole、惯性时间戳停更imu、关节有效位缺失joint三行的locked都为1，trial都为0。把428改为316，正常包也不能试算，因为第550步没有按时站稳。换回原厂模型后还需核对新推理对象的输出，见[电脑端回退演练](../../records/reports/slot-runtime-recovery/README.md)。
 
 ### 同样四个点为什么支撑位置会变
 

@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 交接时机与电脑端切换验证
+
+[交接前60ms](../../records/reports/rise-unload-duration/README.md) · [接触时序](../../records/reports/rise-unload-duration/comparison.png) · [动作慢放](../../records/reports/rise-knee-feedback/phase.mp4) · [短暂离地与模型回退](../../records/reports/stand-brief-lift/README.md) · [位移偏差](../../records/reports/stand-brief-lift/comparison.png)
+
+在双膝反馈闭环的较早交接步对齐，297号成功那遍最长连续卸载8ms，另一遍12ms。677号成功那遍16ms，另一遍12ms。保留当拍接触保护。
+
+低摩擦复遍677号的位移检查误拦了第415、418步正常支撑，不采用。第600步的三类异常包均阻止候选试算。电脑临时副本恢复原厂模型并重建推理对象后，1008个关节请求值与原厂参考逐项一致。离线包检查和临时目录推理尚未参与闭环运动。
+
 ### 相同输入下的支撑差异
 
 [固定姿态接触复查](../../records/reports/rise-contact-translation/README.md) · [原位与平移对照图](../../records/reports/rise-contact-translation/comparison.png)

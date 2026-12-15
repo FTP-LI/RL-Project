@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 固定求解前姿态只平移水平坐标，677号24ms左脚的明显接触分歧由4/8对变为0/8对，297号32ms头部由3/8对变为0/8对。两例在40ms仍各有4/8对分歧。第349步的转速、倾角和双膝反馈对随后三拍的支撑次数没有一致的提示。1440个重放时刻中双脚均满足载荷要求，次数差来自头部。保留原验收坐标和控制。续训与实机操作暂停。
+**2026年12月15日进度。** 在双膝反馈闭环的较早交接步对齐，297号成功那遍最长连续卸载8ms，另一遍12ms。677号成功那遍16ms，另一遍12ms。保留当拍接触保护。低摩擦复遍677号的位移检查误拦了第415、418步正常支撑，不采用。第600步的三类异常包均阻止候选试算。电脑临时副本恢复原厂模型并重建推理对象后，1008个关节请求值与原厂参考逐项一致。权重、正式验收与实机暂停安排保持。
+
+[交接前60ms](../records/reports/rise-unload-duration/README.md) · [接触时序](../records/reports/rise-unload-duration/comparison.png) · [动作慢放](../records/reports/rise-knee-feedback/phase.mp4) · [短暂离地与模型回退](../records/reports/stand-brief-lift/README.md) · [位移偏差](../records/reports/stand-brief-lift/comparison.png)
 
 [固定姿态接触复查](../records/reports/rise-contact-translation/README.md) · [原位与平移对照图](../records/reports/rise-contact-translation/comparison.png)
 
@@ -49,7 +51,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　用原位已有轨迹比较头部无力的总次数与最长连续时间，对齐第352至356步原闭环交接保护。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+**第四阶段当前任务**　从原始闭环各自接手时刻对齐297号、677号与439号。比较接手后首个100ms的关节限速、模型动作历史与实际转速，检查成功例是否都更早接住机身。先用同状态输入区分模型输出与控制限幅，只改有共同证据的一项。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -147,7 +149,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　此前已核验的[固定输入重放提交](https://github.com/FTP-LI/RL-Project/commit/623ebba34e695d63a118d27b10e359bbde6a8e48)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[固定姿态接触复查提交](https://github.com/FTP-LI/RL-Project/commit/7b311a3d514dbecb55c4385e7e4cc5789cdc2e6f)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 
@@ -449,12 +451,16 @@
 |3．运动速度|配对复验通过|[前进和左右平移](../records/reports/walk-speed-retest/README.md)及[左转限幅](../records/reports/turn-left-instant/cap-decision.json)，整段另验|
 |4．九动作全程|进行中|[全批双膝目标对照](../records/reports/rise-knee-batch/README.md)中，固定8例共同恢复0例。随后[左脚受力区复查](../records/reports/rise-sole-regions/README.md)显示换区与持续有力的改善方向不一致。最新[双膝反馈局部复验](../records/reports/rise-knee-feedback/README.md)仅覆盖名单内3例和名单外参照465号，共同新增0例。保留原控制与权重。|
 |5．续训与独立验收|待第四阶段结果|根据可重复的速度偏差决定是否等预算续训。新方案用未参与调参的独立初态验收|
-|6．电脑端迁移验证|待补验|已核对[反馈误差](../records/reports/stand-feedback-sensitivity/README.md)，已复放[原厂姿态融合](../records/reports/stand-fusion-reference/README.md)，已查[足底相对运动](../records/reports/roll-sole-motion/README.md)，已查[头部相对脚底间隙](../records/reports/stand-sole-reference/README.md)，已查单脚识别和三槽回退，已查[旧帧误确认](../records/reports/stand-repeated-frame/README.md)。已查[连续路线重新确认](../records/reports/stand-route-freshness/README.md)。对齐584号第555步、677号第414和424步的离地与正常支撑读数，用316号复核。先查关节反馈能否区分短暂离地，再查反馈恢复、闭环切换与回退。|
+|6．电脑端迁移验证|待补验|已核对[反馈误差](../records/reports/stand-feedback-sensitivity/README.md)，已复放[原厂姿态融合](../records/reports/stand-fusion-reference/README.md)，已查[足底相对运动](../records/reports/roll-sole-motion/README.md)，已查[头部相对脚底间隙](../records/reports/stand-sole-reference/README.md)，已查单脚识别和三槽回退，已查[旧帧误确认](../records/reports/stand-repeated-frame/README.md)。已查[连续路线重新确认](../records/reports/stand-route-freshness/README.md)。[短暂离地和异常包回退](../records/reports/stand-brief-lift/README.md)已离线复核。在电脑仿真中接入只记录判定的包检查器，核对第550至600步完整反馈流、实际动作历史与模式切换。比较正常与异常的同快照结果，检查动作限速和回退后的连续响应。保留原保护，实机暂停。|
 |7．现场验收|按要求暂停|保留[原厂标定、手柄、换模与回退清单](runbooks/hardware_acceptance_checklist.md)，等待明确恢复|
 
 [原方案独立验收](../records/reports/standing-transfer-independent/README.md) · [训练记录](../records/training-current.md) · [学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
 ### 本轮安排
+
+[第六阶段短暂离地核对](../records/experiments/stand-brief-lift/protocol.md) · [按反馈包恢复计时](../records/experiments/stand-brief-lift/recovery.md) · [切换时的异常包与回退](../records/experiments/stand-brief-lift/slots.md)
+
+[连续卸载与交接保护](../records/experiments/rise-unload-duration/protocol.md)
 
 [第349步可读反馈](../records/experiments/rise-contact-translation/feedback.md)
 
@@ -474,7 +480,7 @@
 
 [677号左踝对照](../records/reports/rise-fixed-sole-677/README.md) · [同步慢放](../records/reports/rise-fixed-sole-677/replay.mp4) · [受力位置与支撑](../records/reports/rise-fixed-sole-677/comparison.png) · [踝轴力矩与实测角度](../records/reports/rise-fixed-sole-677/moment.png)
 
-用原位已有轨迹比较头部无力的总次数与最长连续时间，对齐第352至356步原闭环交接保护。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+从原始闭环各自接手时刻对齐297号、677号与439号。比较接手后首个100ms的关节限速、模型动作历史与实际转速，检查成功例是否都更早接住机身。先用同状态输入区分模型输出与控制限幅，只改有共同证据的一项。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
 
 [第365步左踝单项对照](../records/experiments/rise-fixed-sole-677/probe.md) · [发令前共同恢复](../records/experiments/rise-fixed-sole-677/exact.md)
 
@@ -484,7 +490,7 @@
 
 上次复查已结束，详见本轮左踝对照。
 
-另用6组历史轨迹复查反馈停更，6种停更组合造成整段误确认，都来自历史倾角乙组677号第410步。识别旧帧后需要重新积累连续读数。已查[连续路线重新确认](../records/reports/stand-route-freshness/README.md)。对齐584号第555步、677号第414和424步的离地与正常支撑读数，用316号复核。先查关节反馈能否区分短暂离地，再查反馈恢复、闭环切换与回退。
+另用6组历史轨迹复查反馈停更，6种停更组合造成整段误确认，都来自历史倾角乙组677号第410步。识别旧帧后需要重新积累连续读数。已查[连续路线重新确认](../records/reports/stand-route-freshness/README.md)。[短暂离地和异常包回退](../records/reports/stand-brief-lift/README.md)已离线复核。在电脑仿真中接入只记录判定的包检查器，核对第550至600步完整反馈流、实际动作历史与模式切换。比较正常与异常的同快照结果，检查动作限速和回退后的连续响应。保留原保护，实机暂停。
 
 [677号右踝跨前段复验](../records/experiments/rise-ankle-677-repeats/protocol.md)
 
