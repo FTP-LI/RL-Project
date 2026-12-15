@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-turn-wrench",
+  "current_phase": "rise-shear-terms",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐297号接手后第8至16拍，分开核对右脚压力中心、水平力和力臂，找出第12拍力矩偏离前最早的关节目标与实测动作差异。用677号和439号复核，再选单项从分歧前同状态做两遍原控制和候选对照。",
+      "next": "在双膝条件延后交接且第9拍右踝目标上调时，只把该拍上调量减半。先从发令前同一状态复验两遍不改动的双膝候选和一组单拍对照，核对实际改令、右脚力矩和末段150拍，覆盖297、677、439号及已通过例。局部筛查通过后另与正式原控制配对验收。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -395,7 +395,8 @@
       "knee_phase": "records/reports/rise-knee-phase/README.md",
       "knee_batch": "records/reports/rise-knee-batch/README.md",
       "turn_history": "records/reports/rise-turn-history/README.md",
-      "turn_wrench": "records/reports/rise-turn-wrench/README.md"
+      "turn_wrench": "records/reports/rise-turn-wrench/README.md",
+      "shear_terms": "records/reports/rise-shear-terms/README.md"
     },
     {
       "order": 5,
@@ -5705,5 +5706,29 @@
     "conclusion": "从第175步补录双膝候选，两遍三项通过数为887/896和888/896。677号两遍均合格150拍，297号分别合格0拍和150拍，439号均未通过。297号对齐站立接手后，补录甲右脚力矩从第12拍持续偏离三条通过轨迹，躯干转速从第14拍持续偏离。三档判据的起点均相差2拍。本轮只补录候选。上次正式对照的固定8例共同恢复0例。保留原控制与权重，续训和实机操作暂停。",
     "next": "对齐297号接手后第8至16拍，分开核对右脚压力中心、水平力和力臂，找出第12拍力矩偏离前最早的关节目标与实测动作差异。用677号和439号复核，再选单项从分歧前同状态做两遍原控制和候选对照。",
     "eligible_for_route": false
+  },
+  "rise_shear_terms": {
+    "status": "reviewed",
+    "started": "2026-12-15T14:26:29.363253+08:00",
+    "objective": "对齐297号接手后第8至16拍，分开核对右脚压力中心、水平力和力臂，找出第12拍力矩偏离前最早的关节目标与实测动作差异。用677号和439号复核，再选单项从分歧前同状态做两遍原控制和候选对照。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "formal_gate_evaluated": false,
+    "protocol": "records/experiments/rise-shear-terms/protocol.md",
+    "protocol_sha256": "c8c582b3f676daebeced1268eabbd03c2d9817b596cc099e790c94f40ccab14f",
+    "reviewed": "2026-12-15T14:30:56.727539+08:00",
+    "report": "records/reports/rise-shear-terms/README.md",
+    "report_sha256": "c831d7ae1594cd28404c680847496166fbb78fe5e4db1e8824b3c05183bfa986",
+    "physics_steps": 0,
+    "moment_rows": 72,
+    "joint_rows": 2856,
+    "onset_checks": 504,
+    "screened": 40,
+    "eligible_records": 10,
+    "conclusion": "297号补录甲、乙在接手后第12拍的右脚力矩差为23.42mN·m，水平力项为+25.42mN·m。左髋侧摆和右髋偏航目标从第9拍出现持续偏离，右踝实测转速从第10拍偏离。40条交接记录中，双膝条件延后交接且第9拍右踝目标上调的共有10条，其中5条已合格150拍。改动效果需要同状态对照。",
+    "next": "在双膝条件延后交接且第9拍右踝目标上调时，只把该拍上调量减半。先从发令前同一状态复验两遍不改动的双膝候选和一组单拍对照，核对实际改令、右脚力矩和末段150拍，覆盖297、677、439号及已通过例。局部筛查通过后另与正式原控制配对验收。",
+    "result": "records/reports/rise-shear-terms/terms.csv",
+    "result_sha256": "7d7ccd0cec35e4ed43cd0acd44efd13edbc439b9ac451212e2c063a1bf2046a1"
   }
 }

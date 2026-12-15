@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 右脚力矩为何分开
+
+[右脚水平力与关节响应](../../records/reports/rise-shear-terms/README.md) · [分解曲线](../../records/reports/rise-shear-terms/terms.png) · [40条交接筛查](../../records/reports/rise-shear-terms/proposal.csv)
+
+297号补录甲、乙在接手后第12拍的右脚力矩差为23.42mN·m，水平力项为+25.42mN·m。左髋侧摆和右髋偏航目标从第9拍出现持续偏离，右踝实测转速从第10拍偏离。40条交接记录中，双膝条件延后交接且第9拍右踝目标上调的共有10条，其中5条已合格150拍。改动效果需要同状态对照。补录甲减补录乙的力臂变化项为−2.11mN·m，接触区域内剩余力偶变化项为+0.12mN·m。表格各项独立舍入。
+
 ### 297号交接后右脚力矩与躯干转速
 
 [接触力矩补录](../../records/reports/rise-turn-wrench/README.md) · [两场景慢放](../../records/reports/rise-turn-wrench/handoff.mp4) · [297号交接后对齐](../../records/reports/rise-turn-wrench/paired297.png) · [677号角冲量](../../records/reports/rise-turn-wrench/impulse.png)
