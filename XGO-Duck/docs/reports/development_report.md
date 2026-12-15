@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 交接第二拍的右膝改令与站稳评分
+
+[交接后100ms](../../records/reports/rise-first-hundred/README.md) · [右膝单拍复验](../../records/reports/rise-second-knee/README.md) · [载荷与转速曲线](../../records/reports/rise-second-knee/comparison.png) · [同步慢放](../../records/reports/rise-second-knee/phase.mp4) · [第401步](../../records/reports/rise-second-knee/step-401.png)
+
+在原双膝反馈试验中，297号与677号站满150拍的那一遍，交接后首次连续两拍满足倾角、转速和双脚接触条件的时刻反而更晚。
+
+从各自交接第二拍前恢复，只将右膝正向增量减少0.004rad。677号基准两遍均148拍，候选为148和150拍。甲在第401、402步绕竖直方向转得过快。297号四遍均通过，439号四遍均为0拍，465号未干预且四遍通过。局部共同新增0例，保留原方案。本轮使用双膝反馈作为实验基准，未更换权重或操作实机。
+
 ### 交接时机与电脑端切换验证
 
 [交接前60ms](../../records/reports/rise-unload-duration/README.md) · [接触时序](../../records/reports/rise-unload-duration/comparison.png) · [动作慢放](../../records/reports/rise-knee-feedback/phase.mp4) · [短暂离地与模型回退](../../records/reports/stand-brief-lift/README.md) · [位移偏差](../../records/reports/stand-brief-lift/comparison.png)

@@ -2,6 +2,16 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 交接第二拍的右膝改令与站稳评分
+
+[交接后100ms](../../records/reports/rise-first-hundred/README.md) · [右膝单拍复验](../../records/reports/rise-second-knee/README.md) · [载荷与转速曲线](../../records/reports/rise-second-knee/comparison.png) · [同步慢放](../../records/reports/rise-second-knee/phase.mp4) · [第401步](../../records/reports/rise-second-knee/step-401.png)
+
+在原双膝反馈试验中，297号与677号站满150拍的那一遍，交接后首次连续两拍满足倾角、转速和双脚接触条件的时刻反而更晚。
+
+从各自交接第二拍前恢复，只将右膝正向增量减少0.004rad。677号基准两遍均148拍，候选为148和150拍。甲在第401、402步绕竖直方向转得过快。297号四遍均通过，439号四遍均为0拍，465号未干预且四遍通过。局部共同新增0例，保留原方案。本轮使用双膝反馈作为实验基准，未更换权重或操作实机。
+
+从677号第356步同一快照补录第365至370步和第391至402步的4ms接触、躯干角速度和反馈时序，判断两遍候选的差异能否复现，再按证据选择单项对照。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
+
 ### 交接时机与电脑端切换验证
 
 [交接前60ms](../../records/reports/rise-unload-duration/README.md) · [接触时序](../../records/reports/rise-unload-duration/comparison.png) · [动作慢放](../../records/reports/rise-knee-feedback/phase.mp4) · [短暂离地与模型回退](../../records/reports/stand-brief-lift/README.md) · [位移偏差](../../records/reports/stand-brief-lift/comparison.png)
@@ -10,17 +20,13 @@
 
 低摩擦复遍677号的位移检查误拦了第415、418步正常支撑，不采用。第600步的三类异常包均阻止候选试算。电脑临时副本恢复原厂模型并重建推理对象后，1008个关节请求值与原厂参考逐项一致。离线包检查和临时目录推理尚未参与闭环运动。
 
-从原始闭环各自接手时刻对齐297号、677号与439号。比较接手后首个100ms的关节限速、模型动作历史与实际转速，检查成功例是否都更早接住机身。先用同状态输入区分模型输出与控制限幅，只改有共同证据的一项。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
-
 在电脑仿真中接入只记录判定的包检查器，核对第550至600步完整反馈流、实际动作历史与模式切换。比较正常与异常的同快照结果，检查动作限速和回退后的连续响应。保留原保护，实机暂停。
 
 ### 相同输入下的支撑差异
 
 [固定姿态接触复查](../../records/reports/rise-contact-translation/README.md) · [原位与平移对照图](../../records/reports/rise-contact-translation/comparison.png)
 
-固定求解前姿态只平移水平坐标，677号24ms左脚的明显接触分歧由4/8对变为0/8对，297号32ms头部由3/8对变为0/8对。两例在40ms仍各有4/8对分歧。第349步的转速、倾角和双膝反馈对随后三拍的支撑次数没有一致的提示。1440个重放时刻中双脚均满足载荷要求，次数差来自头部。从原始闭环各自接手时刻对齐297号、677号与439号。比较接手后首个100ms的关节限速、模型动作历史与实际转速，检查成功例是否都更早接住机身。先用同状态输入区分模型输出与控制限幅，只改有共同证据的一项。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。
-
-[固定输入对照](../../records/reports/rise-replay-momentum/README.md) · [接触慢放](../../records/reports/rise-replay-momentum/contacts.gif) · [角动量曲线](../../records/reports/rise-replay-momentum/comparison.png)
+固定求解前姿态只平移水平坐标，677号24ms左脚的明显接触分歧由4/8对变为0/8对，297号32ms头部由3/8对变为0/8对。两例在40ms仍各有4/8对分歧。第349步的转速、倾角和双膝反馈对随后三拍的支撑次数没有一致的提示。1440个重放时刻中双脚均满足载荷要求，次数差来自头部。[固定输入对照](../../records/reports/rise-replay-momentum/README.md) · [接触慢放](../../records/reports/rise-replay-momentum/contacts.gif) · [角动量曲线](../../records/reports/rise-replay-momentum/comparison.png)
 
 同一快照逐次固定执行器输入后，677号有4/8对在24ms出现约6.01mm的左脚压力中心距离，297号有3/8对在32ms出现头部受力点数量差异。439号8对在交接前头部有无受力均一致。
 

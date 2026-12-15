@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[看着已经站住为什么还丢两拍](#看着已经站住为什么还丢两拍) · [模型多要了一个角度为什么关节目标没变](#模型多要了一个角度为什么关节目标没变)
+
 [看懂接手时刻](#为什么最后一个色块不能决定是否接手) · [自己算第415步并核对异常包](#为什么少了七个错误窗口仍不采用新方法)
 
 [同样四个点为什么支撑位置会变](#同样四个点为什么支撑位置会变)
@@ -790,6 +792,34 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 看着已经站住为什么还丢两拍
+
+先打开[第401步画面](../../records/reports/rise-second-knee/step-401.png)。第二行是677号，最右边两格运行的是同一条改动。两格脚都落地了，为什么一格写着失分，一格写着合格？从[同步慢放](../../records/reports/rise-second-knee/phase.mp4)里看它们转身的速度。
+
+在VS Code打开XGO-Duck目录，选择PowerShell终端，复制这一段。命令只读本地表格。
+
+```powershell
+Import-Csv records/reports/rise-second-knee/rotation.csv |
+    Where-Object { $_.tag -eq '677' -and $_.arm -like 'probe-*' -and $_.k -in '401','402' } |
+    Format-Table arm,k,rate,spin,tilting,gyro
+```
+
+1. 先看rate。它是仿真里机身实际转多快，评分要求每秒不超过1弧度。甲（probe-a）两拍约1.67、1.05，乙（probe-b）约0.30、0.53。甲正好少了两拍，150−2=148。
+2. 再看spin。把它想成身体原地向左或向右转的速度，负号代表方向。甲第401步的绝对值已经有1.63。其余方向的转速大小tilting约0.33。把两者分别平方、相加、开方，就得到rate。最后一列gyro是控制器收到的传感器读数，评分用rate。
+3. 打开[曲线](../../records/reports/rise-second-knee/comparison.png)，上排比较两遍，下排每条线代表一遍。第367步两图一起跳高。两个点之间隔了20ms，还不能说一定是脚先动。[核对原始记录和判据](../../records/reports/rise-second-knee/README.md)
+
+### 模型多要了一个角度为什么关节目标没变
+
+把控制器想成在每20ms检查一次关节目标。这次允许右膝的目标一拍最多增加0.04rad。打开[前100ms的复查](../../records/reports/rise-first-hundred/README.md)，只看297号反馈甲。
+
+```powershell
+Import-Csv records/reports/rise-first-hundred/joints.csv |
+    Where-Object { $_.tag -eq '297' -and $_.arm -eq 'alternate-a' -and $_.joint -eq 'right_knee' } |
+    Format-Table ms,prev,actual,output_change,sent_change
+```
+
+用40ms那行的actual减prev，约为−0.52991−(−0.56991)=0.04rad。这里的actual是执行器收到的目标角，实测膝角要另查。清空上一拍的模型动作后，模型请求差output_change约+0.249rad，但目标原本已到上限，所以最终发送差sent_change是0。换到20ms那行，原增量约0.02065rad，还能增加约0.01935rad。对照最后一列，看看算得是否一致。这次只在存档输入上重新计算，没有改动下一拍的观测。
 
 ### 为什么最后一个色块不能决定是否接手
 

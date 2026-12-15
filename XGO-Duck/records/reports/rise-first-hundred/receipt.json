@@ -1,0 +1,10 @@
+{
+  "runtime": "1.22.1",
+  "model": "43f8c03d56a6ba649fbb6561da598e2b490ec6667a518aa2754b435c7d6377d1",
+  "files": {
+    "model.npz": "644bba907c9b8e399112e85375776ea2d36839b98cf51ec3336c718680d17683",
+    "planner.npz": "c926434d72191dce01a069c25d32d71d2f1c0dda3fb6541c0a0997e1139a3894"
+  },
+  "calls": 160,
+  "hardware_io": false
+}
