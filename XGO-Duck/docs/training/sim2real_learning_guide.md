@@ -420,6 +420,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
+|录像里站起来就合格了吗？|[只差一拍为什么还不能算站稳](#只差一拍为什么还不能算站稳)|
 |没有柱子的时刻是什么意思？|[怎样区分改善和保持原输入](#怎样区分改善和保持原输入)|
 |关节限速怎样算？|[为什么限速0.04rad，两组指令还能相差0.08rad](#为什么限速004rad两组指令还能相差008rad)|
 |怎样分开检查两个传感器？|[怎样查出回正被看成外倾的原因](#怎样查出回正被看成外倾的原因)|
@@ -757,6 +758,24 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 只差一拍为什么还不能算站稳
+
+打开[四组同步慢放](../../records/reports/rise-gyro-fork/handoff.mp4)，看最上面677号这一行。左边两列是原控制重复两遍，第三列只在两路观测都滞后时考虑预测，第四列还处理只有角速度滞后的情况。先拖到[第401步](../../records/reports/rise-gyro-fork/step-401.png)，你会看到第三列已经站起来了。
+
+**自己找出扣分的一拍。** 打开XGO-Duck文件夹，在VS Code的PowerShell终端粘贴下面三行。只读表格，不用安装仿真环境。
+
+```powershell
+Import-Csv records/reports/rise-gyro-fork/motion.csv |
+  Where-Object { $_.role -eq 'half' -and $_.world -eq '677' -and [int]$_.k -in 406,407,408 } |
+  Format-Table k,stable,left_bw,right_bw,tilt,speed
+```
+
+你会看到stable依次为1、0、1。left_bw是左脚承受的力除以体重，从约0.30变成0，再回到约0.44。第407步倾角只有1.58°，总角速度也在限值内。打开[评分明细](../../records/reports/rise-gyro-fork/summary.csv)，在half、677这一行找到left等于1，说明这一拍左脚接触标记消失。评分需要第401至550步每一拍都合格。
+
+**再分清两个起点。** [第349步的三组试验](../../records/reports/rise-gyro-trial/README.md)里677号合格150拍。[第353步的四组试验](../../records/reports/rise-gyro-fork/README.md)里，346号用分路条件合格150拍。它们来自不同试验的不同方案。只有同一个候选在同一批对照中实际修正并恢复至少2例，才能继续下一轮验收。
+
+[看曲线再按时间复核](../../records/reports/rise-gyro-fork/timing.png) · [从模型请求追到最后下发](../../records/reports/rise-prediction-axes/README.md)
 
 ### 怎样区分改善和保持原输入
 

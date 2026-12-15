@@ -1,0 +1,44 @@
+{
+  "protocol_sha256": "ca3abf5e9e370148d0896a94676472db0f56f0008f5e08c363b530ba824797a0",
+  "sources": {
+    "scripts/validation/recount_rise_prediction_gate.py": "0f75e1d7b7916a4f2a02cded4b46e83c62e5a4bee6a346eade1f314c633f6e27",
+    "scripts/validation/recount_rise_policy_input.py": "37a5097b4cbbbccab2a94bf0db41ddba1cca1ddfdcb32f3e94932f373d1f7272",
+    "records/reports/rise-prediction-gate/sign-frames.csv": "4890283edec8d71df06a2e7191c038c83925fd5bed4cef2479d6ec0f2cccc6fc",
+    "records/reports/rise-prediction-gate/extra-frames.csv": "ba1d3152402fcf5baac3fe980da7c344fe0cc59a792cd106493eaa010bcbba97",
+    "records/reports/rise-prediction-gate/joints.csv": "d6165b25997c8a3a58f4840f607420cb84705c6b319efbbac059c8fd1f41774b"
+  },
+  "windows": [
+    [
+      677,
+      352,
+      368
+    ],
+    [
+      677,
+      369,
+      381
+    ],
+    [
+      465,
+      355,
+      368
+    ],
+    [
+      465,
+      369,
+      381
+    ],
+    [
+      465,
+      382,
+      395
+    ],
+    [
+      465,
+      396,
+      400
+    ]
+  ],
+  "hardware_io": false,
+  "learning_updates": 0
+}
