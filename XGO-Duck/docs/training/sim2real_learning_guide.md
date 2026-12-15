@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,37 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 等3拍能让677号站稳吗
+
+先打开[四列同步慢放](../../records/reports/rise-wait-third/wait.mp4)。左边两列等4拍，右边两列等3拍。甲、乙表示同样做法跑两遍。一拍是20ms。“已接手”表示控制器已经切换。想判断能否站稳，再看每列下方的分数条。
+
+![第401步](../../records/reports/rise-wait-third/step-401.png)
+
+**第一步，找出哪一列通过。** 在VS Code打开XGO-Duck文件夹，打开PowerShell终端。下面的命令只读取表格，不会启动训练。
+
+```powershell
+$folder = 'records/reports/rise-wait-third'
+Import-Csv "$folder/summary.csv" |
+  Sort-Object wait,arm |
+  Format-Table wait,arm,first,entry,stable,first_miss,peak_rate
+```
+
+先看wait和entry。首次允许交接是第351步，等3拍就在第354步接手，等4拍在第355步。再看stable。第401至550步共150拍，3拍组两行都是150，4拍组是149和148。first_miss是首次失分的步号，留空表示全程合格。
+
+**第二步，亲手查一拍。** 四列看起来都站着，为什么左边两列失分？在同一终端继续运行。
+
+```powershell
+Import-Csv "$folder/timing.csv" |
+  Where-Object { $_.stage -eq 'third' -and $_.k -eq '401' } |
+  Format-Table wait,arm,speed,sensed,lag
+```
+
+这次要看到4行。stage选third，只看本次同快照对照。speed是当拍实测转速，sensed是控制器读数，lag是观测滞后的拍数。用手遮住后两列，只看speed。4拍组为1.226和1.880rad/s，都超过1rad/s。3拍组约为0.256和0.254rad/s，都合格。
+
+**自己试一遍。** 把401换成402。4拍甲的实测转速已降到约0.644rad/s，控制器仍读到约1.237rad/s。4拍乙实测约1.414rad/s，所以又少一拍。对照[转速图](../../records/reports/rise-wait-third/rates.png)看两条线相差多远。
+
+[逐步解释和原始数据](../../records/reports/rise-wait-third/README.md) · [换一个快照看297号](../../records/reports/rise-wait-pair/README.md)
 
 ### 为什么297号站稳一次仍要再跑
 

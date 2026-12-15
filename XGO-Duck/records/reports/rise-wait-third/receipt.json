@@ -1,0 +1,218 @@
+{
+  "worlds": [
+    167,
+    223,
+    235,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677,
+    836
+  ],
+  "seed": 1257,
+  "simulated": 896,
+  "other_playback": 886,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "starts": [],
+  "arms": {
+    "677-original-a": {
+      "restore": {
+        "motion": "60e6d3a6e0a17727212e3a9abde7c5945c24f80d07534836fb64ce162ab80101",
+        "physical": {
+          "state_sha256": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            352,
+            1760
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "773d80eacf2bea019391ce5c2f4b52233246ea790c8cd6411a8365854c7a1a57",
+      "tail": "91f149c31e43bc32cf9aa0adbcc164f5e378c45c8ce19c189741f7c72d971314",
+      "wait": 4,
+      "entry": 355,
+      "first": 352,
+      "last": 549
+    },
+    "677-alternate-a": {
+      "restore": {
+        "motion": "60e6d3a6e0a17727212e3a9abde7c5945c24f80d07534836fb64ce162ab80101",
+        "physical": {
+          "state_sha256": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            352,
+            1760
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "62758850119692abffb7e549016dd3f10e9ab019bb3ed106273dfd73d01042f5",
+      "tail": "72bc5a33fda24508e9d2e0e9c129834d4ff7682662058cdd2c6a36ef1da7975d",
+      "wait": 3,
+      "entry": 354,
+      "first": 352,
+      "last": 549
+    },
+    "677-alternate-b": {
+      "restore": {
+        "motion": "60e6d3a6e0a17727212e3a9abde7c5945c24f80d07534836fb64ce162ab80101",
+        "physical": {
+          "state_sha256": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            352,
+            1760
+          ]
+        },
+        "max_load_delta": 0.0
+      },
+      "sha256": "d46a44a58f8f5b55b243d4bcfb41d2ff6d9f79d87afb087696c1eea79c4095a4",
+      "tail": "736233f8cdad0f98f0ffe9fe1ce2d3c8824ed57ee3291b84b79f30aed1ea443d",
+      "wait": 3,
+      "entry": 354,
+      "first": 352,
+      "last": 549
+    },
+    "677-original-b": {
+      "restore": {
+        "motion": "60e6d3a6e0a17727212e3a9abde7c5945c24f80d07534836fb64ce162ab80101",
+        "physical": {
+          "state_sha256": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            352,
+            1760
+          ]
+        },
+        "max_load_delta": 5.960464477539063e-08
+      },
+      "sha256": "c930968a06b6bf0ab7caea40cab81888098caac2e7038bbd04bf110c8b19a9cc",
+      "tail": "da44d4f1992139534d7d2476f9566b697af1032f126200ae05a3f67046447220",
+      "wait": 4,
+      "entry": 355,
+      "first": 352,
+      "last": 549
+    }
+  },
+  "elapsed_controls": 792,
+  "snapshots": {
+    "677": {
+      "world": 677,
+      "attempt": 1,
+      "playback": "floor-a",
+      "first": 351,
+      "clock": 352,
+      "original": 1,
+      "minimum": 0.38364648818969727,
+      "proof": {
+        "physical": {
+          "state_sha256": "654e80b2f49bdcf608e5980a35aaafcffd7cefd9305f774aed937ec5e2226fe0",
+          "fields": 346,
+          "warp_bytes": 249227808,
+          "counters": [
+            352,
+            1760
+          ]
+        },
+        "controller_sha256": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631"
+      },
+      "physical_sha256": "5e6aebf54152469cb51331d77f53877d52b51723bf6e45f7b60b151aa184acd5",
+      "memory_sha256": "190c1eebdd2f1b2ffdae43a8b2793834b19918d9ab68d2c04b491ac92d0e02f5",
+      "controller_inputs": "1c6f10f741cd154c48be4fbfd475095be5ad2934d4edaa28d7c2d73c008820df",
+      "motion": "60e6d3a6e0a17727212e3a9abde7c5945c24f80d07534836fb64ce162ab80101"
+    }
+  },
+  "order": [
+    "original-a",
+    "alternate-a",
+    "alternate-b",
+    "original-b"
+  ],
+  "physics_steps": 3960,
+  "limits": [
+    [
+      -0.22,
+      0.45
+    ],
+    [
+      -0.3839724354387525,
+      0.3839724354387525
+    ],
+    [
+      -1.570796326795005,
+      1.5707963267947882
+    ],
+    [
+      -1.570796326795012,
+      1.570796326794781
+    ],
+    [
+      -1.5707963267949019,
+      1.5707963267948912
+    ],
+    [
+      -2.356194490192345,
+      1.0471975511965976
+    ],
+    [
+      -1.8325957145940461,
+      1.8325957145940461
+    ],
+    [
+      -2.967059728390373,
+      2.967059728390348
+    ],
+    [
+      -0.43633231299859127,
+      0.4363323129985735
+    ],
+    [
+      -0.45,
+      0.22
+    ],
+    [
+      -0.3839724354387525,
+      0.3839724354387525
+    ],
+    [
+      -1.5707963267949268,
+      1.5707963267948664
+    ],
+    [
+      -1.570796326794932,
+      1.570796326794861
+    ],
+    [
+      -1.5707963267949054,
+      1.5707963267948877
+    ]
+  ],
+  "names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "traces": {
+    "677": "94194be831a32b4acf59e6b15f6cc69fbf9149dbe53598633b34bac235feb21b"
+  }
+}

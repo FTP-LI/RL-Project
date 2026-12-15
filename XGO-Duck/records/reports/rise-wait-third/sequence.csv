@@ -1,0 +1,5 @@
+tag,a,b,first_velocity_bit,first_target_bit,target_over_tol,head,rate_over_tol,controller,head_before_any_target,head_before_effect,entry_a,entry_b,stable_a,stable_b
+677,original-a,original-b,353,354,364,,366,,0,0,355,355,149,148
+677,alternate-a,alternate-b,353,353,356,,389,,0,0,354,354,150,150
+677,original-a,alternate-a,353,354,354,,356,354,0,0,355,354,149,150
+677,original-b,alternate-b,353,353,354,,356,354,0,0,355,354,148,150

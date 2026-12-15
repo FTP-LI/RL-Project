@@ -1,0 +1,5 @@
+tag,world,arm,wait,first,entry,elapsed,blocked,head_blocked,stable,first_miss,peak_rate,tilt,speed,height,left,right,joint
+677,677,original-a,4,351,355,4,0,0,149,401,1.226309,0,1,0,0,0,0
+677,677,alternate-a,3,351,354,3,0,0,150,,0.5182,0,0,0,0,0,0
+677,677,alternate-b,3,351,354,3,0,0,150,,0.514183,0,0,0,0,0,0
+677,677,original-b,4,351,355,4,0,0,148,401,1.880364,0,2,0,0,0,0

@@ -1,0 +1,5 @@
+tag,a,b,target,joint,gap,rate,feet,head
+677,original-a,original-b,364,right_hip_yaw,0.000181,366,,
+677,alternate-a,alternate-b,356,left_knee,2.54e-05,389,,
+677,original-a,alternate-a,354,right_knee,0.0444385,356,368,
+677,original-b,alternate-b,354,right_knee,0.0444385,356,368,
