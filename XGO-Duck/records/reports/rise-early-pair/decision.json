@@ -1,0 +1,14 @@
+{
+  "scope": "local",
+  "applied": [
+    223,
+    439,
+    677
+  ],
+  "gains": [],
+  "lost": [],
+  "eligible_for_full_recheck": false,
+  "formal_gate_scored": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}

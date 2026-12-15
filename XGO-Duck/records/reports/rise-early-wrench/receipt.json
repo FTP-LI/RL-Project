@@ -1,0 +1,98 @@
+{
+  "seed": 1257,
+  "controls": 381,
+  "physics_steps": 1905,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "targets": {
+    "selected-first": "12e8068f0ffb166c9c3cffecda1c21f5566084286b436928e6fc21c0d9960821",
+    "selected-repeat": "fd478234c3b76b9d77947e67796177fca570e2bebb40c8bbc4d8258b883e0f48"
+  },
+  "files": {
+    "selected-first-297.npz": "1d6697c1352988952633fb11ef5d662c14e36c81a1448e26d07634850b595c75",
+    "selected-first-439.npz": "98baf979e5a214923fd87e73c96ed41c3f14fbf215e6c542f3005bdeb76ddade",
+    "selected-first-465.npz": "ed60ffefa8bbf0582b16ee6e6a7c3e6a6edce32e2001775fe7c0ea8353233966",
+    "selected-first-677.npz": "4b9f8a747f8474364dc517b17ff780a1ca3bb065fa5221eac88f644b72f131de",
+    "selected-repeat-297.npz": "c4815e83a1293eacc20d980854c3992d78005638822208a868af5966c916518d",
+    "selected-repeat-439.npz": "f4ef7ba5362e68a6d1ee1a8ce4e511fdb99e4cb19b37ed25c9a6073672a4c110",
+    "selected-repeat-465.npz": "6a9f15006ccfcc7008da999dd39336df0d641f3781153575df4b6e26c4949b52",
+    "selected-repeat-677.npz": "1992d6e746211f4216d44688b0b686ebc4bad785a10ca2a39b4d137b01b3c79d"
+  },
+  "records": {
+    "selected-first-297.npz": {
+      "entry": 355,
+      "world": 297,
+      "role": "selected-first"
+    },
+    "selected-first-439.npz": {
+      "entry": 356,
+      "world": 439,
+      "role": "selected-first"
+    },
+    "selected-first-465.npz": {
+      "entry": 349,
+      "world": 465,
+      "role": "selected-first"
+    },
+    "selected-first-677.npz": {
+      "entry": 351,
+      "world": 677,
+      "role": "selected-first"
+    },
+    "selected-repeat-297.npz": {
+      "entry": 347,
+      "world": 297,
+      "role": "selected-repeat"
+    },
+    "selected-repeat-439.npz": {
+      "entry": 355,
+      "world": 439,
+      "role": "selected-repeat"
+    },
+    "selected-repeat-465.npz": {
+      "entry": 353,
+      "world": 465,
+      "role": "selected-repeat"
+    },
+    "selected-repeat-677.npz": {
+      "entry": 350,
+      "world": 677,
+      "role": "selected-repeat"
+    }
+  },
+  "physical": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+  "geoms": {
+    "0": "terrain",
+    "1": "robot/trunk_base",
+    "2": "robot/trunk_base",
+    "3": "robot/yaw2roll",
+    "4": "robot/yaw2roll",
+    "5": "robot/hip_l",
+    "6": "robot/hip_l",
+    "7": "robot/upper_leg_left",
+    "8": "robot/upper_leg_left",
+    "9": "robot/leg",
+    "10": "robot/leg",
+    "11": "robot/ankle_left",
+    "12": "robot/ankle_left",
+    "13": "robot/neck",
+    "14": "robot/neck",
+    "15": "robot/neck_pitch",
+    "16": "robot/neck_pitch",
+    "17": "robot/yaw_roll_motion",
+    "18": "robot/yaw_roll_motion",
+    "19": "robot/jaw_soft",
+    "20": "robot/jaw_soft",
+    "21": "robot/bearing_roll",
+    "22": "robot/bearing_roll",
+    "23": "robot/hip_l_2",
+    "24": "robot/hip_l_2",
+    "25": "robot/upper_leg_right",
+    "26": "robot/upper_leg_right",
+    "27": "robot/leg_2",
+    "28": "robot/leg_2",
+    "29": "robot/ankle_right",
+    "30": "robot/ankle_right"
+  },
+  "weight": 7.8263068741960105
+}
