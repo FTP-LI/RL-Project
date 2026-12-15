@@ -1,0 +1,13 @@
+tag,arm,line_all_ms,spin_all_ms,line_ms,spin_ms,lag_ms
+297,original-a,-24,-12,-24,-12,12
+297,alternate-a,-20,8,-20,8,28
+297,alternate-b,-92 72,-76 60,72,60,-12
+297,original-b,48,72,48,72,24
+677,original-a,,,,,
+677,alternate-a,,,,,
+677,alternate-b,,,,,
+677,original-b,,,,,
+439,original-a,4,-100 12,4,12,8
+439,alternate-a,140,148,140,148,8
+439,alternate-b,-8 52,128,-8,128,136
+439,original-b,184,188,184,188,4

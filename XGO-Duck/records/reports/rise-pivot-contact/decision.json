@@ -1,0 +1,22 @@
+{
+  "complete": [
+    297,
+    677,
+    439
+  ],
+  "unavailable": [
+    465
+  ],
+  "completed_arms": 12,
+  "planned_arms": 16,
+  "prior_controls_kept": true,
+  "adopted": false,
+  "learning_updates": 0,
+  "hardware_io": false,
+  "formal_gate_evaluated": false,
+  "common_gains": [],
+  "partial": true,
+  "exit_code": 1,
+  "validated_overlap_offline": true,
+  "full_recheck": false
+}

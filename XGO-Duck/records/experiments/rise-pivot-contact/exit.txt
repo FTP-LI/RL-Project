@@ -1,0 +1,11 @@
+LIVE 465 original-a 475 0 0.0041
+LIVE 465 original-a 500 0 0.01831
+LIVE 465 original-a 525 0 0.00555
+Traceback (most recent call last):
+  File "scripts/validation/run_rise_pivot_contact.py", line 275, in <module>
+    main()
+  File "scripts/validation/run_rise_pivot_contact.py", line 252, in main
+    assert start<391 and len(sub)==370
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+EXIT_CODE=1

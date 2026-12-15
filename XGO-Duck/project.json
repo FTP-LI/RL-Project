@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-contact-pair",
+  "current_phase": "rise-pivot-contact",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "从297号第391步前的转向开始，复查两遍左膝保持、两轮原控制和同快照通过的1拍乙组。分开核对右脚转动中躯干、髋、膝和踝的贡献，再补录真实接触点与摩擦力矩，验证两踝连线先转向的原因。用677、439号复核共同机制。只在分歧前做单项同状态对照。",
+      "next": "先复核297号最少等待1拍时第347至349步头部接触，区分求解器采用的接触距离、受力和位置更新后的保护标志。用677、439号复核，再比较交接后首个连续限幅动作与双足载荷。确认最早共同差异后只改一个控制量，从分歧前同状态做两遍配对，另核对465号参照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -389,7 +389,8 @@
       "ready_alignment": "records/reports/rise-ready-alignment/README.md",
       "load_timing": "records/reports/rise-load-timing/README.md",
       "contact_phase": "records/reports/rise-contact-phase/README.md",
-      "knee_contact_pair": "records/reports/rise-contact-pair/README.md"
+      "knee_contact_pair": "records/reports/rise-contact-pair/README.md",
+      "pivot_contact": "records/reports/rise-pivot-contact/README.md"
     },
     {
       "order": 5,
@@ -5478,5 +5479,47 @@
     "decision_sha256": "b02a4a7c2fed0f783518064501103122a3a6075cc645c00bc01b12a3fde7f955",
     "world_axis": 2040,
     "ankle_lines": 1660
+  },
+  "rise_pivot_contact": {
+    "started": "2026-12-15T13:09:34.157777+08:00",
+    "status": "partial-reviewed",
+    "objective": "从297号第391步前的转向开始，复查两遍左膝保持、两轮原控制和同快照通过的1拍乙组。分开核对右脚转动中躯干、髋、膝和踝的贡献，再补录真实接触点与摩擦力矩，验证两踝连线先转向的原因。用677、439号复核共同机制。只在分歧前做单项同状态对照。",
+    "acceptance": "先核对两脚各项之和与两踝连线转速，分开标注旧轨迹和新录求解。新录同时验算接触合力、力矩及角动量，按实际复现情况判断能否归因。沿用原保护、固定8例共同新增至少2例、双口径四姿态与九动作验收标准。",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "protocol": "configs/experiments/rise_pivot_contact.json",
+    "protocol_sha256": "3ef524fec80d61de335de1207bc26235ad42bc8ea8961f2cc78c5457b8ef7c51",
+    "run_id": "pivot-131121",
+    "launched": "2026-12-15T13:11:44.609154+08:00",
+    "alignment": "按步号列出第386至392步与第390至391步。另在第380至401步内列出全部由正转负且从该次求解起至少连续5次为负的转向，单列最接近第391步的时刻与前20ms。两踝连线与躯干分别检测，等距取较早者。没有转向的记录留空。仅在双脚各自垂直受力大于0时给出受力中心的分解。按接触力积分与整机角动量变化分别报告，保留离散积分差。",
+    "exit_code": 1,
+    "ended": "2026-12-15T13:20:36.600755+08:00",
+    "complete_arms": 12,
+    "complete_controls": 2452,
+    "observed_control_calls": 2651,
+    "unwritten_arm": "465-original-a",
+    "not_run": [
+      "465-alternate-a",
+      "465-alternate-b",
+      "465-original-b"
+    ],
+    "reviewed": "2026-12-15T13:24:09.410442+08:00",
+    "scored": 1800,
+    "solves_observed": 3840,
+    "contacts": 24670,
+    "physics_steps_saved": 12260,
+    "report": "records/reports/rise-pivot-contact/README.md",
+    "report_sha256": "a392c3a5bccdca296f4b63c275392a390b73ad666ebe999d98688a3e52e96833",
+    "conclusion": "第391步前后的转向顺序随试次变化。297号本轮左膝保持甲、乙分别合格0和123拍。完成3个目标场景共12段，新增共同通过0例。465号因两个采样窗口重叠在保存前退出，计数修正已离线验证。保持原控制和权重，续训与实机暂停。",
+    "next": "先复核297号最少等待1拍时第347至349步头部接触，区分求解器采用的接触距离、受力和位置更新后的保护标志。用677、439号复核，再比较交接后首个连续限幅动作与双足载荷。确认最早共同差异后只改一个控制量，从分歧前同状态做两遍配对，另核对465号参照。",
+    "decision": "records/reports/rise-pivot-contact/decision.json",
+    "decision_sha256": "d7959e7751e22bdd819e0bcb1f4ff6c97de8b445c5e0f092df52acd0eb3e4840",
+    "video_sha256": "fa5e01b025926b3facca0c412f9c6722c538914d39564973b7a7e36c1b83906a",
+    "result": "records/reports/rise-pivot-contact/scores.csv",
+    "result_sha256": "d65929365ca2c2f6977090a994fcd30e8810067c3474bffa500ad88bb46cef4b",
+    "formal_gate_evaluated": false,
+    "local_repeated_gains": [],
+    "launch_source": "records/experiments/rise-pivot-contact/runner-at-launch.py"
   }
 }
