@@ -1,0 +1,31 @@
+{
+  "gained_prefixes": [],
+  "lost_prefixes": [
+    "run2"
+  ],
+  "starts": 4,
+  "different_physical_hashes": 4,
+  "head_contact_states_seen": [
+    0,
+    1
+  ],
+  "all_candidate_holds": false,
+  "eligible_for_full_recheck": false,
+  "fixed": [
+    152,
+    176,
+    223,
+    297,
+    404,
+    428,
+    439,
+    677
+  ],
+  "selected": [
+    677
+  ],
+  "formal_gate_scored": false,
+  "adopted": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}

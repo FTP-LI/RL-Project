@@ -1,0 +1,17 @@
+tag,arm,entry,fork,upright,spin,left_low,left_lost,right_lost,outside,head_load,peak_spin
+run1,original-a,354,363,368,391,,,,,,3.4131578
+run1,alternate-a,354,363,369,392,,,394,,,2.9731035
+run1,alternate-b,354,363,369,391,,,394,,,3.1714495
+run1,original-b,354,363,368,391,,,,,,3.3982794
+run2,original-a,354,363,368,,,,,,,0.9294636
+run2,alternate-a,354,363,368,392,,,,,,3.0309408
+run2,alternate-b,354,363,368,391,,,,,,2.9507922
+run2,original-b,354,363,368,391,,,,,,3.4992109
+run3,original-a,354,363,368,391,,,394,,,3.3419425
+run3,alternate-a,354,363,368,392,,,,,,3.2576299
+run3,alternate-b,354,363,369,391,,,394,,,2.8120706
+run3,original-b,354,363,368,391,,,,,,3.4171166
+run4,original-a,354,363,368,392,,,,,,3.4423732
+run4,alternate-a,354,363,368,393,,,394,,,2.9640449
+run4,alternate-b,354,363,369,391,,,394,,,2.814503
+run4,original-b,354,363,368,391,,,,,,3.4642247

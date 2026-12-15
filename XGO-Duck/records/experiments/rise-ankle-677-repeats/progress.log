@@ -1,0 +1,173 @@
+RESTORE run1 shared 347
+FORK run1 347 354 363 1
+HEAD350 run1 1 0.10255024582147598
+RESTORE run1 original-a 363
+COMMAND run1 original-a -0.8703203201293945 -0.8598987460136414 -0.8598987460136414
+LIVE run1 original-a 363 0 1.30947
+LIVE run1 original-a 375 0 1.11189
+LIVE run1 original-a 400 0 2.08025
+LIVE run1 original-a 425 0 0.16498
+LIVE run1 original-a 450 0 0.00839
+LIVE run1 original-a 475 0 0.01385
+LIVE run1 original-a 500 0 0.00694
+LIVE run1 original-a 525 0 0.04968
+RESTORE run1 alternate-a 363
+COMMAND run1 alternate-a -0.8703203201293945 -0.8598987460136414 -0.8651095628738403
+LIVE run1 alternate-a 363 1 1.30947
+LIVE run1 alternate-a 375 1 1.08797
+LIVE run1 alternate-a 400 1 2.65218
+LIVE run1 alternate-a 425 1 0.60361
+LIVE run1 alternate-a 450 1 0.15151
+LIVE run1 alternate-a 475 1 0.01798
+LIVE run1 alternate-a 500 1 0.016
+LIVE run1 alternate-a 525 1 0.0447
+RESTORE run1 alternate-b 363
+COMMAND run1 alternate-b -0.8703203201293945 -0.8598987460136414 -0.8651095628738403
+LIVE run1 alternate-b 363 1 1.30947
+LIVE run1 alternate-b 375 1 1.1016
+LIVE run1 alternate-b 400 1 2.82198
+LIVE run1 alternate-b 425 1 0.61493
+LIVE run1 alternate-b 450 1 0.11678
+LIVE run1 alternate-b 475 1 0.02609
+LIVE run1 alternate-b 500 1 0.00583
+LIVE run1 alternate-b 525 1 0.03344
+RESTORE run1 original-b 363
+COMMAND run1 original-b -0.8703203201293945 -0.8598987460136414 -0.8598987460136414
+LIVE run1 original-b 363 0 1.30947
+LIVE run1 original-b 375 0 1.11885
+LIVE run1 original-b 400 0 1.99621
+LIVE run1 original-b 425 0 0.07411
+LIVE run1 original-b 450 0 0.01691
+LIVE run1 original-b 475 0 0.01085
+LIVE run1 original-b 500 0 0.03644
+LIVE run1 original-b 525 0 0.04551
+RESTORE run2 shared 347
+FORK run2 347 354 363 1
+HEAD350 run2 0 0.0
+RESTORE run2 original-a 363
+COMMAND run2 original-a -0.8701976537704468 -0.8598746657371521 -0.8598746657371521
+LIVE run2 original-a 363 0 1.30729
+LIVE run2 original-a 375 0 1.35063
+LIVE run2 original-a 400 0 0.39363
+LIVE run2 original-a 425 0 0.05308
+LIVE run2 original-a 450 0 0.02385
+LIVE run2 original-a 475 0 0.02208
+LIVE run2 original-a 500 0 0.00179
+LIVE run2 original-a 525 0 0.02182
+RESTORE run2 alternate-a 363
+COMMAND run2 alternate-a -0.8701976537704468 -0.8598746657371521 -0.865036129951477
+LIVE run2 alternate-a 363 1 1.30729
+LIVE run2 alternate-a 375 1 1.14258
+LIVE run2 alternate-a 400 1 1.48797
+LIVE run2 alternate-a 425 1 0.03294
+LIVE run2 alternate-a 450 1 0.01435
+LIVE run2 alternate-a 475 1 0.01103
+LIVE run2 alternate-a 500 1 0.00522
+LIVE run2 alternate-a 525 1 0.03346
+RESTORE run2 alternate-b 363
+COMMAND run2 alternate-b -0.8701976537704468 -0.8598746657371521 -0.865036129951477
+LIVE run2 alternate-b 363 1 1.30729
+LIVE run2 alternate-b 375 1 1.14682
+LIVE run2 alternate-b 400 1 1.35202
+LIVE run2 alternate-b 425 1 0.04775
+LIVE run2 alternate-b 450 1 0.01558
+LIVE run2 alternate-b 475 1 0.00617
+LIVE run2 alternate-b 500 1 0.00787
+LIVE run2 alternate-b 525 1 0.03912
+RESTORE run2 original-b 363
+COMMAND run2 original-b -0.8701976537704468 -0.8598746657371521 -0.8598746657371521
+LIVE run2 original-b 363 0 1.30729
+LIVE run2 original-b 375 0 1.10317
+LIVE run2 original-b 400 0 2.48503
+LIVE run2 original-b 425 0 0.11943
+LIVE run2 original-b 450 0 0.01305
+LIVE run2 original-b 475 0 0.01021
+LIVE run2 original-b 500 0 0.01554
+LIVE run2 original-b 525 0 0.04186
+RESTORE run3 shared 347
+FORK run3 347 354 363 1
+HEAD350 run3 1 0.10251737385988235
+RESTORE run3 original-a 363
+COMMAND run3 original-a -0.8703126907348633 -0.8598971366882324 -0.8598971366882324
+LIVE run3 original-a 363 0 1.30939
+LIVE run3 original-a 375 0 1.07221
+LIVE run3 original-a 400 0 2.59242
+LIVE run3 original-a 425 0 0.70383
+LIVE run3 original-a 450 0 0.01922
+LIVE run3 original-a 475 0 0.01479
+LIVE run3 original-a 500 0 0.02478
+LIVE run3 original-a 525 0 0.03486
+RESTORE run3 alternate-a 363
+COMMAND run3 alternate-a -0.8703126907348633 -0.8598971366882324 -0.8651049137115479
+LIVE run3 alternate-a 363 1 1.30939
+LIVE run3 alternate-a 375 1 0.99509
+LIVE run3 alternate-a 400 1 2.30931
+LIVE run3 alternate-a 425 1 0.52456
+LIVE run3 alternate-a 450 1 0.01465
+LIVE run3 alternate-a 475 1 0.01025
+LIVE run3 alternate-a 500 1 0.0083
+LIVE run3 alternate-a 525 1 0.02499
+RESTORE run3 alternate-b 363
+COMMAND run3 alternate-b -0.8703126907348633 -0.8598971366882324 -0.8651049137115479
+LIVE run3 alternate-b 363 1 1.30939
+LIVE run3 alternate-b 375 1 1.08087
+LIVE run3 alternate-b 400 1 2.38911
+LIVE run3 alternate-b 425 1 0.48384
+LIVE run3 alternate-b 450 1 0.07503
+LIVE run3 alternate-b 475 1 0.03365
+LIVE run3 alternate-b 500 1 0.02051
+LIVE run3 alternate-b 525 1 0.05496
+RESTORE run3 original-b 363
+COMMAND run3 original-b -0.8703126907348633 -0.8598971366882324 -0.8598971366882324
+LIVE run3 original-b 363 0 1.30939
+LIVE run3 original-b 375 0 1.11834
+LIVE run3 original-b 400 0 1.97883
+LIVE run3 original-b 425 0 0.12937
+LIVE run3 original-b 450 0 0.01364
+LIVE run3 original-b 475 0 0.01552
+LIVE run3 original-b 500 0 0.017
+LIVE run3 original-b 525 0 0.0341
+RESTORE run4 shared 347
+FORK run4 347 354 363 1
+HEAD350 run4 1 0.10252692550420761
+RESTORE run4 original-a 363
+COMMAND run4 original-a -0.8703187704086304 -0.8598997592926025 -0.8598997592926025
+LIVE run4 original-a 363 0 1.30943
+LIVE run4 original-a 375 0 1.09441
+LIVE run4 original-a 400 0 2.20924
+LIVE run4 original-a 425 0 0.11037
+LIVE run4 original-a 450 0 0.00988
+LIVE run4 original-a 475 0 0.014
+LIVE run4 original-a 500 0 0.04836
+LIVE run4 original-a 525 0 0.04218
+RESTORE run4 alternate-a 363
+COMMAND run4 alternate-a -0.8703187704086304 -0.8598997592926025 -0.8651092648506165
+LIVE run4 alternate-a 363 1 1.30943
+LIVE run4 alternate-a 375 1 1.05058
+LIVE run4 alternate-a 400 1 2.34584
+LIVE run4 alternate-a 425 1 0.34369
+LIVE run4 alternate-a 450 1 0.01864
+LIVE run4 alternate-a 475 1 0.01295
+LIVE run4 alternate-a 500 1 0.01026
+LIVE run4 alternate-a 525 1 0.02457
+RESTORE run4 alternate-b 363
+COMMAND run4 alternate-b -0.8703187704086304 -0.8598997592926025 -0.8651092648506165
+LIVE run4 alternate-b 363 1 1.30943
+LIVE run4 alternate-b 375 1 1.08069
+LIVE run4 alternate-b 400 1 2.40879
+LIVE run4 alternate-b 425 1 0.49335
+LIVE run4 alternate-b 450 1 0.07048
+LIVE run4 alternate-b 475 1 0.0369
+LIVE run4 alternate-b 500 1 0.01406
+LIVE run4 alternate-b 525 1 0.05279
+RESTORE run4 original-b 363
+COMMAND run4 original-b -0.8703187704086304 -0.8598997592926025 -0.8598997592926025
+LIVE run4 original-b 363 0 1.30943
+LIVE run4 original-b 375 0 1.07536
+LIVE run4 original-b 400 0 2.2699
+LIVE run4 original-b 425 0 0.12237
+LIVE run4 original-b 450 0 0.00928
+LIVE run4 original-b 475 0 0.00994
+LIVE run4 original-b 500 0 0.0359
+LIVE run4 original-b 525 0 0.03968
+CLOSED 3056 16

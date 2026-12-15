@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 右踝增量重复试验与反馈停更
+
+[677号右踝增量复验](../../records/reports/rise-ankle-677-repeats/README.md) · [同步慢放](../../records/reports/rise-ankle-677-repeats/ankle.mp4) · [载荷与转速](../../records/reports/rise-ankle-677-repeats/comparison.png) · [反馈停更复查](../../records/reports/stand-repeated-frame/README.md)
+
+677号从同一第347步生成4段轨迹，每段从自己的第363步快照各跑原样和减半两遍。原样8遍中1遍连续站稳150拍，右踝正增量减半后8遍均未达标。第2组原样甲乙同一起点，在56ms左脚受力点数首次不同，60ms甲的左脚竖向力归零，乙仍有2.66N。甲在64ms恢复受力。两遍减半在28ms也出现过左脚短时零载荷。单次零载荷无法说明最终是否站稳。保留原有控制与权重。
+
+另用6组历史轨迹复查反馈停更，6种停更组合造成整段误确认，都来自历史倾角乙组677号第410步。识别旧帧后需要重新积累连续读数。
+
 ### 头部载荷的两次读数与左脚接触变化
 
 [677号接触求解与439号左脚支撑](../../records/reports/rise-head-onset-677/README.md) · [接触慢放](../../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../../records/reports/rise-head-onset-677/onset.png)

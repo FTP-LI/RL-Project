@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 677号固定同一套指令后，第28ms左脚受力点分布已不同。第350步前末次求解8遍头部均承重，刷新后仅2遍仍有载荷。439号第370步的左脚角冲量差主要来自接触区力偶，机身高度改变约0.04mm即可改变远侧接触。本轮仅诊断，尚未达到续训条件。保留原控制，实机暂停。
+**2026年12月15日进度。** 677号从同一第347步生成4段轨迹，每段从自己的第363步快照各跑原样和减半两遍。原样8遍中1遍连续站稳150拍，右踝正增量减半后8遍均未达标。第2组原样甲乙同一起点，在56ms左脚受力点数首次不同，60ms甲的左脚竖向力归零，乙仍有2.66N。保留原有控制与权重。训练与实机操作暂停。
+
+[677号右踝增量复验](../records/reports/rise-ankle-677-repeats/README.md) · [同步慢放](../records/reports/rise-ankle-677-repeats/ankle.mp4) · [载荷与转速](../records/reports/rise-ankle-677-repeats/comparison.png) · [反馈停更复查](../records/reports/stand-repeated-frame/README.md)
 
 [七阶段进度](#七阶段进度) · [恢复顺序](#本轮安排) · [零基础学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
@@ -35,7 +37,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　从677号第347步生成多条独立前段，保留第350步头部读数，在第363步发令前分别保存共享状态。各状态原样与右踝上调量减半各跑两遍，保留未触发和全部重复记录，对比150拍持稳。固定8例共同恢复至少2例、已有通过例和双口径四姿态通过率保持后再复验九动作。
+**第四阶段当前任务**　先对齐第2组原样甲乙在第363步后40至80ms的左脚接触区、脚底间隙与支撑力矩。固定同一快照和后续目标回放两遍，核对56至64ms的变化能否复现，再用其余3组复核。仅据共同差异做单项对照。固定8例共同恢复至少2例、原通过例和请求与实际落地四姿态通过率均保持后，复验九动作及速度跟踪，再决定是否续训。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -133,7 +135,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　上一轮已核验的[GitHub主分支提交](https://github.com/FTP-LI/RL-Project/commit/38b5f1207e1199aa176add8fb7839aa1eb167601)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[接触求解复查提交](https://github.com/FTP-LI/RL-Project/commit/f191e7456a020de4514533d23c2c5222d08f4731)包含关键代码、报告、视频及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 
@@ -433,14 +435,22 @@
 |1．滚翻差异定位|已复查|[77号求解边界](../records/reports/roll-boundary-77/README.md)，并追踪196号和775号的接地与支撑|
 |2．滚翻重复性|两个快照入口通过|[按接稳时刻调整双髋](../records/reports/roll-stance-amplitude/README.md)，保留原有效转角、头部保护和落地要求|
 |3．运动速度|配对复验通过|[前进和左右平移](../records/reports/walk-speed-retest/README.md)及[左转限幅](../records/reports/turn-left-instant/cap-decision.json)，整段另验|
-|4．九动作全程|进行中|从第175步补录双膝候选，两遍三项通过数为887/896和888/896。677号两遍均合格150拍，297号分别合格0拍和150拍，439号均未通过。本轮只补录候选。上次正式对照的固定8例共同恢复0例。保留原控制与权重，续训和实机操作暂停。|
+|4．九动作全程|进行中|从第175步补录双膝候选，两遍三项通过数为887/896和888/896。677号两遍均合格150拍，297号分别合格0拍和150拍，439号均未通过。本轮只补录候选。上次正式对照的固定8例共同恢复0例。[677号右踝复验](../records/reports/rise-ankle-677-repeats/README.md)的减半组0/8遍连续合格。保留原控制与权重，续训和实机操作暂停。|
 |5．续训与独立验收|待第四阶段结果|根据可重复的速度偏差决定是否等预算续训。新方案用未参与调参的独立初态验收|
-|6．电脑端迁移验证|待补验|已核对[反馈误差](../records/reports/stand-feedback-sensitivity/README.md)，已复放[原厂姿态融合](../records/reports/stand-fusion-reference/README.md)，已查[足底相对运动](../records/reports/roll-sole-motion/README.md)，已查[头部相对脚底间隙](../records/reports/stand-sole-reference/README.md)，已查单脚识别和三槽回退，待补验整段切换和扰动|
+|6．电脑端迁移验证|待补验|已核对[反馈误差](../records/reports/stand-feedback-sensitivity/README.md)，已复放[原厂姿态融合](../records/reports/stand-fusion-reference/README.md)，已查[足底相对运动](../records/reports/roll-sole-motion/README.md)，已查[头部相对脚底间隙](../records/reports/stand-sole-reference/README.md)，已查单脚识别和三槽回退，已查[旧帧误确认](../records/reports/stand-repeated-frame/README.md)。用完整连续轨迹验证停更后的恢复时长、动作切换与回退，区分关节包和惯性读数更新时间。|
 |7．现场验收|按要求暂停|保留[原厂标定、手柄、换模与回退清单](runbooks/hardware_acceptance_checklist.md)，等待明确恢复|
 
 [原方案独立验收](../records/reports/standing-transfer-independent/README.md) · [训练记录](../records/training-current.md) · [学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
 ### 本轮安排
+
+[677号右踝增量复验](../records/reports/rise-ankle-677-repeats/README.md) · [同步慢放](../records/reports/rise-ankle-677-repeats/ankle.mp4) · [载荷与转速](../records/reports/rise-ankle-677-repeats/comparison.png) · [反馈停更复查](../records/reports/stand-repeated-frame/README.md)
+
+先对齐第2组原样甲乙在第363步后40至80ms的左脚接触区、脚底间隙与支撑力矩。固定同一快照和后续目标回放两遍，核对56至64ms的变化能否复现，再用其余3组复核。仅据共同差异做单项对照。固定8例共同恢复至少2例、原通过例和请求与实际落地四姿态通过率均保持后，复验九动作及速度跟踪，再决定是否续训。
+
+另用6组历史轨迹复查反馈停更，6种停更组合造成整段误确认，都来自历史倾角乙组677号第410步。识别旧帧后需要重新积累连续读数。用完整连续轨迹验证停更后的恢复时长、动作切换与回退，区分关节包和惯性读数更新时间。
+
+[677号右踝跨前段复验](../records/experiments/rise-ankle-677-repeats/protocol.md)
 
 [677号接触求解与439号力矩复查](../records/experiments/rise-head-onset-677/protocol.md)
 

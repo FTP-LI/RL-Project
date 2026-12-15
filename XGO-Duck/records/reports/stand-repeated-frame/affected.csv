@@ -1,0 +1,7 @@
+length,role,world,start,end,true_misses,gate_misses,joint_vote_misses
+1,floor-b,677,410,410,409 421,410,
+2,floor-b,677,409,410,409 421,410,
+2,floor-b,677,410,411,409 421,410,
+3,floor-b,677,408,410,409 421,410,
+3,floor-b,677,409,411,409 421,410,
+3,floor-b,677,410,412,409 421,410,

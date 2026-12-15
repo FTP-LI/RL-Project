@@ -1,0 +1,16 @@
+{
+  "source": {
+    "configs/experiments/stand_foot_batch.json": "a973c2f749d3938724d4491261b2bac4bc39ba98bb36e875d5ee1afe026e8b44",
+    "records/reports/stand-foot-batch/peers.npz": "40646738f5119f2bd5c4d5cd5e17ed365a972e6752ffb1b7f40e1e8542927a5c",
+    "records/reports/rise-switch-response/states.npz": "75b5b7f074d63fa38cde70b7b341a5bf35417d2f204cca972c96ee492ebc5f46",
+    "records/reports/rise-wait-floor/conditions.npz": "58fd3d38c84f40739cbb22ece767c746493310ace012fab47816db1236954f9e",
+    "records/experiments/stand-repeated-frame/protocol.md": "1c6f138c549c081ea8332df7cb70c5fc8b45a8ebd1f4f39d350f450a1ef2825d"
+  },
+  "durations": [
+    1,
+    2,
+    3
+  ],
+  "hardware_io": false,
+  "updates": 0
+}

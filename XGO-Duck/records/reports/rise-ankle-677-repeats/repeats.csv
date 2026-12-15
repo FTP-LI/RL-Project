@@ -1,0 +1,9 @@
+tag,rule,first_target_ms,first_target_1mrad_ms,first_left_count_ms,first_left_1N_ms,left_zero_a,left_zero_b,first_speed_ms,feet_flag_changes
+run1,original,40,220,104,,,,372,0
+run1,alternate,40,140,72,,,,360,2
+run2,original,40,60,56,60,60,,64,0
+run2,alternate,40,220,192,,28,28,,0
+run3,original,40,80,96,96,,,56,2
+run3,alternate,40,100,64,84,,,92,5
+run4,original,40,160,68,,,,368,0
+run4,alternate,20,80,28,68,,,68,2
