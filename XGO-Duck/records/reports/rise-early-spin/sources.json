@@ -1,0 +1,39 @@
+{
+  "hash": "dffcaec72eb38023869728fd6a077ce9a6691d203a36e9189dc229393b34fed2",
+  "order": [
+    "selected-first",
+    "selected-repeat",
+    "phase-a",
+    "phase-b"
+  ],
+  "source": {
+    "selected-first": {
+      "commands": "3fac7567a1864a802ecef3b933f1224c854c4136ce906eb552c3bcf85740a9a5",
+      "states": [
+        "b064b01daf42b023e177070e3d9928152c0bd58f9a8c45bc6aff7a79004228fa",
+        "9320942e3624254011daa283489657a7e64845cb090a9a89766c01ba3cf031d6"
+      ]
+    },
+    "selected-repeat": {
+      "commands": "fab1581c599ebd6dd4a5b1e3867de4c0d468e25243e807cc592ace427b394eef",
+      "states": [
+        "52f8f52dd385f16f0cff9f1b33e07081f79b14b67f3e7737cdd4195372410353",
+        "4ac8888cace263ac6032efb93146c0739f9eeb166ec8154c7b9a0918ca5801c0"
+      ]
+    },
+    "phase-a": {
+      "commands": "368d3558f47e70d29438e67ac6b837676972027cd6843e2100bc859e413bdb95",
+      "states": [
+        "26ff1570fe61b4c5ced82e94140b3298bceb2dea1e8890e97141f18a7ab03c18",
+        "93b180ec6ccdc120836a1e2042e25c10995207b8a91dbf26b9be47c4e9bbac7b"
+      ]
+    },
+    "phase-b": {
+      "commands": "c5b1fa971a4e6d1783d2b23c567c6869c36a1e72ec8783efb71630ce6104cc55",
+      "states": [
+        "1d92ac1df2b17a73e616d2a680f1a6a4e47c51f2336a4f8fbb9d657a79b1e677",
+        "e3f356fa24dc1e78b415d0d2894206a702667eb5ebf96048416b65cfa55daff8"
+      ]
+    }
+  }
+}

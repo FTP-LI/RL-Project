@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-15T18:25:05.284658+08:00",
+  "stage": "rise-early-spin",
+  "window": [
+    350,
+    400
+  ],
+  "thresh": 1.0,
+  "confirm": 2,
+  "labels": [
+    297,
+    439,
+    677
+  ],
+  "peers": [
+    223,
+    346,
+    465
+  ],
+  "sources": {
+    "records/reports/rise-knee-batch/worlds.csv": "472aaea046e0e7b32fd451f4e26ab945c5f7f014ce5aaffe619fd31f99095e47",
+    "records/reports/rise-knee-batch/conditions.npz": "453df8b91b4e697570d003725832a69b7eb5f1f23d11bc8c69e1a128cde155f1",
+    "records/reports/rise-knee-batch/loads.csv": "8b079d398c1cb28728393ca2d7db171dc7d6131698d04e831e583731f0764c5c",
+    "records/reports/rise-knee-batch/motion.csv": "f9db3d46894acc455c62332f62adb80f9e4e2712f0b1e34020db724c9b073747",
+    "records/reports/rise-second-spin/early.csv": "29514a9bcdfd9aca550af77c7f575856aeb6206abb773c721ab4446b35b0e310",
+    "records/experiments/rise-early-spin/protocol.md": "0081eb40b5b53f412d8480c34c9f8436dc707fd87a6723f8528536b12a45d97e",
+    "records/reports/rise-early-spin/batch.npz": "dffcaec72eb38023869728fd6a077ce9a6691d203a36e9189dc229393b34fed2"
+  },
+  "hardware_io": false,
+  "learning_updates": 0,
+  "gate": {
+    "min_age": 40,
+    "confirm": 2,
+    "rate": 2.0,
+    "limit": 400,
+    "locked": "2026-12-15T18:29:02.801949+08:00"
+  },
+  "exploratory": {
+    "k": 397,
+    "locked": "2026-12-15T18:34:53.318176+08:00",
+    "exclude": [
+      677
+    ],
+    "document": "5fcfbec815238d5be32d61e8dca447ee3d7916bcc932aa89153eebd6fe2e160c"
+  }
+}

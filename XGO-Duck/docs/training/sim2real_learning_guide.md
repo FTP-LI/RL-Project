@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[为什么同一声提醒有时可以不改动作](#为什么同一声提醒有时可以不改动作)
+
 [为什么能提前预警却挽不回成绩](#为什么能提前预警却挽不回成绩)
 
 [左脚载荷明明大于零为什么还扣分](#左脚载荷明明大于零为什么还扣分) · [为什么同一条命令还要换顺序再跑](#为什么同一条命令还要换顺序再跑)
@@ -796,6 +798,35 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 为什么同一声提醒有时可以不改动作
+
+先看[第395步画面](../../records/reports/rise-early-spin/step-395.png)下排。左边和中间的677号都显示“首次提示”。这表示转得快。要知道它能不能站稳，还得看第401步起的150拍。画面上的“持稳”是录像结束后统计的成绩。
+
+**自己查一次。** 用VS Code打开XGO-Duck文件夹，在PowerShell终端执行下面的命令。只读表格，无需显卡或训练环境。
+
+```powershell
+$folder = 'records/reports/rise-early-spin'
+Import-Csv "$folder/pairs.csv" |
+    Where-Object { $_.world -eq '677' -and $_.k -in '395','396','401' } |
+    Format-Table source,arm,k,hit,observed,actual,stable
+```
+
+应当看到12行。每3行是同一次动作。k为步号，hit是首次提示步，observed是发令前读数，actual是仿真实际转速，单位为rad/s。stable数的是150拍中合格的拍数。先用纸遮住最后一列，比较第395、396步。
+
+- 找到rise-knee-batch的phase-a。实际转速从2.993升到3.204，第401步还在1.201，超过1的上限。最后合格149拍。
+- 再看rise-knee-phase的677-alternate-b。它也在第395步提示，但实际转速从2.621降到2.390，第401步只剩0.299，最后合格150拍。
+
+**换一批再查。** 在同一个终端执行下一段。把可能误改的通过例数出来。
+
+```powershell
+Import-Csv "$folder/replays.csv" |
+    Where-Object { $_.stable -eq '150' -and $_.hit } |
+    Group-Object world |
+    Select-Object Name,Count
+```
+
+应该看到297号3条、677号2条。这5条原本都站满，说明提醒还不足以决定何时改动作。打开[同步慢放](../../records/reports/rise-early-spin/aligned.mp4)观察全批两遍，再看[曲线](../../records/reports/rise-early-spin/comparison.png)左下角的虚线。虚线是局部回放，起点与全批不同。想核对其余编号，可以看[逐步分析和复算命令](../../records/reports/rise-early-spin/README.md)。
 
 ### 为什么能提前预警却挽不回成绩
 

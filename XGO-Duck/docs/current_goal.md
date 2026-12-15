@@ -1,6 +1,8 @@
 # XGO-Duck当前进度与目标
 
-**2026年12月15日进度。** 复核从第175步出发的全批双膝反馈记录。297、439、677号在第401步都至少有一遍失分。若此前动作保持不变，第401步才改令已无法共同恢复任何一例。677号原16遍与新8遍局部重放中，4遍站满，其余20遍都在第401步首先因转速失分。新8遍没有长中断，左膝差值条件在同批297号出现两次误报。保留原控制。权重不变，实机继续暂停。
+**2026年12月15日进度。** 复查40条全批记录、286条局部回放及另9路216条记录。交接后800ms仍超速的条件在历史回放中会提示5条站满的记录。增加第397步确认后，双膝反馈组里只有677号两遍都触发，达不到固定8例共同恢复至少2例的要求。保留原控制和权重，实机继续暂停。
+
+[交接后转速与持稳](../records/reports/rise-early-spin/README.md) · [六格同步慢放](../records/reports/rise-early-spin/aligned.mp4) · [转速与俯仰曲线](../records/reports/rise-early-spin/comparison.png) · [第395步](../records/reports/rise-early-spin/step-395.png)
 
 [左膝预警与评分时机](../records/reports/rise-second-spin/README.md) · [两段慢放](../records/reports/rise-second-spin/aligned.mp4) · [转速曲线](../records/reports/rise-second-spin/comparison.png) · [全批第401步](../records/reports/rise-second-spin/batch-401.png)
 
@@ -57,7 +59,7 @@
 
 [677号接触求解与439号左脚支撑](../records/reports/rise-head-onset-677/README.md) · [接触慢放](../records/reports/rise-head-onset-677/contacts.mp4) · [头部读数曲线](../records/reports/rise-head-onset-677/onset.png)
 
-**第四阶段当前任务**　先用全批第350至400步轨迹，以交接后的第二段观测总转速超限为参照，对齐297、439、677号与223、346、465号通过例。比较超速前支撑转移、关节目标和实际响应。再用不同重放检查是否能覆盖至少两个目标场景且保留通过例，按证据选一项同快照对照。
+**第四阶段当前任务**　先对齐297号乙第388步和439号两遍倾角增长的起点，区分前后倾斜和左右侧倾，比较两脚载荷与髋踝目标、实际响应。另查677号第395步前后的减速。找出能覆盖至少两个目标编号并保留通过例的信号，再做同快照单项对照。
 
 固定8例中至少共同恢复2例、原通过例保持、按请求和实际落地分组的四姿态均达到原门槛后，再复验九动作全程和速度跟踪，按结果决定是否续训。
 
@@ -155,7 +157,7 @@
 
 **本轮归档**　[膝踝响应](../records/experiments/rise-pitch-spill/protocol.md) · [单髋输出](../records/experiments/rise-pitch-only/protocol.md) · [原控制重复差](../records/experiments/rise-pitch-only/repeat-check.md) · [逐层限速](../records/experiments/rise-pitch-only/limits.md) · [状态包时间](../records/experiments/stand-packet-clock/protocol.md)
 
-**归档位置**　此前已核验的[逐次求解与交换运行顺序提交](https://github.com/FTP-LI/RL-Project/commit/3b89985bc4c9b6ed52d4989275f0db58093e082c)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
+**归档位置**　此前已核验的[左膝预警与评分时机提交](https://github.com/FTP-LI/RL-Project/commit/7ce5ea7e47ec48f6895c36c7d9aba50f4eeebf6e)包含关键代码、报告、图表及复查数据。完整原始记录和模型包保留在本机。以下历史实验的后续安排以七阶段进度为准。
 
 ### 同一快照两次起身能否重复
 
@@ -463,6 +465,8 @@
 [原方案独立验收](../records/reports/standing-transfer-independent/README.md) · [训练记录](../records/training-current.md) · [学习手册](training/sim2real_learning_guide.md) · [开发与部署报告](reports/development_report.md)
 
 ### 本轮安排
+
+[评分前第二次超速复查](../records/experiments/rise-early-spin/protocol.md)
 
 [第二段转速提醒和左脚支撑复验](../records/experiments/rise-second-spin/protocol.md)
 

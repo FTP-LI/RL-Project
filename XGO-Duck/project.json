@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-second-spin",
+  "current_phase": "rise-early-spin",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "先用全批第350至400步轨迹，以交接后的第二段观测总转速超限为参照，对齐297、439、677号与223、346、465号通过例。比较超速前支撑转移、关节目标和实际响应。再用不同重放检查是否能覆盖至少两个目标场景且保留通过例，按证据选一项同快照对照。",
+      "next": "先对齐297号乙第388步和439号两遍倾角增长的起点，区分前后倾斜和左右侧倾，比较两脚载荷与髋踝目标、实际响应。另查677号第395步前后的减速。找出能覆盖至少两个目标编号并保留通过例的信号，再做同快照单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -414,7 +414,8 @@
       "second_knee": "records/reports/rise-second-knee/README.md",
       "spin_steps": "records/reports/rise-spin-steps/README.md",
       "spin_order": "records/reports/rise-spin-order/README.md",
-      "second_spin": "records/reports/rise-second-spin/README.md"
+      "second_spin": "records/reports/rise-second-spin/README.md",
+      "early_spin": "records/reports/rise-early-spin/README.md"
     },
     {
       "order": 5,
@@ -6409,5 +6410,29 @@
     "video_sha256": "634360e5c6dffa653a9f2f039efc8aaddcf2949d871bcaa4df1b425e1fb7db93",
     "receipt": "records/reports/rise-second-spin/receipt.json",
     "history_count": 70
+  },
+  "rise_early_spin": {
+    "status": "reviewed",
+    "started": "2026-12-15T18:25:05.284658+08:00",
+    "objective": "先用全批第350至400步轨迹，以交接后的第二段观测总转速超限为参照，对齐297、439、677号与223、346、465号通过例。比较超速前支撑转移、关节目标和实际响应。再用不同重放检查是否能覆盖至少两个目标场景且保留通过例，按证据选一项同快照对照。",
+    "plan": "records/experiments/rise-early-spin/protocol.md",
+    "plan_sha256": "0081eb40b5b53f412d8480c34c9f8436dc707fd87a6723f8528536b12a45d97e",
+    "protocol": "configs/experiments/rise_early_spin.json",
+    "protocol_sha256": "1ec774ec82228d71995bdb3183ed8d1730a4b76058e27630629add610627216c",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "formal_gate_evaluated": false,
+    "reviewed": "2026-12-15T18:37:26.812378+08:00",
+    "report": "records/reports/rise-early-spin/README.md",
+    "report_sha256": "4eb7aec52cd60797bedbbf19271d11c770da5248708deff539c194d541a7453c",
+    "result": "records/reports/rise-early-spin/alerts.csv",
+    "result_sha256": "f1d2c128f0eee2fc84f89128e124d757892b521c72f339ad5780494587973a0c",
+    "conclusion": "复查40条全批记录、286条局部回放及另9路216条记录。交接后800ms仍超速的条件在历史回放中会提示5条站满的记录。增加第397步确认后，双膝反馈组里只有677号两遍都触发，达不到固定8例共同恢复至少2例的要求。",
+    "next": "先对齐297号乙第388步和439号两遍倾角增长的起点，区分前后倾斜和左右侧倾，比较两脚载荷与髋踝目标、实际响应。另查677号第395步前后的减速。找出能覆盖至少两个目标编号并保留通过例的信号，再做同快照单项对照。",
+    "video": "records/reports/rise-early-spin/aligned.mp4",
+    "video_sha256": "8962daa8e96430dc10b3f4acf2a0f79a8b95b78f9610ba059a847e19f636e5b3",
+    "history_count": 286,
+    "other_controller_count": 216
   }
 }

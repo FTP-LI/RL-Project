@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 交接后800ms的转速提醒
+
+[交接后转速与持稳](../../records/reports/rise-early-spin/README.md) · [六格同步慢放](../../records/reports/rise-early-spin/aligned.mp4) · [转速与俯仰曲线](../../records/reports/rise-early-spin/comparison.png) · [第395步](../../records/reports/rise-early-spin/step-395.png)
+
+交接后800ms仍超速的条件在历史回放中会提示5条站满的记录。增加第397步确认后，双膝反馈组里只有677号两遍都触发，达不到固定8例共同恢复至少2例的要求。
+
+复查40条全批记录、286条局部回放及另9路216条记录。未更换权重或操作实机。
+
 ### 左脚卸力提醒与最迟改令时间
 
 [左膝预警与评分时机](../../records/reports/rise-second-spin/README.md) · [两段慢放](../../records/reports/rise-second-spin/aligned.mp4) · [转速曲线](../../records/reports/rise-second-spin/comparison.png) · [全批第401步](../../records/reports/rise-second-spin/batch-401.png)
