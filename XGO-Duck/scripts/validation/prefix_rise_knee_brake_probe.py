@@ -30,3 +30,21 @@ for t in here['snapshots']:
                     prior_ankle=oldz['received'][j,ix,13],current_ankle=current['received'][0,ix,13]))
 emit('prefix.csv',rows)
 print('Verified 20 prefix comparisons across two common physical snapshots')
+
+# Preserve each side of the pre-action comparison so that different units are never pooled.
+tag='677'
+current=load(tag,here)
+origin=here['snapshots'][tag]['clock']
+assert origin==347
+details=[]
+with np.load(old/'677.npz') as previous:
+    for j,label in ((1,'previous-a'),(2,'previous-b'),(0,'current')):
+        z=current if label=='current' else previous
+        assert np.all(z['ages'][j,:17]==1) and z['offset'][j,7]==0
+        for i in range(17):
+            details.append(dict(run=label,k=origin+i,head_contact=int(z['head'][j,i]),
+                 head_bw=z['loads'][j,i,0],left_bw=z['loads'][j,i,1],right_bw=z['loads'][j,i,2],
+                 gyro_lag=z['ages'][j,i,0],gravity_lag=z['ages'][j,i,1],ankle_rate=z['v'][j,i,19],
+                 ankle_feedback=z['obs'][j,i,33],ankle_target=z['received'][j,i,13]))
+emit('early677.csv',details)
+print('Verified 51 aligned observations and contact markers before and at the ankle command')

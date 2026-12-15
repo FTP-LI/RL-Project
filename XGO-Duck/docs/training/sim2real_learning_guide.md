@@ -802,6 +802,8 @@ Import-Csv "$folder/prefix.csv" |
 
 第二张表把本轮677号与上次右踝对照甲放在一起。first是起点，first_unequal是首次出现数值差异的步号。v表示速度，loads表示载荷，均从第348步出现差异。右踝按同一规则在第363步发令，但两轮发出的目标已经不同。回看更早的读数，能避免把干预前的差异算到后来改动上。[完整核对](../../records/reports/rise-knee-brake-probe/README.md)
 
+打开[第347至363步分项读数](../../records/reports/rise-knee-brake-probe/early677.csv)，在k列找350。head_bw表示头部载荷占体重的比例，head_contact表示接触标记。上轮和本轮分别约为10.26%和9.67%，两次接触标记却都是1。接触是否存在和承担多少重量需要分别查看。
+
 ### 两个场景为什么要看不同步号
 
 [打开对齐图](../../records/reports/rise-spin-reversal/reversal.png)。橙色代表439号，蓝色代表677号。两者转向反转的时间差4拍。把各自的反转拍记成0，向右数5拍，分别对应第372步和第376步。
