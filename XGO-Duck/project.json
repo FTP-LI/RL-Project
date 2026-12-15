@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-ankle-ninth",
+  "current_phase": "rise-spin-reversal",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "对齐439号与677号，先看439号第362至376步的双脚水平力、压力中心和绕质心力矩，复查关节目标与实测转速。找出转速上升前的差异后只改一项，从同一发令前快照重复对照，同时复核677号的保持情况。固定8例共同恢复至少2例、原有通过例与双口径四姿态通过率保持后再做九动作全程复验。",
+      "next": "保留两组相同的右踝规则，在交接后第10至29拍内，若右膝反馈转速超过+2rad/s且目标相对上拍下调0.04rad，仅将首次这样的下调量减半。先从439号与677号同一发令前状态各做两遍原样、两遍对照，检查右脚水平力、合力矩、左脚接触与末段150拍。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -397,7 +397,8 @@
       "turn_history": "records/reports/rise-turn-history/README.md",
       "turn_wrench": "records/reports/rise-turn-wrench/README.md",
       "shear_terms": "records/reports/rise-shear-terms/README.md",
-      "ankle_ninth": "records/reports/rise-ankle-ninth/README.md"
+      "ankle_ninth": "records/reports/rise-ankle-ninth/README.md",
+      "spin_reversal": "records/reports/rise-spin-reversal/README.md"
     },
     {
       "order": 5,
@@ -5766,5 +5767,24 @@
     "next": "对齐439号与677号，先看439号第362至376步的双脚水平力、压力中心和绕质心力矩，复查关节目标与实测转速。找出转速上升前的差异后只改一项，从同一发令前快照重复对照，同时复核677号的保持情况。固定8例共同恢复至少2例、原有通过例与双口径四姿态通过率保持后再做九动作全程复验。",
     "video_sha256": "99553688bd3e7923a092e3f592bc238611cdbf4650374af397c7e2f162b754da",
     "full_recheck": false
+  },
+  "rise_spin_reversal": {
+    "status": "reviewed",
+    "started": "2026-12-15T14:47:27.410391+08:00",
+    "protocol": "records/experiments/rise-spin-reversal/protocol.md",
+    "protocol_sha256": "c0cf33e2f00088df03388e20398643dfeb609ae8414a835c0fb6775f5a8ce0c5",
+    "objective": "对齐439号与677号，先看439号第362至376步的双脚水平力、压力中心和绕质心力矩，复查关节目标与实测转速。找出转速上升前的差异后只改一项，从同一发令前快照重复对照，同时复核677号的保持情况。固定8例共同恢复至少2例、原有通过例与双口径四姿态通过率保持后再做九动作全程复验。",
+    "formal_gate_evaluated": false,
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "reviewed": "2026-12-15T14:51:13.100446+08:00",
+    "report": "records/reports/rise-spin-reversal/README.md",
+    "report_sha256": "c54c2cef6ef5d426b487158f3126af286637517f675643aad82562d29166dbc2",
+    "result": "records/reports/rise-spin-reversal/terms.csv",
+    "result_sha256": "edc604e9b7675331b1b6bf37d2008f80586d000a72c359c43526575d0e5b1454",
+    "next": "保留两组相同的右踝规则，在交接后第10至29拍内，若右膝反馈转速超过+2rad/s且目标相对上拍下调0.04rad，仅将首次这样的下调量减半。先从439号与677号同一发令前状态各做两遍原样、两遍对照，检查右脚水平力、合力矩、左脚接触与末段150拍。",
+    "conclusion": "439号与677号分别在第367、371步转向反转。反转后第5、6拍，677号四遍地面合力矩均转正，439号均为负。第5拍右脚力矩差主要来自水平力。439号右膝在反转当拍先下调目标，实测关节仍朝正方向运动。",
+    "physics_steps": 0
   }
 }

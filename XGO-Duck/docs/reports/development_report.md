@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 躯干反转后的双脚作用
+
+[反转前后的双脚力矩](../../records/reports/rise-spin-reversal/README.md) · [四遍对齐图](../../records/reports/rise-spin-reversal/reversal.png)
+
+439号与677号分别在第367、371步转向反转。反转后第5、6拍，677号四遍地面合力矩均转正，439号均为负。第5拍右脚力矩差主要来自水平力。439号右膝在反转当拍先下调目标，实测关节仍朝正方向运动。本次仅复算已有轨迹，未增加训练更新。
+
 ### 右踝目标只改一拍
 
 [右踝单拍对照](../../records/reports/rise-ankle-ninth/README.md) · [同步慢放](../../records/reports/rise-ankle-ninth/ankle.mp4) · [转速与左脚载荷](../../records/reports/rise-ankle-ninth/timing.png)
