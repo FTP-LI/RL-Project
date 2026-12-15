@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-feedback-head",
+  "current_phase": "rise-replay-momentum",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用已有的4ms记录，把677号接手前100ms的高度差追到首次升降与旋转分开的求解步。用297号和439号检验是否同向，分别检查足底载荷、机身角动量和控制器实际可见的反馈。先用固定指令对照区分接触波动与控制作用，只对有共同证据的一项做同快照复验。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
+      "next": "用固定输入重放的求解前姿态复查677号24ms的左脚与297号32ms的头部。先核对原位重复生成的接触点，再只平移水平坐标，区分碰撞点变化与载荷重分配。以439号复核。只对发令前可见且跨场景一致的信号做单项配对。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -406,7 +406,8 @@
       "sole_regions": "records/reports/rise-sole-regions/README.md",
       "handoff_peers": "records/reports/rise-handoff-peers/README.md",
       "knee_feedback": "records/reports/rise-knee-feedback/README.md",
-      "feedback_head": "records/reports/rise-feedback-head/README.md"
+      "feedback_head": "records/reports/rise-feedback-head/README.md",
+      "replay_momentum": "records/reports/rise-replay-momentum/README.md"
     },
     {
       "order": 5,
@@ -6109,5 +6110,37 @@
     "queries": 792,
     "physics_steps": 0,
     "adopted": false
+  },
+  "rise_replay_momentum": {
+    "status": "reviewed",
+    "started": "2026-12-15T16:40:55.352677+08:00",
+    "objective": "用已有的4ms记录，把677号接手前100ms的高度差追到首次升降与旋转分开的求解步。用297号和439号检验是否同向，分别检查足底载荷、机身角动量和控制器实际可见的反馈。先用固定指令对照区分接触波动与控制作用，只对有共同证据的一项做同快照复验。固定8例共同新增至少2例、原通过例和两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
+    "plan": "records/experiments/rise-replay-momentum/protocol.md",
+    "plan_sha256": "4ee108509b39cb927da579134ce1a0468ce6f1c300897519b7c9a70baf8c3ff3",
+    "hardware_io": false,
+    "learning_updates": 0,
+    "adopted": false,
+    "formal_gate_evaluated": false,
+    "protocol": "configs/experiments/rise_replay_momentum.json",
+    "protocol_sha256": "7718309bc8c8d4ab157523179fc700c59075c73b9ab5f6de2eaa221986c28540",
+    "launched": "2026-12-15T16:41:36.056553+08:00",
+    "ended": "2026-12-15T16:43:43.798945+08:00",
+    "exit_code": 0,
+    "result_hash": "f490ada50f99bc7c1fb80dba8952d90887a7b909090297696ac4bbd14bf7cdcd",
+    "motor": "records/experiments/rise-replay-momentum/motor.json",
+    "motor_sha256": "be169e152c845ea4e67ef805503e466a59b2c3c85766d8760052308ee0b68b01",
+    "motor_started": "2026-12-15T16:44:08.935362+08:00",
+    "motor_ended": "2026-12-15T16:46:21.259010+08:00",
+    "motor_exit_code": 0,
+    "motor_hash": "65c4640ef31b856f5c8144711022a717416c73f609547cd005fddd3c6aea6456",
+    "reviewed": "2026-12-15T16:54:19.753117+08:00",
+    "report": "records/reports/rise-replay-momentum/README.md",
+    "report_sha256": "60cf57df9de82b062792702c2fa9afbf49ae6fea62d69642c5e069bca743c375",
+    "result": "records/reports/rise-replay-momentum/distribution.csv",
+    "result_sha256": "d3b2630ec409c8ff81ba9b3da54f41a9bb4f37f8689bf3251c88d30dc8f57d77",
+    "next": "用固定输入重放的求解前姿态复查677号24ms的左脚与297号32ms的头部。先核对原位重复生成的接触点，再只平移水平坐标，区分碰撞点变化与载荷重分配。以439号复核。只对发令前可见且跨场景一致的信号做单项配对。固定8例共同新增至少2例、原通过例及两套四姿态通过率保持后，复验速度、滚翻和九动作全程，再决定是否续训。",
+    "conclusion": "同一快照逐次固定执行器输入后，677号有4/8对在24ms出现约6.01mm的左脚压力中心距离，297号有3/8对在32ms出现头部受力点数量差异。439号8对在交接前头部有无受力均一致。",
+    "runs": 96,
+    "solves_per_run": 50
   }
 }

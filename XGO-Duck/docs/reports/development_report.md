@@ -2,6 +2,12 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 相同输入下的支撑差异
+
+[固定输入对照](../../records/reports/rise-replay-momentum/README.md) · [接触慢放](../../records/reports/rise-replay-momentum/contacts.gif) · [角动量曲线](../../records/reports/rise-replay-momentum/comparison.png)
+
+同一快照逐次固定执行器输入后，677号有4/8对在24ms出现约6.01mm的左脚压力中心距离，297号有3/8对在32ms出现头部受力点数量差异。439号8对在交接前头部有无受力均一致。两组各48遍局部重放，不能据此把支撑差异归因于膝角。保留原控制和权重。
+
 ### 仰卧交接与双膝反馈复验
 
 [头部受力分解](../../records/reports/rise-feedback-head/README.md) · [高度与接触点](../../records/reports/rise-feedback-head/comparison.png) · [原始慢放](../../records/reports/rise-knee-feedback/phase.mp4)

@@ -1,0 +1,4 @@
+tag,start,end,heave_um_nonzero,heave_um_tenth,heave_um_one,rotation_um_nonzero,rotation_um_tenth,rotation_um_one,momentum,momentum_001,foot,head
+677,347,355,-136,-132,-132,-144,-132,-132,-156,-132,,-100
+297,347,352,-76,-64,-64,-80,-64,-64,-96,-64,,-68
+439,343,349,-80,-32,,-92,0,,-116,,,
