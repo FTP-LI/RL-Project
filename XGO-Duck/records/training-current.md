@@ -4,6 +4,12 @@
 
 ## 站立交接与反馈精度
 
+### 右脚掌与躯干转动
+
+[677号右脚掌转速分解](../records/reports/rise-turn-history/README.md) · [两种对齐曲线](../records/reports/rise-turn-history/spin.png) · [逐拍分量](../records/reports/rise-turn-history/spin.csv)
+
+677号按同一步号和接手时刻对齐，右脚掌绝对转速均从全批甲第380步起持续分开。扣除躯干转动后，右腿关节贡献在第380步仍有重叠。把复查间隔减半，脚掌与躯干按步号均从第380步分开。
+
 ### 双膝目标与站立交接
 
 [头部接触复算](../records/reports/rise-head-query/README.md) · [局部试验](../records/reports/rise-knee-phase/README.md) · [局部同步慢放](../records/reports/rise-knee-phase/phase.mp4)

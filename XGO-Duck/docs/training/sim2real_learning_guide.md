@@ -822,6 +822,16 @@ Import-Csv "$batchFolder/divergence.csv" |
 
 **再试一次对齐。** 打开[两种对齐方式](../../records/reports/rise-knee-batch/onsets.csv)。筛选metric为wz、threshold为0.1、steps为3的两行。clock按相同步号比较，甲、乙的起点都是396。entry先把站立接手那一拍当作0，向后数40拍。甲从354走到394，乙从355走到395。步号不同，但都指向评分前的那段转动。
 
+**脚掌的转速能直接归到脚踝吗？** 在下面这张表里，trunk是躯干转动，relative是髋、膝、踝关节对右脚掌转动的合计贡献，foot是两者之和。三列都沿世界竖直轴，单位为rad/s。
+
+```powershell
+Import-Csv records/reports/rise-turn-history/spin.csv |
+  Where-Object { $_.k -eq '380' } |
+  Format-Table role,trunk,relative,foot
+```
+
+以全批甲（phase-a）为例，−0.2793加−0.5006约等于−0.7799。把四行中的relative从小到大排一排。局部两行都落在全批两行之间。这就是为什么看到右脚转得不一样，还要先扣掉躯干带来的转动。[对照曲线与解释](../../records/reports/rise-turn-history/README.md)
+
 ### 为什么同一拍头部有力又没力
 
 先看[第391步定格图](../../records/reports/rise-pivot-contact/frame-155.png)和[297号四路同步慢放](../../records/reports/rise-pivot-contact/pivot.mp4)。青线是两踝连线的转速，橙线是身体的转速。看第三格，青线已经在零线下方，橙线仍在上方。再看第四格，它有两次转向。要查起因，先把不同录像的时钟分开。

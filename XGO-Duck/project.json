@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-knee-batch",
+  "current_phase": "rise-turn-history",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "用677号第394至396步前的记录，先对齐两脚相对质心的位置、脚掌转动和髋踝目标。补足接触位置与切向力矩后，再按最早共同差异选一项同状态对照。用297号第352至356步的保护记录核对实际触发。",
+      "next": "先核对现有677号第374至402步的接触记录，逐个物理步补查压力中心与切向力矩，比较两遍通过和两遍149拍轨迹的净角冲量。核对297号的头部保护与实际改令，再按共同证据选单项同状态对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -393,7 +393,8 @@
       "pivot_contact": "records/reports/rise-pivot-contact/README.md",
       "head_query": "records/reports/rise-head-query/README.md",
       "knee_phase": "records/reports/rise-knee-phase/README.md",
-      "knee_batch": "records/reports/rise-knee-batch/README.md"
+      "knee_batch": "records/reports/rise-knee-batch/README.md",
+      "turn_history": "records/reports/rise-turn-history/README.md"
     },
     {
       "order": 5,
@@ -5649,5 +5650,26 @@
     "nine_action_gate_evaluated": false,
     "alignment": "677号按同一步号比较，机身z轴转速从第396步起连续3拍分开。按接手后拍数比较，从第40拍起分开，对应全批甲第394步、乙第395步。同一标准下，左右脚总载荷均未持续分开。",
     "alignment_sha256": "382379978d04d7cff3a634cf4be85ec24bd9a293b9d0386276b2bf28d6885115"
+  },
+  "rise_turn_history": {
+    "status": "reviewed",
+    "objective": "用677号两遍局部通过和全批两遍149拍的实测状态复算交接后双脚相对质心的位置、脚掌转向、髋踝指令和实测角，以及全身角动量变化。按同一步号与交接拍数核对第394至396步以前的先后，另查297号为何实际改令的试次延至第356步。",
+    "started": "2026-12-15T14:03:05.653891+08:00",
+    "protocol": "records/experiments/rise-turn-history/protocol.md",
+    "protocol_sha256": "85de3b9d0cc04ef9219f72e1c41bb4ed46c24b454032213b81faf83208b685cb",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "reviewed": "2026-12-15T14:08:11.236059+08:00",
+    "states": 196,
+    "physics_steps": 0,
+    "timing_checks": 174,
+    "report": "records/reports/rise-turn-history/README.md",
+    "report_sha256": "5e42edc765808716d4adbe467c369ebc9c8285f2ab9095807c47e4725e193c9c",
+    "conclusion": "677号按同一步号和接手时刻对齐，右脚掌绝对转速均从全批甲第380步起持续分开。扣除躯干转动后，右腿关节贡献在第380步仍有重叠。把复查间隔减半，脚掌与躯干按步号均从第380步分开。",
+    "next": "先核对现有677号第374至402步的接触记录，逐个物理步补查压力中心与切向力矩，比较两遍通过和两遍149拍轨迹的净角冲量。核对297号的头部保护与实际改令，再按共同证据选单项同状态对照。",
+    "result": "records/reports/rise-turn-history/onsets.csv",
+    "result_sha256": "cff68b7e7dd4a1f30b2c19d58bda01955be58c324e0b7d8925a03e1c4612f17d",
+    "formal_gate_evaluated": false
   }
 }
