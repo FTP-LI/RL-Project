@@ -7,7 +7,13 @@ out=base/'records/reports/rise-ready-alignment'
 src=out.parent/'rise-wait-floor'
 cfg=json.loads((base/'configs/experiments/rise_ready_alignment.json').read_bytes())
 def check(f,h):
-    assert hashlib.sha256(f.read_bytes()).hexdigest()==h,f
+    data=f.read_bytes()
+    # Preserve the recorded hash across Git's LF and Windows CRLF checkouts.
+    variants=[data]
+    if f.suffix in ('.csv','.md'):
+        lf=data.replace(b'\r\n',b'\n')
+        variants.extend([lf,lf.replace(b'\n',b'\r\n')])
+    assert any(hashlib.sha256(v).hexdigest()==h for v in variants),f
     return f
 for f,h in cfg['sources'].items():check(base/f,h)
 def read(name):
