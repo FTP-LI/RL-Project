@@ -2,11 +2,23 @@
 from sole_rise_fixed_sole_677 import out,past,base,read,sha,emit,sole,np,sys
 import gzip,json,math
 cfg=read(base/'records/experiments'/out.name/'query.json')
-for key,h in cfg['sources'].items():assert sha(base/key)==h,key
+# The full local simulator plan records host-specific paths. Offline recounts use the archived
+# solve inputs and query outputs instead. Both experiment manifests must pin the same plan.
+pin=read(base/'configs/experiments/rise_fixed_sole_677.json')
+assert cfg['source_plan']==pin['source_plan']=='configs/experiments/rise_wait_floor.json'
+for key,h in cfg['sources'].items():
+    if key==cfg['source_plan']:
+        assert pin['sources'][key]==h
+        if not (base/key).exists() and '--export' not in sys.argv:continue
+    data=(base/key).read_bytes()
+    if (base/key).suffix in ('.py','.sh','.md','.json'):data=data.replace(b'\r\n',b'\n')
+    import hashlib
+    assert hashlib.sha256(data).hexdigest()==h,key
 f=out/'geometry.json.gz'
 if '--export' in sys.argv:
     f.write_bytes((base/'records/evaluations'/out.name/f.name).read_bytes())
     sys.argv.append('--write')
+assert sha(f)=='36665401c8582d6adc0a546d369f401e284344225297778a6f55a4f3c4933019'
 z=json.loads(gzip.decompress(f.read_bytes()))
 assert z['clock']==[175,875] and z['steps']==0 and len(z['queries'])==1240
 assert z['groups']==[[0,2],[2,3],[3,7],[7,9],[9,10],[10,11],[11,12],[12,21]]
