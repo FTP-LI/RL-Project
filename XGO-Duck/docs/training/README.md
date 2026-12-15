@@ -6,6 +6,14 @@
 
 ## 当前进度
 
+### 仰卧交接与双膝反馈复验
+
+[同姿态交接配对](../../records/reports/rise-handoff-peers/README.md) · [双膝反馈对照](../../records/reports/rise-knee-feedback/README.md) · [同步慢放](../../records/reports/rise-knee-feedback/phase.mp4) · [第355步](../../records/reports/rise-knee-feedback/step-355.png) · [头部载荷](../../records/reports/rise-knee-feedback/contact.png)
+
+复查同一第175步快照的28条仰卧规划路径，全部完成交接。439号候选甲到第356步才允许检查，297号候选乙第348步首次获准后等到第356步才接手。双膝反馈均值比上一拍目标均值高1.25°至2.61°。
+
+用当拍双膝反馈38°替代上一拍目标36°。297号局部持稳为0和150拍，677号为150和0拍，439号两遍均为0拍。两遍共同新增0例，465号四遍都通过。保留原控制和权重。看慢放第2行右两格，在第355步对照头部接触。学习手册提供无需仿真环境的表格练习。
+
 ### 足底接触区与连续站稳判断
 
 [677号左脚受力区](../../records/reports/rise-sole-regions/README.md) · [分区曲线](../../records/reports/rise-sole-regions/comparison.png) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [连续路线反馈停更](../../records/reports/stand-route-freshness/README.md) · [逐拍示例](../../records/reports/stand-route-freshness/comparison.png)

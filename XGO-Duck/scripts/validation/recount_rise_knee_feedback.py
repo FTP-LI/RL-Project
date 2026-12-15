@@ -1,0 +1,146 @@
+"""Verify restores, full control packets and end-of-step scoring independently of the simulator."""
+from pathlib import Path
+import hashlib,sys,json,io,csv
+import numpy as np
+from schedule_rise_pivot_contact import schedule
+
+root=Path(__file__).resolve().parents[2]
+out=root/'records/reports/rise-knee-feedback'
+src=out.parent/'rise-load-timing'
+raw=root/'records/evaluations'/out.name
+spec=json.loads((root/'configs/experiments/rise_knee_feedback.json').read_bytes())
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+def load(file,h):
+    assert sha(file)==h,file
+    with np.load(file) as z:return dict(z)
+def emit(name,rows):
+    f=out/(name+'.csv')
+    buf=io.StringIO();wr=csv.DictWriter(buf,list(rows[0]),lineterminator='\n')
+    wr.writeheader()
+    for row in rows:wr.writerow({k:round(float(v),8) if isinstance(v,(np.floating,float)) else v for k,v in row.items()})
+    if '--export' in sys.argv:f.write_text(buf.getvalue(),encoding='utf8',newline='\n')
+    assert f.read_text(encoding='utf8')==buf.getvalue(),f
+assert sha(src/'receipt.json')==spec['parent_hash']
+parent=json.loads((src/'receipt.json').read_bytes())
+def original(tag):return load(src/(tag+'.npz'),parent['traces'][tag])
+def archive(meta,tag):
+    snap=meta['snapshots'][tag];records=[];loc=meta['worlds'].index(int(tag))
+    for arm in meta['order']:
+        key=tag+'-'+arm;info=meta['arms'][key]
+        packet=load(raw/(key+'.npz'),info['sha256'])
+        tail=load(raw/(key+'-550.npz'),info['tail'])
+        np.testing.assert_array_equal(packet['k'],np.arange(snap['clock'],550))
+        x={}
+        for field in ['q','v','prev','head','feet','obs','loads','ages','policy','received','target','offset','motor']:
+            val=packet[field];x['initial_'+field]=val[0]
+            if field in tail:val=np.concatenate([val,tail[field][None]])
+            x[field]=val[:,loc]
+        for field in ['sub','ticks','load_newton','weight']:x[field]=tail[field]
+        records.append(x)
+    return {k:np.stack([a[k] for a in records]) for k in records[0]}
+def inclination(obs):
+    gravity=obs[...,3:6].astype(float)
+    return np.degrees(np.arccos(np.clip(-gravity[...,2]/np.linalg.norm(gravity,axis=-1),-1,1)))
+def verify(tag,z,meta):
+    snap=meta['snapshots'][tag];start=snap['clock'];loc=meta['worlds'].index(int(tag))
+    assert snap==dict(parent['snapshots'][tag],order=spec['order'],wait=0)
+    assert snap['proof']['physical']['counters']==[start,5*start]
+    old=original(tag)
+    for f in ['q','v','prev','head','feet','obs','loads','ages']:
+        expected=old['initial_'+f][0]
+        np.testing.assert_array_equal(z['initial_'+f],np.stack([expected]*4))
+        np.testing.assert_array_equal(z[f][:,0],z['initial_'+f][:,loc])
+    np.testing.assert_allclose(z['prev'][:,1:],z['received'],atol=2e-5,rtol=0)
+    np.testing.assert_allclose(z['received'],z['target'],atol=2e-5,rtol=0)
+    assert np.max(abs(z['received']-z['prev'][:,:-1]))<=.040002
+    assert all(np.isfinite(a).all() for a in z.values())
+    last=inclination(np.vstack([old['pre_obs'][-2:],z['obs'][0,0]]))
+    floor=min(old['pre_loads'][-4:,1:].min(),z['loads'][0,0,1:].min())
+    assert abs(floor-snap['minimum'])<1e-8 and snap['eligible']==bool((last>15).all())
+    trigger=bool((last>15).all() and floor<.4)
+    assert spec['degrees']==38 and spec['calibrated_offset']==2
+    phase=np.rad2deg(abs(z['obs'][...,[9,18]].astype(float)+np.array(spec['home'],np.float32)[[3,12]]).mean(-1))
+    lo,hi=np.array(parent['limits'],np.float32).T;tol=np.deg2rad(2.)
+    summary=[];rows=[]
+    for j,role in enumerate(meta['order']):
+        info=meta['arms'][tag+'-'+role];applied=bool(trigger and role.startswith('alternate'))
+        assert info['applied']==applied and info['eligible']==trigger
+        assert info['restore']['physical']==snap['proof']['physical'] and info['restore']['motion']==snap['motion']
+        assert info['first']==start and info['last']==549
+        for f in ['received','policy','target']:
+            send=z['initial_'+f][j];ref=old['initial_'+f][0]
+            np.testing.assert_array_equal(np.delete(send,loc,0),np.delete(ref,loc,0))
+            if not applied:np.testing.assert_array_equal(send,ref)
+        step=np.arange(start,551);ticks=z['ticks'][j]
+        np.testing.assert_array_equal(ticks,np.repeat(schedule(start),5))
+        a=z['sub'][j];ix=ticks[::5]-start
+        q=z['q'][j];v=z['v'][j];obs=z['obs'][j];loads=z['loads'][j]
+        np.testing.assert_array_equal(a[::5,:21],q[ix]);np.testing.assert_array_equal(a[::5,21:41],v[ix])
+        np.testing.assert_array_equal(a[4::5,45],q[ix+1,19]);np.testing.assert_array_equal(a[4::5,55],v[ix+1,9])
+        np.testing.assert_allclose(a[(ticks>=360)&(ticks<424),47:50],z['load_newton'][j,:,1:]/z['weight'][j],atol=2e-6)
+        measured=inclination(obs)
+        true=np.degrees(np.arccos(np.clip(1-2*np.square(q[:,4:6].astype(float)).sum(1),-1,1)))
+        speed=np.linalg.norm(v[:,3:6],axis=1)
+        angular=np.linalg.norm(obs[:,:3],axis=-1)
+        guards=dict(head=~z['head'][j].astype(bool),load=loads[:,1:].min(1)>=.10,
+                    height=q[:,2]>=.11916,angle=measured<=19.,gyro=angular<=1)
+        live=np.logical_and.reduce(list(guards.values()))
+        assert live[0] and abs(phase[j,0]-info['initial_phase'])<1e-8
+        extra=((phase[j]>=spec['degrees'])|(step>=start+spec['max_wait'])) if applied else np.ones(len(step),bool)
+        passed=np.flatnonzero(live&extra)
+        entry=int(step[passed[0]]) if passed.size and step[passed[0]]<550 else None
+        assert info['entry']==entry
+        np.testing.assert_array_equal(z['offset'][j],np.maximum(-1,step[:-1]-entry) if entry else -np.ones(len(step)-1))
+        tests=dict(tilt=true<=15.,speed=speed<=1,height=abs(q[:,2]-.139158)<=.02,left=z['feet'][j,:,0],right=z['feet'][j,:,1],
+                   joint=((q[:,7:]>=lo-tol)&(q[:,7:]<=hi+tol)).all(1))
+        ok=np.logical_and.reduce(list(tests.values()))
+        lost=np.flatnonzero(~ok[-150:])
+        age=entry-start if entry else None
+        missed=step[-150:][lost]
+        key=dict(tag=tag,arm=role)
+        delta=abs(z['received'][j,0]-old['received'][0,0]).max()
+        summary.append(dict(**key,trigger=int(applied),changed=int(delta>2e-5),max_target_delta=delta,start=start,entry=entry,
+             first_phase=int(step[np.flatnonzero(extra)[0]]) if applied else '',phase_in=phase[j,0],phase_entry=phase[j,age] if entry else '',
+             entry_left=loads[age,1] if entry else '',entry_right=loads[age,2] if entry else '',stable=150-len(lost),
+             first_miss=missed[0] if len(lost) else '',last_miss=missed[-1] if len(lost) else '',
+             **{name:int(np.count_nonzero(~test[-150:].astype(bool))) for name,test in tests.items()}))
+        for i,k in enumerate(step):
+            rows.append(dict(**key,k=k,entry=entry,phase=phase[j,i],head=int(z['head'][j,i]),head_bw=loads[i,0],left=loads[i,1],right=loads[i,2],
+                observed=measured[i],tilt=true[i],speed=speed[i],height=q[i,2],ready=int(live[i]),phase_ok=int(extra[i]),
+                blocks=' '.join(n for n,t in guards.items() if not t[i]),good=int(ok[i]),miss=' '.join(n for n,t in tests.items() if not t[i])))
+    return summary,rows
+
+def main():
+    file=out/'receipt.json'
+    if '--export' in sys.argv:
+        meta=json.loads((raw/'results.json').read_bytes());meta['traces']={}
+        for tag in spec['tags']:
+            z=archive(meta,tag);verify(tag,z,meta)
+            p=out/(tag+'.npz');np.savez_compressed(p,**z);meta['traces'][tag]=sha(p)
+        file.write_text(json.dumps(meta,indent=2)+'\n',newline='\n')
+    meta=json.loads(file.read_bytes())
+    assert not meta['learning_updates'] and not meta['hardware_io'] and meta['seed']==1257
+    assert meta['worlds']==parent['worlds'] and meta['simulated']==896 and meta['other_playback']==886
+    assert meta['order']==spec['order']==['original-a','alternate-a','alternate-b','original-b']
+    assert len(meta['arms'])==16 and meta['elapsed_controls']==spec['max_controls']==3248 and meta['physics_steps']==16240
+    assert sum(x['last']-x['first']+1 for x in meta['arms'].values())==3248
+    summary=[];curves=[];pairs=[];n=0
+    fixed=[152,176,223,297,404,428,439,677]
+    for tag in spec['tags']:
+        z=load(out/(tag+'.npz'),meta['traces'][tag])
+        u,v=verify(tag,z,meta);summary+=u;curves+=v;n+=z['sub'].shape[0]*z['sub'].shape[1]
+        base=[u[0],u[3]];cand=[u[1],u[2]]
+        gain=int(int(tag) in fixed and all(y['changed'] and x['stable']<150 and y['stable']==150 for x,y in zip(base,cand)))
+        lost=int(any(x['stable']==150 and y['stable']<150 for x,y in zip(base,cand)))
+        pairs.append(dict(tag=tag,original_a=u[0]['stable'],original_b=u[3]['stable'],candidate_a=u[1]['stable'],candidate_b=u[2]['stable'],
+                          entry_a=u[1]['entry'],entry_b=u[2]['entry'],gain=gain,lost=lost))
+    assert n==5900
+    for name,data in [('scores',summary),('motion',curves),('pairs',pairs)]:emit(name,data)
+    gains=[int(a['tag']) for a in pairs if a['gain']];losses=[int(a['tag']) for a in pairs if a['lost']]
+    decision=dict(gains=gains,losses=losses,eligible_for_full_recheck=len(gains)>=2 and not losses,fixed=fixed,
+            selected=spec['focus'],formal_gate_scored=False,adopted=False,learning_updates=0,hardware_io=False)
+    f=out/'decision.json'
+    if '--export' in sys.argv:f.write_text(json.dumps(decision,indent=2)+'\n',newline='\n')
+    assert decision==json.loads(f.read_bytes())
+    print('Verified 16 restored arms, 5900 sampled solves, 2400 scored states. Gains',gains,'losses',losses)
+if __name__=='__main__':main()

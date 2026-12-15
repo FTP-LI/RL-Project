@@ -1,0 +1,17 @@
+tag,arm,source,applied,actual_entry,first_disagreement,tested_until
+297,alternate-a,target,1,352,,352
+297,alternate-a,sensor,1,354,,354
+297,alternate-b,target,1,352,,352
+297,alternate-b,sensor,1,352,,352
+677,alternate-a,target,1,354,354,354
+677,alternate-a,sensor,1,355,354,354
+677,alternate-b,target,1,354,354,354
+677,alternate-b,sensor,1,356,354,354
+439,alternate-a,target,1,349,,349
+439,alternate-a,sensor,1,349,,349
+439,alternate-b,target,1,349,,349
+439,alternate-b,sensor,1,349,,349
+465,alternate-a,target,0,351,,351
+465,alternate-a,sensor,0,351,,351
+465,alternate-b,target,0,351,,351
+465,alternate-b,sensor,0,351,,351

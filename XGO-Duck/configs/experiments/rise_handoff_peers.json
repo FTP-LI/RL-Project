@@ -1,0 +1,62 @@
+{
+  "collection": "6d7970e048806d1d4cd35f744eea5fffe852be8a5c83ea26c9d475fa405f1223",
+  "sources": {
+    "worlds.csv": "472aaea046e0e7b32fd451f4e26ab945c5f7f014ce5aaffe619fd31f99095e47",
+    "handoff.csv": "11100d20a244463f19d976bc87c44d722479c3b5a7f1cd602d77d402df529594",
+    "loads.csv": "0f01736342aee8bc654874d0f7dc30a60b683982f013d437da179de5ded022e6",
+    "motion.csv": "f9db3d46894acc455c62332f62adb80f9e4e2712f0b1e34020db724c9b073747",
+    "conditions.npz": "453df8b91b4e697570d003725832a69b7eb5f1f23d11bc8c69e1a128cde155f1"
+  },
+  "protocol": "f15e0dfaa3c4ef6190d73c93252b813bfd44ad541a6fe64e85905d19802bd97f",
+  "focus": [
+    297,
+    439,
+    677
+  ],
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "phase-a",
+    "phase-b"
+  ],
+  "scale": [
+    0.01,
+    5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    5
+  ],
+  "axes": [
+    "height_m",
+    "observed_tilt",
+    "body_x",
+    "body_y",
+    "body_z",
+    "head_bw",
+    "left_bw",
+    "right_bw",
+    "phase"
+  ],
+  "events": "b742c662435cade647d75c40bfbdef5e657162b701818e4fb625ffc305d4bf4a",
+  "readings": "7300883c98d688dabc665a08e41254ba31f50973f2846adc6b5bbd6460fd11c2",
+  "home": [
+    0.0,
+    -0.087,
+    -0.349,
+    -0.005,
+    0.349,
+    0.349,
+    0.349,
+    0.0,
+    0.0,
+    0.0,
+    0.087,
+    0.349,
+    0.005,
+    -0.349
+  ]
+}

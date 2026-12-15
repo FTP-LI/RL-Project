@@ -1,0 +1,5 @@
+tag,earliest,received_ms,head_flag_ms,prior_force_ms,head_gap_5pct_ms,foot_gap_5pct_ms,rate_gap_ms
+297,352,-40,-40,-68,-68,,-64
+677,355,-100,-100,-100,-100,,-96
+439,349,,,,,,
+465,351,,,,,,

@@ -1,0 +1,157 @@
+RESTORE 297 original-a 347
+LIVE 297 original-a 347 0 0.10368
+LIVE 297 original-a 350 0 0.26169
+LIVE 297 original-a 375 0 2.58573
+LIVE 297 original-a 400 0 0.87295
+LIVE 297 original-a 425 0 0.41269
+LIVE 297 original-a 450 0 0.03719
+LIVE 297 original-a 475 0 0.01399
+LIVE 297 original-a 500 0 0.00995
+LIVE 297 original-a 525 0 0.01483
+RESTORE 297 alternate-a 347
+LIVE 297 alternate-a 347 1 0.10368
+LIVE 297 alternate-a 350 1 0.13743
+LIVE 297 alternate-a 375 1 0.53342
+LIVE 297 alternate-a 400 1 3.80439
+LIVE 297 alternate-a 425 1 1.64453
+LIVE 297 alternate-a 450 1 1.85906
+LIVE 297 alternate-a 475 1 1.90795
+LIVE 297 alternate-a 500 1 0.97188
+LIVE 297 alternate-a 525 1 1.68857
+RESTORE 297 alternate-b 347
+LIVE 297 alternate-b 347 1 0.10368
+LIVE 297 alternate-b 350 1 0.11882
+LIVE 297 alternate-b 375 1 0.76968
+LIVE 297 alternate-b 400 1 0.33368
+LIVE 297 alternate-b 425 1 0.12494
+LIVE 297 alternate-b 450 1 0.00866
+LIVE 297 alternate-b 475 1 0.00992
+LIVE 297 alternate-b 500 1 0.01785
+LIVE 297 alternate-b 525 1 0.00921
+RESTORE 297 original-b 347
+LIVE 297 original-b 347 0 0.10368
+LIVE 297 original-b 350 0 0.26169
+LIVE 297 original-b 375 0 2.50232
+LIVE 297 original-b 400 0 2.43064
+LIVE 297 original-b 425 0 2.04801
+LIVE 297 original-b 450 0 0.99735
+LIVE 297 original-b 475 0 0.08826
+LIVE 297 original-b 500 0 0.05233
+LIVE 297 original-b 525 0 0.02813
+RESTORE 677 original-a 347
+LIVE 677 original-a 347 0 0.07864
+LIVE 677 original-a 350 0 0.19805
+LIVE 677 original-a 375 0 2.99427
+LIVE 677 original-a 400 0 2.14917
+LIVE 677 original-a 425 0 0.91045
+LIVE 677 original-a 450 0 1.68385
+LIVE 677 original-a 475 0 2.80901
+LIVE 677 original-a 500 0 0.99086
+LIVE 677 original-a 525 0 2.14904
+RESTORE 677 alternate-a 347
+LIVE 677 alternate-a 347 1 0.07864
+LIVE 677 alternate-a 350 1 0.13515
+LIVE 677 alternate-a 375 1 1.34961
+LIVE 677 alternate-a 400 1 0.62795
+LIVE 677 alternate-a 425 1 0.09536
+LIVE 677 alternate-a 450 1 0.03098
+LIVE 677 alternate-a 475 1 0.02927
+LIVE 677 alternate-a 500 1 0.00962
+LIVE 677 alternate-a 525 1 0.03512
+RESTORE 677 alternate-b 347
+LIVE 677 alternate-b 347 1 0.07864
+LIVE 677 alternate-b 350 1 0.13839
+LIVE 677 alternate-b 375 1 0.96184
+LIVE 677 alternate-b 400 1 6.59234
+LIVE 677 alternate-b 425 1 2.20532
+LIVE 677 alternate-b 450 1 2.67109
+LIVE 677 alternate-b 475 1 2.49831
+LIVE 677 alternate-b 500 1 0.76354
+LIVE 677 alternate-b 525 1 1.83346
+RESTORE 677 original-b 347
+LIVE 677 original-b 347 0 0.07864
+LIVE 677 original-b 350 0 0.19807
+LIVE 677 original-b 375 0 3.00226
+LIVE 677 original-b 400 0 5.24277
+LIVE 677 original-b 425 0 1.28215
+LIVE 677 original-b 450 0 0.9364
+LIVE 677 original-b 475 0 1.53894
+LIVE 677 original-b 500 0 0.88517
+LIVE 677 original-b 525 0 2.31298
+RESTORE 439 original-a 343
+LIVE 439 original-a 343 0 0.13722
+LIVE 439 original-a 350 0 1.06545
+LIVE 439 original-a 375 0 1.13667
+LIVE 439 original-a 400 0 4.51786
+LIVE 439 original-a 425 0 2.95469
+LIVE 439 original-a 450 0 0.34702
+LIVE 439 original-a 475 0 1.51365
+LIVE 439 original-a 500 0 0.55757
+LIVE 439 original-a 525 0 2.06539
+RESTORE 439 alternate-a 343
+LIVE 439 alternate-a 343 1 0.13722
+LIVE 439 alternate-a 350 1 0.18397
+LIVE 439 alternate-a 375 1 1.49704
+LIVE 439 alternate-a 400 1 4.0315
+LIVE 439 alternate-a 425 1 2.8783
+LIVE 439 alternate-a 450 1 0.44756
+LIVE 439 alternate-a 475 1 0.80491
+LIVE 439 alternate-a 500 1 1.69742
+LIVE 439 alternate-a 525 1 0.6638
+RESTORE 439 alternate-b 343
+LIVE 439 alternate-b 343 1 0.13722
+LIVE 439 alternate-b 350 1 0.18389
+LIVE 439 alternate-b 375 1 1.50428
+LIVE 439 alternate-b 400 1 4.83074
+LIVE 439 alternate-b 425 1 1.32596
+LIVE 439 alternate-b 450 1 0.42263
+LIVE 439 alternate-b 475 1 0.6946
+LIVE 439 alternate-b 500 1 2.6584
+LIVE 439 alternate-b 525 1 0.34345
+RESTORE 439 original-b 343
+LIVE 439 original-b 343 0 0.13722
+LIVE 439 original-b 350 0 1.05448
+LIVE 439 original-b 375 0 1.06663
+LIVE 439 original-b 400 0 1.93417
+LIVE 439 original-b 425 0 0.22804
+LIVE 439 original-b 450 0 1.68609
+LIVE 439 original-b 475 0 2.29528
+LIVE 439 original-b 500 0 0.55856
+LIVE 439 original-b 525 0 1.04359
+RESTORE 465 original-a 351
+LIVE 465 original-a 351 0 0.13337
+LIVE 465 original-a 375 0 1.10133
+LIVE 465 original-a 400 0 0.22677
+LIVE 465 original-a 425 0 0.04084
+LIVE 465 original-a 450 0 0.00482
+LIVE 465 original-a 475 0 0.01161
+LIVE 465 original-a 500 0 0.03319
+LIVE 465 original-a 525 0 0.01474
+RESTORE 465 alternate-a 351
+LIVE 465 alternate-a 351 0 0.13337
+LIVE 465 alternate-a 375 0 1.11784
+LIVE 465 alternate-a 400 0 0.2124
+LIVE 465 alternate-a 425 0 0.04125
+LIVE 465 alternate-a 450 0 0.0101
+LIVE 465 alternate-a 475 0 0.00918
+LIVE 465 alternate-a 500 0 0.02517
+LIVE 465 alternate-a 525 0 0.01806
+RESTORE 465 alternate-b 351
+LIVE 465 alternate-b 351 0 0.13337
+LIVE 465 alternate-b 375 0 1.12481
+LIVE 465 alternate-b 400 0 0.22778
+LIVE 465 alternate-b 425 0 0.04272
+LIVE 465 alternate-b 450 0 0.00469
+LIVE 465 alternate-b 475 0 0.00998
+LIVE 465 alternate-b 500 0 0.03197
+LIVE 465 alternate-b 525 0 0.01177
+RESTORE 465 original-b 351
+LIVE 465 original-b 351 0 0.13337
+LIVE 465 original-b 375 0 1.18428
+LIVE 465 original-b 400 0 0.17955
+LIVE 465 original-b 425 0 0.03067
+LIVE 465 original-b 450 0 0.008
+LIVE 465 original-b 475 0 0.0055
+LIVE 465 original-b 500 0 0.01845
+LIVE 465 original-b 525 0 0.02275
+CLOSED 3248 16

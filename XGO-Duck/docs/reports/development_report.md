@@ -2,6 +2,14 @@
 
 > 标有“〔本机归档〕”的材料保存在完整工程中。GitHub版仅收录关键步骤、逐例结果和代表性录像。
 
+### 仰卧交接与双膝反馈复验
+
+[同姿态交接配对](../../records/reports/rise-handoff-peers/README.md) · [双膝反馈对照](../../records/reports/rise-knee-feedback/README.md) · [同步慢放](../../records/reports/rise-knee-feedback/phase.mp4) · [第355步](../../records/reports/rise-knee-feedback/step-355.png) · [头部载荷](../../records/reports/rise-knee-feedback/contact.png)
+
+复查同一第175步快照的28条仰卧规划路径，全部完成交接。439号候选甲到第356步才允许检查，297号候选乙第348步首次获准后等到第356步才接手。双膝反馈均值比上一拍目标均值高1.25°至2.61°。
+
+用当拍双膝反馈38°替代上一拍目标36°。297号局部持稳为0和150拍，677号为150和0拍，439号两遍均为0拍。两遍共同新增0例，465号四遍都通过。保留原控制和权重。在既有目标角与本轮反馈角共16条候选轨迹上逐拍并算两个判据，至首次不同或接手为止。仅677号4条轨迹在第354步决定不同。第355步两遍反馈均达到38°，乙遍头部重新承担体重的12.7%，再等一拍才接手。局部复验未改变全批与独立验收结论。
+
 ### 足底接触区与连续站稳判断
 
 [677号左脚受力区](../../records/reports/rise-sole-regions/README.md) · [分区曲线](../../records/reports/rise-sole-regions/comparison.png) · [同步慢放](../../records/reports/rise-fixed-sole-677/replay.mp4) · [连续路线反馈停更](../../records/reports/stand-route-freshness/README.md) · [逐拍示例](../../records/reports/stand-route-freshness/comparison.png)
