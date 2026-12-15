@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,20 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 目标角增加后膝盖一定会跟着动吗
+
+打开[膝踝实测对照图](../../records/reports/rise-knee-ankle-entry/entry.png)。左列是按支撑等待的甲组，右列是乙组。第0拍是控制器开始从起身过渡到站立的时刻。拿甲组297号试一下，在XGO-Duck文件夹的PowerShell终端运行以下命令。
+
+```powershell
+Import-Csv records/reports/rise-knee-ankle-entry/entry.csv |
+  Where-Object { $_.role -eq 'support-a' -and $_.world -in '297','346' } |
+  Format-Table world,k,right_knee,right_knee_actual,right,right_next,complete
+```
+
+找到297号的第355步。right_knee是新目标减旧目标，约+0.04rad。right_knee_actual是20ms后实测角减现在的实测角，约−0.00709rad。两项符号相反，说明控制器希望膝角增加的这一拍，关节还在沿原方向运动。右脚载荷由体重的46.2%增加到52.5%。
+
+再看346号。它的实测膝角也在减少，complete却是1，说明这次最终通过。找一个同样现象却能通过的例子，是判断问题原因的重要一步。[查看完整数据与复算方法](../../records/reports/rise-knee-ankle-entry/README.md)。
 
 ### 为什么只改一拍还要看下一拍
 

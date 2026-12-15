@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-neck-hold",
+  "current_phase": "rise-knee-ankle-entry",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "保留颈部原控制。以第一次允许交接为零点，对齐第175步全批的297、439和677号及原通过的223号。比较前5拍到接手后10拍的双脚载荷变化、躯干俯仰角速度和髋膝踝限幅，区分接手前后。优先筛查两遍都覆盖至少2个共同失分例的可测条件，再做同快照单项对照。",
+      "next": "保留颈部原控制。从按支撑等待的两遍历史状态出发，围绕实际接手前1拍至后4拍，对齐297、677号与通过的346号甲、439号两遍。按4ms复核右膝正向目标、实测反向运动、右踝和脚底载荷，分清入场速度、执行器与接触反力的影响，再做同快照单项对照。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -376,7 +376,8 @@
       "motor_replay": "records/reports/rise-motor-replay/README.md",
       "neck_tick": "records/reports/rise-neck-tick/README.md",
       "neck_force": "records/reports/rise-neck-force/README.md",
-      "neck_hold": "records/reports/rise-neck-hold/README.md"
+      "neck_hold": "records/reports/rise-neck-hold/README.md",
+      "knee_ankle_entry": "records/reports/rise-knee-ankle-entry/README.md"
     },
     {
       "order": 5,
@@ -5062,5 +5063,23 @@
     ],
     "formal_gate_evaluated": false,
     "conclusion": "颈部只改一拍也会改变下一拍的等待判断。保持实测角后，297号低载两遍合格拍数均由150变为0。保留原控制和权重，续训与实机暂停。"
+  },
+  "rise_knee_ankle_entry": {
+    "objective": "保留颈部原控制。以第一次允许交接为零点，对齐第175步全批的297、439和677号及原通过的223号。比较前5拍到接手后10拍的双脚载荷变化、躯干俯仰角速度和髋膝踝限幅，区分接手前后。优先筛查两遍都覆盖至少2个共同失分例的可测条件，再做同快照单项对照。",
+    "status": "reviewed",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "started": "2026-12-15T10:32:15.288619+08:00",
+    "acceptance": "复查右膝和右踝在接手首拍同时触及相反方向限幅的覆盖，逐组列原通过例及固定8例，保留原门槛。",
+    "reviewed": "2026-12-15T10:36:29.949924+08:00",
+    "protocol": "configs/experiments/rise_knee_ankle_entry.json",
+    "protocol_sha256": "b42377633d652e3e842b747cfedd34e02550f35f30991287704d5b84944d349a",
+    "report": "records/reports/rise-knee-ankle-entry/README.md",
+    "report_sha256": "b507fc9666511033bafc7633fbd5709ec39cf3f3d81f586bff2c56f6bee1c16e",
+    "result": "records/reports/rise-knee-ankle-entry/entry.csv",
+    "result_sha256": "dbeef5d1bb6450c7fcac817c3a594e1a658cfa0f18522f0a5bd7dd624ae6209f",
+    "next": "保留颈部原控制。从按支撑等待的两遍历史状态出发，围绕实际接手前1拍至后4拍，对齐297、677号与通过的346号甲、439号两遍。按4ms复核右膝正向目标、实测反向运动、右踝和脚底载荷，分清入场速度、执行器与接触反力的影响，再做同快照单项对照。",
+    "formal_gate_evaluated": false
   }
 }

@@ -1,0 +1,19 @@
+{
+  "created": "2026-12-15T10:36:29.949924+08:00",
+  "scope": "offline",
+  "source": "rise-wait-floor",
+  "sources": {
+    "records/reports/rise-knee-ankle-entry/excerpt.npz": "b540ed3567c1a6a77620c543b3cec172cac42aa086b86f3cd77c657d754f9176",
+    "records/reports/rise-knee-ankle-entry/joints.json": "91cc75b8eced04f35a12229575fe2d0d3de4a19d27cbf07ac53c50052da26735",
+    "records/experiments/rise-knee-ankle-entry/protocol.md": "be4b50a7d6d4cbf19ed4fd54f1c99cf85da6896d4a2c079b93a3da11ca03f7c3",
+    "scripts/validation/recount_rise_knee_ankle_entry.py": "7d6e1ddac0ebafe5055c604da56f2a0ffad81ba6a626c6e771f472ed754589a7",
+    "scripts/validation/addresses_rise_knee_ankle_entry.py": "0c8fb03d76f20cf4dad382030fa6fff417a1ed9f5d19994714d9ff7d30e40152",
+    "scripts/validation/plot_rise_knee_ankle_entry.py": "4187f283328c015c099ba8f2beccc74c415fb62ef67f7a52a046767f9307bc55",
+    "records/reports/rise-wait-floor/loads.csv": "b331f5a2748fc9b91ff485498dc13c65abd6e4de03c97c1a8e124c7c71cd8428",
+    "records/reports/rise-wait-floor/before.npz": "a5c804a65a59220393bddf3be6688125d99e033e7c053878a3a5f615c04555c6",
+    "records/reports/rise-wait-floor/decisions.csv": "40972bf61bbf58d635fc9e4b010a677e57885b7656976eaa84fe7498847cf64e"
+  },
+  "learning_updates": 0,
+  "hardware_io": false,
+  "solver_steps": 0
+}
