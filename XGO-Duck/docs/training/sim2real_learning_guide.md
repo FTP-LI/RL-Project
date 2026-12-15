@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[等待和实际交接](#等了3拍为什么还要等到第9拍) · [脚掌受力位置](#怎么看脚掌到底压在哪里) · [短时减速与最终站稳](#为什么看着转慢了最后仍没站稳) · [单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[脚底载荷与评分](#脚上有载荷为什么还会丢分) · [站起与转速超限](#站起来了为什么还过不了) · [等待和实际交接](#等了3拍为什么还要等到第9拍) · [脚掌受力位置](#怎么看脚掌到底压在哪里) · [短时减速与最终站稳](#为什么看着转慢了最后仍没站稳) · [单拍与连续站稳](#为什么单拍看着更好却没有站稳) · [旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,52 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 脚上有载荷为什么还会丢分
+
+用浏览器打开[离线逐帧复查页](../../records/reports/rise-contact-phase/review.html)，选“297号·左脚”，点“回到关键时刻”。从GitHub下载工程后双击本地HTML文件即可，无需启动服务器。
+
+再看[297号的左脚图](../../records/reports/rise-contact-phase/left.png)中间那一行。蓝点是每4ms求解一次的左脚载荷，橙色叉号是更新位置后重算的读数。找到第413步。蓝点在0，橙色叉号接近25%。这两个数都来自同一条轨迹。
+
+在VS Code打开XGO-Duck文件夹。进入PowerShell，粘贴下面的命令。读表不需要训练环境。
+
+```powershell
+$phaseDir = 'records/reports/rise-contact-phase'
+Import-Csv "$phaseDir/left.csv" |
+  Where-Object { $_.arm -eq 'alternate-a' -and $_.k -eq '412' } |
+  Format-Table k,ms_end,before_um,after_um,left_bw
+Import-Csv "$phaseDir/timing.csv" |
+  Where-Object { $_.tag -eq '297' -and $_.arm -eq 'alternate-a' -and $_.part -eq 'left' -and [int]$_.k -in 413,414,415 } |
+  Format-Table k,flag,last_bw,next_bw
+```
+
+1. **先看时间。** 第412步发令后，20ms内有5次求解。最后一次从16ms走到20ms，结束就到了第413步。
+2. **再看位置。** 第一张表最后一行的before_um约为+33.48，表示脚底最低点在地面上方33.48微米。after_um约为−8.58，表示更新位置后脚底已重新进入仿真接触范围。1000微米才是1毫米，肉眼很难在视频里看出这个变化。
+3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
+
+试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 站起来了为什么还过不了
+
+打开[左膝保持同步慢放](../../records/reports/rise-contact-pair/knee.mp4)。看第二排右侧两格，297号在第401步已经站起。绿色短线记录当拍合格，红色短线记录失分。把视频停在最后一帧，看绿色是否覆盖整条进度条。
+
+```powershell
+$pairDir = 'records/reports/rise-contact-pair'
+Import-Csv "$pairDir/turn.csv" |
+  Where-Object { $_.kind -eq 'current' -and $_.arm -like 'alternate-*' } |
+  Format-Table arm,stable,first,last,peak,peak_speed,peak_spin,peak_other
+Import-Csv "$pairDir/axes.csv" |
+  Where-Object { $_.kind -eq 'current' -and $_.arm -eq 'alternate-a' -and [int]$_.k -in 390,391,392,405,411 } |
+  Format-Table k,speed,spin,other,line,left_load,right_load
+```
+
+**先找失分原因。** 候选甲第405至416步转得太快，共12拍，所以只得138拍。候选乙第403至411步超限，共9拍，所以得141拍。每拍要求躯干角速度的大小不超过1rad/s。
+
+**再看往哪转。** 想象从机器人正上方向下看。spin是绕竖直轴的转速，正负表示方向，other是其余方向合起来的大小。第411步候选甲的spin约为−3.10，other约为0.64。两者分别平方、相加、开方，得到总转速约3.16rad/s。超限的主要分量是绕竖直轴转动。
+
+**往前找变化。** line表示从右踝指向左踝的连线从上方看转得多快。候选甲第391步line先变负，spin到第392步才变负。换成alternate-b，spin到第394步才变负。这个顺序帮你找到值得慢看的区间。判断脚掌是否在地面滑动还要看脚底接触点。[两踝连线与脚底运动](../../records/reports/rise-contact-pair/sole.png)展示了两者的差别。
+
+[297号转速分解](../../records/reports/rise-contact-pair/turn.png) · [前后两轮成绩](../../records/reports/rise-contact-pair/scores.png) · [对照报告](../../records/reports/rise-contact-pair/README.md)
 
 ### 等了3拍，为什么还要等到第9拍
 

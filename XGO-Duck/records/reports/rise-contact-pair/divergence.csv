@@ -1,0 +1,11 @@
+tag,trial,reference,trigger,first_command,largest_joint,max_delta,first_torque_end_ms,first_velocity_end_ms
+677,a,original,1,347,left_knee,0.03141749,8,8
+677,b,original,1,347,left_knee,0.03141749,8,8
+297,a,original,1,347,left_knee,0.03766185,8,8
+297,b,original,1,347,left_knee,0.03766185,8,8
+439,a,original,1,343,left_knee,0.03672272,8,8
+439,b,original,1,343,left_knee,0.03672272,8,8
+223,a,original,0,366,left_ankle,2.5987625e-05,,
+223,b,original,0,370,head_pitch,2.1994114e-05,,
+465,a,original,0,355,right_knee,3.1650066e-05,,
+465,b,original,0,355,right_knee,2.6166439e-05,,
