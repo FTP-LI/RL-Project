@@ -1,0 +1,109 @@
+{
+  "seed": 1257,
+  "controls": 379,
+  "physics_steps": 1895,
+  "hardware_io": false,
+  "learning_updates": 0,
+  "targets": {
+    "support-a": "233b64d3bef18e5392e01a7412ceabea8127e6f6a00ab8f9bb4290dc71791ed2",
+    "support-b": "a659678401286044b9d8ca2819a6e4357cf6bb776122c60ab509119f25c7f9a6"
+  },
+  "files": {
+    "support-a-223.npz": "a99db0146a83e5a3820424422c2a9c899c7fa9a9a8a6c01f238c043d51184975",
+    "support-a-439.npz": "434de0fafd43dd826e6ca822b4359e1365aa4c1b65c7b93e66e61b5cb57f8d11",
+    "support-a-297.npz": "c88bfc8c4d387331c4d887ebc2b707ee7f9ce12f6baf13a7aed7632b2273f6b9",
+    "support-a-346.npz": "455d4b5979148000b00f27d3838ed75d4413045546848a9202ea16f3ce77db1d",
+    "support-a-677.npz": "eef777cef906713ccec2e95e1cf9f89def07e7a7c09cd1d02d3a16fd37fff955",
+    "support-b-223.npz": "65a12e65b09f0697eeac406b38f1400dcf87f7caf35a3f94031e06018d5ca000",
+    "support-b-297.npz": "9bf8905c799f4e7e36d2c6725d527119a682ea1a915594a5742b6588cb9ca865",
+    "support-b-439.npz": "9c825b206023aa03d174e9cd4942bb0153eacf3400e9bf9bb538019890258880",
+    "support-b-346.npz": "93967d5219c6cc2ee6f8a4f7e5ffd0f9515f90c30ecc9f82c652eae69dd738ac",
+    "support-b-677.npz": "d3571039c5d6db6e0331afb80a8e90fa0d0dfe1eb40616ef5ccaa408f48fe230"
+  },
+  "records": {
+    "support-a-223.npz": {
+      "entry": 351,
+      "world": 223,
+      "role": "support-a"
+    },
+    "support-a-439.npz": {
+      "entry": 358,
+      "world": 439,
+      "role": "support-a"
+    },
+    "support-a-297.npz": {
+      "entry": 355,
+      "world": 297,
+      "role": "support-a"
+    },
+    "support-a-346.npz": {
+      "entry": 351,
+      "world": 346,
+      "role": "support-a"
+    },
+    "support-a-677.npz": {
+      "entry": 351,
+      "world": 677,
+      "role": "support-a"
+    },
+    "support-b-223.npz": {
+      "entry": 349,
+      "world": 223,
+      "role": "support-b"
+    },
+    "support-b-297.npz": {
+      "entry": 354,
+      "world": 297,
+      "role": "support-b"
+    },
+    "support-b-439.npz": {
+      "entry": 361,
+      "world": 439,
+      "role": "support-b"
+    },
+    "support-b-346.npz": {
+      "entry": 347,
+      "world": 346,
+      "role": "support-b"
+    },
+    "support-b-677.npz": {
+      "entry": 351,
+      "world": 677,
+      "role": "support-b"
+    }
+  },
+  "physical": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+  "geoms": {
+    "0": "terrain",
+    "1": "robot/trunk_base",
+    "2": "robot/trunk_base",
+    "3": "robot/yaw2roll",
+    "4": "robot/yaw2roll",
+    "5": "robot/hip_l",
+    "6": "robot/hip_l",
+    "7": "robot/upper_leg_left",
+    "8": "robot/upper_leg_left",
+    "9": "robot/leg",
+    "10": "robot/leg",
+    "11": "robot/ankle_left",
+    "12": "robot/ankle_left",
+    "13": "robot/neck",
+    "14": "robot/neck",
+    "15": "robot/neck_pitch",
+    "16": "robot/neck_pitch",
+    "17": "robot/yaw_roll_motion",
+    "18": "robot/yaw_roll_motion",
+    "19": "robot/jaw_soft",
+    "20": "robot/jaw_soft",
+    "21": "robot/bearing_roll",
+    "22": "robot/bearing_roll",
+    "23": "robot/hip_l_2",
+    "24": "robot/hip_l_2",
+    "25": "robot/upper_leg_right",
+    "26": "robot/upper_leg_right",
+    "27": "robot/leg_2",
+    "28": "robot/leg_2",
+    "29": "robot/ankle_right",
+    "30": "robot/ankle_right"
+  }
+}

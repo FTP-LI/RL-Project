@@ -417,7 +417,7 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
-[目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+[旋转与失去接触](#脚先离地还是身体先转起来) · [目标与实测角](#目标角增加后膝盖一定会跟着动吗) · [只改一拍会怎样](#为什么只改一拍还要看下一拍) · [早接手与站稳](#早接手就一定站得稳吗) · [等待时间和实际接手](#设置少等一拍为什么反而更晚接手) · [677号提前一拍](#等3拍能让677号站稳吗) · [同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
 
 |我想弄懂什么|可以自己做的检查|
 |---|---|
@@ -760,6 +760,43 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 脚先离地还是身体先转起来
+
+先打开[起身同步慢放](../../records/reports/rise-entry-ankle/wait.mp4)。第二行是677号。左两列是原控制，右两列只在接手第一拍让右踝少动0.02rad。对比[第352步](../../records/reports/rise-entry-ankle/step-352.png)和[第401步](../../records/reports/rise-entry-ankle/step-401.png)。如果画面里已经快倒了，怎么知道最先发生了什么？
+
+**第一步，按时间找事件。** 在VS Code里打开XGO-Duck目录，选择“终端→新建终端”，在PowerShell中粘贴以下命令。只读表格即可完成本例。
+
+```powershell
+$folder = 'records/reports/rise-entry-ankle'
+Import-Csv "$folder/events.csv" |
+  Where-Object { $_.tag -eq '677' } |
+  Format-Table arm,left_limit,spin3,left_off
+```
+
+看原控制甲组original-a。第378步左髋左右转动的目标增量达到上限，第385步开始连续3拍绕竖直轴快速旋转，第397步左脚才失去接触。每拍20ms，后两件事相隔12拍，也就是240ms。打开[转动与接触图](../../records/reports/rise-entry-ankle/spin.png)，用左栏中间和下方两条曲线核对顺序。视频显示的是合成转速，图中间画的是绕竖直轴的分量。
+
+**第二步，看看模型记住了哪一个角度。** 沿用刚才的终端。模型会参考上一拍动作。有时它读到的是自己想发的目标，有时是经过限幅后真正发出的目标。这两个数都与传感器测到的关节角有区别。
+
+```powershell
+Import-Csv "$folder/switch.csv" |
+  Where-Object { $_.tag -eq '677' -and $_.arm -eq 'original-a' -and [int]$_.k -in 378,379,380 } |
+  Format-Table k,source,previous_left,sent_left,gap_left
+```
+
+第379步读到上一拍左膝请求约−1.064rad，实发约−0.141rad，差约0.923rad。source列从policy变为sent又变回policy。对照[左髋指令变化表](../../records/reports/rise-entry-ankle/policy.csv)的raw_delta和sent_delta，第379步模型想让左髋偏航目标减少0.1301rad，实际只减少0.0400rad。
+
+**第三步，自己判断右踝改动值不值得保留。**
+
+```powershell
+Import-Csv "$folder/effects.csv" |
+  Where-Object { $_.tag -in '297','677' } |
+  Format-Table tag,rep,trigger,old_right20,new_right20,old,new
+```
+
+trigger为1表示确实改了右踝。两列right20表示20ms时右脚承受的体重比例。看677号甲组，0.5104降到0.4917，最后两列的合格拍数都是0。297号两遍原来都能站满150拍，改后仍然如此。这次改善了局部膝角响应，新增站稳场景为0。把第一条命令的677换成297再试。空白表示观察时段没有出现该事件。
+
+[完整对照与复算命令](../../records/reports/rise-entry-ankle/README.md) · [右膝为什么还在反向转](../../records/reports/rise-entry-forces/README.md)
 
 ### 目标角增加后膝盖一定会跟着动吗
 

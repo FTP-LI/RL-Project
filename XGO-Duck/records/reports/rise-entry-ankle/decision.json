@@ -1,0 +1,52 @@
+{
+  "scope": "local",
+  "applied": [
+    297,
+    346,
+    677
+  ],
+  "gains": [],
+  "lost": [],
+  "per_world": [
+    {
+      "world": 439,
+      "fixed": true,
+      "entry": 345,
+      "trigger": false,
+      "rescued_both": false,
+      "preserved_both": true,
+      "both_passed": true
+    },
+    {
+      "world": 297,
+      "fixed": true,
+      "entry": 352,
+      "trigger": true,
+      "rescued_both": false,
+      "preserved_both": true,
+      "both_passed": true
+    },
+    {
+      "world": 677,
+      "fixed": true,
+      "entry": 352,
+      "trigger": true,
+      "rescued_both": false,
+      "preserved_both": false,
+      "both_passed": false
+    },
+    {
+      "world": 346,
+      "fixed": false,
+      "entry": 353,
+      "trigger": true,
+      "rescued_both": false,
+      "preserved_both": true,
+      "both_passed": true
+    }
+  ],
+  "eligible_for_full_recheck": false,
+  "formal_gate_scored": false,
+  "learning_updates": 0,
+  "hardware_io": false
+}
