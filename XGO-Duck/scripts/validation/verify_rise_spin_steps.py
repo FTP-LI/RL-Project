@@ -2,7 +2,10 @@
 from core_rise_first_hundred import sha,checked,arrays,root,np,sys,json,csv,io
 import core_rise_first_hundred as common
 swap='--swap' in sys.argv
-out=root/'records/reports'/('rise-spin-order' if swap else 'rise-spin-steps')
+holdout='--holdout' in sys.argv
+assert not (swap and holdout)
+alternate=['baseline-a','probe-a','baseline-b','probe-b']
+out=root/'records/reports'/('rise-second-spin' if holdout else 'rise-spin-order' if swap else 'rise-spin-steps')
 raw=root/'records/evaluations'/out.name
 cfg=json.loads((root/'configs/experiments'/(out.name.replace('-','_')+'.json')).read_bytes())
 old=out.parent/'rise-second-knee'
@@ -35,7 +38,7 @@ z=arrays(out/'677.npz',m['trace'])
 assert all(np.isfinite(v).all() for v in z.values())
 assert m['branch']==receipt['branches']['677'] and m['window']==[356,425]
 execution=cfg.get('execution',cfg['order'])
-assert execution==(['probe-a','baseline-a','baseline-b','probe-b'] if swap else receipt['order'])
+assert execution==(alternate if holdout else ['probe-a','baseline-a','baseline-b','probe-b'] if swap else receipt['order'])
 assert execution==m.get('execution',m['order'])
 assert m['seed']==1257 and m['groups']==2 and list(m['arms'])==[f'{i}-{r}' for i in [1,2] for r in execution]
 assert m['simulated']==896 and m['worlds']==receipt['worlds'] and m['other_playback']==886

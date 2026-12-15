@@ -16,7 +16,10 @@ ROOT=Path(__file__).resolve().parents[2]
 import sys
 # Same physics and commands. Only the order of independent restores differs.
 swap='--swap' in sys.argv
-STAGE='rise-spin-order' if swap else 'rise-spin-steps'
+holdout='--holdout' in sys.argv
+assert not (swap and holdout)
+alternate=['baseline-a','probe-a','baseline-b','probe-b']
+STAGE='rise-second-spin' if holdout else 'rise-spin-order' if swap else 'rise-spin-steps'
 RAW=ROOT/"records/evaluations"/STAGE
 EXP=ROOT/"records/experiments"/STAGE
 OUT=ROOT/"records/reports"/STAGE
@@ -186,8 +189,8 @@ def main():
             policy.start=origin;policy.cap=spec['max_wait'];policy.minimum=np.deg2rad(spec['degrees'])
             agents[who].replay=policy
         sequence=spec.get('execution',spec['order'])
-        assert sequence==(['probe-a','baseline-a','baseline-b','probe-b'] if swap else saved['order'])
-        if swap:measures['execution']=sequence
+        assert sequence==(alternate if holdout else ['probe-a','baseline-a','baseline-b','probe-b'] if swap else saved['order'])
+        if swap or holdout:measures['execution']=sequence
         measures.update(branch=info,order=spec['order'],groups=spec['groups'],window=spec['window'])
         save(RAW/'progress.json',measures)
         expected=None;eligible=True
@@ -205,7 +208,7 @@ def main():
                     assert state_hash(snapshot(agents))==info['robots']
                     assert agents[who].replay.entry==entry
                     trace=str(group)+"-"+role
-                    rows=[];sub=[];ticks=[]
+                    rows=[];sub=[];ticks=[];cohort=[]
                     solve=env.sim.step
                     def probe():
                         data=env.sim.data
@@ -218,6 +221,9 @@ def main():
                         sub.append(torch.cat([q0,v0,data.qpos[who],data.qvel[who],
                             wp.to_torch(meter.normal)[who,1:4]/meter.weight,
                             value('qfrc_constraint'),value('qfrc_actuator'),value('qacc'),data.ctrl[who]]))
+                        if holdout:
+                            # Copy this solve's left-foot force before the next forward refresh.
+                            cohort.append((wp.to_torch(meter.normal)[ids,2]/meter.weight).clone())
                         ticks.append(k)
                     for k in range(start,550):
                         z=start_obs if k==start else inputs()
@@ -245,6 +251,10 @@ def main():
                     record(path,rows)
                     data_sub=torch.stack(sub).cpu().numpy()
                     assert data_sub.shape==(350,159) and np.isfinite(data_sub).all(),data_sub.shape
+                    if holdout:
+                        end['solved_left']=torch.stack(cohort).cpu().numpy()
+                        assert end['solved_left'].shape==(350,10)
+                        np.testing.assert_array_equal(end['solved_left'][:,loc],data_sub[:,83])
                     np.savez_compressed(tail,**end,sub=data_sub,ticks=ticks)
                     measures['arms'][label]=dict(restore=proof,unmodified_cmd=expected,sha256=sha(path),tail=sha(tail),
                          normal=normal,changed=changed,prev=prev,first=start,last=k,entry=entry)

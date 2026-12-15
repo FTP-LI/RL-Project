@@ -1,0 +1,26 @@
+{
+  "sha": "6019d8b7bbf49dcdd3000182e99b86c46217c01967eb49f13b94c2aa4e819bf1",
+  "raw": "e7f4300b979b5c2ed67d3b7cdeba0eea8066da526898b42ed373ef32c3679cb3",
+  "arms": [
+    "1-baseline-a",
+    "1-probe-a",
+    "1-baseline-b",
+    "1-probe-b",
+    "2-baseline-a",
+    "2-probe-a",
+    "2-baseline-b",
+    "2-probe-b"
+  ],
+  "worlds": [
+    167,
+    223,
+    235,
+    297,
+    346,
+    352,
+    439,
+    465,
+    677,
+    836
+  ]
+}

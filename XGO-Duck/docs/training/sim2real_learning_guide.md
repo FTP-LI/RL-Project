@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[为什么能提前预警却挽不回成绩](#为什么能提前预警却挽不回成绩)
+
 [左脚载荷明明大于零为什么还扣分](#左脚载荷明明大于零为什么还扣分) · [为什么同一条命令还要换顺序再跑](#为什么同一条命令还要换顺序再跑)
 
 [看着已经站住为什么还丢两拍](#看着已经站住为什么还丢两拍) · [模型多要了一个角度为什么关节目标没变](#模型多要了一个角度为什么关节目标没变)
@@ -794,6 +796,30 @@ Import-Csv "$phaseDir/timing.csv" |
 3. **最后看评分。** 第二张表第413步的last_bw为0，flag也为0。这拍因此失分。next_bw约为0.251，表示重算时左脚承担了约25.1%的体重。前一次求解的接触标志仍为0。
 
 试着把第一条命令的412改成413和414。两次都能看到前4次有力，第5次为0。这三次中断之间都重新受力了。[查看完整说明](../../records/reports/rise-contact-phase/README.md)
+
+### 为什么能提前预警却挽不回成绩
+
+打开[两段慢放](../../records/reports/rise-second-spin/aligned.mp4)。先看左上角合格1拍的677号，记下提醒出现的步号。再看[全批第401步](../../records/reports/rise-second-spin/batch-401.png)，右边两格的鸭子看起来都站着，实际转速却都超过了1rad/s。
+
+在XGO-Duck目录打开PowerShell，复制第一条命令。
+
+```powershell
+Import-Csv records/reports/rise-second-spin/cutoff.csv |
+    Where-Object { $_.second } |
+    Format-Table schedule,arm,second,trigger,first_bad,latest_action,stable
+```
+
+找stable等于1的那一行。second是第407步，first_bad是第401步。它在第407步确实预警了之后的左脚卸力，但比第一次失分晚了6拍，即120ms。要改变第401步读到的姿态，最迟得在第400步发令。所以latest_action是400。这个数只说明最迟时刻，实际刹住转身可能还要更早。
+
+再看较早的全批验收。下面每个场景有甲、乙两行。
+
+```powershell
+Import-Csv records/reports/rise-second-spin/fixed.csv |
+    Where-Object { $_.role -like 'phase-*' -and $_.world -in '297','439','677' } |
+    Format-Table role,world,first_bad,last_bad,stable,start_failed
+```
+
+677号两行的first_bad与last_bad都是401，说明确实只差这一拍。297号乙从401到550步都不合格。即使修好677号，仍需另外一个场景在两遍中都恢复，才能达到共同新增至少2例的要求。[对照原始得分和曲线](../../records/reports/rise-second-spin/README.md)
 
 ### 左脚载荷明明大于零为什么还扣分
 

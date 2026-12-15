@@ -4,6 +4,14 @@
 
 ## 站立交接与反馈精度
 
+### 左脚卸力提醒与最迟改令时间
+
+[左膝预警与评分时机](../records/reports/rise-second-spin/README.md) · [两段慢放](../records/reports/rise-second-spin/aligned.mp4) · [转速曲线](../records/reports/rise-second-spin/comparison.png) · [全批第401步](../records/reports/rise-second-spin/batch-401.png)
+
+677号原16遍与新8遍局部重放中，4遍站满，其余20遍都在第401步首先因转速失分。新8遍没有长中断，左膝差值条件在同批297号出现两次误报。保留原控制。
+
+复核从第175步出发的全批双膝反馈记录。297、439、677号在第401步都至少有一遍失分。若此前动作保持不变，第401步才改令已无法共同恢复任何一例。未更换权重或操作实机。
+
 ### 677号的转身与左脚支撑中断
 
 [逐次求解](../records/reports/rise-spin-steps/README.md) · [四路同步慢放](../records/reports/rise-spin-steps/solves.mp4) · [交换运行顺序](../records/reports/rise-spin-order/README.md) · [站稳评分](../records/reports/rise-spin-order/comparison.png) · [左脚中断慢放](../records/reports/rise-spin-order/contact.mp4)
