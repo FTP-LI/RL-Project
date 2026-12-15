@@ -1,0 +1,100 @@
+{
+  "arms": [
+    {
+      "role": "selected-first",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 885,
+      "terminal": 885,
+      "roll": 885,
+      "complete": 885,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "selected-repeat",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 885,
+      "terminal": 885,
+      "roll": 885,
+      "complete": 885,
+      "missing": [
+        223,
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "support-a",
+      "max_load_difference": 5.960464477539063e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 886,
+      "terminal": 886,
+      "roll": 886,
+      "complete": 886,
+      "missing": [
+        297,
+        677
+      ]
+    },
+    {
+      "role": "floor-a",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 886,
+      "terminal": 886,
+      "roll": 886,
+      "complete": 886,
+      "missing": [
+        223,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "floor-b",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 886,
+      "terminal": 886,
+      "roll": 887,
+      "complete": 886,
+      "missing": [
+        297,
+        439,
+        677
+      ]
+    },
+    {
+      "role": "support-b",
+      "max_load_difference": 2.9802322387695312e-08,
+      "planned": 10,
+      "delivered": 10,
+      "timely": 885,
+      "terminal": 885,
+      "roll": 885,
+      "complete": 885,
+      "missing": [
+        223,
+        297,
+        677
+      ]
+    }
+  ],
+  "physical": "65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5",
+  "controller": "d3f5eac36a03de850b10813ea7fcfb14514cc6728db79330de205fbf7ac3f631",
+  "memory": "37d537cc1de3e6ad48f617083119c67a811ee0b37eca068ff85e0ce54d4af2a1",
+  "learning_updates": 0,
+  "hardware_io": false,
+  "weights_unchanged": true
+}

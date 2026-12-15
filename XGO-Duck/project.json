@@ -4,7 +4,7 @@
   "name": "XGO Duck",
   "project_type": "biped-robot-reinforcement-learning",
   "status": "active-hardware-deferred",
-  "current_phase": "rise-roster-audit",
+  "current_phase": "rise-wait-floor",
   "hardware_revision": null,
   "user_confirmed_hardware": [
     "Arduino UNO Q",
@@ -223,7 +223,7 @@
       "goal": "从跌倒开始验收九动作",
       "status": "nominal_repeat_only",
       "evidence": "records/reports/rise-before-yaw/README.md",
-      "next": "回到第175步的全批按支撑等待对照，核实439、677号的改善和346号的退步从哪次交接开始。先核对正式8例与额外观察例、实际指令和传感器时间，再决定单项对照。",
+      "next": "固定297号第350步前的两种载荷历史，先复查第195至198步转速、头部与脚部接触如何分开，再分别从交接前的同一完整状态对照等1拍和4拍。复查439、677号。保留正式名单、两套四姿态和九动作门槛。",
       "route": "records/reports/walk-stance-route/README.md",
       "roll": "records/reports/roll-forward-shortfall/README.md",
       "turn": "records/reports/turn-left-launch/README.md",
@@ -367,7 +367,8 @@
         428,
         439,
         677
-      ]
+      ],
+      "wait_floor": "records/reports/rise-wait-floor/README.md"
     },
     {
       "order": 5,
@@ -377,14 +378,14 @@
     {
       "order": 6,
       "goal": "准备从仿真迁移到实机",
-      "status": "sole_reference_reviewed",
+      "status": "foot_batch_and_recovery_reviewed",
       "scope": "使用已验收模型离线核对原厂策略加载、同姿态动作转换、模型包与原厂三槽回退，全程不连接设备。",
       "evidence": "records/reports/offline-slot-rehearsal/README.md",
       "timing": "0977adcc166cf7a10cd1fe1869bde3b7d577f077f8f22fe5bfd9a9158a6c1701",
       "filter_switch": "14297720efdc5bbd7157fe549ce3f56caa3566a745e1f0187cadd76da9fb2344",
       "hardware_io": false,
       "stand_switch": "24e49e1a03dea38cbfb7fab684802ea4b63493c8e6fe7f16fc79e93a9736bcc5",
-      "next": "在不使用机身真值高度的前提下，用原厂可见的关节角、速度和历史指令复查单脚离地。将缺失接触读数保留为未知，检查模型包的交接与回退条件，再做整段扰动验证。",
+      "next": "复查677号第409至421步角速度延迟和短暂失去接触，用同一批记录检查扰动下的交接和完整持稳。",
       "timer_report": "records/reports/roll-timer-transfer/README.md",
       "head_report": "records/reports/roll-head-slew/README.md",
       "switch_report": "records/reports/roll-switch-support/README.md",
@@ -438,7 +439,13 @@
       "relative_support": "records/reports/rise-sole-tilt/README.md",
       "paired_prediction": "records/reports/rise-policy-input/README.md",
       "prediction_timing": "records/reports/rise-prediction-gate/README.md",
-      "simulated_sensor_ages": "records/reports/rise-lag-pair/README.md"
+      "simulated_sensor_ages": "records/reports/rise-lag-pair/README.md",
+      "parallel_check": "在电脑端用已有记录识别一只脚离地。只读关节反馈与已发指令，按编号隔离参考轨迹，检查把单足误判为双足的次数。",
+      "offline_recovery_check": "只用电脑临时副本，验证同时更换三个原厂策略文件后，恢复文件与重新加载推理对象分别产生什么结果。",
+      "extension": "把同一套关节邻例与惯性检查用于第175步六组全批复验。锁定参考库和判据，检查全部896个场景的错误确认和连续持稳。",
+      "foot_history": "records/reports/stand-foot-history/README.md",
+      "foot_batch": "records/reports/stand-foot-batch/README.md",
+      "slot_recovery": "records/reports/slot-runtime-recovery/README.md"
     },
     {
       "order": 7,
@@ -4571,5 +4578,218 @@
       404,
       428
     ]
+  },
+  "rise_wait_floor": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:47:42.088227+08:00",
+    "run_id": "rise-wait-floor",
+    "objective": "从第175步全批记录分清首次允许交接、头部再接触和真正接手的时刻。复核346、439、677和297号，按可用观测选一项交接改动，保留原控制两遍和候选重复。",
+    "acceptance": "逐例核实指令实际改变。正式8例中同一候选两遍相对两遍原控制共同恢复至少2例，原通过场景保持。按请求和实际落地分别保持四姿态的按时起身和三项通过率。之后另验九动作全程和独立初态。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol_sha256": "910ca4b1e67d7bebdc90487e0f9349838d00967186c775714d0248b7d1c7329b",
+    "fixed": [
+      152,
+      176,
+      223,
+      297,
+      404,
+      428,
+      439,
+      677
+    ],
+    "groups": 6,
+    "launched": "2026-12-15T08:49:48.505317+08:00",
+    "protocol": "records/experiments/rise-wait-floor/parameters.json",
+    "collection": "records/evaluations/rise-wait-floor/collection.json",
+    "collection_sha256": "29ca01012f19b3c1b99486a8f32bd6b7a218d166af070ab2108550a77059935e",
+    "reviewed": "2026-12-15T09:09:54.078646+08:00",
+    "report": "records/reports/rise-wait-floor/README.md",
+    "report_sha256": "f645f25b2f4363607745365f0e9acc5c92bb9d14832a48f1e7328d4344fadbb2",
+    "result": "records/reports/rise-wait-floor/comparison.json",
+    "result_sha256": "b4cfbe5c0fcf7d67a4815ee7f73eadce38dd94253f433afc1c79451c7ea64ab9",
+    "exit_code": 0,
+    "next": "固定297号第350步前的两种载荷历史，先复查第195至198步转速、头部与脚部接触如何分开，再分别从交接前的同一完整状态对照等1拍和4拍。复查439、677号。保留正式名单、两套四姿态和九动作门槛。",
+    "groups_review": {
+      "support": {
+        "arms": {
+          "support-a": {
+            "count": 886,
+            "changed": [
+              167,
+              223,
+              297,
+              346,
+              352,
+              439,
+              465,
+              677
+            ],
+            "would_skip": [
+              223,
+              346,
+              352,
+              465
+            ],
+            "gains": [
+              439
+            ],
+            "lost_both": [
+              465
+            ],
+            "lost_either": [
+              167,
+              465
+            ],
+            "pose_losses": []
+          },
+          "support-b": {
+            "count": 885,
+            "changed": [
+              167,
+              223,
+              297,
+              346,
+              352,
+              439,
+              465,
+              677
+            ],
+            "would_skip": [
+              167,
+              223,
+              346,
+              352,
+              465
+            ],
+            "gains": [
+              439
+            ],
+            "lost_both": [],
+            "lost_either": [
+              167,
+              223
+            ],
+            "pose_losses": []
+          }
+        },
+        "common": [
+          439
+        ],
+        "eligible": false
+      },
+      "floor": {
+        "arms": {
+          "floor-a": {
+            "count": 886,
+            "changed": [
+              297,
+              439,
+              677
+            ],
+            "would_skip": [
+              167,
+              223,
+              346,
+              352,
+              465
+            ],
+            "gains": [
+              297
+            ],
+            "lost_both": [],
+            "lost_either": [
+              223
+            ],
+            "pose_losses": []
+          },
+          "floor-b": {
+            "count": 886,
+            "changed": [
+              297,
+              439,
+              677
+            ],
+            "would_skip": [
+              167,
+              223,
+              346,
+              352,
+              465
+            ],
+            "gains": [],
+            "lost_both": [],
+            "lost_either": [],
+            "pose_losses": []
+          }
+        },
+        "common": [],
+        "eligible": false
+      }
+    },
+    "shared_omissions": [
+      297,
+      439,
+      677
+    ],
+    "video_sha256": "1318ad2401b964761618263644cf2710a92d521c26dc478b125a66c9f16fe1db",
+    "watch_video_sha256": "5b2e7656c84b9823864841e87b2d5082994e15f074d1da5d225fe5f4747ef242",
+    "local_protocol_sha256": "55bf90cf5fefdfeb5085d435f21c68fa97a9f2329bd029f758654facbe9736f9"
+  },
+  "stand_foot_history": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:53:21.304993+08:00",
+    "run_id": "stand-foot-history",
+    "objective": "在电脑端用已有记录识别一只脚离地。只读关节反馈与已发指令，按编号隔离参考轨迹，检查把单足误判为双足的次数。",
+    "acceptance": "按单足、双足、双脚离地分别统计，单足左右分开。缺失反馈或邻例意见不一致时保留未知。保留仿真保护和实机暂停状态。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/stand_foot_history.json",
+    "protocol_sha256": "af91d0d2f26163da7ec4bead30d78c408796ace661718f4ca5dd8ebf3fbfd5a4",
+    "continuity": "records/experiments/stand-foot-history/continuity.md",
+    "continuity_sha256": "18dd23659e132a9817121ec945aa0a5cafc6d9964123e5764d72624ef92bcdc2",
+    "imu": "records/experiments/stand-foot-history/imu.md",
+    "imu_sha256": "a353576fd32381e29ee8dd1f881829466c1f4b81bd7d8fbd5ff88595476efb10",
+    "reviewed": "2026-12-15T09:09:54.078646+08:00",
+    "report": "records/reports/stand-foot-history/README.md",
+    "report_sha256": "5a5776b80fdb73957ca446631b9ed89f05eae8ee91fe9db0d6ae5264117c5c29",
+    "result": "records/reports/stand-foot-history/posture.csv",
+    "result_sha256": "a0baa4c69ab2232303d5f62e955bdcb93bc99ad7fddfcf341d386fc0921aa14b"
+  },
+  "slot_runtime_recovery": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:56:00.067310+08:00",
+    "run_id": "slot-runtime-recovery",
+    "objective": "只用电脑临时副本，验证同时更换三个原厂策略文件后，恢复文件与重新加载推理对象分别产生什么结果。",
+    "acceptance": "每次恢复都要核实三个文件的SHA-256和三个新建推理对象在相同25帧输入下的逐关节输出。缺文件、内容变化与槽位错配在替换前被拒绝。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/slot_runtime_recovery.json",
+    "protocol_sha256": "2aec447ec7c959e630ddca24ee01bb893d4a8a7e69a06c7179083b1fa9a2922c",
+    "reviewed": "2026-12-15T09:09:54.078646+08:00",
+    "report": "records/reports/slot-runtime-recovery/README.md",
+    "report_sha256": "0966138b9e5998456af7fcd37cfeea110d0ba989a36c581e32cb2bcdb13fd24e",
+    "result": "records/reports/slot-runtime-recovery/comparison.csv",
+    "result_sha256": "65fc1810cf11045f4f3678639d393ce588c48ce4f01761d828339a00479e7133"
+  },
+  "stand_foot_batch": {
+    "status": "reviewed",
+    "started": "2026-12-15T08:59:18.962244+08:00",
+    "run_id": "stand-foot-batch",
+    "objective": "把同一套关节邻例与惯性检查用于第175步六组全批复验。锁定参考库和判据，检查全部896个场景的错误确认和连续持稳。",
+    "acceptance": "按组和编号报告单拍、三拍和加入姿态后的误确认数。复查从第401至550步的完整窗口，区分足部和姿态三项与完整持稳。保持现有保护。",
+    "learning_updates": 0,
+    "hardware_io": false,
+    "adopted": false,
+    "protocol": "configs/experiments/stand_foot_batch.json",
+    "protocol_sha256": "a973c2f749d3938724d4491261b2bac4bc39ba98bb36e875d5ee1afe026e8b44",
+    "reviewed": "2026-12-15T09:09:54.078646+08:00",
+    "report": "records/reports/stand-foot-batch/README.md",
+    "report_sha256": "1063a8824ed08118d73b7da492cc4c1e3748c8da9e5e40b1f6073b30034a5102",
+    "result": "records/reports/stand-foot-batch/summary.csv",
+    "result_sha256": "f0b00a66b788d8e20dcbf41433da3304dc0c0ed843d9b95cb74b7f01367058f4"
   }
 }

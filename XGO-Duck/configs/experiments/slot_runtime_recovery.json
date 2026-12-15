@@ -1,0 +1,12 @@
+{
+  "source": "records/reports/offline-slot-rehearsal/packages.json",
+  "source_hash": "0635a8dbd43f89ed1bc12009a0aec9b29aab117255acce53a4556a3f0a235149",
+  "slots": {
+    "walk": "stand-and-base",
+    "getup": "getup-supine-transfer-duration-reward",
+    "roulade": "trained-solved-load-roll"
+  },
+  "sample": "records/reports/standing-onnx-example/scene428.npz",
+  "frames": 25,
+  "hardware_io": false
+}

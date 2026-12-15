@@ -1,0 +1,17 @@
+mode,truth,total,neither,left_only,right_only,both,unknown
+angles,neither,1556,28,15,18,1,1494
+angles,left_only,383,4,74,1,1,303
+angles,right_only,424,9,5,69,12,329
+angles,both,3637,1,16,11,3318,291
+velocity,neither,1556,31,14,17,0,1494
+velocity,left_only,383,2,77,2,0,302
+velocity,right_only,424,11,5,74,12,322
+velocity,both,3637,0,17,13,3319,288
+history,neither,1556,38,21,15,0,1482
+history,left_only,383,4,73,4,3,299
+history,right_only,424,18,4,70,6,326
+history,both,3637,0,13,12,3315,297
+late,neither,1556,39,22,16,0,1479
+late,left_only,383,4,81,9,3,286
+late,right_only,424,19,6,73,6,320
+late,both,3637,1,15,12,3317,292

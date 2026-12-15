@@ -1,0 +1,36 @@
+{
+  "reference": "rise-switch-response",
+  "ref_sha": "75b5b7f074d63fa38cde70b7b341a5bf35417d2f204cca972c96ee492ebc5f46",
+  "query": "rise-wait-floor",
+  "query_plan": "55bf90cf5fefdfeb5085d435f21c68fa97a9f2329bd029f758654facbe9736f9",
+  "joint_names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "roles": [
+    "selected-first",
+    "selected-repeat",
+    "support-a",
+    "floor-a",
+    "floor-b",
+    "support-b"
+  ],
+  "step_s": 0.02,
+  "ticks": 4095,
+  "neighbors": 3,
+  "first": 401,
+  "last": 550,
+  "hardware_io": false
+}

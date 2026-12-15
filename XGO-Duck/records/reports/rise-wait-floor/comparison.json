@@ -1,0 +1,124 @@
+{
+  "shared_omissions": [
+    297,
+    439,
+    677
+  ],
+  "groups": {
+    "support": {
+      "arms": {
+        "support-a": {
+          "count": 886,
+          "changed": [
+            167,
+            223,
+            297,
+            346,
+            352,
+            439,
+            465,
+            677
+          ],
+          "would_skip": [
+            223,
+            346,
+            352,
+            465
+          ],
+          "gains": [
+            439
+          ],
+          "lost_both": [
+            465
+          ],
+          "lost_either": [
+            167,
+            465
+          ],
+          "pose_losses": []
+        },
+        "support-b": {
+          "count": 885,
+          "changed": [
+            167,
+            223,
+            297,
+            346,
+            352,
+            439,
+            465,
+            677
+          ],
+          "would_skip": [
+            167,
+            223,
+            346,
+            352,
+            465
+          ],
+          "gains": [
+            439
+          ],
+          "lost_both": [],
+          "lost_either": [
+            167,
+            223
+          ],
+          "pose_losses": []
+        }
+      },
+      "common": [
+        439
+      ],
+      "eligible": false
+    },
+    "floor": {
+      "arms": {
+        "floor-a": {
+          "count": 886,
+          "changed": [
+            297,
+            439,
+            677
+          ],
+          "would_skip": [
+            167,
+            223,
+            346,
+            352,
+            465
+          ],
+          "gains": [
+            297
+          ],
+          "lost_both": [],
+          "lost_either": [
+            223
+          ],
+          "pose_losses": []
+        },
+        "floor-b": {
+          "count": 886,
+          "changed": [
+            297,
+            439,
+            677
+          ],
+          "would_skip": [
+            167,
+            223,
+            346,
+            352,
+            465
+          ],
+          "gains": [],
+          "lost_both": [],
+          "lost_either": [],
+          "pose_losses": []
+        }
+      },
+      "common": [],
+      "eligible": false
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "reference": "rise-switch-response",
+  "query": "rise-lag-pair",
+  "inputs": {
+    "rise-switch-response": "75b5b7f074d63fa38cde70b7b341a5bf35417d2f204cca972c96ee492ebc5f46",
+    "rise-lag-pair": "d90e0e6964494f58965256d5c31728c2a8c85d7c37e0c767e13e3405aeadfa8b"
+  },
+  "joint_order": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "step_s": 0.02,
+  "neighbors": 3,
+  "first": 401,
+  "last": 550,
+  "ticks": 4095
+}

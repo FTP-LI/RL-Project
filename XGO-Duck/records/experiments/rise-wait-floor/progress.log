@@ -1,0 +1,169 @@
+2026-12-15T08:49:48.505317+08:00
+PRE_ROLL_STAND shared 0 0 3100 roll 0
+PRE_ROLL_STAND shared 48 48 3100 roll 0
+PRE_ROLL_STAND shared 96 96 3100 roll 0
+PRE_ROLL_STAND shared 100 100 3100 roll 0
+PRE_ROLL_STAND selected-first 144 144 3100 roll 0
+RESTORED_HANDOFF selected-first [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE_PLAN_START selected-first 13
+LIVE_RISE selected-first 218 path-check-incomplete
+LIVE_RISE selected-first 223 planned
+LIVE_RISE selected-first 167 planned
+LIVE_RISE selected-first 297 planned
+LIVE_RISE selected-first 346 planned
+LIVE_RISE selected-first 316 path-check-incomplete
+LIVE_RISE selected-first 235 planned
+LIVE_RISE selected-first 352 planned
+LIVE_RISE selected-first 836 planned
+LIVE_RISE selected-first 439 planned
+LIVE_RISE selected-first 677 planned
+LIVE_RISE selected-first 465 planned
+LIVE_RISE selected-first 863 path-check-incomplete
+PRE_ROLL_STAND selected-first 192 192 3100 roll 0
+PRE_ROLL_STAND selected-first 240 240 3100 roll 0
+PRE_ROLL_STAND selected-first 288 288 3100 roll 0
+PRE_ROLL_STAND selected-first 336 336 3100 roll 0
+PRE_ROLL_STAND selected-first 384 384 3100 roll 0
+PRE_ROLL_STAND selected-first 432 432 3100 roll 0
+PRE_ROLL_STAND selected-first 480 480 3100 roll 0
+PRE_ROLL_STAND selected-first 528 528 3100 roll 0
+PRE_ROLL_STAND selected-first 576 576 3100 roll 0
+PRE_ROLL_STAND selected-first 600 600 3100 roll 0
+PRE_ROLL_STAND selected-first 600 600 3100 roll 0
+PRE_ROLL_STAND selected-repeat 144 644 3100 roll 0
+RESTORED_HANDOFF selected-repeat [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE_PLAN_START selected-repeat 13
+LIVE_RISE selected-repeat 218 path-check-incomplete
+LIVE_RISE selected-repeat 223 planned
+LIVE_RISE selected-repeat 167 planned
+LIVE_RISE selected-repeat 346 planned
+LIVE_RISE selected-repeat 316 path-check-incomplete
+LIVE_RISE selected-repeat 297 planned
+LIVE_RISE selected-repeat 235 planned
+LIVE_RISE selected-repeat 863 path-check-incomplete
+LIVE_RISE selected-repeat 836 planned
+LIVE_RISE selected-repeat 352 planned
+LIVE_RISE selected-repeat 677 planned
+LIVE_RISE selected-repeat 465 planned
+LIVE_RISE selected-repeat 439 planned
+PRE_ROLL_STAND selected-repeat 192 692 3100 roll 0
+PRE_ROLL_STAND selected-repeat 240 740 3100 roll 0
+PRE_ROLL_STAND selected-repeat 288 788 3100 roll 0
+PRE_ROLL_STAND selected-repeat 336 836 3100 roll 0
+PRE_ROLL_STAND selected-repeat 384 884 3100 roll 0
+PRE_ROLL_STAND selected-repeat 432 932 3100 roll 0
+PRE_ROLL_STAND selected-repeat 480 980 3100 roll 0
+PRE_ROLL_STAND selected-repeat 528 1028 3100 roll 0
+PRE_ROLL_STAND selected-repeat 576 1076 3100 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 3100 roll 0
+PRE_ROLL_STAND selected-repeat 600 1100 3100 roll 0
+PRE_ROLL_STAND support-a 144 1144 3100 roll 0
+RESTORED_HANDOFF support-a [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE_PLAN_START support-a 13
+LIVE_RISE support-a 223 planned
+LIVE_RISE support-a 167 planned
+LIVE_RISE support-a 218 path-check-incomplete
+LIVE_RISE support-a 439 planned
+LIVE_RISE support-a 297 planned
+LIVE_RISE support-a 352 planned
+LIVE_RISE support-a 316 path-check-incomplete
+LIVE_RISE support-a 235 planned
+LIVE_RISE support-a 346 planned
+LIVE_RISE support-a 863 path-check-incomplete
+LIVE_RISE support-a 465 planned
+LIVE_RISE support-a 836 planned
+LIVE_RISE support-a 677 planned
+PRE_ROLL_STAND support-a 192 1192 3100 roll 0
+PRE_ROLL_STAND support-a 240 1240 3100 roll 0
+PRE_ROLL_STAND support-a 288 1288 3100 roll 0
+PRE_ROLL_STAND support-a 336 1336 3100 roll 0
+PRE_ROLL_STAND support-a 384 1384 3100 roll 0
+PRE_ROLL_STAND support-a 432 1432 3100 roll 0
+PRE_ROLL_STAND support-a 480 1480 3100 roll 0
+PRE_ROLL_STAND support-a 528 1528 3100 roll 0
+PRE_ROLL_STAND support-a 576 1576 3100 roll 0
+PRE_ROLL_STAND support-a 600 1600 3100 roll 0
+PRE_ROLL_STAND support-a 600 1600 3100 roll 0
+PRE_ROLL_STAND floor-a 144 1644 3100 roll 0
+RESTORED_HANDOFF floor-a [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE_PLAN_START floor-a 13
+LIVE_RISE floor-a 167 planned
+LIVE_RISE floor-a 218 path-check-incomplete
+LIVE_RISE floor-a 223 planned
+LIVE_RISE floor-a 352 planned
+LIVE_RISE floor-a 297 planned
+LIVE_RISE floor-a 439 planned
+LIVE_RISE floor-a 316 path-check-incomplete
+LIVE_RISE floor-a 235 planned
+LIVE_RISE floor-a 346 planned
+LIVE_RISE floor-a 677 planned
+LIVE_RISE floor-a 836 planned
+LIVE_RISE floor-a 465 planned
+LIVE_RISE floor-a 863 path-check-incomplete
+PRE_ROLL_STAND floor-a 192 1692 3100 roll 0
+PRE_ROLL_STAND floor-a 240 1740 3100 roll 0
+PRE_ROLL_STAND floor-a 288 1788 3100 roll 0
+PRE_ROLL_STAND floor-a 336 1836 3100 roll 0
+PRE_ROLL_STAND floor-a 384 1884 3100 roll 0
+PRE_ROLL_STAND floor-a 432 1932 3100 roll 0
+PRE_ROLL_STAND floor-a 480 1980 3100 roll 0
+PRE_ROLL_STAND floor-a 528 2028 3100 roll 0
+PRE_ROLL_STAND floor-a 576 2076 3100 roll 0
+PRE_ROLL_STAND floor-a 600 2100 3100 roll 0
+PRE_ROLL_STAND floor-a 600 2100 3100 roll 0
+PRE_ROLL_STAND floor-b 144 2144 3100 roll 0
+RESTORED_HANDOFF floor-b [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE_PLAN_START floor-b 13
+LIVE_RISE floor-b 223 planned
+LIVE_RISE floor-b 167 planned
+LIVE_RISE floor-b 218 path-check-incomplete
+LIVE_RISE floor-b 346 planned
+LIVE_RISE floor-b 316 path-check-incomplete
+LIVE_RISE floor-b 297 planned
+LIVE_RISE floor-b 235 planned
+LIVE_RISE floor-b 439 planned
+LIVE_RISE floor-b 352 planned
+LIVE_RISE floor-b 836 planned
+LIVE_RISE floor-b 863 path-check-incomplete
+LIVE_RISE floor-b 465 planned
+LIVE_RISE floor-b 677 planned
+PRE_ROLL_STAND floor-b 192 2192 3100 roll 0
+PRE_ROLL_STAND floor-b 240 2240 3100 roll 0
+PRE_ROLL_STAND floor-b 288 2288 3100 roll 0
+PRE_ROLL_STAND floor-b 336 2336 3100 roll 0
+PRE_ROLL_STAND floor-b 384 2384 3100 roll 0
+PRE_ROLL_STAND floor-b 432 2432 3100 roll 0
+PRE_ROLL_STAND floor-b 480 2480 3100 roll 0
+PRE_ROLL_STAND floor-b 528 2528 3100 roll 0
+PRE_ROLL_STAND floor-b 576 2576 3100 roll 0
+PRE_ROLL_STAND floor-b 600 2600 3100 roll 0
+PRE_ROLL_STAND floor-b 600 2600 3100 roll 0
+PRE_ROLL_STAND support-b 144 2644 3100 roll 0
+RESTORED_HANDOFF support-b [] 65bc6b431644aaeaa309c4bc73b4e43cdbea16ef5661a6bdb9a9e0f0a3ad95f5
+LIVE_RISE_PLAN_START support-b 13
+LIVE_RISE support-b 167 planned
+LIVE_RISE support-b 223 planned
+LIVE_RISE support-b 218 path-check-incomplete
+LIVE_RISE support-b 352 planned
+LIVE_RISE support-b 836 planned
+LIVE_RISE support-b 297 planned
+LIVE_RISE support-b 439 planned
+LIVE_RISE support-b 465 planned
+LIVE_RISE support-b 346 planned
+LIVE_RISE support-b 235 planned
+LIVE_RISE support-b 316 path-check-incomplete
+LIVE_RISE support-b 677 planned
+LIVE_RISE support-b 863 path-check-incomplete
+PRE_ROLL_STAND support-b 192 2692 3100 roll 0
+PRE_ROLL_STAND support-b 240 2740 3100 roll 0
+PRE_ROLL_STAND support-b 288 2788 3100 roll 0
+PRE_ROLL_STAND support-b 336 2836 3100 roll 0
+PRE_ROLL_STAND support-b 384 2884 3100 roll 0
+PRE_ROLL_STAND support-b 432 2932 3100 roll 0
+PRE_ROLL_STAND support-b 480 2980 3100 roll 0
+PRE_ROLL_STAND support-b 528 3028 3100 roll 0
+PRE_ROLL_STAND support-b 576 3076 3100 roll 0
+PRE_ROLL_STAND support-b 600 3100 3100 roll 0
+PRE_ROLL_STAND support-b 600 3100 3100 roll 0
+MATCHED_HANDOFF_RECEIPTS
+SAMPLING_EXIT_CODE=0

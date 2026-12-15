@@ -1,0 +1,10 @@
+world,arm,k,truth,predicted,neighbor,peer_world,peer_arm,peer_k,peer_label
+297,original-a,408,right_only,both,1,677,gradual-a,406,both
+297,original-a,408,right_only,both,2,223,original-a,402,both
+297,original-a,408,right_only,both,3,439,original-a,403,both
+352,original-a,446,right_only,both,1,346,gradual-a,452,both
+352,original-a,446,right_only,both,2,677,selective-b,448,both
+352,original-a,446,right_only,both,3,297,gradual-a,470,both
+677,original-a,455,left_only,both,1,297,original-b,465,both
+677,original-a,455,left_only,both,2,352,gradual-b,514,both
+677,original-a,455,left_only,both,3,346,original-b,451,both

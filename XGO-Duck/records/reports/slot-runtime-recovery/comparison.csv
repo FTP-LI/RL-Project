@@ -1,0 +1,10 @@
+files_changed,slot,file_sha_matches,old_session_equals_before,max_file_only_deg,max_reloaded_deg
+1,walk,1,1,88.507999,0.0
+1,getup,1,1,0.0,0.0
+1,roulade,1,1,0.0,0.0
+2,walk,1,1,88.507999,0.0
+2,getup,1,1,28.805431,0.0
+2,roulade,1,1,0.0,0.0
+3,walk,1,1,88.507999,0.0
+3,getup,1,1,28.805431,0.0
+3,roulade,1,1,105.406767,0.0

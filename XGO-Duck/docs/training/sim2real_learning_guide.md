@@ -417,6 +417,8 @@ $state | Select-Object imu_ok, enabled, full_robot_ready
 
 ## 按问题选择实测案例
 
+[同一快照的两遍起身](#为什么297号站稳一次仍要再跑) · [单脚接触判断](#第408步如何用两个场景检查支撑判断) · [模型回退复查](#如何知道恢复的模型已经生效)
+
 |我想弄懂什么|可以自己做的检查|
 |---|---|
 |为什么左髋还在反向移动？|[策略请求与实际下发](#为什么策略想动左髋却还在往另一边转)|
@@ -758,6 +760,44 @@ $hip | Where-Object { $_.id -eq '1' -and [int]$_.offset -le 4 } |
 2. 在PowerShell输入`0.88 * (-0.16104) + 0.12 * (-0.12463)`，得到约−0.15667rad。混合结果`blend`与实际下发`sent`相同，`clipped`为0，表示最后一步没有碰到限速。
 3. 上拍下发约−0.16715rad。新目标−0.15667rad已经增大。对比`measured`和`next_measured`，关节在接下来20ms内仍朝较小角度移动。用[离线试算](../../records/reports/rise-pitch-delivery/preview.csv)第1号记录核对，如果再走一次上拍的减小量，新目标会是−0.18463rad。
 4. 打开[同快照实际对照](../../records/reports/rise-pitch-guard/README.md)。只有闭环仿真才会把修改后的新角度带入后续每一拍。对照时同时查看实际触发与第401至550步的合格数。
+
+### 为什么297号站稳一次仍要再跑
+
+这组练习只读文件。先看[甲组慢放](../../records/reports/rise-wait-floor/rise.mp4)和[乙组慢放](../../records/reports/rise-wait-floor/watch-rise.mp4)。两段最后一行都是297号。左列是原控制，中列按双脚载荷决定额外等待多久，右列增加一个条件，只有最近3拍观测倾角都超过15°才额外等待。
+
+**第一步，查实际交接。** 在VS Code里打开XGO-Duck文件夹，在PowerShell终端执行下面三行。
+
+```powershell
+Import-Csv records/reports/rise-wait-floor/decisions.csv |
+  Where-Object { $_.world -eq '297' -and $_.role -like 'floor-*' } |
+  Format-Table role,first,delay,blocked,head_blocked,entry,tilt_skipped,stable
+```
+
+从左到右先读组名和首次可以交接的步号first。delay是额外等待的最少拍数。时间到了，原来的交接条件仍要满足，多等的拍数记为blocked，其中头部接地的拍数记为head_blocked。用first加delay再加blocked，结果应等于实际交接步号entry。每拍20ms。
+
+**第二步，核对新增条件到底有没有改变决定。** tilt_skipped为1才表示新条件取消了额外等待。如果是0，继续沿用按支撑等待。最后一列stable是第401至550步中合格的拍数。甲为150，乙为0。再看[两次运行从哪一步出现差异](../../records/reports/rise-wait-floor/prefix.csv)，找297号的floor-a与floor-b。比较first_foot和eligible_a、eligible_b，判断两条轨迹在交接前是否已不同。
+
+**第三步，找出谁两遍都改善。** 打开[正式复核结果](../../records/reports/rise-wait-floor/comparison.json)。先看两遍原控制共同遗漏的shared_omissions，再看每种方案的common。346号要另查是否退步，它属于观察组。
+
+### 第408步如何用两个场景检查支撑判断
+
+```powershell
+Import-Csv records/reports/stand-foot-history/focus.csv |
+  Where-Object { $_.k -eq '408' } |
+  Format-Table world,arm,truth,predicted,triple,observed_rate,posture,combined
+```
+
+297号原控制甲和677号按延迟修正乙，真实接触truth都是right_only，表示只有右脚接触。关节相似的三个参考场景都让算法推测双脚接触。297号连续三拍都得到该判断，但观测转速已经达到5.629rad/s。677号观测转速为0.54117rad/s，前三拍没有连续确认。两行的combined都为0。单看这个例子很容易以为判断已经足够可靠，接着查[全部896例的复验](../../records/reports/stand-foot-batch/README.md)，关注被错过的合格窗口。
+
+### 如何知道恢复的模型已经生效
+
+文件保存在磁盘上。推理对象是程序已经加载到内存中的模型。先打开[三次回退记录](../../records/reports/slot-runtime-recovery/comparison.csv)，找files_changed等于3的三行。文件哈希已匹配，旧对象与原厂的最大请求差max_file_only_deg仍大于0。重新加载后，max_reloaded_deg才全部变成0。
+
+```powershell
+python scripts/validation/recount_slot_runtime_recovery.py
+```
+
+装有NumPy的Python会核对9条文件恢复记录和3150个关节请求值。计算方法是3次演练×3个模型槽×25帧×14个关节。[电脑端回退演练](../../records/reports/slot-runtime-recovery/README.md)只比较相同输入下的模型输出，实机验收另见[现场清单](../runbooks/hardware_acceptance_checklist.md)。
 
 ### 画面上有载荷为什么仍然扣分
 
